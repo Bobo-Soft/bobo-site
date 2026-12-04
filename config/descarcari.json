@@ -2,12 +2,12 @@
   "_despre": "Descărcările BOBO Transcriere. Le citește transcriere/descarcare/ (fetch) și le copiază static în HTML: node scripts/actualizeaza-pagini.mjs. marime_octeti = număr (octeți); marime_text e opțional și are prioritate.",
   "gratuita": {
     "titlu": "Versiunea gratuită de test",
-    "versiune": "0.9.7",
-    "url": "https://github.com/Bobo-Soft/bobo-transcriere-releases/releases/download/test-0.9.7/BOBO-Transcriere-Test-0.9.7-Setup.exe",
-    "nume_fisier": "BOBO-Transcriere-Test-0.9.7-Setup.exe",
-    "marime_octeti": 110830241,
-    "sha256": "d5a92226054da0160a993d411550338be88bdb07da93c3298b488865f0ecfe36",
-    "data": "2026-12-04",
+    "versiune": "0.9.8",
+    "url": "https://github.com/Bobo-Soft/bobo-transcriere-releases/releases/download/test-0.9.8/BOBO-Transcriere-Test-0.9.8-Setup.exe",
+    "nume_fisier": "BOBO-Transcriere-Test-0.9.8-Setup.exe",
+    "marime_octeti": 110999095,
+    "sha256": "ecee102fd601cd37f52b0d7811259d9f39b23367fd5f754801125cd722f3d5d7",
+    "data": "2026-12-05",
     "valabil_pana_la": "31.12.2026",
     "disponibil": true
   },
