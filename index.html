@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BOBO Soft</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="BOBO – software create cu ajutorul AI: Atlas Istoric, Atlas Biblic, BOBO Transcriere (text din înregistrări, fără abonament) și BOBO Browser (navigare privată).">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="BOBO Soft">
+<meta property="og:description" content="Atlas Istoric, Atlas Biblic, BOBO Transcriere și BOBO Browser.">
+<meta property="og:image" content="og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-root="">
+<!-- #antet -->
+<a class="skip" href="#continut">Sari la conținut</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="BOBO — prima pagină"><img src="img/bobo-wordmark.png" alt="BOBO" width="108" height="30"><span data-i18n="brandSub">Soft</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="main" id="nav" aria-label="Meniu principal">
+      <a href="index.html#produse" data-nav="produse" data-i18n="navProducts">Produse</a>
+      <a href="index.html#aplicatii" data-nav="atlase" data-i18n="navAtlases">Atlase</a>
+      <a href="transcriere/index.html" data-nav="transcriere">BOBO Transcriere</a>
+      <a href="browser/index.html" data-nav="browser">BOBO Browser</a>
+      <a href="index.html#noutati" data-nav="noutati" data-i18n="navNews">Noutăți</a>
+      <a href="index.html#despre" data-nav="despre" data-i18n="navAbout">Despre noi</a>
+      <a href="index.html#contact" data-nav="contact" data-i18n="navContact">Contact</a>
+    </nav>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Stil">
+        <button type="button" id="stVintage" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l2.2 9L12 21l-2.2-9z" fill="currentColor"/></svg><span data-i18n="vintage">Vintage</span></button>
+        <button type="button" id="stModern" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15l3-3 2 2 3-4"/></svg><span data-i18n="modern">Modern</span></button>
+      </div>
+      <div class="seg" role="group" aria-label="Limba / Language" id="langSeg" hidden>
+        <button type="button" id="lnRo" aria-pressed="true">RO</button>
+        <button type="button" id="lnEn" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- /antet -->
+
+<main id="continut">
+<div class="hero" id="acasa">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" data-i18n="heroEyebrow">Concernul BOBO</div>
+      <h1 data-i18n-html="heroTitle">Software diverse create <em>cu ajutorul AI</em></h1>
+      <p class="lead" data-i18n="heroLead">Construim aplicații utile și frumoase pentru oameni curioși: hărți istorice interactive, transcriere audio pe calculatorul tău și un browser care nu te urmărește. Atlasele și browserul sunt gratuite.</p>
+      <div class="cta">
+        <a class="btn gold" href="#produse" data-i18n="heroCta1">Vezi produsele</a>
+        <a class="btn ghost" href="#aplicatii" data-i18n="heroCta2">Atlasele</a>
+      </div>
+      <div class="facts">
+        <div><b>4</b><span data-i18n="fact1">produse BOBO</span></div>
+        <div><b>7.000+</b><span data-i18n="fact2">ani de istorie pe hartă</span></div>
+        <div><b>RO · EN</b><span data-i18n="fact3">două limbi</span></div>
+      </div>
+    </div>
+    <div class="medallion" aria-hidden="true">
+      <div class="ring"></div>
+      <svg class="rose" viewBox="0 0 200 200" fill="none" stroke="#e0b55a" stroke-width=".8"><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="80"/><path d="M100 4v192M4 100h192M32 32l136 136M168 32L32 168"/><path d="M100 14l8 86-8 86-8-86zM14 100l86-8 86 8-86 8z" fill="#e0b55a" fill-opacity=".25"/></svg>
+      <img src="img/bobo-wordmark.png" alt="">
+    </div>
+  </div>
+</div>
+
+<section id="produse">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow" data-i18n="prodEyebrow">Produse</div><h2 data-i18n="prodTitle">Tot ce face BOBO</h2></div><p data-i18n="prodLead">Alege un produs ca să vezi detaliile, capturile și descărcările.</p></div>
+    <!-- Produs nou: copiază un <article class="prod"> și pune-l și în meniul din partials/antet.html. -->
+    <div class="prods">
+      <article class="prod">
+        <div class="pimg"><img src="img/atlasistoric_desktop.jpg" alt="Atlas Istoric – captură de ecran" loading="lazy"></div>
+        <div class="pbody">
+          <div class="eyebrow" data-i18n="pAIeb">Web · gratuit</div>
+          <h3>Atlas Istoric</h3>
+          <p data-i18n="cAI">Istoria lumii pe hartă, de la 5000 î.Hr. până azi, cu narator și enciclopedie.</p>
+          <div class="pfoot"><span class="pill free" data-i18n="pFree">Gratuit</span><a href="#atlas-istoric" data-i18n="more">Detalii →</a></div>
+        </div>
+      </article>
+      <article class="prod">
+        <div class="pimg"><img src="img/atlasbiblic_desktop.jpg" alt="Atlas Biblic – captură de ecran" loading="lazy"></div>
+        <div class="pbody">
+          <div class="eyebrow" data-i18n="pABeb">Web · gratuit</div>
+          <h3>Atlas Biblic</h3>
+          <p data-i18n="cAB">Locurile, traseele și evenimentele Bibliei pe o hartă antică și modernă.</p>
+          <div class="pfoot"><span class="pill free" data-i18n="pFree">Gratuit</span><a href="#atlas-biblic" data-i18n="more">Detalii →</a></div>
+        </div>
+      </article>
+      <article class="prod">
+        <div class="pimg"><img src="transcriere/img/acasa.jpg" alt="BOBO Transcriere – ecranul principal" loading="lazy"></div>
+        <div class="pbody">
+          <div class="eyebrow" data-i18n="pTReb">Windows 10 și 11</div>
+          <h3>BOBO Transcriere</h3>
+          <p data-i18n="cTr">Text din înregistrările tale. Fără abonament. Fișierele tale nu pleacă de pe calculator.</p>
+          <p class="small" data-i18n="cTrPrice">30 de zile complet gratuit · apoi licență pe viață 49,45 € (o singură plată, fără abonament) · fără licență: înregistrări de până la 5 minute</p>
+          <div class="pfoot"><span class="pill sale" data-i18n="pTrial">30 de zile gratuit</span><a href="transcriere/index.html" data-i18n="more">Detalii →</a></div>
+        </div>
+      </article>
+      <article class="prod">
+        <div class="pimg"><img src="browser/img/desktop-start.jpg" alt="BOBO Browser – pagina de start pe Windows" loading="lazy"></div>
+        <div class="pbody">
+          <div class="eyebrow" data-i18n="pBReb">Windows · Android</div>
+          <h3>BOBO Browser</h3>
+          <p data-i18n="cBr">Browser privat european: fără istoric, fără tracking, fără reclame. Gratuit și open-source.</p>
+          <div class="pfoot"><span class="pill free" data-i18n="pFree">Gratuit</span><a href="browser/index.html" data-i18n="more">Detalii →</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="noutati">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow" data-i18n="newsEyebrow">Noutăți</div><h2 data-i18n="newsTitle">Ce s-a întâmplat la BOBO</h2></div></div>
+    <div class="news">
+      <article><time>12.2026</time><div><h3 data-i18n="n0t">BOBO Transcriere: versiunea de test</h3><p data-i18n="n0p">Transcriere audio și video în română, direct pe calculator. Versiunea gratuită de test merge complet, fără licență, până la 31.12.2026.</p></div></article>
+      <article><time>12.2026</time><div><h3 data-i18n="n1t">BOBO pe rețelele sociale</h3><p data-i18n="n1p">Am deschis paginile BOBO pe Facebook, Instagram, TikTok, YouTube, X, LinkedIn și Threads. Acolo anunțăm primii noutățile și aplicațiile noi.</p></div></article>
+      <article><time>2026</time><div><h3 data-i18n="nBt">BOBO Browser 1.6 și 1.8.1</h3><p data-i18n="nBp">Browserul privat BOBO, pentru Windows (1.6) și Android (1.8.1), în 49 de limbi. Fără istoric, fără reclame, fără tracking.</p></div></article>
+      <article><time>2026</time><div><h3 data-i18n="n2t">Lansare: Atlas Istoric</h3><p data-i18n="n2p">Istoria lumii pe hartă, de la 5000 î.Hr. până azi, cu narator, imperii, granițe și o enciclopedie. Gratuit, fără cont și fără cookie-uri.</p></div></article>
+      <article><time>2026</time><div><h3 data-i18n="n3t">Lansare: Atlas Biblic</h3><p data-i18n="n3p">Harta 2D interactivă a lumii Bibliei: locuri, evenimente, trasee și imperii, cu cronologie animată și comutator între harta antică și cea modernă.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="aplicatii">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow" data-i18n="appsEyebrow">Aplicații recomandate</div><h2 data-i18n="appsTitle">Două atlase. O singură hartă a timpului.</h2></div><p data-i18n="appsLead">Ambele merg direct în browser, pe calculator și pe telefon, și sunt gratuite pentru oricine.</p></div>
+
+    <article class="plate" id="atlas-istoric">
+      <div class="plate-no" data-i18n="plate1">Planșa I</div>
+      <div class="shots" data-gallery="istoric">
+        <div class="browser"><div class="chrome"><i></i><i></i><i></i><span>atlasistoric.ro</span></div>
+          <img class="shot main" src="img/atlasistoric_desktop.jpg" alt="Atlas Istoric – captură de ecran" data-ph="Atlas Istoric"></div>
+        <div class="phone"><img class="shot" src="img/atlasistoric_mobil.jpg" alt="Atlas Istoric pe telefon" data-ph="📱"></div>
+        <div class="thumbs" data-thumbs></div>
+      </div>
+      <div class="info">
+        <div class="eyebrow" data-i18n="freeWeb">Gratuit · Web · Se instalează pe telefon</div>
+        <h3>Atlas Istoric</h3>
+        <div class="tagline" data-i18n="aiTag">Istoria lumii pe hartă</div>
+        <div class="span-scale"><span>5000 î.Hr.</span><span class="track"></span><span data-i18n="today">azi</span></div>
+        <p data-i18n="aiDesc">O călătorie prin istoria lumii, de la 5000 î.Hr. până în prezent. Un narator povestește, iar harta se schimbă în același timp: imperii care apar și dispar, granițe care se mută, evenimente care se aprind pe hartă.</p>
+        <ul class="feat">
+          <li data-i18n="aiF1">Cronologie animată cu narare vocală și subtitrare</li>
+          <li data-i18n="aiF2">Granițe marcate după cât de sigure sunt: precise, aproximative sau ipoteze</li>
+          <li data-i18n="aiF3">Enciclopedie, panou de evenimente și firul istoric al fiecărui stat</li>
+          <li data-i18n="aiF4">Doar istorie atestată, cu surse vizibile</li>
+          <li data-i18n="aiF5">Funcționează și fără internet pentru hărțile deja văzute</li>
+          <li data-i18n="aiF6">Fără cookie-uri, fără cont, fără date personale</li>
+        </ul>
+        <div class="cta"><a class="btn gold" href="https://atlasistoric.ro" target="_blank" rel="noopener" data-i18n="openAI">Deschide Atlas Istoric</a></div>
+      </div>
+    </article>
+
+    <article class="plate rev" id="atlas-biblic">
+      <div class="plate-no" data-i18n="plate2">Planșa II</div>
+      <div class="shots" data-gallery="biblic">
+        <div class="browser"><div class="chrome"><i></i><i></i><i></i><span>atlasbiblic.ro</span></div>
+          <img class="shot main" src="img/atlasbiblic_desktop.jpg" alt="Atlas Biblic – captură de ecran" data-ph="Atlas Biblic"></div>
+        <div class="phone"><img class="shot" src="img/atlasbiblic_mobil.jpg" alt="Atlas Biblic pe telefon" data-ph="📱"></div>
+        <div class="thumbs" data-thumbs></div>
+      </div>
+      <div class="info">
+        <div class="eyebrow" data-i18n="freeWeb2">Gratuit · Web · Română și engleză</div>
+        <h3>Atlas Biblic</h3>
+        <div class="tagline" data-i18n="abTag">Lumea Bibliei, atunci și acum</div>
+        <p data-i18n="abDesc">Harta 2D interactivă și gratuită a lumii Bibliei: locuri, evenimente, trasee, imperii și tradiții, toate cu surse vizibile. Comuți între harta antică și cea modernă și vezi cum arată azi locurile despre care citești.</p>
+        <ul class="feat">
+          <li data-i18n="abF1">Comutator Antic / Modern și vizualizare „Atunci / Acum”</li>
+          <li data-i18n="abF2">Cronologie animată, cu viteze de la 0,2× la 10×</li>
+          <li data-i18n="abF3">Straturi și legendă: locuri, trasee, imperii, tradiții</li>
+          <li data-i18n="abF4">Măsori distanțe direct pe hartă</li>
+          <li data-i18n="abF5">Export imagine PNG, link de partajare și mod prezentare pentru lecții și predici</li>
+          <li data-i18n="abF6">Cronologii alternative și evenimente fără datare sigură, marcate separat</li>
+        </ul>
+        <div class="cta"><a class="btn gold" href="https://atlasbiblic.ro" target="_blank" rel="noopener" data-i18n="openAB">Deschide Atlas Biblic</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="catalog">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow" data-i18n="catEyebrow">Catalog</div><h2 data-i18n="catTitle">Toate aplicațiile BOBO</h2></div></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="free" id="t-free" data-i18n="tabFree">Gratuite</button>
+      <button role="tab" aria-selected="false" data-tab="sale" id="t-sale" data-i18n="tabSale">De vânzare</button>
+      <button role="tab" aria-selected="false" data-tab="wip" id="t-wip" data-i18n="tabWip">În lucru</button>
+    </div>
+    <div data-panel="free" class="grid">
+      <div class="card"><div class="eyebrow">atlasistoric.ro</div><h3>Atlas Istoric</h3><p data-i18n="cAI">Istoria lumii pe hartă, de la 5000 î.Hr. până azi, cu narator și enciclopedie.</p><div class="foot"><span class="pill free" data-i18n="pFree">Gratuit</span><a href="https://atlasistoric.ro" target="_blank" rel="noopener" data-i18n="open">Deschide →</a></div></div>
+      <div class="card"><div class="eyebrow">atlasbiblic.ro</div><h3>Atlas Biblic</h3><p data-i18n="cAB">Locurile, traseele și evenimentele Bibliei pe o hartă antică și modernă.</p><div class="foot"><span class="pill free" data-i18n="pFree">Gratuit</span><a href="https://atlasbiblic.ro" target="_blank" rel="noopener" data-i18n="open">Deschide →</a></div></div>
+      <div class="card"><div class="eyebrow" data-i18n="pBReb">Windows · Android</div><h3>BOBO Browser</h3><p data-i18n="cBr2">Navigare privată: fără istoric, fără reclame, fără tracking. Open-source.</p><div class="foot"><span class="pill free" data-i18n="pFree">Gratuit</span><a href="browser/index.html" data-i18n="open">Deschide →</a></div></div>
+    </div>
+    <div data-panel="sale" class="grid" hidden>
+      <div class="card"><div class="eyebrow" data-i18n="wipDesk">Windows</div><h3>BOBO Transcriere</h3><p data-i18n="cTrSale">Text din înregistrările tale, local, pe calculator. 30 de zile complet gratuit, apoi licență pe viață de 49,45 €, o singură plată. Fără licență: înregistrări de până la 5 minute.</p><div class="foot"><span class="pill sale" data-i18n="pLife">Licență pe viață</span><a href="transcriere/index.html" data-i18n="open">Deschide →</a></div></div>
+      <div class="card empty" style="text-align:left"><h3 data-i18n="saleT">Urmează și alte aplicații</h3><p data-i18n="saleP">Aici vei găsi programele BOBO cu licență. Prețurile și ce include fiecare versiune le anunțăm la lansare, în secțiunea Noutăți și pe paginile noastre de socializare.</p></div>
+    </div>
+    <div data-panel="wip" class="grid" hidden>
+      <div class="card"><div class="eyebrow" data-i18n="wipDoc">Documente</div><h3>ScanDoc</h3><p data-i18n="cSd">Scanează documente și le salvează ca PDF sau DOCX.</p><div class="foot"><span class="pill wip" data-i18n="pWip">În lucru</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="despre">
+  <div class="wrap about">
+    <div>
+      <div class="eyebrow" data-i18n="aboutEyebrow">Despre noi</div>
+      <h2 style="font-size:clamp(1.8rem,3.4vw,2.6rem);margin:6px 0 18px" data-i18n="aboutTitle">Un atelier mic, cu ambiții mari</h2>
+      <p data-i18n="about1">BOBO este concernul creat de Denciuț Grigore Bogdan. Facem software diverse cu ajutorul inteligenței artificiale: de la atlase istorice interactive la instrumente pentru documente, audio și imagine.</p>
+      <p data-i18n="about2">Folosim AI ca pe un colaborator rapid, iar fiecare aplicație e verificată, testată și lustruită de om. Culorile noastre sunt movul și auriul: seriozitate și grijă pentru detaliu.</p>
+    </div>
+    <div class="values">
+      <div class="value"><h3 data-i18n="v1t">Surse vizibile</h3><p data-i18n="v1p">Atlasele noastre arată de unde vine fiecare informație și folosesc doar date cu licențe care permit publicarea.</p></div>
+      <div class="value"><h3 data-i18n="v2t">Respect pentru utilizator</h3><p data-i18n="v2p">Fără cookie-uri, fără conturi obligatorii, fără colectare de date personale. Fișierele tale rămân la tine.</p></div>
+      <div class="value"><h3 data-i18n="v3t">Accesibil oricui</h3><p data-i18n="v3p">Atlasele și browserul sunt gratuite și merg pe calculator și pe telefon. Programele cu licență se plătesc o singură dată, fără abonament.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div>
+      <div class="eyebrow" data-i18n="contactEyebrow">Contact</div>
+      <h2 style="font-size:clamp(1.8rem,3.4vw,2.6rem);margin:6px 0 14px" data-i18n="contactTitle">Scrie-ne</h2>
+      <p class="note" data-i18n="contactLead">Ai o idee, ai găsit o greșeală într-un atlas sau vrei o aplicație făcută pentru tine? Trimite-ne un mesaj.</p>
+      <div class="copybox"><code id="mail">grigore.bobo.d@gmail.com</code><button class="btn ghost" id="copyMail" type="button" style="padding:6px 12px" data-i18n="copy">Copiază</button></div>
+      <ul class="contact-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:grigore.bobo.d@gmail.com">grigore.bobo.d@gmail.com</a></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/></svg><a href="https://wa.me/40758078781" rel="noopener">WhatsApp +40 758 078 781</a></li>
+        <li class="note"><span data-i18n="firm">Denciuț Grigore Bogdan I.I., Baia Mare</span></li>
+      </ul>
+    </div>
+    <form id="cform">
+      <div><label for="cName" data-i18n="fName">Nume</label><input id="cName" required></div>
+      <div><label for="cMail" data-i18n="fMail">E-mail</label><input id="cMail" type="email" required></div>
+      <div><label for="cMsg" data-i18n="fMsg">Mesaj</label><textarea id="cMsg" rows="4" required></textarea></div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn gold" type="submit" style="border:0;cursor:pointer" data-i18n="send">Pregătește mesajul</button><span class="ok" id="formOk" hidden></span></div>
+      <p class="note" style="margin:0" data-i18n="formNote">Butonul deschide programul tău de email cu mesajul gata scris. Nu păstrăm nimic pe site.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- #subsol -->
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <img src="img/bobo-wordmark.png" alt="BOBO" width="94" height="26" loading="lazy">
+        <p><strong>Denciuț Grigore Bogdan I.I.</strong></p>
+        <p>Baia Mare, România</p>
+        <p data-i18n="fNote">Software creat cu ajutorul AI, verificat de om.</p>
+      </div>
+      <div>
+        <h2 data-i18n="fProducts">Produse</h2>
+        <ul>
+          <li><a href="transcriere/index.html">BOBO Transcriere</a></li>
+          <li><a href="browser/index.html">BOBO Browser</a></li>
+          <li><a href="https://atlasistoric.ro" rel="noopener">Atlas Istoric</a></li>
+          <li><a href="https://atlasbiblic.ro" rel="noopener">Atlas Biblic</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fContact">Contact</h2>
+        <ul>
+          <li><a href="mailto:grigore.bobo.d@gmail.com">grigore.bobo.d@gmail.com</a></li>
+          <li><a href="https://wa.me/40758078781" rel="noopener">WhatsApp +40 758 078 781</a></li>
+          <li><a href="index.html#contact" data-i18n="fWrite">Scrie-ne</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fLegal">Legal</h2>
+        <ul>
+          <li><a href="transcriere/legal/index.html" data-i18n="fLegalTr">Documente BOBO Transcriere</a></li>
+          <li><a href="browser/confidentialitate/index.html" data-i18n="fLegalBr">Confidențialitate BOBO Browser</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>© 2026 BOBO · Denciuț Grigore Bogdan I.I., Baia Mare</span>
+      <span class="coords">47°39′N · 23°34′E</span>
+    </div>
+  </div>
+</footer>
+<!-- /subsol -->
+<script>
+// Traducerea în engleză a primei pagini (româna se ia direct din HTML). Restul site-ului este în română.
+window.BOBO_EN={navProducts:"Products",navAtlases:"Atlases",prodEyebrow:"Products",prodTitle:"Everything BOBO makes",prodLead:"Pick a product to see details, screenshots and downloads.",pAIeb:"Web · free",pABeb:"Web · free",pTReb:"Windows 10 and 11",pBReb:"Windows · Android",more:"Details →",cTrPrice:"30 days completely free · then a lifetime licence for €49.45 (one payment, no subscription) · without a licence: recordings of up to 5 minutes",pTrial:"30 days free",pLife:"Lifetime licence",cBr2:"Private browsing: no history, no ads, no tracking. Open-source.",n0t:"BOBO Transcriere: test version",n0p:"Audio and video transcription in Romanian, right on your computer. The free test version is fully functional, with no licence, until 31.12.2026.",nBt:"BOBO Browser 1.6 and 1.8.1",nBp:"The private BOBO browser for Windows (1.6) and Android (1.8.1), in 49 languages. No history, no ads, no tracking.",firm:"Denciuț Grigore Bogdan I.I., Baia Mare, Romania",formNote:"The button opens your email app with the message ready. Nothing is stored on the site.",fNote:"Software built with the help of AI, checked by a person.",fProducts:"Products",fContact:"Contact",fWrite:"Write to us",fLegal:"Legal",fLegalTr:"BOBO Transcriere documents",fLegalBr:"BOBO Browser privacy",brandSub:"Soft",navNews:"News",navApps:"Apps",navCatalog:"Free · For sale · In progress",navAbout:"About us",navContact:"Contact",vintage:"Vintage",modern:"Modern",
+heroEyebrow:"The BOBO group",heroTitle:"Diverse software built <em>with the help of AI</em>",heroLead:"We build useful, good-looking apps for curious people: interactive history maps, audio transcription on your own computer and a browser that does not track you. The atlases and the browser are free.",heroCta1:"See the products",heroCta2:"The atlases",fact1:"BOBO products",fact2:"years of history on the map",fact3:"two languages",
+newsEyebrow:"News",newsTitle:"What's new at BOBO",n1t:"BOBO on social media",n1p:"BOBO now has pages on Facebook, Instagram, TikTok, YouTube, X, LinkedIn and Threads. That's where new apps are announced first.",n2t:"Launched: Historical Atlas",n2p:"World history on a map, from 5000 BC to today, with a narrator, empires, borders and an encyclopedia. Free, no account, no cookies.",n3t:"Launched: Bible Atlas",n3p:"An interactive 2D map of the biblical world: places, events, routes and empires, with an animated timeline and an ancient/modern map switch.",
+appsEyebrow:"Featured apps",appsTitle:"Two atlases. One map of time.",appsLead:"Both run in the browser on desktop and phone, and both are free for everyone.",plate1:"Plate I",plate2:"Plate II",
+freeWeb:"Free · Web · Installs on your phone",aiTag:"World history on a map",today:"today",aiDesc:"A journey through world history from 5000 BC to the present. A narrator tells the story while the map changes alongside: empires rise and fall, borders move, events light up on the map.",aiF1:"Animated timeline with voice narration and subtitles",aiF2:"Borders marked by how certain they are: precise, approximate or hypothesis",aiF3:"Encyclopedia, events panel and each state's own history thread",aiF4:"Only documented history, with visible sources",aiF5:"Works offline for maps you've already viewed",aiF6:"No cookies, no account, no personal data",openAI:"Open the Historical Atlas",
+freeWeb2:"Free · Web · Romanian and English",abTag:"The Bible world, then and now",abDesc:"A free, interactive 2D map of the biblical world: places, events, routes, empires and traditions, all with visible sources. Switch between the ancient and modern map and see what the places you read about look like today.",abF1:"Ancient / Modern switch and a “Then / Now” view",abF2:"Animated timeline, from 0.2× to 10× speed",abF3:"Layers and legend: places, routes, empires, traditions",abF4:"Measure distances right on the map",abF5:"PNG export, share links and presentation mode for lessons and sermons",abF6:"Alternative chronologies and undated events, marked separately",openAB:"Open the Bible Atlas",
+catEyebrow:"Catalog",catTitle:"All BOBO apps",tabFree:"Free",tabSale:"For sale",tabWip:"In progress",cAI:"World history on a map, from 5000 BC to today, with a narrator and encyclopedia.",cAB:"The places, routes and events of the Bible on an ancient and a modern map.",pFree:"Free",open:"Open →",saleT:"More apps on the way",saleP:"This is where you'll find licensed BOBO programs. Prices and what each version includes are announced at launch, in our News section and on our social pages.",cTrSale:"Text from your recordings, locally, on your computer. 30 days completely free, then a lifetime licence for €49.45, paid once. Without a licence: recordings of up to 5 minutes.",pFreemium:"Free + Premium",pSoon:"Coming soon",wipDesk:"Windows",wipDoc:"Documents",wipMob:"Mobile",cTr:"Text from your recordings. No subscription. Your files never leave your computer.",cSd:"Scans documents and saves them as PDF or DOCX.",cBr:"A private European browser: no history, no tracking, no ads. Free and open-source.",pWip:"In progress",
+aboutEyebrow:"About us",aboutTitle:"A small studio with big ambitions",about1:"BOBO is the group founded by Denciuț Grigore Bogdan. We build diverse software with the help of artificial intelligence: from interactive history atlases to tools for documents, audio and images.",about2:"We use AI as a fast collaborator, and every app is checked, tested and polished by a person. Our colours are purple and gold: seriousness and care for detail.",v1t:"Visible sources",v1p:"Our atlases show where every piece of information comes from and use only data whose licences allow publishing.",v2t:"Respect for the user",v2p:"No cookies, no required accounts, no collection of personal data. Your files stay with you.",v3t:"Open to everyone",v3p:"The atlases and the browser are free and run on desktop and phone. Licensed programs are paid once, with no subscription.",
+contactEyebrow:"Contact",contactTitle:"Write to us",contactLead:"Have an idea, found a mistake in an atlas, or want an app made for you? Send us a message.",copy:"Copy",fName:"Name",fMail:"Email",fMsg:"Message",send:"Prepare message",copied:"Copied",prepared:"Your email app should open with the message ready to send."};
+window.BOBO_RO_EXTRA={copied:"Copiat",prepared:"Se deschide programul de email cu mesajul pregătit."};
+window.BOBO_GALLERIES={istoric:["atlasistoric_desktop.jpg","atlasistoric_cronologie.jpg","atlasistoric_detaliu.jpg"],biblic:["atlasbiblic_desktop.jpg","atlasbiblic_antic.jpg","atlasbiblic_detaliu.jpg"]};
+</script>
+<script src="js/site.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+# Publică site-ul pe GitHub Pages la fiecare push pe main.
+# Se publică DOAR fișierele site-ului: fără docs/, scripts/, partials/, .github/ și fișiere .md.
+name: Publicare site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pregătește _site
+        run: |
+          mkdir _site
+          rsync -a ./ _site/ --exclude '.git' --exclude '.github' --exclude '_site' \
+            --exclude 'docs' --exclude 'scripts' --exclude 'partials' --exclude '*.md' --exclude '.gitignore'
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: d
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Funcții — BOBO Transcriere</title>
+<meta name="description" content="Tot ce face BOBO Transcriere: fișiere audio și video, linkuri YouTube, Facebook, Instagram, TikTok, vorbitori separați, curățarea textului în română, editor cu sincronizare audio, coadă peste noapte, export TXT, DOCX, PDF, SRT, VTT.">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../css/site.css">
+</head>
+<body data-root="../../">
+<!-- #antet -->
+<a class="skip" href="#continut">Sari la conținut</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../../index.html" aria-label="BOBO — prima pagină"><img src="../../img/bobo-wordmark.png" alt="BOBO" width="108" height="30"><span data-i18n="brandSub">Soft</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="main" id="nav" aria-label="Meniu principal">
+      <a href="../../index.html#produse" data-nav="produse" data-i18n="navProducts">Produse</a>
+      <a href="../../index.html#aplicatii" data-nav="atlase" data-i18n="navAtlases">Atlase</a>
+      <a href="../../transcriere/index.html" data-nav="transcriere" aria-current="page">BOBO Transcriere</a>
+      <a href="../../browser/index.html" data-nav="browser">BOBO Browser</a>
+      <a href="../../index.html#noutati" data-nav="noutati" data-i18n="navNews">Noutăți</a>
+      <a href="../../index.html#despre" data-nav="despre" data-i18n="navAbout">Despre noi</a>
+      <a href="../../index.html#contact" data-nav="contact" data-i18n="navContact">Contact</a>
+    </nav>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Stil">
+        <button type="button" id="stVintage" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l2.2 9L12 21l-2.2-9z" fill="currentColor"/></svg><span data-i18n="vintage">Vintage</span></button>
+        <button type="button" id="stModern" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15l3-3 2 2 3-4"/></svg><span data-i18n="modern">Modern</span></button>
+      </div>
+      <div class="seg" role="group" aria-label="Limba / Language" id="langSeg" hidden>
+        <button type="button" id="lnRo" aria-pressed="true">RO</button>
+        <button type="button" id="lnEn" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- /antet -->
+<!-- #subnav -->
+<nav class="subnav" aria-label="Pagini BOBO Transcriere">
+  <div class="wrap">
+    <b>BOBO Transcriere</b>
+    <a href="../../transcriere/index.html">Prezentare</a>
+    <a href="../../transcriere/functii/index.html" aria-current="page">Funcții</a>
+    <a href="../../transcriere/preturi/index.html">Prețuri</a>
+    <a href="../../transcriere/descarcare/index.html">Descărcare</a>
+    <a href="../../transcriere/manual/index.html">Manual</a>
+    <a href="../../transcriere/intrebari-frecvente/index.html">Întrebări frecvente</a>
+    <a href="../../transcriere/legal/index.html">Legal</a>
+  </div>
+</nav>
+<!-- /subnav -->
+<main id="continut">
+
+<div class="page-head">
+  <div class="wrap">
+    <div class="eyebrow">Funcții</div>
+    <h1>De la ore de vorbire la text curat</h1>
+    <p class="lead">Un singur program, pe calculatorul tău, care face tot drumul: preia înregistrarea, o transcrie, o curăță, separă vorbitorii și o exportă în formatul de care ai nevoie.</p>
+  </div>
+</div>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="g2">
+      <div class="box" id="surse">
+        <h3>Surse de intrare</h3>
+        <ul>
+          <li>Fișiere audio și video în orice format uzual (MP3, WAV, M4A, MP4, MKV, MOV și multe altele), prin drag &amp; drop, selecție de fișiere sau folder întreg.</li>
+          <li>Linkuri YouTube: un videoclip sau un playlist întreg (fiecare element devine o sarcină în coadă).</li>
+          <li>Linkuri Facebook (reel și video), Instagram (reel și postare video), TikTok, Vimeo și alte site-uri: primești textul, nu doar un fișier.</li>
+          <li>Detectează discret un link copiat în clipboard (YouTube, Facebook, Instagram, TikTok) și îți propune să-l transcrii.</li>
+          <li>Dacă autorul a încărcat subtitrări, alegi: „Folosește subtitrările autorului (câteva secunde)” sau „Transcrie audio (mai precis pentru română)”.</li>
+        </ul>
+      </div>
+      <div class="box" id="motor">
+        <h3>Motor de transcriere local</h3>
+        <ul>
+          <li>Bazat pe Whisper (whisper.cpp), cu modelele <strong>large-v3-turbo</strong> (implicit, cel mai precis) și <strong>small</strong> (pentru calculatoare slabe).</li>
+          <li>Accelerare aleasă automat: NVIDIA (CUDA), AMD/Intel moderne (Vulkan) sau procesor (AVX2). Un test scurt de viteză alege varianta cea mai rapidă.</li>
+          <li>Fișiere de 10 ore sau mai mult (cu licența sau în cele 30 de zile de încercare): bucăți tăiate în pauze, salvate pe rând. După o oprire sau o cădere de curent, continuă de unde a rămas.</li>
+          <li>Română implicit; detectare automată sau orice altă limbă suportată de Whisper.</li>
+          <li>Afișează procentul, viteza (× timp real) și timpul rămas estimat.</li>
+        </ul>
+      </div>
+      <div class="box" id="vorbitori">
+        <h3>Vorbitori separați</h3>
+        <ul>
+          <li>Separarea vorbitorilor complet offline.</li>
+          <li>Numărul de vorbitori: automat sau indicat de tine.</li>
+          <li>Redenumești „Vorbitor 1” în „Pastor” sau „Moderator”, iar numele se schimbă în tot documentul.</li>
+          <li>Se activează sau nu pentru fiecare sarcină; șabloanele au deja alegerea potrivită.</li>
+        </ul>
+      </div>
+      <div class="box" id="curatare">
+        <h3>Curățarea textului</h3>
+        <ul>
+          <li>Diacritice corecte cu virgulă: ș, ț (niciodată formele greșite, cu sedilă).</li>
+          <li>Punctuație, majuscule și paragrafe construite din pauzele de vorbire.</li>
+          <li>Elimină ezitările („ăă”, „îî”, „mmm”) și repetițiile accidentale („și și”).</li>
+          <li>Filtru pentru frazele „inventate” de Whisper pe muzică sau liniște („Mulțumim pentru vizionare”, „Abonați-vă”).</li>
+          <li>Pasajele neclare pot fi marcate cu <code>[neclar]</code>. Textul brut se păstrează mereu.</li>
+        </ul>
+      </div>
+      <div class="box" id="dictionar">
+        <h3>Dicționar personal</h3>
+        <ul>
+          <li>Înlocuiri „greșit → corect”, nume proprii, termeni de specialitate.</li>
+          <li>Listă inclusă de termeni biblici (cărțile Bibliei, nume frecvente), cu diacritice corecte, editabilă.</li>
+          <li>Termenii ajută și recunoașterea, nu doar corectura de după.</li>
+          <li>Import și export, ca să-l folosești pe mai multe calculatoare.</li>
+        </ul>
+      </div>
+      <div class="box" id="sabloane">
+        <h3>Șabloane pe tip de conținut</h3>
+        <ul>
+          <li>Predică, Curs, Conferință, Podcast, Interviu, General.</li>
+          <li>Fiecare are valorile potrivite: vorbitori da/nu, cât de lungi sunt paragrafele, antetul documentului, dicționarul activ, formatul exportului.</li>
+          <li>Îți creezi și salvezi propriile șabloane.</li>
+        </ul>
+      </div>
+      <div class="box" id="coada">
+        <h3>Coadă și modul „peste noapte”</h3>
+        <ul>
+          <li>Adaugi în bloc fișiere, foldere și playlisturi; reordonezi, pui pauză, reiei, anulezi.</li>
+          <li>Pregătirea următorului fișier se face în paralel cu transcrierea celui curent.</li>
+          <li>Peste noapte: procesează toată coada, exportă automat și, la final, oprește calculatorul sau îl pune în repaus.</li>
+          <li>Notificări Windows la final. Coada rămâne și după repornirea aplicației.</li>
+        </ul>
+      </div>
+      <div class="box" id="editor">
+        <h3>Editor cu sincronizare audio</h3>
+        <ul>
+          <li>Click pe un cuvânt și redarea pornește exact de acolo; cuvântul curent e evidențiat.</li>
+          <li><kbd>Ctrl</kbd>+<kbd>Spațiu</kbd> play/pauză, <kbd>Tab</kbd> derulează înapoi câteva secunde, viteză 0,5×–2×.</li>
+          <li>Corectezi textul fără să strici sincronizarea; unești și împarți paragrafe, schimbi vorbitorul.</li>
+          <li>Căutare și înlocuire, „adaugă în dicționar”, anulare/refacere, salvare automată.</li>
+          <li>Rămâne fluid și pe transcrieri de 10 ore.</li>
+        </ul>
+      </div>
+      <div class="box" id="biblioteca">
+        <h3>Bibliotecă</h3>
+        <ul>
+          <li>Toate transcrierile într-un singur loc: titlu, sursă, durată, dată, șablon, stare.</li>
+          <li>Căutare în textul tuturor transcrierilor.</li>
+          <li>Redenumire, ștergere (cu sau fără fișierul audio), deschidere în editor.</li>
+        </ul>
+      </div>
+      <div class="box" id="export">
+        <h3>Export</h3>
+        <ul>
+          <li><strong>TXT, DOCX, PDF, SRT, VTT</strong> și JSON (format complet).</li>
+          <li>Cu sau fără marcaje de timp, nume de vorbitori și antet; text brut sau curățat.</li>
+          <li>DOCX și PDF arătoase, cu diacriticele afișate corect.</li>
+          <li>Export în bloc: toate formatele, pentru mai multe transcrieri, într-un folder sau într-o arhivă ZIP.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <div class="g2" style="align-items:center">
+      <div>
+        <div class="eyebrow">Interfață</div>
+        <h2>Română și engleză, temă întunecată sau luminoasă</h2>
+        <p class="lead">Aplicația pornește în limba sistemului și se poate schimba oricând din setări. Actualizările vin automat și sunt semnate digital, iar componenta care preia linkurile se actualizează separat, ca să rămână compatibilă.</p>
+        <p class="price-line">30 de zile complet gratuit · apoi licență pe viață 49,45 € (o singură plată, fără abonament) · fără licență: înregistrări de până la 5 minute</p>
+        <div class="cta" style="margin-top:20px">
+          <a class="btn gold" href="../descarcare/index.html">Descarcă</a>
+          <a class="btn ghost" href="../manual/index.html">Citește manualul</a>
+        </div>
+      </div>
+      <div class="hero-shot"><img src="../img/setari.jpg" width="1280" height="820" loading="lazy" alt="Setările BOBO Transcriere"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<!-- #subsol -->
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <img src="../../img/bobo-wordmark.png" alt="BOBO" width="94" height="26" loading="lazy">
+        <p><strong>Denciuț Grigore Bogdan I.I.</strong></p>
+        <p>Baia Mare, România</p>
+        <p data-i18n="fNote">Software creat cu ajutorul AI, verificat de om.</p>
+      </div>
+      <div>
+        <h2 data-i18n="fProducts">Produse</h2>
+        <ul>
+          <li><a href="../../transcriere/index.html">BOBO Transcriere</a></li>
+          <li><a href="../../browser/index.html">BOBO Browser</a></li>
+          <li><a href="https://atlasistoric.ro" rel="noopener">Atlas Istoric</a></li>
+          <li><a href="https://atlasbiblic.ro" rel="noopener">Atlas Biblic</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fContact">Contact</h2>
+        <ul>
+          <li><a href="mailto:grigore.bobo.d@gmail.com">grigore.bobo.d@gmail.com</a></li>
+          <li><a href="https://wa.me/40758078781" rel="noopener">WhatsApp +40 758 078 781</a></li>
+          <li><a href="../../index.html#contact" data-i18n="fWrite">Scrie-ne</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fLegal">Legal</h2>
+        <ul>
+          <li><a href="../../transcriere/legal/index.html" data-i18n="fLegalTr">Documente BOBO Transcriere</a></li>
+          <li><a href="../../browser/confidentialitate/index.html" data-i18n="fLegalBr">Confidențialitate BOBO Browser</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>© 2026 BOBO · Denciuț Grigore Bogdan I.I., Baia Mare</span>
+      <span class="coords">47°39′N · 23°34′E</span>
+    </div>
+  </div>
+</footer>
+<!-- /subsol -->
+<script src="../../js/site.js"></script>
+</body>
+</html>

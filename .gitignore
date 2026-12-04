@@ -1,0 +1,16 @@
+docs/.acces-server.local.md
+backup-*/
+*.key
+.env
+
+# Repo PUBLIC (GitHub Pages): documentele interne rămân doar pe calculator
+docs/SERVER.md
+docs/DECIZII.md
+docs/bobobrowser-public-*/
+docs/capturi/
+docs/*.bak
+STARE.md
+RAPORT.md
+texte-retele-sociale.*
+node_modules/
+_site/

@@ -1,0 +1,86 @@
+// Actualizează toate paginile site-ului BOBO, fără build complicat:
+//  1) pune antetul, sub-meniul și subsolul comune (partials/*.html) între marcaje, în fiecare pagină;
+//  2) copiază static în HTML valorile din config/descarcari.json și config/plati.json
+//     (ca pagina să arate corect și fără JavaScript; cu JavaScript, site.js citește oricum JSON-ul la încărcare);
+//  3) reface sitemap.xml.
+// Rulare:  node scripts/actualizeaza-pagini.mjs   [--domeniu https://bobobrowser.eu]
+import fs from 'node:fs';
+import path from 'node:path';
+import { ROOT, applyTemplate, allPages, esc } from './lib/sablon.mjs';
+
+const arg = process.argv.indexOf('--domeniu');
+const DOMAIN = (arg > 0 ? process.argv[arg + 1] : 'https://bobobrowser.eu').replace(/\/+$/, '');
+
+const descarcari = JSON.parse(fs.readFileSync(path.join(ROOT, 'config/descarcari.json'), 'utf8'));
+const plati = JSON.parse(fs.readFileSync(path.join(ROOT, 'config/plati.json'), 'utf8'));
+const checkout = typeof plati.checkout_url === 'string' && /^https:\/\//.test(plati.checkout_url.trim()) ? plati.checkout_url.trim() : '';
+const pret = plati.pret || '49,45 €';
+
+function fmtSize(b) {
+  if (typeof b !== 'number' || !isFinite(b) || b <= 0) return '';
+  if (b >= 1073741824) return (b / 1073741824).toFixed(2).replace('.', ',') + ' GB';
+  if (b >= 1048576) return (b / 1048576).toFixed(1).replace('.', ',') + ' MB';
+  return Math.round(b / 1024) + ' KB';
+}
+
+function setField(block, f, value) {
+  if (value === undefined || value === null || value === '') return block;
+  const re = new RegExp(`(<(\\w+)[^>]*\\sdata-f="${f}"[^>]*>)[^<]*(</\\2>)`, 'g');
+  return block.replace(re, (_, open, tag, close) => open + esc(value) + close);
+}
+
+function bakeDownloads(html) {
+  return html.replace(/<!-- dl:(\w+) -->([\s\S]*?)<!-- \/dl:\1 -->/g, (all, key, block) => {
+    const d = descarcari[key];
+    if (!d) return all;
+    block = setField(block, 'versiune', d.versiune);
+    block = setField(block, 'nume_fisier', d.nume_fisier);
+    block = setField(block, 'marime', d.marime_text || fmtSize(d.marime_octeti));
+    block = setField(block, 'sha256', d.sha256);
+    const ok = d.disponibil === true && /^https?:\/\//.test(d.url || '');
+    block = block.replace(/<a ([^>]*?)data-f="link"[^>]*>/, (tag) => {
+      const cls = (tag.match(/class="([^"]*)"/) || [, 'btn gold'])[1].replace(/\s*\bdisabled\b/g, '');
+      return ok
+        ? `<a class="${cls}" data-f="link" href="${esc(d.url)}" rel="noopener">`
+        : `<a class="${cls} disabled" data-f="link" aria-disabled="true">`;
+    });
+    block = block.replace(/(<\w+[^>]*data-f="indisponibil")(\shidden)?/, (_, open) => open + (ok ? ' hidden' : ''));
+    return `<!-- dl:${key} -->${block}<!-- /dl:${key} -->`;
+  });
+}
+
+function bakeBuy(html) {
+  html = html.replace(/(<\w+[^>]*data-pret[^>]*>)[^<]*(<\/\w+>)/g, (_, a, b) => a + esc(pret) + b);
+  html = html.replace(/<a ([^>]*?)data-buy[^>]*>([\s\S]*?)<\/a>/g, (all, _a, inner) => {
+    inner = inner.replace(/(<span data-buy-label>)[^<]*(<\/span>)/, (_, a, b) => a + (checkout ? `Cumpără pe viață — ${esc(pret)}` : 'Disponibil în curând') + b);
+    return checkout
+      ? `<a class="btn gold" data-buy href="${esc(checkout)}" rel="noopener">${inner}</a>`
+      : `<a class="btn gold disabled" data-buy aria-disabled="true">${inner}</a>`;
+  });
+  html = html.replace(/(<div[^>]*data-buy-soon)(\shidden)?/g, (_, open) => open + (checkout ? ' hidden' : ''));
+  return html;
+}
+
+const pages = allPages();
+let changed = 0;
+for (const rel of pages) {
+  const f = path.join(ROOT, rel);
+  const before = fs.readFileSync(f, 'utf8');
+  if (/http-equiv="refresh"/i.test(before)) continue; // paginile de redirecționare rămân minimale
+  let html = applyTemplate(before, rel);
+  html = bakeDownloads(html);
+  html = bakeBuy(html);
+  if (html !== before) { fs.writeFileSync(f, html); changed++; }
+}
+
+// sitemap.xml: paginile reale (fără redirecționări și 404)
+const urls = pages
+  .filter((rel) => rel !== '404.html' && !/http-equiv="refresh"/i.test(fs.readFileSync(path.join(ROOT, rel), 'utf8')))
+  .map((rel) => DOMAIN + '/' + rel.replace(/(^|\/)index\.html$/, '$1'))
+  .sort();
+const today = new Date().toISOString().slice(0, 10);
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+  urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n</urlset>\n');
+
+console.log(`actualizeaza-pagini: ${pages.length} pagini, ${changed} modificate; sitemap: ${urls.length} adrese (${DOMAIN}); checkout: ${checkout ? 'setat' : 'gol → „Disponibil în curând”'}`);

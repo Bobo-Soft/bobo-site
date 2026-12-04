@@ -1,0 +1,220 @@
+/* BOBO — scriptul comun al site-ului. Fără dependențe.
+   1) Stil Vintage/Modern, meniul pe telefon, limba RO/EN (doar pe paginile care au dicționar EN: window.BOBO_EN).
+   2) Întrebări frecvente: deschide <details> din ancoră.
+   3) BOBO Transcriere: descărcări din config/descarcari.json, plată din config/plati.json, cod de recomandare (?ref=COD).
+   4) BOBO Browser: contoarele live (opționale; tac dacă API-ul nu răspunde).
+   Pagina funcționează și fără JavaScript: valorile statice din HTML rămân vizibile. */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* stocare indisponibilă */ } }
+  };
+  // rădăcina site-ului, relativ la pagina curentă (pusă de șablon pe <body data-root="../">)
+  var ROOT = document.body.getAttribute('data-root') || '';
+
+  // ---------- stil ----------
+  var stV = $('#stVintage'), stM = $('#stModern');
+  function setStyle(s) {
+    document.documentElement.dataset.style = s;
+    if (stV) stV.setAttribute('aria-pressed', s === 'vintage');
+    if (stM) stM.setAttribute('aria-pressed', s === 'modern');
+    store.set('bobo-style', s);
+  }
+  if (stV) stV.onclick = function () { setStyle('vintage'); };
+  if (stM) stM.onclick = function () { setStyle('modern'); };
+  setStyle(store.get('bobo-style') || 'modern');
+
+  // ---------- limbă (doar unde există traducere) ----------
+  var EN = window.BOBO_EN, lang = 'ro', RO = {};
+  var lnRo = $('#lnRo'), lnEn = $('#lnEn'), langSeg = $('#langSeg');
+  function t(k) { return (lang === 'en' ? EN : RO)[k] || RO[k] || k; }
+  window.boboT = t;
+  if (EN && langSeg) {
+    langSeg.hidden = false;
+    $$('[data-i18n]').forEach(function (e) { RO[e.dataset.i18n] = e.textContent; });
+    $$('[data-i18n-html]').forEach(function (e) { RO[e.dataset.i18nHtml] = e.innerHTML; });
+    Object.assign(RO, window.BOBO_RO_EXTRA || {});
+    var setLang = function (l) {
+      lang = l; document.documentElement.lang = l;
+      $$('[data-i18n]').forEach(function (e) { e.textContent = t(e.dataset.i18n); });
+      $$('[data-i18n-html]').forEach(function (e) { e.innerHTML = t(e.dataset.i18nHtml); });
+      lnRo.setAttribute('aria-pressed', l === 'ro'); lnEn.setAttribute('aria-pressed', l === 'en');
+      store.set('bobo-lang', l);
+    };
+    lnRo.onclick = function () { setLang('ro'); };
+    lnEn.onclick = function () { setLang('en'); };
+    if (store.get('bobo-lang') === 'en') setLang('en');
+  }
+
+  // ---------- meniu ----------
+  var menuBtn = $('#menuBtn'), nav = $('#nav');
+  if (menuBtn && nav) {
+    var close = function () { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); };
+    menuBtn.onclick = function () { var o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); };
+    $$('a', nav).forEach(function (a) { a.addEventListener('click', close); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { close(); menuBtn.focus(); } });
+  }
+
+  // ---------- <details> din ancoră ----------
+  function openFromHash() {
+    if (!location.hash) return;
+    var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
+  }
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+
+  // ---------- utilitare ----------
+  function getJSON(path) {
+    if (!window.fetch || location.protocol === 'file:') return Promise.reject(new Error('fetch indisponibil'));
+    return fetch(ROOT + path, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function fmtSize(b) {
+    if (typeof b !== 'number' || !isFinite(b) || b <= 0) return '';
+    if (b >= 1073741824) return (b / 1073741824).toFixed(2).replace('.', ',') + ' GB';
+    if (b >= 1048576) return (b / 1048576).toFixed(1).replace('.', ',') + ' MB';
+    return Math.round(b / 1024) + ' KB';
+  }
+  function setText(root, sel, v) { var e = $(sel, root); if (e && v !== undefined && v !== null && v !== '') e.textContent = v; }
+
+  // ---------- cod de recomandare (preluat din mini-site-ul BOBO Transcriere) ----------
+  var REF_KEY = 'bobo_transcriere_ref', REF_DAYS = 60, REF_OK = /^[A-Za-z0-9][A-Za-z0-9_-]{1,39}$/;
+  function refLoad() {
+    try {
+      var raw = localStorage.getItem(REF_KEY); if (!raw) return null;
+      var v = JSON.parse(raw);
+      if (!v || !REF_OK.test(v.code)) return null;
+      if (Date.now() - v.t > REF_DAYS * 864e5) { localStorage.removeItem(REF_KEY); return null; }
+      return v.code;
+    } catch (e) { return null; }
+  }
+  var ref = null;
+  try { var fromUrl = new URLSearchParams(location.search).get('ref'); } catch (e) { fromUrl = null; }
+  if (fromUrl && REF_OK.test(fromUrl)) { ref = fromUrl; store.set(REF_KEY, JSON.stringify({ code: ref, t: Date.now() })); }
+  else ref = refLoad();
+  if (ref) {
+    $$('[data-ref-code]').forEach(function (e) { e.textContent = ref; });
+    $$('[data-ref-note]').forEach(function (e) { e.hidden = false; });
+  }
+
+  // ---------- plată: config/plati.json ----------
+  var buyBtns = $$('[data-buy]');
+  if (buyBtns.length) {
+    getJSON('config/plati.json').then(function (cfg) {
+      var url = (cfg && typeof cfg.checkout_url === 'string') ? cfg.checkout_url.trim() : '';
+      var pret = (cfg && cfg.pret) || '49,45 €';
+      $$('[data-pret]').forEach(function (e) { e.textContent = pret; });
+      if (!/^https:\/\//.test(url)) return; // rămâne „Disponibil în curând”
+      if (ref) url += (url.indexOf('?') < 0 ? '?' : '&') + 'checkout[custom][ref]=' + encodeURIComponent(ref);
+      buyBtns.forEach(function (b) {
+        b.href = url; b.removeAttribute('aria-disabled'); b.classList.remove('disabled'); b.rel = 'noopener';
+        var lbl = $('[data-buy-label]', b); if (lbl) lbl.textContent = 'Cumpără pe viață — ' + pret;
+        var soon = b.parentNode && $('[data-buy-soon]', b.parentNode); if (soon) soon.hidden = true;
+      });
+    }).catch(function () { /* fără config: rămâne varianta statică */ });
+  }
+
+  // ---------- descărcări: config/descarcari.json ----------
+  var dlCards = $$('[data-download]');
+  if (dlCards.length) {
+    getJSON('config/descarcari.json').then(function (cfg) {
+      dlCards.forEach(function (card) {
+        var d = cfg && cfg[card.getAttribute('data-download')];
+        if (!d) return;
+        setText(card, '[data-f="versiune"]', d.versiune);
+        setText(card, '[data-f="nume_fisier"]', d.nume_fisier);
+        setText(card, '[data-f="marime"]', d.marime_text || fmtSize(d.marime_octeti));
+        setText(card, '[data-f="sha256"]', d.sha256);
+        setText(card, '[data-f="data"]', d.data);
+        var a = $('[data-f="link"]', card), soon = $('[data-f="indisponibil"]', card);
+        if (d.disponibil === true && /^https?:\/\//.test(d.url || '') ) {
+          a.href = d.url; a.removeAttribute('aria-disabled'); a.classList.remove('disabled');
+          if (soon) soon.hidden = true;
+        } else {
+          a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); a.classList.add('disabled');
+          if (soon) soon.hidden = false;
+        }
+      });
+    }).catch(function () { /* fără config: rămâne textul static */ });
+  }
+
+  // ---------- BOBO Browser: contoare live (același API ca pe vechiul bobobrowser.eu) ----------
+  var statsBox = $('[data-stats]');
+  if (statsBox && window.fetch) {
+    var API = statsBox.getAttribute('data-stats');
+    var show = function () {
+      fetch(API + '/api/stats', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+        if (!d) return;
+        ['visits', 'windows', 'android'].forEach(function (k) {
+          var el = $('[data-stat="' + k + '"]', statsBox);
+          if (el && typeof d[k] === 'number') el.textContent = d[k].toLocaleString('ro-RO');
+        });
+        statsBox.hidden = false;
+      }).catch(function () {});
+    };
+    try {
+      if (sessionStorage.getItem('bobo_visit_counted') !== '1') {
+        sessionStorage.setItem('bobo_visit_counted', '1');
+        fetch(API + '/api/hit?type=visit', { method: 'POST', keepalive: true }).catch(function () {});
+      }
+    } catch (e) {}
+    $$('a[data-hit]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        try { fetch(API + '/api/hit?type=' + a.getAttribute('data-hit'), { method: 'POST', keepalive: true }).catch(function () {}); } catch (e) {}
+      });
+    });
+    show();
+  }
+
+  // ---------- prima pagină: file Gratuite / De vânzare / În lucru ----------
+  $$('[data-tab]').forEach(function (b) {
+    b.onclick = function () {
+      $$('[data-tab]').forEach(function (x) { x.setAttribute('aria-selected', x === b); });
+      $$('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== b.dataset.tab; });
+    };
+  });
+
+  // ---------- capturi lipsă → înlocuitor ----------
+  $$('img.shot').forEach(function (img) {
+    img.addEventListener('error', function () {
+      var d = document.createElement('div'); d.className = 'shot ph';
+      d.innerHTML = '<div><b>' + (img.dataset.ph || 'BOBO') + '</b>' + (img.closest('.phone') ? '' : 'captură în curând') + '</div>';
+      img.replaceWith(d);
+    });
+  });
+
+  // ---------- galerii (atlasele de pe prima pagină) ----------
+  var EXTRA = window.BOBO_GALLERIES || {};
+  $$('[data-gallery]').forEach(function (g) {
+    var main = $('img.main', g), th = $('[data-thumbs]', g), list = EXTRA[g.dataset.gallery];
+    if (!main || !th || !list) return;
+    list.forEach(function (f, i) {
+      var im = new Image(); im.src = ROOT + 'img/' + f; im.alt = '';
+      im.onload = function () {
+        var b = document.createElement('button'); b.type = 'button';
+        b.setAttribute('aria-label', 'Captura ' + (i + 1)); if (i === 0) b.setAttribute('aria-current', 'true');
+        b.appendChild(im);
+        b.onclick = function () { var m = $('img.main', g); if (m) m.src = im.src; $$('button', th).forEach(function (x) { x.removeAttribute('aria-current'); }); b.setAttribute('aria-current', 'true'); };
+        th.appendChild(b);
+      };
+    });
+  });
+
+  // ---------- contact ----------
+  var copyMail = $('#copyMail'), mail = $('#mail');
+  if (copyMail && mail) copyMail.onclick = function () {
+    var s = mail.textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(s).then(function () { copyMail.textContent = t('copied'); }, function () {});
+  };
+  var cform = $('#cform');
+  if (cform) cform.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('#cName').value.trim(), from = $('#cMail').value.trim(), msg = $('#cMsg').value.trim();
+    var body = msg + '\n\n— ' + name + ' (' + from + ')';
+    location.href = 'mailto:grigore.bobo.d@gmail.com?subject=' + encodeURIComponent('Mesaj de pe site — ' + name) + '&body=' + encodeURIComponent(body);
+    var ok = $('#formOk'); if (ok) { ok.textContent = t('prepared'); ok.hidden = false; }
+  });
+})();
