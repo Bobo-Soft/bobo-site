@@ -19,7 +19,7 @@ const DOCS = [
   { lang: 'ro', file: 'EULA.ro.md', out: 'transcriere/legal/eula/index.html', en: 'transcriere/en/legal/eula/index.html', title: 'Contract de licență (EULA)', desc: 'Ce ai voie să faci cu aplicația, licența pe viață, încercarea gratuită și utilizarea fără licență.' },
   { lang: 'ro', file: 'CONFIDENTIALITATE.ro.md', out: 'transcriere/legal/confidentialitate/index.html', en: 'transcriere/en/legal/privacy/index.html', title: 'Politica de confidențialitate', desc: 'Ce date se prelucrează (amprenta dispozitivului, plata), de ce, cât timp și ce drepturi ai conform GDPR.' },
   { lang: 'ro', file: 'TERMENI.ro.md', out: 'transcriere/legal/termeni/index.html', en: 'transcriere/en/legal/terms/index.html', title: 'Termeni și condiții', desc: 'Cumpărarea, plata, dreptul de retragere, actualizările, răspunderea.' },
-  { lang: 'ro', file: 'store/CONFIDENTIALITATE.ro.md', out: 'transcriere/legal/confidentialitate-store/index.html', en: 'transcriere/en/legal/privacy-store/index.html', title: 'Politica de confidențialitate — ediția Microsoft Store', desc: 'Aceeași politică, pentru varianta din Microsoft Store: aplicația trimite doar amprenta anonimă și cheia, iar fișierele nu pleacă de pe calculator.' },
+  { lang: 'ro', file: 'store/CONFIDENTIALITATE.ro.md', out: 'transcriere/legal/confidentialitate-store/index.html', en: 'transcriere/en/legal/privacy-store/index.html', title: 'Politica de confidențialitate — ediția Microsoft Store', desc: 'Aceeași politică, pentru varianta din Microsoft Store: aplicația trimite doar amprenta pseudonimizată, cheia și numele calculatorului, iar fișierele nu pleacă de pe calculator.' },
   { lang: 'ro', file: 'PRIMA_PORNIRE.ro.md', out: 'transcriere/legal/prima-pornire/index.html', en: 'transcriere/en/legal/first-run/index.html', title: 'Mesajul de la prima pornire', desc: 'Textul pe care îl accepți la prima pornire a aplicației.' },
   { lang: 'en', file: 'EULA.en.md', out: 'transcriere/en/legal/eula/index.html', title: 'End-User License Agreement (EULA)' },
   { lang: 'en', file: 'PRIVACY.en.md', out: 'transcriere/en/legal/privacy/index.html', title: 'Privacy Policy' },
@@ -118,9 +118,8 @@ for (const d of DOCS) {
   const cards = DOCS.filter((d) => d.lang === 'ro').map((d) =>
     `<a class="box" href="${relLink(out, d.out)}" style="text-decoration:none;color:inherit"><h3 class="gold">${esc(d.title)}</h3><p>${esc(d.desc)}</p></a>`).join('\n      ');
   const en = DOCS.filter((d) => d.lang === 'en').map((d) => `<li><a href="${relLink(out, d.out)}" hreflang="en">${esc(d.title)}</a></li>`).join('');
-  const body = `<div class="page-head"><div class="wrap"><div class="eyebrow">Legal</div><h1>Documente legale — BOBO Transcriere</h1><p class="lead">Vânzător: Denciuț Grigore Bogdan I.I., Baia Mare, România. Contact: <a href="mailto:${EMAIL}">${EMAIL}</a> · <a href="https://wa.me/40758078781" rel="noopener">WhatsApp +40 758 078 781</a>.</p></div></div>
+  const body = `<div class="page-head"><div class="wrap"><div class="eyebrow">Legal</div><h1>Documente legale — BOBO Transcriere</h1><p class="lead">Furnizor: Denciuț Grigore Bogdan I.I., Baia Mare, str. Miron Costin nr. 2A, jud. Maramureș, România · CUI 42531849 · Reg. Com. F24/262/2020. Plata licenței: Lemon Squeezy (vânzător înregistrat). Contact: <a href="mailto:${EMAIL}">${EMAIL}</a> · <a href="https://wa.me/40758078781" rel="noopener">WhatsApp +40 758 078 781</a>.</p></div></div>
 <section class="sec"><div class="wrap">
-    <div class="notice draft"><p><strong>CIORNĂ — de verificat juridic.</strong> Textele de mai jos sunt în curs de verificare de către un jurist și pot fi modificate înainte de lansarea publică.</p></div>
     <div class="g2">
       ${cards}
     </div>
