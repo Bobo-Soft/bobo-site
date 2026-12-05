@@ -121,7 +121,7 @@ export function allPages(dir = ROOT, base = '') {
   const skip = new Set(['docs', 'partials', 'scripts', 'node_modules', 'config', '.git']);
   let out = [];
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (e.isDirectory()) { if (!skip.has(e.name) || base) out = out.concat(allPages(path.join(dir, e.name), base + e.name + '/')); }
+    if (e.isDirectory()) { if ((!skip.has(e.name) && !/^(backup-|[-_]secrete)/.test(e.name)) || base) out = out.concat(allPages(path.join(dir, e.name), base + e.name + '/')); }
     else if (e.name.endsWith('.html')) out.push(base + e.name);
   }
   return out;
