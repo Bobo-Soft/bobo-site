@@ -14,3 +14,7 @@ RAPORT.md
 texte-retele-sociale.*
 node_modules/
 _site/
+
+# secrete locale (tokenul Cloudflare): niciodată în git
+-secrete/
+_secrete/
