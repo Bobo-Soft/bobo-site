@@ -1,55 +1,39 @@
-# Mutarea site-ului nou pe bobobrowser.eu
+# bobobrowser.eu: site-ul nou BOBO Soft
 
-Azi (4 decembrie 2026) site-ul nou e publicat la **https://bobo-soft.github.io/bobo-site/**, iar bobobrowser.eu arată încă site-ul vechi al BOBO Browser.
+**Starea de azi (5 decembrie 2026): mutarea e făcută.** bobobrowser.eu arată site-ul nou (hub-ul BOBO Soft cu toate produsele), din repo-ul `Bobo-Soft/bobo-site`. Vechea pagină unică BOBO Browser nu mai e pe domeniu. Raportul complet: `docs/RAPORT_MUTARE.md`.
 
-Ambele site-uri sunt pe **GitHub Pages**, în același cont `Bobo-Soft`:
+## Cum e legat acum
 
-- site-ul vechi e în repo-ul `Bobo-Soft/bobo`;
-- site-ul nou e în repo-ul `Bobo-Soft/bobo-site`.
+- **GitHub Pages:** domeniul personalizat `bobobrowser.eu` e pus pe `Bobo-Soft/bobo-site` (publicare prin GitHub Actions, `.github/workflows/pages.yml`). În rădăcina repo-ului există și fișierul `CNAME` cu `bobobrowser.eu`.
+- **Repo-ul vechi `Bobo-Soft/bobo`:** fără domeniu personalizat (GitHub a șters singur fișierul `CNAME`, commit `f93b6ec`). Rămâne ca arhivă și e încă vizibil la `https://bobo-soft.github.io/bobo/`. README-ul spune că site-ul s-a mutat.
+- **DNS (Cloudflare):** neschimbat. Cele 4 înregistrări A spre GitHub Pages (185.199.108–111.153) și `www` → `bobo-soft.github.io`, toate prin proxy Cloudflare.
+- **Adrese:**
+  - `https://bobo-soft.github.io/bobo-site/…` trimite automat la `bobobrowser.eu/…`, deci și linkul din versiunea de test 0.9.7/0.9.8 ajunge pe domeniu.
+  - `www.bobobrowser.eu/…` trimite la `bobobrowser.eu/…`.
+- **Sitemap și robots:** `sitemap.xml` are adresele `https://bobobrowser.eu/…`. Se refac cu `node scripts/actualizeaza-pagini.mjs`, care are implicit domeniul bobobrowser.eu.
 
-De aceea mutarea **nu cere nicio schimbare de DNS**: înregistrările din Cloudflare arată deja spre GitHub Pages. Se mută doar „domeniul personalizat” de pe un repo pe celălalt. Durează în jur de 10 minute, plus până la o oră pentru certificatul HTTPS.
+## Revenirea la site-ul vechi (testată ca pași, nefolosită)
 
-## Pașii (pe github.com, logat ca Bobo-Soft)
+DNS-ul nu se atinge. Cu `gh`, logat pe Bobo-Soft:
 
-1. **Scoate domeniul de pe site-ul vechi.**
-   - Deschide `https://github.com/Bobo-Soft/bobo/settings/pages`.
-   - La „Custom domain”, apasă **Remove**.
-   - Site-ul vechi nu se pierde: rămâne în repo și la `https://bobo-soft.github.io/bobo/`.
-2. **Pune domeniul pe site-ul nou.**
-   - Deschide `https://github.com/Bobo-Soft/bobo-site/settings/pages`.
-   - La „Custom domain” scrie `bobobrowser.eu` și apasă **Save**.
-   - Așteaptă bifa verde „DNS check successful”.
-   - Apoi bifează **Enforce HTTPS**. Bifa devine activă după ce GitHub emite certificatul, în până la o oră.
-3. **Actualizează adresele din sitemap.** Pe calculator, în `F:\DESKTOP\bobo-site`, rulează comenzile de mai jos. Pasul ăsta îl poate face și Claude.
-   ```powershell
-   node scripts/actualizeaza-pagini.mjs --domeniu https://bobobrowser.eu
-   git add -A; git commit -m "Domeniul bobobrowser.eu"; git push
-   ```
-4. **Verifică site-ul.**
-   - `https://bobobrowser.eu/` trebuie să arate pagina BOBO cu produsele.
-   - `https://bobobrowser.eu/browser/` trebuie să arate pagina BOBO Browser.
-   - Linkurile vechi de descărcare trebuie să meargă în continuare, de exemplu `https://bobobrowser.eu/downloads/bobo_browser_1.8.1.apk` și `https://bobobrowser.eu/BOBO_Browser_Android.apk`. Lista completă e în `docs/URL-URI-PASTRATE.md`.
+```powershell
+'{"cname":null}' | gh api -X PUT repos/Bobo-Soft/bobo-site/pages --input -
+'{"cname":"bobobrowser.eu"}' | gh api -X PUT repos/Bobo-Soft/bobo/pages --input -
+```
 
-## Ce se întâmplă cu adresele
+Apoi:
 
-- Adresa `https://bobo-soft.github.io/bobo-site/…` trimite automat la `https://bobobrowser.eu/…`. Așa că și mesajul din versiunea de test 0.9.7 (care arată spre adresa github.io) ajunge pe domeniu.
-- `www.bobobrowser.eu` merge în continuare, prin redirecționarea din Cloudflare.
-- Contoarele de vizite (`api.bobobrowser.eu`) acceptă doar cereri venite de pe bobobrowser.eu. Pe adresa github.io contoarele nu apar, iar după mutare apar singure.
+1. Golești memoria Cloudflare pentru zona bobobrowser.eu („Purge Everything” din panoul Cloudflare, sau API cu tokenul din `-secrete\`).
+2. Pe `Bobo-Soft/bobo-site` scoți fișierul `CNAME` (altfel, la următoarea publicare, se încearcă din nou legarea).
+3. Verifici că `https://bobobrowser.eu/` arată iar vechea pagină.
 
-## Revenirea la site-ul vechi
-
-Faci pașii 1 și 2 invers:
-
-1. Scoți domeniul de pe `Bobo-Soft/bobo-site`.
-2. Îl pui la loc pe `Bobo-Soft/bobo`.
-
-DNS-ul nu se atinge nici aici.
+Pe github.com, același lucru se face din **Settings → Pages → Custom domain**: Remove pe un repo, Save pe celălalt. Copia completă a site-ului vechi, făcută înainte de mutare, e în `F:\DESKTOP\bobo-site\backup-bobobrowser-2026-12-05\` (în afara git).
 
 ## Ce NU se poate pe GitHub Pages: serverul de licențe
 
 GitHub Pages servește doar pagini statice. Serverul de licențe (FastAPI + PostgreSQL) are nevoie de unul dintre:
 
-- **Un VPS** (de exemplu Hetzner CX22, aproximativ 4–5 €/lună). Varianta recomandată. Se instalează cu Docker (`server/docker-compose.yml` din bobo-transcriere), iar adresa ar fi `https://bobobrowser.eu/api/licente/`, printr-o regulă în Cloudflare, sau `licente.bobobrowser.eu`.
+- **Un VPS** (de exemplu Hetzner CX22, aproximativ 4–5 €/lună). Varianta recomandată. Se instalează cu Docker (`server/docker-compose.yml` din bobo-transcriere), iar adresa ar fi `licente.bobobrowser.eu`, sau `bobobrowser.eu/api/licente/` printr-o regulă în Cloudflare.
 - **Serverul BOBO AI**, dacă Bogdan îl repornește și e de acord să găzduiască și licențele.
 - **Cloudflare Workers + D1.** Ar cere rescrierea serverului, deci nu e recomandat.
 
