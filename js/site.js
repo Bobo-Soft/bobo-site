@@ -105,13 +105,21 @@
   if (buyBtns.length) {
     getJSON('config/plati.json').then(function (cfg) {
       var url = (cfg && typeof cfg.checkout_url === 'string') ? cfg.checkout_url.trim() : '';
-      var pret = (cfg && cfg.pret) || '49,45 €';
+      // plata de TEST (Stripe sandbox) doar pe o pagină deschisă cu ?plata=test; publicul vede „Disponibil în curând”
+      if (!url && /[?&]plata=test\b/.test(location.search) && cfg && cfg.checkout_url_test) url = cfg.checkout_url_test.trim();
+      var pret = (cfg && cfg.pret) || '49,45 € / 248 lei';
+      // vizitatorii cu limba română văd întâi prețul în lei (serverul alege oricum lei pentru România)
+      var ro = (navigator.languages || [navigator.language || '']).some(function (l) { return /^ro\b/i.test(l || ''); });
+      if (ro && cfg && cfg.pret_ron && cfg.pret_eur) pret = cfg.pret_ron + ' / ' + cfg.pret_eur;
       $$('[data-pret]').forEach(function (e) { e.textContent = pret; });
       if (!/^https:\/\//.test(url)) return; // rămâne „Disponibil în curând”
-      if (ref) url += (url.indexOf('?') < 0 ? '?' : '&') + 'checkout[custom][ref]=' + encodeURIComponent(ref);
+      var q = [];
+      if (ref) q.push('ref=' + encodeURIComponent(ref));
+      q.push('lang=' + (document.documentElement.lang === 'en' ? 'en' : 'ro'));
+      url += (url.indexOf('?') < 0 ? '?' : '&') + q.join('&');
       buyBtns.forEach(function (b) {
         b.href = url; b.removeAttribute('aria-disabled'); b.classList.remove('disabled'); b.rel = 'noopener';
-        var lbl = $('[data-buy-label]', b); if (lbl) lbl.textContent = 'Cumpără pe viață — ' + pret;
+        var lbl = $('[data-buy-label]', b); if (lbl) lbl.textContent = 'Cumpără licența pe viață — ' + pret;
         var soon = b.parentNode && $('[data-buy-soon]', b.parentNode); if (soon) soon.hidden = true;
       });
     }).catch(function () { /* fără config: rămâne varianta statică */ });

@@ -14,7 +14,7 @@ const DOMAIN = (arg > 0 ? process.argv[arg + 1] : 'https://bobobrowser.eu').repl
 const descarcari = JSON.parse(fs.readFileSync(path.join(ROOT, 'config/descarcari.json'), 'utf8'));
 const plati = JSON.parse(fs.readFileSync(path.join(ROOT, 'config/plati.json'), 'utf8'));
 const checkout = typeof plati.checkout_url === 'string' && /^https:\/\//.test(plati.checkout_url.trim()) ? plati.checkout_url.trim() : '';
-const pret = plati.pret || '49,45 €';
+const pret = plati.pret || '49,45 € / 248 lei';
 
 function fmtSize(b) {
   if (typeof b !== 'number' || !isFinite(b) || b <= 0) return '';
@@ -52,7 +52,7 @@ function bakeDownloads(html) {
 function bakeBuy(html) {
   html = html.replace(/(<\w+[^>]*data-pret[^>]*>)[^<]*(<\/\w+>)/g, (_, a, b) => a + esc(pret) + b);
   html = html.replace(/<a ([^>]*?)data-buy[^>]*>([\s\S]*?)<\/a>/g, (all, _a, inner) => {
-    inner = inner.replace(/(<span data-buy-label>)[^<]*(<\/span>)/, (_, a, b) => a + (checkout ? `Cumpără pe viață — ${esc(pret)}` : 'Disponibil în curând') + b);
+    inner = inner.replace(/(<span data-buy-label>)[^<]*(<\/span>)/, (_, a, b) => a + (checkout ? `Cumpără licența pe viață — ${esc(pret)}` : 'Disponibil în curând') + b);
     return checkout
       ? `<a class="btn gold" data-buy href="${esc(checkout)}" rel="noopener">${inner}</a>`
       : `<a class="btn gold disabled" data-buy aria-disabled="true">${inner}</a>`;

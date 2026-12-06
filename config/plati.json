@@ -1,1 +1,8 @@
-{"checkout_url": "", "pret": "49,45 €"}
+{
+  "checkout_url": "",
+  "checkout_url_test": "https://bobobrowser.eu/api/licente/checkout/start",
+  "pret": "49,45 € / 248 lei",
+  "pret_eur": "49,45 €",
+  "pret_ron": "248 lei",
+  "mod": "test"
+}

@@ -118,7 +118,7 @@ for (const d of DOCS) {
   const cards = DOCS.filter((d) => d.lang === 'ro').map((d) =>
     `<a class="box" href="${relLink(out, d.out)}" style="text-decoration:none;color:inherit"><h3 class="gold">${esc(d.title)}</h3><p>${esc(d.desc)}</p></a>`).join('\n      ');
   const en = DOCS.filter((d) => d.lang === 'en').map((d) => `<li><a href="${relLink(out, d.out)}" hreflang="en">${esc(d.title)}</a></li>`).join('');
-  const body = `<div class="page-head"><div class="wrap"><div class="eyebrow">Legal</div><h1>Documente legale — BOBO Transcriere</h1><p class="lead">Furnizor: Denciuț Grigore Bogdan I.I., Baia Mare, str. Miron Costin nr. 2A, jud. Maramureș, România · CUI 42531849 · Reg. Com. F24/262/2020. Plata licenței: Lemon Squeezy (vânzător înregistrat). Contact: <a href="mailto:${EMAIL}">${EMAIL}</a> · <a href="https://wa.me/40758078781" rel="noopener">WhatsApp +40 758 078 781</a>.</p></div></div>
+  const body = `<div class="page-head"><div class="wrap"><div class="eyebrow">Legal</div><h1>Documente legale — BOBO Transcriere</h1><p class="lead">Furnizor: Denciuț Grigore Bogdan I.I., Baia Mare, str. Miron Costin nr. 2A, jud. Maramureș, România · CUI 42531849 · Reg. Com. F24/262/2020. Plata licenței: Stripe (vânzător înregistrat, Stripe Managed Payments). Contact: <a href="mailto:${EMAIL}">${EMAIL}</a> · <a href="https://wa.me/40758078781" rel="noopener">WhatsApp +40 758 078 781</a>.</p></div></div>
 <section class="sec"><div class="wrap">
     <div class="g2">
       ${cards}
