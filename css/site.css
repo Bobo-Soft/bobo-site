@@ -293,7 +293,9 @@ nav.main a[aria-current="page"]{color:var(--gold);background:var(--surface)}
 .shotgrid figure.wide{grid-column:1/-1}
 .shotgrid figcaption{margin-top:10px;color:var(--muted);font-size:.92rem}
 .shotgrid figcaption strong{color:var(--fg)}
-@media (max-width:700px){.shotgrid{grid-template-columns:1fr}}
+.shotgrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.shotgrid.three img{background:#fff}
+@media (max-width:700px){.shotgrid,.shotgrid.three{grid-template-columns:1fr}}
 .phones{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
 .phones figure{margin:0;width:min(240px,44vw)}
 .phones img{border-radius:22px;border:5px solid #120820;box-shadow:var(--shadow);width:100%;height:auto}
