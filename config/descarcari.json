@@ -1,25 +1,24 @@
 {
-  "_despre": "Descărcările BOBO Transcriere. Le citește transcriere/descarcare/ (fetch) și le copiază static în HTML: node scripts/actualizeaza-pagini.mjs. marime_octeti = număr (octeți); marime_text e opțional și are prioritate.",
-  "gratuita": {
-    "titlu": "Versiunea gratuită de test",
-    "versiune": "0.9.9",
-    "url": "https://github.com/Bobo-Soft/bobo-transcriere-releases/releases/download/test-0.9.9/BOBO-Transcriere-Test-0.9.9-Setup.exe",
-    "nume_fisier": "BOBO-Transcriere-Test-0.9.9-Setup.exe",
-    "marime_octeti": 110994686,
-    "sha256": "2d1e309466ac8bd165ca1400d13ca2774fa04d42aad2cb21a534dd3ffa777a94",
-    "data": "2026-12-05",
-    "valabil_pana_la": "31.12.2026",
-    "disponibil": true
-  },
-  "completa": {
-    "titlu": "Versiunea completă",
-    "versiune": "1.0.0",
-    "url": "",
-    "nume_fisier": "în curând",
-    "marime_octeti": 0,
-    "marime_text": "în curând",
-    "sha256": "în curând",
-    "data": "",
-    "disponibil": false
-  }
+    "_despre":  "Descărcările BOBO Transcriere. Le citește transcriere/descarcare/ (fetch) și le copiază static în HTML: node scripts/actualizeaza-pagini.mjs. marime_octeti = număr (octeți); marime_text e opțional și are prioritate.",
+    "gratuita":  {
+                     "titlu":  "Versiunea gratuită de test",
+                     "versiune":  "0.9.9",
+                     "url":  "https://github.com/Bobo-Soft/bobo-transcriere-releases/releases/download/test-0.9.9/BOBO-Transcriere-Test-0.9.9-Setup.exe",
+                     "nume_fisier":  "BOBO-Transcriere-Test-0.9.9-Setup.exe",
+                     "marime_octeti":  110994686,
+                     "sha256":  "2d1e309466ac8bd165ca1400d13ca2774fa04d42aad2cb21a534dd3ffa777a94",
+                     "data":  "2026-12-05",
+                     "valabil_pana_la":  "31.12.2026",
+                     "disponibil":  true
+                 },
+    "completa":  {
+                     "titlu":  "Versiunea completă",
+                     "versiune":  "1.0.0",
+                     "url":  "https://github.com/Bobo-Soft/bobo-transcriere-releases/releases/download/v1.0.0/BOBO.Transcriere_1.0.0_x64-setup.exe",
+                     "nume_fisier":  "BOBO.Transcriere_1.0.0_x64-setup.exe",
+                     "marime_octeti":  111236648,
+                     "sha256":  "8489c52c84f68498c4f061f6c81356a26ed95821158d8dff3f19775a4306d2cc",
+                     "data":  "2026-12-09",
+                     "disponibil":  true
+                 }
 }
