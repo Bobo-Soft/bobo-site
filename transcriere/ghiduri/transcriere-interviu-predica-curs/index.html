@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Transcriere interviu, predică, curs sau ședință cu vorbitori separați | BOBO</title>
+<meta name="description" content="Cum transcrii un interviu, o predică, un curs, un podcast sau o ședință în limba română, cu vorbitori separați și numiți, dicționar de termeni și export cu marcaje de timp.">
+<link rel="canonical" href="https://bobobrowser.eu/transcriere/ghiduri/transcriere-interviu-predica-curs/">
+<meta property="og:title" content="Transcrierea unui interviu, a unei predici sau a unui curs, cu vorbitori separați">
+<meta property="og:description" content="Cum transcrii un interviu, o predică, un curs, un podcast sau o ședință în limba română, cu vorbitori separați și numiți, dicționar de termeni și export cu marcaje de timp.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://bobobrowser.eu/transcriere/img/editor.jpg">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../css/site.css">
+<script type="application/ld+json" data-seo="pagina">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BOBO Transcriere", "item": "https://bobobrowser.eu/transcriere/"}, {"@type": "ListItem", "position": 2, "name": "Ghiduri", "item": "https://bobobrowser.eu/transcriere/ghiduri/"}, {"@type": "ListItem", "position": 3, "name": "Transcrierea unui interviu, a unei predici sau a unui curs, cu vorbitori separați", "item": "https://bobobrowser.eu/transcriere/ghiduri/transcriere-interviu-predica-curs/"}]}, {"@type": "Article", "headline": "Transcrierea unui interviu, a unei predici sau a unui curs, cu vorbitori separați", "description": "Cum transcrii un interviu, o predică, un curs, un podcast sau o ședință în limba română, cu vorbitori separați și numiți, dicționar de termeni și export cu marcaje de timp.", "inLanguage": "ro", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "image": "https://bobobrowser.eu/transcriere/img/editor.jpg", "mainEntityOfPage": "https://bobobrowser.eu/transcriere/ghiduri/transcriere-interviu-predica-curs/", "author": {"@type": "Organization", "name": "BOBO Soft", "url": "https://bobobrowser.eu/"}, "publisher": {"@type": "Organization", "name": "BOBO Soft", "logo": {"@type": "ImageObject", "url": "https://bobobrowser.eu/icon-512.png"}}, "about": {"@type": "SoftwareApplication", "name": "BOBO Transcriere", "url": "https://bobobrowser.eu/transcriere/"}}]}</script>
+<meta property="og:url" content="https://bobobrowser.eu/transcriere/ghiduri/transcriere-interviu-predica-curs/">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:site_name" content="BOBO Soft">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-root="../../../">
+<!-- #antet -->
+<a class="skip" href="#continut">Sari la conținut</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../../../index.html" aria-label="BOBO — prima pagină"><img src="../../../img/bobo-wordmark.png" alt="BOBO" width="108" height="30"><span data-i18n="brandSub">Soft</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="main" id="nav" aria-label="Meniu principal">
+      <a href="../../../index.html#produse" data-nav="produse" data-i18n="navProducts">Produse</a>
+      <a href="../../../index.html#aplicatii" data-nav="atlase" data-i18n="navAtlases">Atlase</a>
+      <a href="../../../transcriere/index.html" data-nav="transcriere" aria-current="page">BOBO Transcriere</a>
+      <a href="../../../browser/index.html" data-nav="browser">BOBO Browser</a>
+      <a href="../../../index.html#noutati" data-nav="noutati" data-i18n="navNews">Noutăți</a>
+      <a href="../../../index.html#despre" data-nav="despre" data-i18n="navAbout">Despre noi</a>
+      <a href="../../../index.html#contact" data-nav="contact" data-i18n="navContact">Contact</a>
+    </nav>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Stil">
+        <button type="button" id="stVintage" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l2.2 9L12 21l-2.2-9z" fill="currentColor"/></svg><span data-i18n="vintage">Vintage</span></button>
+        <button type="button" id="stModern" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15l3-3 2 2 3-4"/></svg><span data-i18n="modern">Modern</span></button>
+      </div>
+      <div class="seg" role="group" aria-label="Limba / Language" id="langSeg" hidden>
+        <button type="button" id="lnRo" aria-pressed="true">RO</button>
+        <button type="button" id="lnEn" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- /antet -->
+<!-- #subnav -->
+<nav class="subnav" aria-label="Pagini BOBO Transcriere">
+  <div class="wrap">
+    <b>BOBO Transcriere</b>
+    <a href="../../../transcriere/index.html">Prezentare</a>
+    <a href="../../../transcriere/functii/index.html">Funcții</a>
+    <a href="../../../transcriere/preturi/index.html">Prețuri</a>
+    <a href="../../../transcriere/descarcare/index.html">Descărcare</a>
+    <a href="../../../transcriere/manual/index.html">Manual</a>
+    <a href="../../../transcriere/ghiduri/index.html" aria-current="page">Ghiduri</a>
+    <a href="../../../transcriere/intrebari-frecvente/index.html">Întrebări frecvente</a>
+    <a href="../../../transcriere/legal/index.html">Legal</a>
+  </div>
+</nav>
+<!-- /subnav -->
+<main id="continut">
+<div class="page-head"><div class="wrap"><p class="small muted" style="margin:0 0 8px"><a href="../../../transcriere/index.html">BOBO Transcriere</a> › <a href="../../../transcriere/ghiduri/index.html">Ghiduri</a> › </p><div class="eyebrow">Ghid</div><h1>Transcrierea unui interviu, a unei predici sau a unui curs, cu vorbitori separați</h1><p class="lead">Când vorbesc mai mulți oameni sau înregistrarea durează ore, contează să știi cine ce a spus și să nu stai lângă calculator. Iată cum se face.</p></div></div>
+<section class="sec"><div class="wrap"><article class="prose">
+<h2>Alege șablonul potrivit</h2>
+<p><a href="../../../transcriere/index.html">BOBO Transcriere</a> are șabloane pentru cele mai dese situații. Fiecare vine cu setările potrivite: vorbitori da sau nu, cât de lungi sunt paragrafele, antetul documentului, dicționarul și formatul exportului.</p>
+<div class="table-wrap"><table><thead><tr><th>Șablon</th><th>Potrivit pentru</th></tr></thead><tbody>
+<tr><td><strong>Interviu</strong></td><td>interviuri de presă, de cercetare sau de angajare, cu doi sau mai mulți vorbitori</td></tr>
+<tr><td><strong>Predică</strong></td><td>predici și studii biblice, cu listă de termeni biblici (cărțile Bibliei, nume frecvente) cu diacritice corecte</td></tr>
+<tr><td><strong>Curs</strong></td><td>cursuri, prelegeri, seminarii, lecții</td></tr>
+<tr><td><strong>Conferință</strong></td><td>conferințe și mese rotunde cu mai mulți vorbitori</td></tr>
+<tr><td><strong>Podcast</strong></td><td>emisiuni cu gazdă și invitați</td></tr>
+<tr><td><strong>General</strong></td><td>orice altceva, inclusiv ședințe și note vocale</td></tr>
+</tbody></table></div>
+<p>Îți poți crea și salva propriile șabloane.</p>
+<h2>Vorbitori separați și numiți</h2>
+<p>Separarea vorbitorilor se face complet pe calculator, fără internet. Numărul de vorbitori îl alegi tu sau îl lași automat. La final, redenumești „Vorbitor 1” în „Moderator”, „Pastor” sau numele omului, iar numele se schimbă în tot documentul. Poți schimba vorbitorul unui paragraf din editor, dacă a fost atribuit greșit.</p>
+<p>Vezi cum arată rezultatul în <a href="../../../transcriere/index.html#exemple">exemplele PDF</a>: un podcast cu 3 vorbitori și o masă rotundă cu vorbitorii redenumiți.</p>
+<h2>Termeni de specialitate și nume proprii</h2>
+<p>În <strong>dicționarul personal</strong> pui numele participanților, ale localităților și termenii din domeniul tău (medical, juridic, tehnic, teologic). Poți adăuga și înlocuiri „greșit → corect”. Dicționarul se poate exporta și importa pe alt calculator.</p>
+<h2>Înregistrări lungi și multe fișiere</h2>
+<ul>
+<li>Înregistrările de câteva ore (chiar și 10 ore sau mai mult) sunt împărțite automat în bucăți tăiate în pauze. Dacă se oprește curentul, transcrierea continuă de unde a rămas.</li>
+<li>În <strong>coadă</strong> adaugi multe fișiere, foldere sau playlisturi YouTube deodată.</li>
+<li>În modul <strong>peste noapte</strong>, aplicația transcrie toată coada, exportă automat și, la final, oprește calculatorul sau îl pune în repaus.</li>
+</ul>
+<h2>Export pentru arhivă sau publicare</h2>
+<p>DOCX și PDF cu antet, cu sau fără marcaje de timp și nume de vorbitori; TXT pentru text simplu; SRT și VTT pentru subtitrări. Toate transcrierile rămân în bibliotecă, unde poți căuta în textul tuturor.</p>
+<h2>Confidențialitate</h2>
+<p>Înregistrările și textele rămân pe calculatorul tău; nu sunt trimise pe niciun server. Asta contează mai ales la interviuri de cercetare, ședințe interne sau discuții personale. Detalii în <a href="../../../transcriere/legal/confidentialitate/index.html">politica de confidențialitate</a>.</p>
+
+</article></div></section>
+<section class="sec">
+  <div class="wrap center">
+    <div class="eyebrow">30 de zile complet gratuit</div>
+    <h2>Încearcă pe înregistrările tale</h2>
+    <p class="lead">Toate funcțiile, fără card și fără email. Apoi, dacă vrei, licență pe viață 49,45 €, o singură plată. Fără licență, transcrii în continuare gratuit înregistrări de până la 5 minute.</p>
+    <div class="cta" style="justify-content:center;margin-top:22px">
+      <a class="btn gold" href="../../../transcriere/descarcare/index.html">Descarcă BOBO Transcriere</a>
+      <a class="btn ghost" href="../../../transcriere/functii/index.html">Vezi toate funcțiile</a>
+    </div>
+  </div>
+</section>
+</main>
+<!-- #subsol -->
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <img src="../../../img/bobo-wordmark.png" alt="BOBO" width="94" height="26" loading="lazy">
+        <p><strong>Denciuț Grigore Bogdan I.I.</strong></p>
+        <p>Baia Mare, România</p>
+        <p data-i18n="fNote">Software creat cu ajutorul AI, verificat de om.</p>
+      </div>
+      <div>
+        <h2 data-i18n="fProducts">Produse</h2>
+        <ul>
+          <li><a href="../../../transcriere/index.html">BOBO Transcriere</a></li>
+          <li><a href="../../../browser/index.html">BOBO Browser</a></li>
+          <li><a href="https://atlasistoric.ro" rel="noopener">Atlas Istoric</a></li>
+          <li><a href="https://atlasbiblic.ro" rel="noopener">Atlas Biblic</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fContact">Contact</h2>
+        <ul>
+          <li><a href="mailto:grigore.bobo.d@gmail.com">grigore.bobo.d@gmail.com</a></li>
+          <li><a href="https://wa.me/40758078781" rel="noopener">WhatsApp +40 758 078 781</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61597302142231" rel="noopener">Facebook</a></li>
+          <li><a href="../../../index.html#contact" data-i18n="fWrite">Scrie-ne</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fLegal">Legal</h2>
+        <ul>
+          <li><a href="../../../transcriere/legal/index.html" data-i18n="fLegalTr">Documente BOBO Transcriere</a></li>
+          <li><a href="../../../browser/confidentialitate/index.html" data-i18n="fLegalBr">Confidențialitate BOBO Browser</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>© 2026 BOBO · Denciuț Grigore Bogdan I.I., Baia Mare</span>
+      <span class="coords">47°39′N · 23°34′E</span>
+    </div>
+  </div>
+</footer>
+<!-- /subsol -->
+<script src="../../../js/site.js"></script>
+</body>
+</html>

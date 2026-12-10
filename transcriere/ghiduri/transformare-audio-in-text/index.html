@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Transformare audio în text în română: ghid pas cu pas (gratuit) | BOBO</title>
+<meta name="description" content="Cum transformi o înregistrare audio (MP3, WAV, M4A) în text în limba română, pe calculator, fără abonament: pași, sfaturi pentru un text corect și export în Word, PDF sau TXT.">
+<link rel="canonical" href="https://bobobrowser.eu/transcriere/ghiduri/transformare-audio-in-text/">
+<meta property="og:title" content="Cum transformi o înregistrare audio în text, în limba română">
+<meta property="og:description" content="Cum transformi o înregistrare audio (MP3, WAV, M4A) în text în limba română, pe calculator, fără abonament: pași, sfaturi pentru un text corect și export în Word, PDF sau TXT.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://bobobrowser.eu/transcriere/img/editor.jpg">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../css/site.css">
+<script type="application/ld+json" data-seo="pagina">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BOBO Transcriere", "item": "https://bobobrowser.eu/transcriere/"}, {"@type": "ListItem", "position": 2, "name": "Ghiduri", "item": "https://bobobrowser.eu/transcriere/ghiduri/"}, {"@type": "ListItem", "position": 3, "name": "Cum transformi o înregistrare audio în text, în limba română", "item": "https://bobobrowser.eu/transcriere/ghiduri/transformare-audio-in-text/"}]}, {"@type": "Article", "headline": "Cum transformi o înregistrare audio în text, în limba română", "description": "Cum transformi o înregistrare audio (MP3, WAV, M4A) în text în limba română, pe calculator, fără abonament: pași, sfaturi pentru un text corect și export în Word, PDF sau TXT.", "inLanguage": "ro", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "image": "https://bobobrowser.eu/transcriere/img/editor.jpg", "mainEntityOfPage": "https://bobobrowser.eu/transcriere/ghiduri/transformare-audio-in-text/", "author": {"@type": "Organization", "name": "BOBO Soft", "url": "https://bobobrowser.eu/"}, "publisher": {"@type": "Organization", "name": "BOBO Soft", "logo": {"@type": "ImageObject", "url": "https://bobobrowser.eu/icon-512.png"}}, "about": {"@type": "SoftwareApplication", "name": "BOBO Transcriere", "url": "https://bobobrowser.eu/transcriere/"}}]}</script>
+<meta property="og:url" content="https://bobobrowser.eu/transcriere/ghiduri/transformare-audio-in-text/">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:site_name" content="BOBO Soft">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-root="../../../">
+<!-- #antet -->
+<a class="skip" href="#continut">Sari la conținut</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../../../index.html" aria-label="BOBO — prima pagină"><img src="../../../img/bobo-wordmark.png" alt="BOBO" width="108" height="30"><span data-i18n="brandSub">Soft</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="main" id="nav" aria-label="Meniu principal">
+      <a href="../../../index.html#produse" data-nav="produse" data-i18n="navProducts">Produse</a>
+      <a href="../../../index.html#aplicatii" data-nav="atlase" data-i18n="navAtlases">Atlase</a>
+      <a href="../../../transcriere/index.html" data-nav="transcriere" aria-current="page">BOBO Transcriere</a>
+      <a href="../../../browser/index.html" data-nav="browser">BOBO Browser</a>
+      <a href="../../../index.html#noutati" data-nav="noutati" data-i18n="navNews">Noutăți</a>
+      <a href="../../../index.html#despre" data-nav="despre" data-i18n="navAbout">Despre noi</a>
+      <a href="../../../index.html#contact" data-nav="contact" data-i18n="navContact">Contact</a>
+    </nav>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Stil">
+        <button type="button" id="stVintage" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l2.2 9L12 21l-2.2-9z" fill="currentColor"/></svg><span data-i18n="vintage">Vintage</span></button>
+        <button type="button" id="stModern" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15l3-3 2 2 3-4"/></svg><span data-i18n="modern">Modern</span></button>
+      </div>
+      <div class="seg" role="group" aria-label="Limba / Language" id="langSeg" hidden>
+        <button type="button" id="lnRo" aria-pressed="true">RO</button>
+        <button type="button" id="lnEn" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- /antet -->
+<!-- #subnav -->
+<nav class="subnav" aria-label="Pagini BOBO Transcriere">
+  <div class="wrap">
+    <b>BOBO Transcriere</b>
+    <a href="../../../transcriere/index.html">Prezentare</a>
+    <a href="../../../transcriere/functii/index.html">Funcții</a>
+    <a href="../../../transcriere/preturi/index.html">Prețuri</a>
+    <a href="../../../transcriere/descarcare/index.html">Descărcare</a>
+    <a href="../../../transcriere/manual/index.html">Manual</a>
+    <a href="../../../transcriere/ghiduri/index.html" aria-current="page">Ghiduri</a>
+    <a href="../../../transcriere/intrebari-frecvente/index.html">Întrebări frecvente</a>
+    <a href="../../../transcriere/legal/index.html">Legal</a>
+  </div>
+</nav>
+<!-- /subnav -->
+<main id="continut">
+<div class="page-head"><div class="wrap"><p class="small muted" style="margin:0 0 8px"><a href="../../../transcriere/index.html">BOBO Transcriere</a> › <a href="../../../transcriere/ghiduri/index.html">Ghiduri</a> › </p><div class="eyebrow">Ghid</div><h1>Cum transformi o înregistrare audio în text, în limba română</h1><p class="lead">Ai o înregistrare de la o ședință, un interviu, o predică sau un curs și vrei textul scris. Iată cum o faci repede, pe calculatorul tău, cu diacritice corecte.</p></div></div>
+<section class="sec"><div class="wrap"><article class="prose">
+<h2>Pe scurt</h2>
+<ol>
+<li>Instalezi un program de transcriere pe Windows (de exemplu <a href="../../../transcriere/index.html">BOBO Transcriere</a>, gratuit 30 de zile).</li>
+<li>Tragi fișierul audio în fereastra programului.</li>
+<li>Alegi limba română și, dacă vorbesc mai mulți oameni, „vorbitori separați”.</li>
+<li>Apeși <strong>Transcrie</strong>, corectezi ce e nevoie și exporți în Word (DOCX), PDF sau TXT.</li>
+</ol>
+<h2>Online sau pe calculator?</h2>
+<p>Există două feluri de a transforma audio în text:</p>
+<ul>
+<li><strong>Servicii online.</strong> Încarci fișierul pe site-ul lor și primești textul. Sunt comode, dar fișierul tău pleacă pe serverele altcuiva, iar de obicei plătești abonament lunar sau la minut după o perioadă gratuită mică.</li>
+<li><strong>Programe care rulează pe calculator.</strong> Recunoașterea vorbirii se face local, pe procesorul sau placa ta video. Fișierul nu pleacă nicăieri, nu ai limită de minute pe lună și, după instalare, merge și fără internet.</li>
+</ul>
+<p>Pentru înregistrări personale sau confidențiale (ședințe, interviuri, consultații, înregistrări de familie), varianta locală e mai sigură. Pe aceasta o descriem mai jos.</p>
+<h2>Pas cu pas, cu BOBO Transcriere</h2>
+<h3>1. Instalează programul</h3>
+<p>Descarcă BOBO Transcriere de pe <a href="../../../transcriere/descarcare/index.html">pagina de descărcare</a>. Merge pe Windows 10 și 11 (64 de biți). La prima pornire, aplicația verifică placa video și procesorul și descarcă modelul de recunoaștere a vorbirii (aproximativ 1,6 GB; pe calculatoarele cu memorie puțină, un model mai mic). Asta se face o singură dată.</p>
+<h3>2. Adaugă înregistrarea</h3>
+<p>Tragi fișierul în fereastră sau folosești <strong>Adaugă fișiere</strong>. Sunt acceptate practic toate formatele: MP3, WAV, M4A, AAC, FLAC, OGG, OPUS, WMA și fișiere video precum MP4, MKV sau MOV (din video se folosește doar sunetul). Poți adăuga și un folder întreg.</p>
+<h3>3. Alege setările potrivite</h3>
+<ul>
+<li><strong>Limba:</strong> româna e implicită. Programul scrie textul în limba vorbită în înregistrare; nu traduce.</li>
+<li><strong>Șablonul:</strong> Predică, Curs, Conferință, Podcast, Interviu sau General. Fiecare are deja setările potrivite (paragrafe, vorbitori, antetul documentului).</li>
+<li><strong>Vorbitori separați:</strong> pornește-i când vorbesc mai mulți oameni. Apoi îi poți redenumi („Vorbitor 1” devine „Moderator”), iar numele se schimbă în tot documentul.</li>
+</ul>
+<h3>4. Transcrie și corectează</h3>
+<p>Apeși <strong>Transcrie</strong>. Vezi procentul, viteza și timpul rămas. Pe o placă video modernă, o oră de înregistrare se transcrie de obicei în câteva minute; doar pe procesor durează cam cât înregistrarea. Textul iese cu punctuație, majuscule, paragrafe și diacritice corecte (ș, ț cu virgulă). Ezitările de tipul „ăă” sau „mmm” sunt eliminate.</p>
+<p>În editor, dai click pe un cuvânt și înregistrarea pornește exact de acolo, așa că verifici rapid pasajele neclare.</p>
+<h3>5. Exportă</h3>
+<p>Alegi formatul: <strong>DOCX</strong> (Word), <strong>PDF</strong>, <strong>TXT</strong> sau subtitrări <strong>SRT/VTT</strong>, cu sau fără marcaje de timp și nume de vorbitori. Vezi <a href="../../../transcriere/index.html#exemple">exemple de PDF-uri exportate</a>.</p>
+<h2>Sfaturi pentru un text cât mai corect</h2>
+<ul>
+<li><strong>Înregistrează aproape de vorbitor.</strong> Un telefon pus pe masă, aproape de cel care vorbește, dă rezultate mult mai bune decât unul din capătul sălii.</li>
+<li><strong>Evită muzica de fundal.</strong> Muzica și oamenii care vorbesc în același timp scad precizia.</li>
+<li><strong>Adaugă numele proprii în dicționar.</strong> Nume de persoane, localități sau termeni de specialitate. Dicționarul ajută și recunoașterea, nu doar corectura. Pentru predici există deja o listă de termeni biblici.</li>
+<li><strong>Folosește modelul mare</strong> (large-v3-turbo) dacă ai cel puțin 8 GB RAM. E cel mai precis.</li>
+</ul>
+<h2>Cât costă?</h2>
+<p>Primele <strong>30 de zile sunt complet gratuite</strong>, cu toate funcțiile, fără card și fără email. După aceea, aplicația nu se blochează: poți transcrie în continuare gratuit înregistrări de <strong>până la 5 minute</strong> fiecare, oricâte. Pentru înregistrări mai lungi există <a href="../../../transcriere/preturi/index.html">licența pe viață, 49,45 €</a>, o singură plată, fără abonament.</p>
+<h2>Întrebări frecvente</h2>
+<p><strong>Trebuie să am internet?</strong> Doar la prima pornire (pentru activare și descărcarea modelului). Transcrierea fișierelor de pe calculator merge și offline.</p>
+<p><strong>Merge pe telefon sau Mac?</strong> Deocamdată doar pe Windows 10 și 11.</p>
+<p><strong>Cât de lungi pot fi înregistrările?</strong> Cu licența sau în perioada de încercare, și de 10 ore sau mai mult. Dacă se oprește curentul, transcrierea continuă de unde a rămas.</p>
+<p>Alte răspunsuri găsești la <a href="../../../transcriere/intrebari-frecvente/index.html">întrebări frecvente</a>.</p>
+
+</article></div></section>
+<section class="sec">
+  <div class="wrap center">
+    <div class="eyebrow">30 de zile complet gratuit</div>
+    <h2>Încearcă pe înregistrările tale</h2>
+    <p class="lead">Toate funcțiile, fără card și fără email. Apoi, dacă vrei, licență pe viață 49,45 €, o singură plată. Fără licență, transcrii în continuare gratuit înregistrări de până la 5 minute.</p>
+    <div class="cta" style="justify-content:center;margin-top:22px">
+      <a class="btn gold" href="../../../transcriere/descarcare/index.html">Descarcă BOBO Transcriere</a>
+      <a class="btn ghost" href="../../../transcriere/functii/index.html">Vezi toate funcțiile</a>
+    </div>
+  </div>
+</section>
+</main>
+<!-- #subsol -->
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <img src="../../../img/bobo-wordmark.png" alt="BOBO" width="94" height="26" loading="lazy">
+        <p><strong>Denciuț Grigore Bogdan I.I.</strong></p>
+        <p>Baia Mare, România</p>
+        <p data-i18n="fNote">Software creat cu ajutorul AI, verificat de om.</p>
+      </div>
+      <div>
+        <h2 data-i18n="fProducts">Produse</h2>
+        <ul>
+          <li><a href="../../../transcriere/index.html">BOBO Transcriere</a></li>
+          <li><a href="../../../browser/index.html">BOBO Browser</a></li>
+          <li><a href="https://atlasistoric.ro" rel="noopener">Atlas Istoric</a></li>
+          <li><a href="https://atlasbiblic.ro" rel="noopener">Atlas Biblic</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fContact">Contact</h2>
+        <ul>
+          <li><a href="mailto:grigore.bobo.d@gmail.com">grigore.bobo.d@gmail.com</a></li>
+          <li><a href="https://wa.me/40758078781" rel="noopener">WhatsApp +40 758 078 781</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61597302142231" rel="noopener">Facebook</a></li>
+          <li><a href="../../../index.html#contact" data-i18n="fWrite">Scrie-ne</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fLegal">Legal</h2>
+        <ul>
+          <li><a href="../../../transcriere/legal/index.html" data-i18n="fLegalTr">Documente BOBO Transcriere</a></li>
+          <li><a href="../../../browser/confidentialitate/index.html" data-i18n="fLegalBr">Confidențialitate BOBO Browser</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>© 2026 BOBO · Denciuț Grigore Bogdan I.I., Baia Mare</span>
+      <span class="coords">47°39′N · 23°34′E</span>
+    </div>
+  </div>
+</footer>
+<!-- /subsol -->
+<script src="../../../js/site.js"></script>
+</body>
+</html>

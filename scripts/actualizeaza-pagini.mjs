@@ -2,11 +2,13 @@
 //  1) pune antetul, sub-meniul și subsolul comune (partials/*.html) între marcaje, în fiecare pagină;
 //  2) copiază static în HTML valorile din config/descarcari.json și config/plati.json
 //     (ca pagina să arate corect și fără JavaScript; cu JavaScript, site.js citește oricum JSON-ul la încărcare);
-//  3) reface sitemap.xml.
+//  3) pune canonical, Open Graph absolut și FAQPage (scripts/lib/seo.mjs);
+//  4) reface sitemap.xml.
 // Rulare:  node scripts/actualizeaza-pagini.mjs   [--domeniu https://bobobrowser.eu]
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, applyTemplate, allPages, esc } from './lib/sablon.mjs';
+import { applySeo } from './lib/seo.mjs';
 
 const arg = process.argv.indexOf('--domeniu');
 const DOMAIN = (arg > 0 ? process.argv[arg + 1] : 'https://bobobrowser.eu').replace(/\/+$/, '');
@@ -70,6 +72,7 @@ for (const rel of pages) {
   let html = applyTemplate(before, rel);
   html = bakeDownloads(html);
   html = bakeBuy(html);
+  html = applySeo(html, rel, DOMAIN);
   if (html !== before) { fs.writeFileSync(f, html); changed++; }
 }
 

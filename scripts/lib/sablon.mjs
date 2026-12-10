@@ -19,6 +19,7 @@ export const SUBNAV = {
       ['transcriere/preturi/index.html', 'Prețuri'],
       ['transcriere/descarcare/index.html', 'Descărcare'],
       ['transcriere/manual/index.html', 'Manual'],
+      ['transcriere/ghiduri/index.html', 'Ghiduri'],
       ['transcriere/intrebari-frecvente/index.html', 'Întrebări frecvente'],
       ['transcriere/legal/index.html', 'Legal'],
     ],
