@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My PC — tutorial de instalare — My PC</title>
+<meta name="description" content="Cum instalezi My PC pas cu pas: programul pe calculator, aplicația pe telefon, prima conectare, accesul din afara casei.">
+<link rel="canonical" href="https://bobobrowser.eu/mypc/instalare/">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../css/site.css">
+<meta property="og:url" content="https://bobobrowser.eu/mypc/instalare/">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BOBO Soft">
+<meta property="og:title" content="My PC — tutorial de instalare — My PC">
+<meta property="og:description" content="Cum instalezi My PC pas cu pas: programul pe calculator, aplicația pe telefon, prima conectare, accesul din afara casei.">
+<meta property="og:image" content="https://bobobrowser.eu/img/og-bobo-soft-2026.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-root="../../">
+<!-- #antet -->
+<a class="skip" href="#continut">Sari la conținut</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../../index.html" aria-label="BOBO — prima pagină"><img src="../../img/bobo-wordmark.png" alt="BOBO" width="108" height="30"><span data-i18n="brandSub">Soft</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="main" id="nav" aria-label="Meniu principal">
+      <a href="../../index.html#produse" data-nav="produse" data-i18n="navProducts">Produse</a>
+      <a href="../../index.html#aplicatii" data-nav="atlase" data-i18n="navAtlases">Atlase</a>
+      <a href="../../transcriere/index.html" data-nav="transcriere">BOBO Transcriere</a>
+      <a href="../../browser/index.html" data-nav="browser">BOBO Browser</a>
+      <a href="../../foto/index.html" data-nav="foto">BOBO Foto</a>
+      <a href="../../mypc/index.html" data-nav="mypc" aria-current="page">My PC</a>
+      <a href="../../index.html#noutati" data-nav="noutati" data-i18n="navNews">Noutăți</a>
+      <a href="../../index.html#despre" data-nav="despre" data-i18n="navAbout">Despre noi</a>
+      <a href="../../index.html#contact" data-nav="contact" data-i18n="navContact">Contact</a>
+    </nav>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Stil">
+        <button type="button" id="stVintage" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l2.2 9L12 21l-2.2-9z" fill="currentColor"/></svg><span data-i18n="vintage">Vintage</span></button>
+        <button type="button" id="stModern" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15l3-3 2 2 3-4"/></svg><span data-i18n="modern">Modern</span></button>
+      </div>
+      <div class="seg" role="group" aria-label="Limba / Language" id="langSeg" hidden>
+        <button type="button" id="lnRo" aria-pressed="true">RO</button>
+        <button type="button" id="lnEn" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- /antet -->
+<!-- #subnav -->
+<nav class="subnav" aria-label="Pagini My PC">
+  <div class="wrap">
+    <b>My PC</b>
+    <a href="../../mypc/index.html">Prezentare</a>
+    <a href="../../mypc/functii/index.html">Funcții</a>
+    <a href="../../mypc/descarcare/index.html">Descărcare</a>
+    <a href="../../mypc/instalare/index.html" aria-current="page">Instalare</a>
+    <a href="../../mypc/folosire/index.html">Cum se folosește</a>
+    <a href="../../mypc/ghiduri/index.html">Ghiduri</a>
+    <a href="../../mypc/intrebari-frecvente/index.html">Întrebări</a>
+    <a href="../../mypc/confidentialitate/index.html">Confidențialitate</a>
+  </div>
+</nav>
+<!-- /subnav -->
+<main id="continut">
+
+<section class="sec"><div class="wrap">
+  <div class="g2 tut" style="align-items:start">
+    <article class="prose" style="max-width:none"><h1>My PC — tutorial de instalare</h1><p>Versiunea 1.1.0 · BOBO · Denciuț Grigore Bogdan I.I. · bobobrowser.eu/mypc</p>
+<p>My PC îți arată ecranul calculatorului de acasă pe telefon și îl controlezi ca și cum ai fi lângă el: miști mouse-ul, scrii, deschizi programe, închizi aplicații blocate, repornești calculatorul. Acest tutorial te duce de la zero până la folosirea de zi cu zi. Durează cam 10 minute.</p>
+<div class="table-wrap"><table class="cmp"><thead><tr><th>Ai nevoie de</th><th>Detalii</th></tr></thead><tbody><tr><td>Un calculator cu Windows 10 sau 11</td><td>cel pe care vrei să-l controlezi; trebuie să fie pornit</td></tr><tr><td>Un telefon cu Android 7 sau mai nou</td><td>orice marcă; capturile de aici sunt de pe un Samsung</td></tr><tr><td>Aceeași rețea, la prima conectare</td><td>telefonul pe Wi‑Fi-ul casei, calculatorul pe același router (cablu sau Wi‑Fi). Din afara casei: vezi Partea 6</td></tr></tbody></table></div>
+<h2 id="partea-1">Partea 1 — Instalarea pe calculator</h2>
+<ol class="vsteps"><li><div>Deschide bobobrowser.eu/mypc pe calculator și apasă „Descarcă programul pentru Windows&quot;. Se descarcă arhiva MyPC-PC-1.1.0.zip.</div></li><li><div>Clic dreapta pe arhivă → „Extragere totală…&quot; (Extract all). Nu rula programul direct din arhivă.</div></li><li><div>În folderul extras, dublu-clic pe Instaleaza.cmd. Windows întreabă „Permiteți acestei aplicații să facă modificări?&quot; — răspunde „Da&quot;.</div></li><li><div>Dacă apare „Windows a protejat computerul&quot; (SmartScreen): „Mai multe informații&quot; → „Rulați oricum&quot;. Mesajul apare la programele noi.</div></li><li><div>La final, fereastra neagră arată trei lucruri: Adresa (de forma 192.168.x.x), Portul (47800) și Codul de împerechere (20 de caractere). Las-o deschisă până termini cu telefonul.</div></li></ol>
+<figure class="figure"><img src="../../mypc/img/tut/pc-instalare.jpg" alt="Fereastra de instalare: adresa, portul și codul de împerechere (aici, date de exemplu)." loading="lazy"><figcaption class="small muted">Fereastra de instalare: adresa, portul și codul de împerechere (aici, date de exemplu).</figcaption></figure>
+<div class="notice"><p><strong>Important:</strong> Codul de împerechere este cheia calculatorului tău. Nu-l trimite nimănui. Îl revezi oricând: clic dreapta pe iconița mov de lângă ceas → „Date de conectare&quot;. Tot de acolo faci un cod nou, dacă ai dat codul cuiva din greșeală.</p></div>
+<p>Programul (My PC Host) are sub 150 KB, pornește singur la fiecare intrare în Windows și stă lângă ceas, ca o iconiță mov cu un monitor auriu (sigla aplicației). Când un telefon este conectat, iconița are un punct verde.</p>
+<h2 id="partea-2">Partea 2 — Instalarea pe telefon</h2>
+<ol class="vsteps"><li><div>Pe telefon, deschide bobobrowser.eu/mypc și apasă „Descarcă pentru Android&quot;. Se descarcă MyPC-1.1.0.apk.</div></li><li><div>Deschide fișierul descărcat (din notificări sau din aplicația „Fișierele mele&quot; → Descărcări).</div></li><li><div>Prima dată, Android spune că nu ai voie să instalezi aplicații din această sursă. Apasă „Setări&quot; și pornește comutatorul „Permiteți din această sursă&quot;. Drumul complet, dacă îl cauți de mână: Setări → Aplicații → (browserul tău) → Instalare aplicații necunoscute.</div></li><li><div>Apasă „Instalați&quot;. Dacă Google Play Protect întreabă, alege „Instalați oricum&quot; / „Mai multe detalii → Instalați&quot;.</div></li><li><div>Apasă „Deschideți&quot;. Aplicația My PC apare și în lista de aplicații, cu iconița mov cu BOBO auriu.</div></li></ol>
+<h2 id="partea-3">Partea 3 — Prima conectare</h2>
+<ol class="vsteps"><li><div>În My PC apasă „Adaugă calculator&quot;.</div></li><li><div>Nume: ce vrei tu (de exemplu „Acasă&quot;). Adresă acasă: cea de pe ecranul calculatorului, de forma 192.168.x.x. „Adresă din afara casei&quot; rămâne goală deocamdată. Port: 47800. Cod: cel de pe calculator (cratimele și literele mici/mari nu contează).</div></li><li><div>Apasă „Salvează&quot;, apoi „Conectează&quot;.</div></li><li><div>În câteva secunde vezi ecranul calculatorului pe telefon. Lacătul mic din colțul din stânga sus arată că legătura este criptată (dacă scrie „⚠ necriptat&quot;, programul de pe calculator e vechi: actualizează-l). Fă prima conectare de acasă: din acel moment, aplicația acceptă acel calculator numai criptat. Întoarce telefonul pe lățime pentru o imagine mai mare.</div></li></ol>
+<div class="phones" style="margin:18px 0"><figure><img src="../../mypc/img/tut/app-lista.jpg" width="270" height="600" loading="lazy" alt="Lista calculatoarelor tale. „Conectează&quot; pornește controlul, „Modifică&quot; schimbă adresa sau codul."><figcaption>Lista calculatoarelor tale. „Conectează&quot; pornește controlul, „Modifică&quot; schimbă adresa sau codul.</figcaption></figure></div>
+<div class="notice"><p><strong>Important:</strong> Dacă scrie „Calculatorul nu răspunde&quot;: verifică să fie telefonul pe Wi‑Fi-ul casei (pe date mobile merge doar după pașii din Partea 6), calculatorul pornit, iar adresa scrisă exact ca pe calculator. Dacă scrie „Cod greșit&quot;: rescrie codul; după 5 greșeli aștepți 15 minute.</p></div>
+<h2 id="partea-6">Partea 6 — Din afara casei (date mobile, alt oraș)</h2>
+<p>My PC se leagă direct de la telefon la calculatorul tău, și din afara casei. Nu ai nevoie de cont, de un server intermediar sau de alt program: între telefon și calculator nu stă nimeni. Legătura este criptată cap‑la‑cap, deci nici furnizorul de internet, nici rețeaua Wi‑Fi dintr-o cafenea nu pot vedea ecranul sau ce tastezi.</p>
+<figure class="figure"><img src="../../mypc/img/tut/schema-directa.jpg" alt="Telefonul ajunge la router prin internet, iar routerul trimite legătura la calculator. Nimic nu trece pe la altcineva." loading="lazy"><figcaption class="small muted">Telefonul ajunge la router prin internet, iar routerul trimite legătura la calculator. Nimic nu trece pe la altcineva.</figcaption></figure>
+<p>Adresa 192.168.x.x există doar în casa ta. Ca telefonul să găsească calculatorul din afară, faci o singură dată pașii de mai jos. De cele mai multe ori programul se ocupă singur de router.</p>
+<ol class="vsteps"><li><div>Pe calculator: clic dreapta pe iconița mov de lângă ceas → „Acces din afara casei (criptat)&quot; → „Da&quot;. Din acest moment programul acceptă și legături din internet, dar numai criptate și numai cu codul tău.</div></li><li><div>Programul cere singur routerului să deschidă portul (UPnP) și îți arată rezultatul în „Date de conectare&quot;. Dacă scrie „portul a fost deschis AUTOMAT&quot;, ai și adresa din afara casei afișată acolo: sari la pasul 5.</div></li><li><div>Doar dacă scrie că routerul NU a putut fi setat automat — în router: deschide pagina routerului în browser (adresa scrisă pe eticheta de sub router, de obicei 192.168.1.1 sau 192.168.1.254; utilizatorul și parola sunt pe aceeași etichetă). Caută „Port Forwarding&quot; (uneori „Virtual Server&quot; sau „NAT&quot;) și adaugă o regulă: protocol TCP, port extern 47800, port intern 47800, adresa internă = adresa de acasă a calculatorului (cea din „Date de conectare&quot;). Salvează.</div></li><li><div>Tot în router, la „Status&quot; sau „WAN&quot;, notează adresa publică (IP WAN). Aceasta este adresa casei tale în internet. (Alternativ: în router pornești „UPnP&quot; și apoi debifezi și bifezi din nou „Acces din afara casei&quot; pe calculator.)</div></li><li><div>Pe telefon, în My PC: „Modifică&quot; la calculatorul tău și scrie adresa publică (sau numele DDNS) la „Adresă din afara casei&quot;. Portul și codul rămân aceleași. „Salvează&quot;.</div></li><li><div>Gata. Acasă, aplicația folosește adresa de acasă; când ești plecat, o încearcă singură pe cea din afară. Tu apeși doar „Conectează&quot;.</div></li></ol>
+<div class="phones" style="margin:18px 0"><figure><img src="../../mypc/img/tut/app-adauga.jpg" width="270" height="600" loading="lazy" alt="Cele două adrese: cea de acasă și cea din afara casei. Aplicația o alege singură pe cea care răspunde."><figcaption>Cele două adrese: cea de acasă și cea din afara casei. Aplicația o alege singură pe cea care răspunde.</figcaption></figure></div>
+<div class="table-wrap"><table class="cmp"><thead><tr><th>Dacă…</th><th>Ce faci</th></tr></thead><tbody><tr><td>Adresa publică se schimbă (la mulți furnizori se schimbă la repornirea routerului)</td><td>Folosește un nume în loc de cifre (DDNS). La Digi este gratuit: din contul Digi activezi un nume de forma nume.go.ro și îl scrii în aplicație în locul adresei.</td></tr><tr><td>Adresa WAN din router începe cu 10. sau cu 100.64–100.127</td><td>Furnizorul folosește CGNAT: casa ta nu are o adresă proprie în internet, deci nimeni din afară nu poate ajunge direct la calculator. Programul îți spune asta în „Date de conectare&quot;. Soluția de azi: cere-i furnizorului o adresă IP publică (la mulți e gratuit sau câțiva lei pe lună). Lucrăm la o variantă care nu cere nimic de la furnizor.</td></tr><tr><td>Adresa de acasă a calculatorului se schimbă</td><td>În router, la „DHCP&quot;, rezervă adresa pentru calculatorul tău (adresă fixă), ca regula de redirecționare să rămână valabilă.</td></tr><tr><td>Vrei să oprești accesul din afară</td><td>Același meniu de pe calculator: debifezi „Acces din afara casei&quot;. Poți șterge și regula din router.</td></tr></tbody></table></div>
+<div class="notice"><p><strong>Important:</strong> Ce apără calculatorul când portul este deschis spre internet: fără codul de împerechere (20 de caractere) nu se poate face nimic; după 5 coduri greșite adresa respectivă este blocată 15 minute; legăturile necriptate din internet sunt refuzate; la fiecare conectare se folosesc chei noi. Dacă ai dat codul cuiva din greșeală: iconița mov → „Cod nou de împerechere&quot;.</p></div></article>
+    <aside class="center" style="position:sticky;top:90px">
+      <video src="../../mypc/video/1-instalare.mp4" poster="../../mypc/img/reel-1-instalare.jpg" controls playsinline preload="none" style="width:min(300px,80vw);aspect-ratio:9/16;border-radius:16px;border:1px solid var(--line);background:#120820"></video>
+      <p class="small muted">Tutorialul pe scurt, în filmuleț.</p>
+      <p><a class="btn" href="../../mypc/ghid/My-PC-Tutorial-instalare.pdf">Tutorialul în PDF</a></p>
+      <p><a href="../folosire/index.html">Mai departe: cum se folosește →</a></p>
+      <p><a class="btn gold" href="../../mypc/descarcare/index.html">Descarcă My PC</a></p>
+    </aside>
+  </div>
+</div></section>
+</main>
+<!-- #subsol -->
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <img src="../../img/bobo-wordmark.png" alt="BOBO" width="94" height="26" loading="lazy">
+        <p><strong>Denciuț Grigore Bogdan I.I.</strong></p>
+        <p>Baia Mare, România</p>
+        <p data-i18n="fNote">Software creat cu ajutorul AI, verificat de om.</p>
+      </div>
+      <div>
+        <h2 data-i18n="fProducts">Produse</h2>
+        <ul>
+          <li><a href="../../transcriere/index.html">BOBO Transcriere</a></li>
+          <li><a href="../../browser/index.html">BOBO Browser</a></li>
+          <li><a href="../../foto/index.html">BOBO Foto</a></li>
+          <li><a href="../../mypc/index.html">My PC</a></li>
+          <li><a href="https://atlasistoric.ro" rel="noopener">Atlas Istoric</a></li>
+          <li><a href="https://atlasbiblic.ro" rel="noopener">Atlas Biblic</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fContact">Contact</h2>
+        <ul>
+          <li><a href="mailto:grigore.bobo.d@gmail.com">grigore.bobo.d@gmail.com</a></li>
+          <li><a href="https://wa.me/40758078781" rel="noopener">WhatsApp +40 758 078 781</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61597302142231" rel="noopener">Facebook</a></li>
+          <li><a href="../../index.html#contact" data-i18n="fWrite">Scrie-ne</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fLegal">Legal</h2>
+        <ul>
+          <li><a href="../../transcriere/legal/index.html" data-i18n="fLegalTr">Documente BOBO Transcriere</a></li>
+          <li><a href="../../foto/index.html#confidentialitate">Confidențialitate BOBO Foto</a></li>
+          <li><a href="../../browser/confidentialitate/index.html" data-i18n="fLegalBr">Confidențialitate BOBO Browser</a></li>
+          <li><a href="../../mypc/confidentialitate/index.html">Confidențialitate My PC</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>© 2026 BOBO · Denciuț Grigore Bogdan I.I., Baia Mare</span>
+      <span class="coords">47°39′N · 23°34′E</span>
+    </div>
+  </div>
+</footer>
+<!-- /subsol -->
+<script src="../../js/site.js"></script>
+</body>
+</html>

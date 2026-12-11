@@ -1,0 +1,17 @@
+{
+  "_despre": "Descărcările My PC (GitHub Releases, Bobo-Soft/my-pc-releases). Citit de scripts/genereaza-mypc.mjs. Dovezile .ots (OpenTimestamps) stau în mypc/fisiere/.",
+  "versiune": "1.1.0",
+  "data": "2026-12-11",
+  "android": {
+    "fisier": "MyPC-1.1.0.apk",
+    "url": "https://github.com/Bobo-Soft/my-pc-releases/releases/download/v1.1.0/MyPC-1.1.0.apk",
+    "marime_octeti": 95137135,
+    "sha256": "a7ab74f67bc3f3b62f5876829393cf0a95a9981992dcbfc67d24dfcafbc3bb65"
+  },
+  "windows": {
+    "fisier": "MyPC-PC-1.1.0.zip",
+    "url": "https://github.com/Bobo-Soft/my-pc-releases/releases/download/v1.1.0/MyPC-PC-1.1.0.zip",
+    "marime_octeti": 114032,
+    "sha256": "40c81f30be7ec8b4ba93d337daf2ee74bfe853ebd11825c4c8772f7005a208c6"
+  }
+}

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My PC — cum se folosește — My PC</title>
+<meta name="description" content="Cum folosești My PC: gesturi, tastatură, meniul de comenzi, procese, repornire și blocarea automată.">
+<link rel="canonical" href="https://bobobrowser.eu/mypc/folosire/">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../css/site.css">
+<meta property="og:url" content="https://bobobrowser.eu/mypc/folosire/">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BOBO Soft">
+<meta property="og:title" content="My PC — cum se folosește — My PC">
+<meta property="og:description" content="Cum folosești My PC: gesturi, tastatură, meniul de comenzi, procese, repornire și blocarea automată.">
+<meta property="og:image" content="https://bobobrowser.eu/img/og-bobo-soft-2026.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-root="../../">
+<!-- #antet -->
+<a class="skip" href="#continut">Sari la conținut</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../../index.html" aria-label="BOBO — prima pagină"><img src="../../img/bobo-wordmark.png" alt="BOBO" width="108" height="30"><span data-i18n="brandSub">Soft</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="main" id="nav" aria-label="Meniu principal">
+      <a href="../../index.html#produse" data-nav="produse" data-i18n="navProducts">Produse</a>
+      <a href="../../index.html#aplicatii" data-nav="atlase" data-i18n="navAtlases">Atlase</a>
+      <a href="../../transcriere/index.html" data-nav="transcriere">BOBO Transcriere</a>
+      <a href="../../browser/index.html" data-nav="browser">BOBO Browser</a>
+      <a href="../../foto/index.html" data-nav="foto">BOBO Foto</a>
+      <a href="../../mypc/index.html" data-nav="mypc" aria-current="page">My PC</a>
+      <a href="../../index.html#noutati" data-nav="noutati" data-i18n="navNews">Noutăți</a>
+      <a href="../../index.html#despre" data-nav="despre" data-i18n="navAbout">Despre noi</a>
+      <a href="../../index.html#contact" data-nav="contact" data-i18n="navContact">Contact</a>
+    </nav>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Stil">
+        <button type="button" id="stVintage" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l2.2 9L12 21l-2.2-9z" fill="currentColor"/></svg><span data-i18n="vintage">Vintage</span></button>
+        <button type="button" id="stModern" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15l3-3 2 2 3-4"/></svg><span data-i18n="modern">Modern</span></button>
+      </div>
+      <div class="seg" role="group" aria-label="Limba / Language" id="langSeg" hidden>
+        <button type="button" id="lnRo" aria-pressed="true">RO</button>
+        <button type="button" id="lnEn" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- /antet -->
+<!-- #subnav -->
+<nav class="subnav" aria-label="Pagini My PC">
+  <div class="wrap">
+    <b>My PC</b>
+    <a href="../../mypc/index.html">Prezentare</a>
+    <a href="../../mypc/functii/index.html">Funcții</a>
+    <a href="../../mypc/descarcare/index.html">Descărcare</a>
+    <a href="../../mypc/instalare/index.html">Instalare</a>
+    <a href="../../mypc/folosire/index.html" aria-current="page">Cum se folosește</a>
+    <a href="../../mypc/ghiduri/index.html">Ghiduri</a>
+    <a href="../../mypc/intrebari-frecvente/index.html">Întrebări</a>
+    <a href="../../mypc/confidentialitate/index.html">Confidențialitate</a>
+  </div>
+</nav>
+<!-- /subnav -->
+<main id="continut">
+
+<section class="sec"><div class="wrap">
+  <div class="g2 tut" style="align-items:start">
+    <article class="prose" style="max-width:none"><h1>My PC — cum se folosește</h1><p>Versiunea 1.1.0 · BOBO · Denciuț Grigore Bogdan I.I. · bobobrowser.eu/mypc</p>
+<p>Calculatorul și telefonul sunt deja legate (dacă nu, vezi tutorialul de instalare). Aici afli tot ce poți face de pe telefon: gesturi, tastatură, comenzi, procese, repornire și blocarea automată.</p>
+<h2 id="partea-4">Partea 4 — Cum lucrezi pe calculator, de pe telefon</h2>
+<div class="phones" style="margin:18px 0"><figure><img src="../../mypc/img/tut/app-control.jpg" width="270" height="600" loading="lazy" alt="Ecranul calculatorului pe telefon. Jos este bara de comenzi."><figcaption>Ecranul calculatorului pe telefon. Jos este bara de comenzi.</figcaption></figure></div>
+<div class="table-wrap"><table class="cmp"><thead><tr><th>Gest</th><th>Ce face pe calculator</th></tr></thead><tbody><tr><td>Plimbi un deget</td><td>miști cursorul (ca pe touchpad-ul unui laptop)</td></tr><tr><td>Atingere scurtă</td><td>clic</td></tr><tr><td>Două atingeri rapide</td><td>dublu clic (deschide un program, un fișier)</td></tr><tr><td>Atingere, apoi imediat atinge și trage</td><td>tragi ceva: o fereastră, un fișier, o selecție</td></tr><tr><td>Apăsare lungă sau atingere cu două degete</td><td>clic dreapta</td></tr><tr><td>Depărtezi două degete</td><td>mărești imaginea, până la 10×</td></tr><tr><td>Două degete trase, cu imaginea mărită</td><td>plimbi desktopul, ca pe o poză din galerie</td></tr><tr><td>Două degete sus/jos (nemărit) sau trei degete</td><td>derulezi pagina (rotița mouse-ului)</td></tr></tbody></table></div>
+<p>Bara de jos are, de la stânga la dreapta:</p>
+<div class="table-wrap"><table class="cmp"><thead><tr><th>Buton</th><th>La ce folosește</th></tr></thead><tbody><tr><td>Tastatură</td><td>deschide tastatura telefonului; ce scrii apare pe calculator</td></tr><tr><td>Taste</td><td>Esc, Tab, Ctrl, Alt, Shift, Win, săgeți, F1–F12. Ctrl/Alt/Shift/Win rămân apăsate până la tasta următoare</td></tr><tr><td>Atingere / Touchpad</td><td>schimbă modul: touchpad (miști cursorul) sau atingere directă (clic exact unde atingi)</td></tr><tr><td>Lupă</td><td>mărire rapidă: 2×, 3×, 4×, apoi înapoi la tot ecranul</td></tr><tr><td>☰ Comenzi</td><td>meniul cu Task Manager, procese, repornire, scurtături, calitatea imaginii</td></tr></tbody></table></div>
+<div class="phones" style="margin:18px 0"><figure><img src="../../mypc/img/tut/app-marit.jpg" width="270" height="600" loading="lazy" alt="Imaginea mărită: iconițele și textul devin ușor de citit. O plimbi cu două degete."><figcaption>Imaginea mărită: iconițele și textul devin ușor de citit. O plimbi cu două degete.</figcaption></figure></div>
+<h2 id="partea-5">Partea 5 — Meniul de comenzi</h2>
+<div class="phones" style="margin:18px 0"><figure><img src="../../mypc/img/tut/app-meniu.jpg" width="270" height="600" loading="lazy" alt="Meniul „Comenzi&quot;."><figcaption>Meniul „Comenzi&quot;.</figcaption></figure></div>
+<div class="table-wrap"><table class="cmp"><thead><tr><th>Comandă</th><th>Ce face</th></tr></thead><tbody><tr><td>Task Manager</td><td>deschide Task Manager pe calculator</td></tr><tr><td>Procese (închide aplicații)</td><td>lista programelor pornite pe calculator, cu memoria folosită și buton „Închide&quot;. Procesele de sistem sunt protejate</td></tr><tr><td>Blochează PC-ul</td><td>ecranul de blocare Windows (ca Win+L)</td></tr><tr><td>Repornește / Oprește PC-ul</td><td>pornește după 20 de secunde; în acest timp poți apăsa „Anulează repornirea/oprirea&quot;</td></tr><tr><td>Scurtături</td><td>Start, Desktop, Explorer, Alt+Tab, Alt+F4, Copiază, Lipește, Decupează, Anulează, Selectează tot, Salvează</td></tr><tr><td>Calitatea imaginii</td><td>mică (net slab), medie, mare. Pe date mobile alege „mică&quot; sau „medie&quot;</td></tr><tr><td>Blochează PC-ul la deconectare</td><td>pornește sau oprește blocarea automată (vezi mai jos)</td></tr><tr><td>Deconectare</td><td>închide legătura cu calculatorul</td></tr></tbody></table></div>
+<div class="phones" style="margin:18px 0"><figure><img src="../../mypc/img/tut/app-procese.jpg" width="270" height="600" loading="lazy" alt="Lista proceselor de pe calculator. „Închide&quot; oprește programul respectiv."><figcaption>Lista proceselor de pe calculator. „Închide&quot; oprește programul respectiv.</figcaption></figure></div>
+<div class="notice"><p><strong>Important:</strong> După „Oprește PC-ul&quot; nu mai poți intra pe calculator până nu îl pornește cineva de la buton. „Repornește&quot; îl aduce înapoi singur doar dacă Windows intră în cont fără parolă; altfel rămâne la ecranul de parolă.</p></div>
+<h2 id="blocarea-automata-calculatorul-se-incuie">Blocarea automată: calculatorul se încuie când pleci</h2>
+<p>Dacă lași calculatorul deblocat după ce ai terminat, oricine trece pe lângă el îl poate folosi. Cu blocarea automată, în clipa în care te deconectezi de pe telefon, calculatorul trece singur la ecranul de blocare Windows (ca la Win+L).</p>
+<ol class="vsteps"><li><div>În lista de calculatoare apasă „Modifică&quot; și pornește comutatorul „Blochează calculatorul când mă deconectez&quot;. „Salvează&quot;. Sau, în timp ce ești conectat: ☰ Comenzi → „Blochează PC-ul la deconectare&quot;.</div></li><li><div>În listă, sub numele calculatorului apare „🔒 se blochează la deconectare&quot;, iar butonul din meniu devine „Deconectare (PC-ul se blochează)&quot;.</div></li><li><div>Dacă legătura cade singură (ai rămas fără semnal), calculatorul așteaptă un minut să revii și abia apoi se blochează.</div></li></ol>
+<div class="phones" style="margin:18px 0"><figure><img src="../../mypc/img/tut/app-autolock.jpg" width="270" height="600" loading="lazy" alt="Comutatorul de blocare automată, în ecranul calculatorului."><figcaption>Comutatorul de blocare automată, în ecranul calculatorului.</figcaption></figure></div>
+<div class="notice"><p><strong>Important:</strong> Un calculator blocat nu mai poate fi văzut de pe telefon până nu îl deblochează cineva de la tastatură (așa lucrează Windows: ecranul de parolă nu se transmite). Pornește blocarea automată când vrei siguranță maximă și ai cine să deblocheze, sau când oricum nu mai ai nevoie de calculator după ce ieși. Este oprită la început.</p></div>
+<h2 id="intrebari-frecvente">Întrebări frecvente</h2>
+<div class="table-wrap"><table class="cmp"><thead><tr><th>Întrebare</th><th>Răspuns</th></tr></thead><tbody><tr><td>Pot stinge monitorul calculatorului?</td><td>Da. Calculatorul trebuie doar să rămână pornit și să nu intre în repaus (Setări Windows → Sistem → Alimentare → Repaus: Niciodată).</td></tr><tr><td>Vede cineva din cameră ce fac?</td><td>Da, lucrezi pe ecranul real: cursorul și ferestrele se mișcă pe monitor.</td></tr><tr><td>Câte telefoane se pot conecta?</td><td>Unul odată. Un telefon nou îl deconectează pe cel vechi.</td></tr><tr><td>Unde ajung datele mele?</td><td>Nicăieri. Nu există cont și nu există server BOBO sau al altcuiva: telefonul vorbește direct cu calculatorul tău, și acasă, și din afară.</td></tr><tr><td>Este criptată legătura?</td><td>Da, cap‑la‑cap, cu aplicația și programul de calculator 1.1.0 sau mai noi: chei noi la fiecare conectare (ECDH P‑256), conținut criptat cu ChaCha20 și verificat cu HMAC‑SHA256. Codul de împerechere nu circulă niciodată prin rețea.</td></tr><tr><td>Am versiunea veche pe calculator sau pe telefon. Mai merge?</td><td>În casă, da. Din afara casei merge doar cu ambele la 1.1.0 sau mai nou. Actualizarea: instalezi peste; codul și lista de calculatoare rămân.</td></tr><tr><td>Cum dezinstalez?</td><td>Pe calculator: Dezinstaleaza.cmd din folderul extras. Pe telefon: ții apăsat pe iconiță → Dezinstalare.</td></tr><tr><td>Merge pe iPhone?</td><td>Încă nu. Versiunea pentru iPhone este în pregătire.</td></tr></tbody></table></div>
+<p>Întrebări sau probleme: grigore.bobo.d@gmail.com · WhatsApp +40 758 078 781</p></article>
+    <aside class="center" style="position:sticky;top:90px">
+      <video src="../../mypc/video/2-utilizare.mp4" poster="../../mypc/img/reel-2-utilizare.jpg" controls playsinline preload="none" style="width:min(300px,80vw);aspect-ratio:9/16;border-radius:16px;border:1px solid var(--line);background:#120820"></video>
+      <p class="small muted">Tutorialul pe scurt, în filmuleț.</p>
+      <p><a class="btn" href="../../mypc/ghid/My-PC-Tutorial-utilizare.pdf">Tutorialul în PDF</a></p>
+      <p><a href="../instalare/index.html">Înapoi la instalare →</a></p>
+      <p><a class="btn gold" href="../../mypc/descarcare/index.html">Descarcă My PC</a></p>
+    </aside>
+  </div>
+</div></section>
+</main>
+<!-- #subsol -->
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <img src="../../img/bobo-wordmark.png" alt="BOBO" width="94" height="26" loading="lazy">
+        <p><strong>Denciuț Grigore Bogdan I.I.</strong></p>
+        <p>Baia Mare, România</p>
+        <p data-i18n="fNote">Software creat cu ajutorul AI, verificat de om.</p>
+      </div>
+      <div>
+        <h2 data-i18n="fProducts">Produse</h2>
+        <ul>
+          <li><a href="../../transcriere/index.html">BOBO Transcriere</a></li>
+          <li><a href="../../browser/index.html">BOBO Browser</a></li>
+          <li><a href="../../foto/index.html">BOBO Foto</a></li>
+          <li><a href="../../mypc/index.html">My PC</a></li>
+          <li><a href="https://atlasistoric.ro" rel="noopener">Atlas Istoric</a></li>
+          <li><a href="https://atlasbiblic.ro" rel="noopener">Atlas Biblic</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fContact">Contact</h2>
+        <ul>
+          <li><a href="mailto:grigore.bobo.d@gmail.com">grigore.bobo.d@gmail.com</a></li>
+          <li><a href="https://wa.me/40758078781" rel="noopener">WhatsApp +40 758 078 781</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61597302142231" rel="noopener">Facebook</a></li>
+          <li><a href="../../index.html#contact" data-i18n="fWrite">Scrie-ne</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fLegal">Legal</h2>
+        <ul>
+          <li><a href="../../transcriere/legal/index.html" data-i18n="fLegalTr">Documente BOBO Transcriere</a></li>
+          <li><a href="../../foto/index.html#confidentialitate">Confidențialitate BOBO Foto</a></li>
+          <li><a href="../../browser/confidentialitate/index.html" data-i18n="fLegalBr">Confidențialitate BOBO Browser</a></li>
+          <li><a href="../../mypc/confidentialitate/index.html">Confidențialitate My PC</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>© 2026 BOBO · Denciuț Grigore Bogdan I.I., Baia Mare</span>
+      <span class="coords">47°39′N · 23°34′E</span>
+    </div>
+  </div>
+</footer>
+<!-- /subsol -->
+<script src="../../js/site.js"></script>
+</body>
+</html>

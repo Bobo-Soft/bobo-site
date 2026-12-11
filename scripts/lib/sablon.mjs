@@ -51,9 +51,13 @@ export const SUBNAV = {
     titlu: 'My PC',
     linkuri: [
       ['mypc/index.html', 'Prezentare'],
-      ['mypc/index.html#descarcare', 'Descărcare'],
-      ['mypc/index.html#instalare', 'Instalare și folosire'],
-      ['mypc/index.html#siguranta', 'Siguranță'],
+      ['mypc/functii/index.html', 'Funcții'],
+      ['mypc/descarcare/index.html', 'Descărcare'],
+      ['mypc/instalare/index.html', 'Instalare'],
+      ['mypc/folosire/index.html', 'Cum se folosește'],
+      ['mypc/ghiduri/index.html', 'Ghiduri'],
+      ['mypc/intrebari-frecvente/index.html', 'Întrebări'],
+      ['mypc/confidentialitate/index.html', 'Confidențialitate'],
     ],
   },
 };
