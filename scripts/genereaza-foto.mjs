@@ -95,7 +95,8 @@ function precomanda() {
 
 function butonCumpara() {
   return cfg.plata_deschisa
-    ? `<a class="btn gold" href="${API}/cumpara" rel="noopener">Cumpără licența pe viață — ${PRET}</a>`
+    ? `<a class="btn gold" href="${API}/cumpara" rel="noopener">Cumpără licența pe viață — ${PRET}</a>
+       <p class="mic" style="margin-top:8px">Plată sigură prin Stripe. Prin cumpărare accepți <a href="/foto/legal/termeni/">Termenii</a> și <a href="/foto/legal/eula/">Contractul de licență</a>. Banii înapoi în 14 zile, fără întrebări.</p>`
     : precomanda();
 }
 
@@ -393,6 +394,7 @@ function preturi() {
         <h2>Cum se face plata?</h2>
         <p>Prin Stripe, pagina securizată de plată, care se ocupă și de TVA și de chitanță. Plătești ${PRET} o singură dată, cu TVA inclus.</p>
         <p>Cheia de licență apare pe pagina de confirmare, imediat după plată, cu buton de copiere. Noteaz-o. Dacă o pierzi, scrie-ne și o recuperăm din plată.</p>
+        <p><strong>Banii înapoi în 14 zile, fără întrebări:</strong> ne scrii cu emailul folosit la plată și îți returnăm toată suma. Detalii în <a href="../legal/termeni/">Termeni și condiții</a>.</p>
       </div>
     </div>
   </div>
@@ -481,6 +483,7 @@ function intrebari() {
     ${q('internet', 'Îmi trebuie internet ca să lucrez?', '<p>O dată, la pornirea probei sau la activare. Apoi lucrezi fără internet. Licența se reverifică discret o dată la 7 zile, când există internet. Există și activare complet fără internet, cu un cod de pe telefon.</p>')}
     ${q('blockchain', 'Pozele primesc semnătură în blockchain? Se vede pe poză?', '<p>Doar dacă vrei: după salvare apeși „Certifică lucrarea” și primești gratuit un certificat PDF și fișierul-dovadă .ots (OpenTimestamps, în Bitcoin). Certificatul îl vezi, îl tipărești și îl poți arăta oricui: <a href="../exemple/04-restaurata-color.jpg.certificat.pdf" target="_blank" rel="noopener">vezi un certificat real</a>.</p><p>Pe poză nu se pune niciun semn: orice semn i-ar schimba amprenta, iar dovada nu s-ar mai potrivi; în plus, un tablou nu trebuie să aibă semne pe el. Păstrează împreună poza, PDF-ul și fișierul .ots.</p>')}
     <h2>Poze vechi</h2>
+    ${q('rambursare', 'Pot cere banii înapoi?', '<p>Da. În 14 zile de la cumpărare îți returnăm toată suma, fără să ne spui motivul: ne scrii pe email sau pe WhatsApp, cu emailul folosit la plată. Cheia se oprește, iar pozele salvate rămân ale tale. Vezi <a href="../legal/termeni/">Termeni și condiții</a>.</p>')}
     ${q('zgarieturi', 'Repară singur zgârieturile?', '<p>Le găsește singur și le marchează cu roșu, iar tu verifici înainte să le șteargă: ce nu e zgârietură ștergi cu radiera, ce a scăpat pictezi cu o pensulă mică. Așa nu „repară” din greșeală un detaliu adevărat, cum ar fi marginea unui guler. Petele mari și colțurile rupte le pictezi tu cu pensula.</p>')}
     ${q('scanare', 'Cum scanez o poză veche?', '<p>La 300–600 dpi, color (chiar dacă poza e alb-negru), fără „îmbunătățiri” automate ale scannerului. Dacă nu ai scanner, o fotografiezi cu telefonul, drept, la lumină naturală, fără bliț. Mai multe poze pe o pagină de album? Aplicația le taie singură.</p>')}
     ${q('colorare', 'Culorile din colorare sunt cele reale?', '<p>Nu neapărat. Culorile sunt ghicite de AI după ce e în poză: cerul, pielea și iarba ies de obicei firesc, dar hainele pot ieși în altă culoare decât erau. Poți salva și varianta necolorată.</p>')}
@@ -635,5 +638,21 @@ tutorial('tutorial-instalare.md', 'foto/instalare/index.html', 'reel-1-instalare
   'Cum instalezi BOBO Foto pe Windows, pas cu pas: descărcarea, avertismentul Windows, installerul, prima pornire, activarea.');
 tutorial('tutorial-folosire.md', 'foto/folosire/index.html', 'reel-2-folosire',
   'Cum faci un tablou pe pânză cu BOBO Foto: alegi poza, mărimea, verifici și salvezi pentru Canva sau tipografie.');
-// Documentele legale (EULA, confidențialitate) se publică după verificarea juristului (în sursă sunt marcate CIORNĂ):
-// atunci se adaugă aici legal('POLITICA_CONFIDENTIALITATE.md', 'foto/legal/confidentialitate/index.html', …) și legal('EULA_ro.md', …).
+const DOC_LEGALE = [
+  ['TERMENI.md', 'termeni', 'Termeni și condiții', 'Cumpărarea licenței BOBO Foto: prețul, plata prin Stripe, banii înapoi în 14 zile, garanția.'],
+  ['EULA_ro.md', 'eula', 'Contractul de licență (EULA)', 'Contractul de licență pentru utilizatorul final BOBO Foto.'],
+  ['POLITICA_CONFIDENTIALITATE.md', 'confidentialitate', 'Politica de confidențialitate', 'Ce date prelucrează BOBO Foto: pozele rămân pe calculatorul tău; serverul de licențe primește doar o amprentă anonimizată.'],
+  ['TERMS_en.md', 'terms-en', 'Terms and Conditions (English)', 'BOBO Foto terms and conditions.'],
+  ['EULA_en.md', 'eula-en', 'End User Licence Agreement (English)', 'BOBO Foto end user licence agreement.'],
+  ['PRIVACY_en.md', 'privacy-en', 'Privacy Policy (English)', 'BOBO Foto privacy policy.'],
+];
+for (const [f, slug, titlu, d] of DOC_LEGALE) legal(f, `foto/legal/${slug}/index.html`, titlu, d);
+{
+  const lista = DOC_LEGALE.map(([, slug, titlu, d]) =>
+    `<li><span><a href="${slug}/"><strong>${esc(titlu)}</strong></a> — ${esc(d)}</span></li>`).join('');
+  const body = `<section class="sec"><div class="wrap"><article class="prose"><h1>Documente legale — BOBO Foto</h1>
+<p>Oferite de Denciuț Grigore Bogdan I.I., Baia Mare, CUI 42531849. Întrebări: <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
+<ul class="feat">${lista}</ul></article></div></section>`;
+  write('foto/legal/index.html', pageShell({ rel: 'foto/legal/index.html', title: 'Documente legale — BOBO Foto',
+    description: 'Termenii, contractul de licență și politica de confidențialitate BOBO Foto.', body }));
+}

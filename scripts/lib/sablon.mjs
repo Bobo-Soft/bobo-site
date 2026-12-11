@@ -44,6 +44,7 @@ export const SUBNAV = {
       ['foto/instalare/index.html', 'Instalare'],
       ['foto/folosire/index.html', 'Cum se folosește'],
       ['foto/intrebari-frecvente/index.html', 'Întrebări'],
+      ['foto/legal/index.html', 'Legal'],
     ],
   },
   mypc: {
