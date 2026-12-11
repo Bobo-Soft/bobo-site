@@ -58,7 +58,7 @@ function cap(eyebrow, titlu, lead) {
 }
 const btnAndroid = (txt = 'Descarcă pentru Android') => `<a class="btn green" href="${cfg.android.url}" download>${txt}</a>`;
 const btnWindows = (txt = 'Descarcă programul pentru Windows') => `<a class="btn gold" href="${cfg.windows.url}" download>${txt}</a>`;
-const video = (R, n, w = 320) => `<video src="${R}mypc/video/${n}.mp4" poster="${R}mypc/img/reel-${n}.jpg" controls playsinline preload="none" style="width:min(${w}px,80vw);aspect-ratio:9/16;border-radius:16px;border:1px solid var(--line);background:#120820"></video>`;
+const video = (R, n, w = 320) => `<video src="${R}mypc/video/${n}.mp4?v=${V}" poster="${R}mypc/img/reel-${n}.jpg" controls playsinline preload="none" style="width:min(${w}px,80vw);aspect-ratio:9/16;border-radius:16px;border:1px solid var(--line);background:#120820"></video>`;
 const tel = (R, img, alt, cap) => `<figure><img src="${R}mypc/img/tut/${img}.jpg" width="270" height="600" loading="lazy" alt="${esc(alt)}"><figcaption>${cap}</figcaption></figure>`;
 
 const GHIDURI = [
