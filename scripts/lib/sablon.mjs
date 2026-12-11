@@ -37,10 +37,13 @@ export const SUBNAV = {
     titlu: 'BOBO Foto',
     linkuri: [
       ['foto/index.html', 'Prezentare'],
-      ['foto/index.html#descarcare', 'Descărcare'],
+      ['foto/functii/index.html', 'Funcții'],
+      ['foto/preturi/index.html', 'Prețuri'],
+      ['foto/ghiduri/index.html', 'Ghiduri'],
+      ['foto/descarcare/index.html', 'Descărcare'],
       ['foto/instalare/index.html', 'Instalare'],
       ['foto/folosire/index.html', 'Cum se folosește'],
-      ['foto/index.html#confidentialitate', 'Siguranța datelor'],
+      ['foto/intrebari-frecvente/index.html', 'Întrebări'],
     ],
   },
   mypc: {

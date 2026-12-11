@@ -1,10 +1,10 @@
 {
   "_despre": "Descărcarea BOBO Foto (installer din Cloudflare R2, servit de https://bobobrowser.eu/api/foto/descarca/<fișier>). Citit de scripts/genereaza-foto.mjs.",
   "descarcare": {
-    "versiune": "1.2.4",
-    "fisier": "BOBO-Foto-Setup-1.2.4.exe",
-    "marime_octeti": 2228497759,
-    "sha256": "8cb8705b61af7ffce2dcb9e41760673e19ee2dcb39a86c8a6dee82c725520060",
+    "versiune": "1.2.5",
+    "fisier": "BOBO-Foto-Setup-1.2.5.exe",
+    "marime_octeti": 2228421122,
+    "sha256": "41575431b2c3328424d244855d65498a84ec33b595c01ded79b4b11d5eb6d056",
     "data": "2026-12-11"
   },
   "plata_deschisa": false

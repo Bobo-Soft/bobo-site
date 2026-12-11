@@ -1,4 +1,5 @@
-// Paginile BOBO Foto: prezentarea, cele două tutoriale și documentele legale.
+// Mini-site-ul BOBO Foto (modelul BOBO Transcriere): acasă, funcții, prețuri, descărcare, întrebări,
+// ghiduri pe tipuri de clienți și cele două tutoriale; documentele legale după verificarea juristului.
 // Sursele (le scrie proiectul BOBO Foto, F:\BOBO-OS\Bobo-foto):
 //   - marketing\tutorial-instalare.md, marketing\tutorial-folosire.md   → foto/instalare/, foto/folosire/
 //   - docs\EULA_ro.md, docs\POLITICA_CONFIDENTIALITATE.md                → foto/legal/eula/, foto/legal/confidentialitate/
@@ -57,66 +58,157 @@ function cumparaHtml() {
   return `<span class="btn" aria-disabled="true" style="opacity:.7;cursor:default">Cumpărarea se deschide în curând</span>`;
 }
 
-// ---------------------------------------------------------------- prezentarea
-function prezentare() {
+// ---------------------------------------------------------------- pagini (modelul BOBO Transcriere)
+const EMAIL = 'grigore.bobo.d@gmail.com';
+const WA = '40758078781';
+const PRET = '49,45 €';
+const PRET_LEI = 'aprox. 265 lei';
+const LINIE_PRET = `30 de zile complet gratuit · apoi licență pe viață ${PRET} (${PRET_LEI}), o singură plată, fără abonament`;
+const ICO = {
+  lacat: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+  portofel: '<path d="M20 12V8H6a2 2 0 0 1 0-4h12v4"/><path d="M4 6v12a2 2 0 0 0 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/>',
+  rama: '<rect x="3" y="4" width="18" height="16" rx="1.5"/><rect x="6.5" y="7.5" width="11" height="9" rx="1"/><path d="m8 15 3-3 2 2 2-2 2 3"/>',
+  plasture: '<rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M10.5 10.5h.01M13.5 13.5h.01M13.5 10.5h.01M10.5 13.5h.01"/>',
+  sigiliu: '<circle cx="12" cy="9" r="6"/><path d="m9 14-1.5 7L12 19l4.5 2L15 14"/><path d="m9.5 9 1.8 1.8L14.8 7.5"/>',
+  vorbire: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+};
+const ico = k => `<div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg></div>`;
+
+function pagina(rel, title, description, body) {
+  // .feat e o grilă (bulină + text): conținutul fiecărui <li> trebuie să fie un singur element
+  body = body.replace(/<ul class="feat"([^>]*)>([\s\S]*?)<\/ul>/g, (_, attrs, inner) =>
+    `<ul class="feat"${attrs}>` + inner.replace(/<li>/g, '<li><span>').replace(/<\/li>/g, '</span></li>') + '</ul>');
+  write(rel, pageShell({ rel, title, description, body }));
+}
+
+function precomanda() {
+  const sub = encodeURIComponent('Precomandă BOBO Foto - licență pe viață');
+  const corp = encodeURIComponent(`Bună! Aș vrea să precomand licența pe viață BOBO Foto (${PRET}).`);
+  return `<div class="buy-soon">
+            <p><strong>Plata online se deschide în curând.</strong> Poți face deja o precomandă: îți trimitem cheia de licență imediat ce pornim plățile. Până atunci ai 30 de zile gratuit, cu toate funcțiile.</p>
+            <div class="row">
+              <a class="btn ghost" href="mailto:${EMAIL}?subject=${sub}&amp;body=${corp}">Precomandă pe email</a>
+              <a class="btn ghost" href="https://wa.me/${WA}?text=${corp}" rel="noopener">Precomandă pe WhatsApp</a>
+            </div>
+          </div>`;
+}
+
+function butonCumpara() {
+  return cfg.plata_deschisa
+    ? `<a class="btn gold" href="${API}/cumpara" rel="noopener">Cumpără licența pe viață — ${PRET}</a>`
+    : precomanda();
+}
+
+const NOTA_DEMO = 'Fotografie din domeniul public (portret din 1863, autor Alexander Gardner). Zgârieturile, praful, îndoitura și colțul rupt le-am adăugat noi, ca să arătăm reparația. Rezultatul e scos direct din BOBO Foto, fără retușuri în alte programe.';
+
+function demoPozaVeche(R) {
+  return `<figure class="figure" style="max-width:1080px;margin:0 auto"><img src="${R}foto/img/poza-veche-inainte-dupa.jpg" alt="În stânga: poză veche, mică, zgâriată și îngălbenită. În dreapta: aceeași poză reparată de BOBO Foto, cu fața refăcută, colorată și mărită pentru tablou de 40×50 cm." loading="lazy">
+      <figcaption><strong>Stânga:</strong> poza veche, 330×425 pixeli, zgâriată, cu praf și îndoită. <strong>Dreapta:</strong> BOBO Foto: zgârieturi și praf reparate, față refăcută, colorată, mărită la 2362×2953 pixeli (tablou 40×50 cm la 150 dpi).</figcaption></figure>
+    <div class="shotgrid three" style="max-width:1080px;margin:22px auto 0">
+      <figure><img src="${R}foto/img/poza-veche-zgarieturi-gasite.jpg" alt="Zgârieturile găsite automat, marcate cu roșu" loading="lazy"><figcaption><strong>1. Găsește zgârieturile și praful.</strong> Aplicația le marchează cu roșu; tu corectezi cu pensula ce a scăpat.</figcaption></figure>
+      <figure><img src="${R}foto/img/poza-veche-restaurata-alb-negru.jpg" alt="Poza reparată, fără colorare" loading="lazy"><figcaption><strong>2. Reparată, fără colorare.</strong> Zgârieturi, praf, îndoitură și colț rupt refăcute, față refăcută.</figcaption></figure>
+      <figure><img src="${R}foto/img/poza-veche-detaliu.jpg" alt="Detaliu al feței: înainte, reparată și colorată" loading="lazy"><figcaption><strong>3. De aproape.</strong> Fața înainte, reparată, apoi colorată, la aceeași scară.</figcaption></figure>
+    </div>
+    <p class="small muted center" style="max-width:860px;margin:14px auto 0">${NOTA_DEMO}</p>`;
+}
+
+const GHIDURI = [
+  ['poze-vechi-de-familie', 'Familii și arhive', 'Cum repari o poză veche, zgâriată, și o faci tablou',
+    'Poza bunicilor, scanată sau fotografiată: zgârieturile și praful dispar, fața se reface, poza se poate colora și mări pentru tablou.'],
+  ['fotografi-de-nunta', 'Fotografi', 'Tablouri mari și tripticuri din pozele de nuntă sau de botez',
+    'Din fișierele tale, tablouri pe pânză până la 300×200 cm, cu fețe clare și fișierul gata de tipar. Pozele clienților nu ies din calculatorul tău.'],
+  ['biserici-si-parohii', 'Biserici și parohii', 'Portrete vechi și fotografii de arhivă pentru biserică, expoziții și monografii',
+    'Portretele preoților și ale ctitorilor, pozele de la sfințiri și hramuri: reparate, mărite, cu dovadă de dată în blockchain pentru arhivă.'],
+  ['tipografii-si-centre-foto', 'Tipografii și centre foto', 'Fișierul corect pentru tipar: DPI, margine pentru ramă, TIFF',
+    'Spui mărimea, iar aplicația face fișierul: DPI ales după mărime, margine pentru ramă din poză sau oglindită, panouri pentru triptic, JPG sau TIFF.'],
+  ['poster-canva-din-poza-de-telefon', 'Canva și creatori', 'Poster pentru Canva dintr-o poză de pe telefon',
+    'Poza de pe telefon sau din story, mărită pentru poster, sub limita de 48 MB a Canva, cu benzile de story tăiate automat.'],
+];
+
+function cap(eyebrow, titlu, lead) {
+  return `<div class="page-head">
+  <div class="wrap">
+    <div class="eyebrow">${eyebrow}</div>
+    <h1>${titlu}</h1>
+    ${lead ? `<p class="lead">${lead}</p>` : ''}
+  </div>
+</div>`;
+}
+
+// ---------------------------------------------------------------- acasă
+function acasa() {
   const rel = 'foto/index.html';
   const R = '../';
   const body = `
 <div class="phero">
   <div class="wrap">
     <div>
-      <div class="eyebrow">Windows · tablouri și postere până la 300×200 cm</div>
-      <h1>BOBO Foto <span class="gold">Din poza de pe telefon, tablou mare. Fără să se vadă pixelii.</span></h1>
-      <p class="lead">Inteligența artificială nu întinde poza: desenează pixeli noi. Repară fețele din pozele vechi, șterge obiecte, colorează pozele alb-negru și pregătește fișierul pentru Canva sau tipografie.</p>
-      <p class="lead"><strong>${esc(SLOGAN)}</strong></p>
+      <div class="eyebrow">BOBO Foto · pentru Windows 10 și 11</div>
+      <h1>Poza veche sau mică devine tablou mare. <span class="gold">Pozele tale nu pleacă niciodată din calculator.</span></h1>
+      <p class="lead">Repară zgârieturile și fețele din pozele vechi, șterge ce nu-ți place, colorează pozele alb-negru și le mărește pentru tablouri și postere până la 300×200 cm, fără să se vadă pixelii. Totul rulează local, pe calculatorul tău.</p>
       <div class="cta">
-        <a class="btn gold" href="#descarcare">Descarcă — 30 de zile gratuit</a>
-        ${cumparaHtml()}
+        <a class="btn gold" href="descarcare/index.html">Descarcă și încearcă gratuit</a>
+        <a class="btn ghost" href="preturi/index.html">Prețuri</a>
       </div>
-      <p class="note">Versiunea ${esc(cfg.descarcare.versiune)} · Windows 10/11, 64 de biți · licență pe viață 49,45 € (aprox. 265 lei), o singură plată, fără abonament</p>
+      <p class="price-line">${LINIE_PRET}</p>
+      <p class="note">Fără cloud, fără abonament. Internet doar o dată, la activare. Fără card și fără email pentru încercare.</p>
+    </div>
+    <div class="hero-shot">
+      <img src="img/poza-veche-inainte-dupa.jpg" alt="Poză veche zgâriată și aceeași poză reparată și colorată de BOBO Foto">
     </div>
   </div>
 </div>
 
 <section class="sec">
-  <div class="wrap">
-    <div class="center" style="margin-bottom:24px">
-      <div class="eyebrow">Înainte și după</div>
-      <h2>Aceeași poză mică. Diferența se vede de aproape.</h2>
-      <p class="lead">O poză de 450×300 pixeli mărită de 4 ori: în stânga mărită simplu, în dreapta de BOBO Foto. Imagine reală, nu montaj.</p>
-    </div>
-    <figure class="figure" style="max-width:980px;margin:0 auto"><img src="img/inainte-dupa-comparatie.jpg" alt="Înainte: poza mărită simplu, cu pixeli. După: poza mărită de BOBO Foto, clară." loading="lazy"></figure>
+  <div class="wrap center">
+    <div class="eyebrow">Pentru cine are poze care contează</div>
+    <h2>Ai poze dragi. Vrei să le vezi mari, pe perete.</h2>
+    <p class="lead">Poza bunicilor scoasă din album, portretul vechi al preotului din parohie, poza de nuntă pe care mirii o vor pe pânză, poza de pe telefon care trebuie să devină poster. Le dai aplicației, iar ea le repară și face fișierul gata de tipar.</p>
+    <ul class="uses">
+      <li>Poze de familie</li><li>Nunți și botezuri</li><li>Biserici și parohii</li><li>Tipografii</li><li>Centre foto</li><li>Canva</li><li>Arhive</li>
+    </ul>
   </div>
 </section>
 
 <section class="sec alt">
   <div class="wrap">
     <div class="center" style="margin-bottom:30px">
-      <div class="eyebrow">Funcții</div>
-      <h2>Ce face BOBO Foto</h2>
+      <div class="eyebrow">Înainte și după</div>
+      <h2>O poză veche, zgâriată, devine tablou de 40×50 cm</h2>
     </div>
-    <div class="g3">
-      <div class="box"><h3>🖼️ Tablouri până la 300×200 cm</h3><p>Alegi mărimea, pânză sau hârtie, margine pentru ramă, triptic. Butoanele îți arată pe loc dacă poza ajunge: verde, galben sau roșu.</p></div>
-      <div class="box"><h3>🙂 Fețe refăcute</h3><p>Pozele vechi sau neclare capătă din nou ochi, gură și contur clare. Tu alegi cât de mult, și vezi înainte și după.</p></div>
-      <div class="box"><h3>🧽 Șterge ce nu-ți place</h3><p>Texte, etichete, date, stâlpi, cabluri: pictezi peste ele și dispar. Textele și etichetele le poate găsi și singur.</p></div>
-      <div class="box"><h3>🎨 Colorează și schimbă fundalul</h3><p>Colorează pozele alb-negru. Fundalul poate deveni alb sau estompat.</p></div>
-      <div class="box"><h3>💬 Îi spui în română</h3><p>„fă-o tablou 60x90 pentru Canva”, „triptic 150x100 pe pânză”, „taie benzile de story și refă fețele”. Îți arată planul și îl faci cu un clic.</p></div>
-      <div class="box"><h3>🔏 Certifică lucrarea</h3><p>Dovadă gratuită în blockchain (OpenTimestamps) că poza ta exista la acea dată, cu certificat PDF. Poza nu se trimite: pe internet ajunge doar amprenta ei.</p></div>
-    </div>
+    ${demoPozaVeche(R)}
   </div>
 </section>
 
 <section class="sec">
   <div class="wrap">
+    <div class="center" style="margin-bottom:30px">
+      <div class="eyebrow">De ce BOBO Foto</div>
+      <h2>Fără abonament, fără încărcări pe internet</h2>
+    </div>
+    <div class="g3">
+      <div class="box">${ico('lacat')}<h3>Pozele rămân la tine</h3><p>Prelucrarea și toate modelele AI rulează pe calculatorul tău. Pozele nu se urcă nicăieri: nici pentru mărire, nici pentru fețe, nici pentru colorare.</p></div>
+      <div class="box">${ico('portofel')}<h3>O singură plată, pe viață</h3><p>${PRET} o singură dată, pe 2 calculatoare. Fără credite, fără poze numărate, fără abonament lunar sau anual.</p></div>
+      <div class="box">${ico('rama')}<h3>Tablouri până la 300×200 cm</h3><p>Alegi mărimea, pânză sau hârtie, margine pentru ramă, triptic. Butoanele îți arată pe loc dacă poza ajunge: verde, galben sau roșu.</p></div>
+      <div class="box">${ico('plasture')}<h3>Poze vechi reparate</h3><p>Găsește zgârieturile și praful, reface fețele, colorează pozele alb-negru, desparte pozele de pe o pagină de album scanată.</p></div>
+      <div class="box">${ico('vorbire')}<h3>Îi spui în română</h3><p>„fă-o tablou 60x90 pentru Canva”, „triptic 150x100 pe pânză”, „taie benzile de story și refă fețele”. Îți arată planul și îl faci cu un clic.</p></div>
+      <div class="box">${ico('sigiliu')}<h3>Certificat cu dată, în blockchain</h3><p>Opțional: un certificat PDF și o dovadă OpenTimestamps (Bitcoin), gratuit, că lucrarea ta exista la acea dată. Pe internet ajunge doar amprenta pozei.</p></div>
+    </div>
+    <p class="center" style="margin-top:26px"><a class="btn ghost" href="functii/index.html">Toate funcțiile</a></p>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
     <div class="g2" style="align-items:center">
       <div>
-        <div class="eyebrow">Pe scurt</div>
-        <h2>Un tablou în 4 pași</h2>
-        <ol class="vsteps">
-          <li><div><strong>Alegi poza.</strong> Aplicația îți spune cât de mare e, dacă e clară și câte fețe are.</div></li>
-          <li><div><strong>„Fă un tablou”</strong> și alegi mărimea: verde = iese foarte bine, galben = iese bine, roșu = poza e prea mică.</div></li>
-          <li><div><strong>Verifici</strong> înainte și după, de aproape, chiar la mărimea de pe tablou.</div></li>
-          <li><div><strong>Salvezi:</strong> JPG pentru Canva (sub 48 MB) sau TIFF pentru tipografie.</div></li>
+        <div class="eyebrow">Cum funcționează</div>
+        <h2>Patru pași până la tablou</h2>
+        <ol class="steps">
+          <li><h3>Alegi poza</h3><p>JPG, PNG, HEIC de pe iPhone, RAW și altele. Aplicația îți spune cât de mare e, dacă e clară și câte fețe are.</p></li>
+          <li><h3>Spui ce vrei</h3><p>„Fă un tablou”, „Refă fețele”, „Șterge ceva”, sau scrii în română. Alegi mărimea; culoarea butonului îți spune dacă iese bine.</p></li>
+          <li><h3>Verifici de aproape</h3><p>Înainte și după, chiar la mărimea de pe tablou, ca să știi exact ce primești.</p></li>
+          <li><h3>Salvezi</h3><p>JPG pentru Canva (sub 48 MB) sau TIFF pentru tipografie, cu DPI-ul potrivit.</p></li>
         </ol>
         <p style="margin-top:18px"><a class="btn" href="folosire/index.html">Tutorialul complet, cu capturi →</a></p>
       </div>
@@ -127,18 +219,30 @@ function prezentare() {
   </div>
 </section>
 
-<section class="sec alt">
+<section class="sec" id="capturi">
   <div class="wrap">
-    <div class="center" style="margin-bottom:24px">
-      <div class="eyebrow">Capturi</div>
-      <h2>Cum arată</h2>
+    <div class="center" style="margin-bottom:30px">
+      <div class="eyebrow">Capturi din aplicație</div>
+      <h2>Simplu pentru oricine, cu Mod Avansat pentru profesioniști</h2>
     </div>
     <div class="shotgrid">
-      <figure><img src="img/07-pas2-fa-un-tablou.jpg" alt="Pasul 2: alegerea mărimii tabloului" loading="lazy"><figcaption>Alegi mărimea tabloului</figcaption></figure>
-      <figure><img src="img/12-pas3-verifica-inainte-dupa.jpg" alt="Pasul 3: comparația înainte și după" loading="lazy"><figcaption>Verifici înainte și după</figcaption></figure>
-      <figure><img src="img/17-planul-comenzii.jpg" alt="Comanda scrisă în română și planul ei" loading="lazy"><figcaption>Îi spui în română ce vrei</figcaption></figure>
-      <figure><img src="img/15-pas4-rezultat-certifica.jpg" alt="Fișierul salvat și butonul Certifică lucrarea" loading="lazy"><figcaption>Salvat, gata de tipar</figcaption></figure>
+      <figure class="wide"><img src="img/07-pas2-fa-un-tablou.jpg" alt="Alegerea mărimii tabloului, cu butoane verzi, galbene și roșii" loading="lazy"><figcaption><strong>Fă un tablou.</strong> Alegi mărimea; culoarea îți spune pe loc dacă poza ajunge.</figcaption></figure>
+      <figure><img src="img/12-pas3-verifica-inainte-dupa.jpg" alt="Comparația înainte și după" loading="lazy"><figcaption><strong>Verifici.</strong> Înainte și după, de aproape.</figcaption></figure>
+      <figure><img src="img/17-planul-comenzii.jpg" alt="Comanda scrisă în română și planul ei" loading="lazy"><figcaption><strong>Comenzi în română.</strong> Scrii ce vrei, primești planul.</figcaption></figure>
+      <figure class="wide"><img src="img/18-mod-avansat.jpg" alt="Modul Avansat, cu toate reglajele" loading="lazy"><figcaption><strong>Modul Avansat.</strong> Încadrare, DPI fix, margine pentru ramă, model AI, istoric.</figcaption></figure>
     </div>
+  </div>
+</section>
+
+<section class="sec alt" id="ghiduri">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:24px">
+      <div class="eyebrow">Ghiduri</div>
+      <h2>Pentru ce poți folosi BOBO Foto</h2>
+    </div>
+    <ul class="feat" style="max-width:820px;margin:0 auto">
+${GHIDURI.map(([slug, , titlu]) => `      <li><a href="ghiduri/${slug}/index.html">${esc(titlu)}</a></li>`).join('\n')}
+    </ul>
   </div>
 </section>
 
@@ -157,46 +261,337 @@ function prezentare() {
         </tbody>
       </table>
     </div>
-    <p class="small muted" style="max-width:780px;margin:16px auto 0">Întrebări despre datele tale: <a href="mailto:grigore.bobo.d@gmail.com?subject=BOBO%20Foto%20-%20date%20personale">grigore.bobo.d@gmail.com</a>.</p>
-  </div>
-</section>
-
-<section class="sec alt" id="pret">
-  <div class="wrap center">
-    <div class="eyebrow">Preț</div>
-    <h2>49,45 € o singură dată. Fără abonament.</h2>
-    <p class="lead">Aprox. 265 lei. Licență pe viață, pe 2 calculatoare, cu actualizările versiunii 1.x. Înainte, ai 30 de zile gratuit, cu toate funcțiile și fără semne pe poze.</p>
-    <div class="cta" style="justify-content:center">${cumparaHtml()}</div>
-  </div>
-</section>
-
-<section class="sec" id="descarcare">
-  <div class="wrap">
-    <div class="center" style="margin-bottom:24px">
-      <div class="eyebrow">Descarcă</div>
-      <h2>BOBO Foto pentru Windows</h2>
-      <p class="lead">Fișierul are 2,2 GB, pentru că are în el modelele AI care lucrează direct pe calculatorul tău.</p>
-    </div>
-    ${descarcareHtml(R)}
-    <div class="g2" style="max-width:880px;margin:26px auto 0">
-      <div class="box"><h3>Instalare, pas cu pas</h3><p>Cu toate ecranele installerului și ce faci la avertismentul Windows.</p><p><a class="btn" href="instalare/index.html">Tutorial instalare →</a></p></div>
-      <div class="box"><h3>Cum se folosește</h3><p>De la poza de pe telefon la fișierul pentru tipografie, cu capturi.</p><p><a class="btn" href="folosire/index.html">Tutorial folosire →</a></p></div>
-    </div>
   </div>
 </section>
 
 <section class="sec alt">
   <div class="wrap center">
-    <h2>Întrebări?</h2>
-    <p class="lead">Scrie-ne la <a href="mailto:grigore.bobo.d@gmail.com?subject=BOBO%20Foto">grigore.bobo.d@gmail.com</a> sau pe <a href="https://wa.me/40758078781" rel="noopener">WhatsApp, +40 758 078 781</a>.</p>
+    <div class="eyebrow">30 de zile complet gratuit</div>
+    <h2>Încearcă pe pozele tale</h2>
+    <p class="lead">Toate funcțiile, fără card, fără email și fără semne pe poze. Dacă îți place, cumperi licența o singură dată și rămâne a ta.</p>
+    <div class="cta" style="justify-content:center;margin-top:22px">
+      <a class="btn gold" href="descarcare/index.html">Descarcă</a>
+      <a class="btn ghost" href="intrebari-frecvente/index.html">Întrebări frecvente</a>
+    </div>
   </div>
 </section>`;
-  write(rel, pageShell({
-    rel,
-    title: 'BOBO Foto — tablouri mari din poze mici, cu AI local, fără abonament',
-    description: 'Mărește pozele pentru tablouri și postere până la 300×200 cm, fără să se vadă pixelii. Fețe refăcute, ștergere obiecte, colorare. Pozele nu pleacă din calculator. 49,45 € o singură dată, 30 de zile gratuit.',
-    body,
-  }));
+  pagina(rel, 'BOBO Foto — repară pozele vechi și fă din ele tablouri mari, fără abonament',
+    'Repară zgârieturile și fețele din pozele vechi, colorează și mărește pozele pentru tablouri până la 300×200 cm. Totul local, pozele nu pleacă din calculator. 49,45 € o singură dată, 30 de zile gratuit.',
+    body);
+}
+
+// ---------------------------------------------------------------- funcții
+function functii() {
+  const rel = 'foto/functii/index.html';
+  const R = '../../';
+  const sectiune = (id, titlu, html, img, alt, alterna = false) => `
+<section class="sec${alterna ? ' alt' : ''}" id="${id}">
+  <div class="wrap">
+    <div class="g2" style="align-items:center">
+      <div><h2>${titlu}</h2>${html}</div>
+      <div><figure class="figure"><img src="${R}foto/img/${img}" alt="${esc(alt)}" loading="lazy"></figure></div>
+    </div>
+  </div>
+</section>`;
+  const body = cap('Funcții', 'Tot ce face BOBO Foto', 'Toate funcțiile sunt incluse și în cele 30 de zile gratuite. Totul rulează pe calculatorul tău.') +
+  sectiune('tablouri', 'Mărire pentru tablouri și postere, până la 300×200 cm', `
+      <p>Inteligența artificială nu întinde poza: desenează pixeli noi, iar textura și culorile rămân ale pozei tale.</p>
+      <ul class="feat">
+        <li>Pânză sau hârtie, mărimi standard sau orice mărime între 5 și 1000 (cm sau inch).</li>
+        <li>Butoanele îți arată pe loc dacă poza ajunge: <strong>verde</strong> iese foarte bine, <strong>galben</strong> iese bine, <strong>roșu</strong> poza e prea mică.</li>
+        <li>Margine pentru ramă (implicit 3 cm), luată din poză sau oglindită, ca poza să rămână întreagă pe față.</li>
+        <li>Triptic sau tablou din până la 5 panouri, fiecare în fișierul lui.</li>
+        <li>DPI ales după mărime (300 până la 45 cm, 240 până la 90 cm, 200 până la 150 cm, 150 peste), sau fix, ales de tine.</li>
+        <li>„Arată-mi de aproape cum va arăta tipărit”: o bucată la mărimea reală, înainte să salvezi.</li>
+      </ul>`, 'inainte-dupa-comparatie.jpg', 'O poză mică mărită simplu, comparată cu aceeași poză mărită de BOBO Foto') +
+  sectiune('poze-vechi', 'Poze vechi: zgârieturi, praf, fețe, culori', `
+      <ul class="feat">
+        <li><strong>Găsește zgârieturile și praful:</strong> aplicația le caută singură și le marchează cu roșu. Tu verifici, corectezi cu pensula ce a scăpat, apoi le șterge.</li>
+        <li><strong>Refă fețele:</strong> ochii, gura și conturul devin din nou clare, păstrând aceiași oameni. Tu alegi cât de mult.</li>
+        <li><strong>Colorează</strong> pozele alb-negru. Culorile sunt ghicite de AI, așa că hainele pot ieși în altă culoare decât erau.</li>
+        <li><strong>Pagini de album scanate:</strong> aplicația taie singură pozele de pe o pagină, fiecare în fișierul ei.</li>
+        <li>Îndreaptă pozele strâmbe, le rotește, corectează automat lumina și culorile.</li>
+      </ul>
+      <p class="small muted">${NOTA_DEMO}</p>`, 'poza-veche-detaliu.jpg', 'Detaliu al unei fețe dintr-o poză veche: înainte, reparată și colorată', true) +
+  sectiune('stergere', 'Șterge ce nu-ți place', `
+      <p>Texte, date, etichete, stâlpi, cabluri, oameni din fundal: pictezi peste ele cu pensula și dispar. Textele albe și etichetele de pe story-uri le poate găsi și singur.</p>
+      <p>Fundalul poate deveni alb (pentru produse sau documente) sau estompat, ca la un portret.</p>`, '10-pas2-sterge-ceva.jpg', 'Pensula de ștergere, cu zona pictată cu roșu') +
+  sectiune('comenzi', 'Comenzi scrise în română', `
+      <p>Scrii ce vrei, ca unui om: „fă-o tablou 60x90 pentru Canva”, „triptic 150x100 pe pânză”, „taie benzile de story și refă fețele”, „mărește poza de 4 ori”. Aplicația îți arată planul, cu bife, și îl faci cu un clic sau îl modifici.</p>
+      <p>Comenzile neclare le înțelege un mic model AI care rulează tot pe calculatorul tău.</p>`, '17-planul-comenzii.jpg', 'Comanda scrisă în română și planul ei', true) +
+  sectiune('salvare', 'Fișierul gata de tipar', `
+      <ul class="feat">
+        <li><strong>JPG pentru Canva:</strong> cel mult 48 MB; aplicația scade singură DPI-ul ca să încapă.</li>
+        <li><strong>TIFF</strong> pentru tipografie, sau JPG cu limita de MB aleasă de tine.</li>
+        <li>Mai multe poze deodată, cu aceeași rețetă; încadrarea și ștergerile rămân separate pentru fiecare.</li>
+        <li>Formate de intrare: JPG, PNG, HEIC, WebP, TIFF, BMP, GIF, AVIF și RAW (CR2, CR3, NEF, ARW, DNG, ORF, RW2, RAF și altele).</li>
+      </ul>`, '13-pas4-salveaza.jpg', 'Salvarea: JPG pentru Canva sau TIFF') +
+  sectiune('certificare', 'Certificat cu dată, în blockchain', `
+      <p>După salvare apeși <strong>🔏 Certifică lucrarea</strong> și primești, gratuit:</p>
+      <ul class="feat">
+        <li>un <strong>certificat PDF</strong>, pe care îl poți tipări sau trimite, cu amprenta pozei și data;</li>
+        <li>fișierul-dovadă <strong>.ots</strong> (OpenTimestamps, ancorat în Bitcoin), pe care oricine îl poate verifica.</li>
+      </ul>
+      <p>Dovedește că exact acest fișier exista la acea dată. Pe poză nu se pune nimic, fiindcă orice semn i-ar schimba amprenta, iar tabloul ar avea un semn pe el. Pe internet ajunge doar amprenta (SHA-256), nu poza. Certificatul nu înlocuiește înregistrarea legală a drepturilor de autor.</p>
+      <p>Exemplu real, cu poza restaurată de mai sus: <a href="${R}foto/exemple/04-restaurata-color.jpg.certificat.pdf" target="_blank" rel="noopener">certificatul PDF</a>, <a href="${R}foto/exemple/04-restaurata-color.jpg.ots" download>dovada .ots</a> și <a href="${R}foto/exemple/04-restaurata-color.jpg" download>poza certificată</a>. Le poți verifica singur pe opentimestamps.org.</p>
+      <p class="small muted">Opțional: Polygon sau Base, cu link public și cod QR pe certificat, pentru câțiva cenți plătiți din portofelul tău. Aplicația nu plătește nimic și nu ține chei.</p>`, 'certificat-blockchain.jpg', 'Certificatul PDF de anterioritate: titlul, autorul, amprenta SHA-256, data, metoda OpenTimestamps (Bitcoin), cod QR', true) + `
+<section class="sec">
+  <div class="wrap center">
+    <h2>Încearcă toate funcțiile 30 de zile, gratuit</h2>
+    <div class="cta" style="justify-content:center;margin-top:18px"><a class="btn gold" href="../descarcare/index.html">Descarcă</a><a class="btn ghost" href="../preturi/index.html">Prețuri</a></div>
+  </div>
+</section>`;
+  pagina(rel, 'Funcții — BOBO Foto', 'Mărire pentru tablouri până la 300×200 cm, zgârieturi și praf reparate, fețe refăcute, colorare, ștergere, comenzi în română, JPG pentru Canva și TIFF, certificat în blockchain.', body);
+}
+
+// ---------------------------------------------------------------- prețuri
+function preturi() {
+  const rel = 'foto/preturi/index.html';
+  const body = cap('Prețuri', 'O singură plată. Fără abonament.', 'Încearcă toate funcțiile 30 de zile, gratuit. Dacă îți folosește, cumperi licența pe viață și rămâne a ta.') + `
+<section class="sec" id="planuri">
+  <div class="wrap">
+    <p class="price-line center">${LINIE_PRET}</p>
+    <div class="g2">
+      <div class="plan" id="incercare">
+        <h2>Încercare</h2>
+        <p class="price">0 €</p>
+        <p class="per">30 de zile, toate funcțiile</p>
+        <ul>
+          <li>Toate funcțiile, fără semne pe poze</li>
+          <li>Fără card, fără email, fără cont</li>
+          <li>O probă pe calculator</li>
+        </ul>
+        <div class="actions"><a class="btn ghost" href="../descarcare/index.html">Descarcă și încearcă</a></div>
+      </div>
+      <div class="plan featured" id="pe-viata">
+        <span class="pill sale" style="align-self:flex-start">Recomandat</span>
+        <h2>Licența pe viață</h2>
+        <p class="price">${PRET}</p>
+        <p class="per">${PRET_LEI}, o singură plată, fără abonament</p>
+        <ul>
+          <li>Poze nelimitate, pentru totdeauna</li>
+          <li>2 calculatoare deodată; o poți muta pe alt calculator</li>
+          <li>Actualizările versiunii 1.x incluse</li>
+          <li>Internet doar la activare; există și activare fără internet</li>
+          <li>Cheia apare imediat după plată, fără reinstalare</li>
+        </ul>
+        <div class="actions" id="cumpara">${butonCumpara()}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <div class="g2">
+      <div>
+        <h2>Ce se întâmplă după cele 30 de zile?</h2>
+        <p>Pozele pe care le-ai salvat sunt ale tale și rămân pe calculator, fără niciun semn pe ele. Pentru lucrări noi îți trebuie licența: o cumperi, lipești cheia în aplicație și lucrezi mai departe, fără reinstalare.</p>
+        <p>Proba nu se reia dacă reinstalezi aplicația sau Windows.</p>
+      </div>
+      <div>
+        <h2>Cum se face plata?</h2>
+        <p>Prin Stripe, pagina securizată de plată, care se ocupă și de TVA și de chitanță. Plătești ${PRET} o singură dată, cu TVA inclus.</p>
+        <p>Cheia de licență apare pe pagina de confirmare, imediat după plată, cu buton de copiere. Noteaz-o. Dacă o pierzi, scrie-ne și o recuperăm din plată.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="comparatie">
+  <div class="wrap">
+    <h2>BOBO Foto sau un program cu abonament?</h2>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead><tr><th></th><th>BOBO Foto</th><th>Programe și servicii obișnuite</th></tr></thead>
+        <tbody>
+          <tr><td>Abonament lunar sau anual</td><td class="yes">Nu, o singură plată</td><td>De obicei, da</td></tr>
+          <tr><td>Pozele urcă pe serverele altcuiva</td><td class="yes">Nu, niciodată</td><td>La multe servicii online, da</td></tr>
+          <tr><td>Credite sau poze numărate</td><td class="yes">Nu</td><td>Des, da</td></tr>
+          <tr><td>Interfață și comenzi în română</td><td class="yes">Da</td><td>Rar</td></tr>
+          <tr><td>Merge pe Mac, Android, iPhone</td><td>Nu, doar Windows 10/11</td><td>Depinde</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>`;
+  pagina(rel, 'Prețuri — BOBO Foto', `BOBO Foto: 30 de zile gratuit, apoi licență pe viață ${PRET}, o singură plată, fără abonament, pe 2 calculatoare.`, body);
+}
+
+// ---------------------------------------------------------------- descărcare
+function descarcare() {
+  const rel = 'foto/descarcare/index.html';
+  const R = '../../';
+  const body = cap('Descărcare', 'Descarcă BOBO Foto pentru Windows', 'Fișierul are 2,2 GB, pentru că are în el modelele AI care lucrează direct pe calculatorul tău. După instalare ai 30 de zile gratuit, cu toate funcțiile.') + `
+<section class="sec" id="descarcare">
+  <div class="wrap">
+    ${descarcareHtml(R)}
+  </div>
+</section>
+
+<section class="sec alt" id="cerinte">
+  <div class="wrap">
+    <div class="g2">
+      <div>
+        <h2>De ce ai nevoie</h2>
+        <ul class="feat">
+          <li><strong>Windows 10 sau 11</strong>, pe 64 de biți.</li>
+          <li><strong>Aproximativ 4 GB</strong> liberi pe disc pentru aplicație; la tablourile mari, spațiu cât de două ori fișierul final (aplicația îți spune dinainte).</li>
+          <li><strong>Orice placă video</strong> pe Windows (NVIDIA, AMD, Intel). Fără placă video lucrează pe procesor, doar mai încet.</li>
+          <li><strong>Merge și pe calculatoare modeste:</strong> lucrează pe bucăți. Un tablou de 300×200 cm a folosit sub 1 GB de memorie în teste.</li>
+          <li><strong>Internet</strong> doar o dată, la pornirea probei sau la activare.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Instalarea, pe scurt</h2>
+        <ol class="vsteps">
+          <li><div>Deschizi fișierul descărcat. Dacă apare <strong>„Windows a protejat computerul”</strong>, apeși „Mai multe informații”, apoi „Rulează oricum”.</div></li>
+          <li><div>Alegi „Instalează doar pentru mine”, accepți licența și apeși Continuă până la Finalizează.</div></li>
+          <li><div>La prima pornire apeși „Pornește perioada de probă” sau lipești cheia.</div></li>
+        </ol>
+        <div class="cta" style="margin-top:18px"><a class="btn" href="../instalare/index.html">Tutorialul de instalare →</a><a class="btn ghost" href="../folosire/index.html">Cum se folosește →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>De ce apare avertismentul Windows?</h2>
+    <p>Installerul nu e încă semnat digital cu un certificat de firmă, iar Windows arată acest ecran pentru orice program nou, nesemnat, pe care nu-l recunoaște încă. Nu înseamnă că fișierul are ceva rău. Poți verifica fișierul descărcat cu amprenta SHA-256 de mai sus.</p>
+    <p>Aplicația e doar pentru Windows. Pentru Mac, Android sau iPhone nu există o versiune.</p>
+  </div>
+</section>`;
+  pagina(rel, 'Descarcă BOBO Foto pentru Windows', 'Descarcă BOBO Foto pentru Windows 10 și 11: 30 de zile gratuit, cu toate funcțiile. Cerințe de sistem și instalarea pe scurt.', body);
+}
+
+// ---------------------------------------------------------------- întrebări frecvente
+function intrebari() {
+  const rel = 'foto/intrebari-frecvente/index.html';
+  const q = (id, intrebare, raspuns) => `
+    <details id="${id}">
+      <summary>${intrebare}</summary>
+      <div class="answer">${raspuns}</div>
+    </details>`;
+  const body = cap('Întrebări frecvente', 'Întrebări și răspunsuri', `Nu găsești răspunsul? Scrie-ne la <a href="mailto:${EMAIL}?subject=BOBO%20Foto">${EMAIL}</a> sau pe <a href="https://wa.me/${WA}" rel="noopener">WhatsApp</a>.`) + `
+<section class="sec">
+  <div class="wrap faq">
+    <h2>Pozele și siguranța lor</h2>
+    ${q('pozele-pleaca', 'Pozele mele ajung pe internet?', '<p>Nu. Prelucrarea și toate modelele AI rulează pe calculatorul tău. Aplicația folosește internetul doar pentru licență (cheia și 3 semne anonime ale calculatorului), niciodată pentru poze. La certificarea opțională pleacă doar amprenta pozei, din care poza nu poate fi refăcută.</p>')}
+    ${q('internet', 'Îmi trebuie internet ca să lucrez?', '<p>O dată, la pornirea probei sau la activare. Apoi lucrezi fără internet. Licența se reverifică discret o dată la 7 zile, când există internet. Există și activare complet fără internet, cu un cod de pe telefon.</p>')}
+    ${q('blockchain', 'Pozele primesc semnătură în blockchain? Se vede pe poză?', '<p>Doar dacă vrei: după salvare apeși „Certifică lucrarea” și primești gratuit un certificat PDF și fișierul-dovadă .ots (OpenTimestamps, în Bitcoin). Certificatul îl vezi, îl tipărești și îl poți arăta oricui: <a href="../exemple/04-restaurata-color.jpg.certificat.pdf" target="_blank" rel="noopener">vezi un certificat real</a>.</p><p>Pe poză nu se pune niciun semn: orice semn i-ar schimba amprenta, iar dovada nu s-ar mai potrivi; în plus, un tablou nu trebuie să aibă semne pe el. Păstrează împreună poza, PDF-ul și fișierul .ots.</p>')}
+    <h2>Poze vechi</h2>
+    ${q('zgarieturi', 'Repară singur zgârieturile?', '<p>Le găsește singur și le marchează cu roșu, iar tu verifici înainte să le șteargă: ce nu e zgârietură ștergi cu radiera, ce a scăpat pictezi cu o pensulă mică. Așa nu „repară” din greșeală un detaliu adevărat, cum ar fi marginea unui guler. Petele mari și colțurile rupte le pictezi tu cu pensula.</p>')}
+    ${q('scanare', 'Cum scanez o poză veche?', '<p>La 300–600 dpi, color (chiar dacă poza e alb-negru), fără „îmbunătățiri” automate ale scannerului. Dacă nu ai scanner, o fotografiezi cu telefonul, drept, la lumină naturală, fără bliț. Mai multe poze pe o pagină de album? Aplicația le taie singură.</p>')}
+    ${q('colorare', 'Culorile din colorare sunt cele reale?', '<p>Nu neapărat. Culorile sunt ghicite de AI după ce e în poză: cerul, pielea și iarba ies de obicei firesc, dar hainele pot ieși în altă culoare decât erau. Poți salva și varianta necolorată.</p>')}
+    <h2>Tablouri și tipar</h2>
+    ${q('ce-marime', 'Cât de mare pot face tabloul?', '<p>Până la 300×200 cm. Cât de mare iese bine depinde de poză: butoanele de mărime sunt verzi (iese foarte bine), galbene (iese bine) sau roșii (poza e prea mică pentru mărimea aceea).</p>')}
+    ${q('canva', 'Merge fișierul în Canva?', '<p>Da. Alegi „pentru Canva”: JPG de cel mult 48 MB, iar aplicația scade singură DPI-ul ca să încapă.</p>')}
+    ${q('cat-dureaza', 'Cât durează?', '<p>Depinde de mărime și de calculator. Pe un calculator din 2017, cu o placă video veche, un tablou de 40×50 cm dintr-o poză mică, cu zgârieturi reparate, fața refăcută și colorare, a durat în jur de 4 minute. Tablourile foarte mari durează mai mult; aplicația îți arată estimarea înainte să începi.</p>')}
+    <h2>Licență și calculator</h2>
+    ${q('dupa-proba', 'Ce se întâmplă după cele 30 de zile?', `<p>Pozele salvate rămân ale tale, fără semne. Pentru lucrări noi îți trebuie licența pe viață (${PRET}, o singură plată). Lipești cheia și lucrezi mai departe, fără reinstalare.</p>`)}
+    ${q('calculatoare', 'Pe câte calculatoare merge licența?', '<p>Pe 2 deodată. O poți muta pe alt calculator din Setări → „Mută licența pe alt calculator” (de cel mult 4 ori pe an).</p>')}
+    ${q('cheie-pierduta', 'Am pierdut cheia. Ce fac?', `<p>Scrie-ne la <a href="mailto:${EMAIL}?subject=BOBO%20Foto%20-%20cheie%20pierdut%C4%83">${EMAIL}</a> și o recuperăm din plată.</p>`)}
+    ${q('mac-telefon', 'Merge pe Mac, Android sau iPhone?', '<p>Nu. BOBO Foto e doar pentru Windows 10 și 11, pe 64 de biți.</p>')}
+    ${q('smartscreen', 'Windows spune „Windows a protejat computerul”. E periculos?', '<p>Nu. Apare pentru orice program nou, încă nesemnat digital. Apeși „Mai multe informații”, apoi „Rulează oricum”. Pașii, cu imagini, sunt în <a href="../instalare/index.html">tutorialul de instalare</a>.</p>')}
+  </div>
+</section>`;
+  pagina(rel, 'Întrebări frecvente — BOBO Foto', 'Răspunsuri despre BOBO Foto: pozele și internetul, certificatul în blockchain, zgârieturi și poze vechi, tablouri și Canva, licența, calculatoarele.', body);
+}
+
+// ---------------------------------------------------------------- ghiduri dedicate fiecărui fel de client
+function ghiduri() {
+  const lista = GHIDURI.map(([slug, cine, titlu, rezumat]) => `
+      <div class="box"><div class="eyebrow">${esc(cine)}</div><h3><a href="${slug}/index.html">${esc(titlu)}</a></h3><p>${esc(rezumat)}</p></div>`).join('');
+  pagina('foto/ghiduri/index.html', 'Ghiduri — BOBO Foto', 'Ghiduri BOBO Foto pentru familii, fotografi, biserici, tipografii și creatori: poze vechi reparate, tablouri, fișiere pentru tipar și Canva.',
+    cap('Ghiduri', 'Ghiduri BOBO Foto', 'Pentru fiecare fel de lucrare, pașii potriviți.') + `
+<section class="sec"><div class="wrap"><div class="g3">${lista}
+</div></div></section>`);
+
+  const R3 = '../../../';
+  const continut = {
+    'poze-vechi-de-familie': `
+      <p>Ai o poză veche, din album sau dintr-o ramă: zgâriată, cu praf, poate îndoită sau îngălbenită. Iată cum o repari și o faci tablou, fără să plece de pe calculatorul tău.</p>
+      ${demoPozaVeche(R3)}
+      <h2>1. Scanează sau fotografiază poza</h2>
+      <p>Cel mai bine: scanner, 300–600 dpi, color (chiar dacă poza e alb-negru). Fără scanner: telefonul, drept deasupra pozei, la lumină naturală, fără bliț. Mai multe poze pe o pagină de album? Alege „✂️ Am scanat mai multe poze pe o pagină — taie-le”.</p>
+      <h2>2. Zgârieturile și praful</h2>
+      <p>Alege „Șterge ceva”, apoi <strong>🩹 Găsește zgârieturile și praful</strong>. Aplicația le marchează cu roșu. Verifică: ce nu e zgârietură ștergi cu Radiera, ce a scăpat sau e mai lat (un colț rupt, o pată) pictezi cu pensula. Apoi apasă „Șterge acum”.</p>
+      <h2>3. Fețele</h2>
+      <p>Alege „Refă fețele” și mută glisorul până arată firesc. Vezi înainte și după. Pozele foarte vechi arată bine cu o putere medie.</p>
+      <h2>4. Culori (dacă vrei)</h2>
+      <p>Bifează „🎨 Colorează poza alb-negru”. Culorile sunt ghicite de AI: pielea și cerul ies de obicei firesc, hainele pot ieși în altă culoare decât erau. Poți salva ambele variante.</p>
+      <h2>5. Tabloul</h2>
+      <p>„Fă un tablou”, alegi mărimea (verde = iese foarte bine), pânză sau hârtie, apoi Salvează: JPG pentru Canva sau TIFF pentru tipografie.</p>
+      <h2>6. Certificatul (opțional)</h2>
+      <p>Pentru arhiva familiei: „🔏 Certifică lucrarea” îți dă un certificat PDF și o dovadă în blockchain că lucrarea exista la acea dată. Pe poză nu se pune nimic. Așa arată certificatul pentru poza de mai sus:</p>
+      <figure class="figure"><a href="${R3}foto/exemple/04-restaurata-color.jpg.certificat.pdf" target="_blank" rel="noopener"><img src="${R3}foto/img/certificat-blockchain.jpg" alt="Certificatul PDF de anterioritate al pozei restaurate" loading="lazy"></a><figcaption>Certificatul real al pozei restaurate (OpenTimestamps, Bitcoin). <a href="${R3}foto/exemple/04-restaurata-color.jpg.certificat.pdf" target="_blank" rel="noopener">Deschide PDF-ul</a></figcaption></figure>`,
+    'fotografi-de-nunta': `
+      <p>Mirii vor poza preferată pe pânză, mare, deasupra canapelei. Sau un triptic. Fișierul de pe aparat e bun, dar decupajul dorit e mic. BOBO Foto îl mărește fără să se vadă pixelii, iar pozele clienților rămân în calculatorul tău: nu le urci pe niciun server, ceea ce contează pentru protecția datelor (GDPR).</p>
+      <h2>Tablou sau triptic</h2>
+      <ul class="feat">
+        <li>„Fă un tablou”, alegi mărimea; pentru triptic scrii pur și simplu „triptic 150x100 pe pânză”.</li>
+        <li>Margine pentru ramă: din poză sau <strong>oglindită</strong>, ca mirii să rămână întregi pe față.</li>
+        <li>Fișierele RAW (CR2, CR3, NEF, ARW, DNG, RAF și altele) se deschid direct.</li>
+      </ul>
+      <h2>Fețe clare la mărimi mari</h2>
+      <p>La grupuri mari, fețele din spate sunt mici. „Refă fețele” le face clare, păstrând aceiași oameni; vezi înainte și după, de aproape, la mărimea de pe tablou.</p>
+      <h2>Fundal și curățenie</h2>
+      <p>Un stâlp, un cablu, o persoană care a intrat în cadru: pictezi peste ele și dispar. Fundalul poate deveni estompat, ca la un portret.</p>
+      <h2>Mai multe poze deodată</h2>
+      <p>Alegi toate pozele pentru album; se fac cu aceeași rețetă, una după alta, iar încadrarea rămâne separată pentru fiecare.</p>`,
+    'biserici-si-parohii': `
+      <p>Portretul preotului de acum 80 de ani, poza de la sfințirea bisericii, ctitorii din tabloul votiv fotografiat: pentru sala parohială, pentru o expoziție la hram sau pentru monografia parohiei. BOBO Foto le repară și le mărește, fără ca fotografiile arhivei să plece din calculatorul parohiei.</p>
+      <h2>Fotografii de arhivă</h2>
+      <ul class="feat">
+        <li>Zgârieturile, praful și îndoiturile: <strong>🩹 Găsește zgârieturile și praful</strong>, verificați marcajul, apoi „Șterge acum”.</li>
+        <li>Fețele șterse de vreme: „Refă fețele”.</li>
+        <li>Pagini întregi de album scanate: aplicația taie singură fiecare poză.</li>
+        <li>Colorare, dacă vreți o variantă color pentru expoziție (culorile sunt ghicite de AI; păstrați și originalul).</li>
+      </ul>
+      <h2>Tablouri și panouri pentru expoziții</h2>
+      <p>Spuneți mărimea, de exemplu „tablou 60x90 pe pânză” sau „poster 70x100”, iar aplicația face fișierul pentru tipografie, cu DPI-ul potrivit.</p>
+      <h2>Dovadă de dată pentru arhivă</h2>
+      <p>„🔏 Certifică lucrarea” dă gratuit un certificat PDF și o dovadă OpenTimestamps (Bitcoin) că fișierul exista la acea dată. Pentru arhivă: păstrați împreună fotografia, PDF-ul și fișierul .ots.</p>
+      <p class="small muted">Pentru parohii: o licență (${PRET}, o singură dată) merge pe 2 calculatoare, de exemplu cel al parohiei și cel al celui care face monografia.</p>`,
+    'tipografii-si-centre-foto': `
+      <p>Clientul vine cu o poză de pe telefon și vrea tablou 100×70. Cu BOBO Foto vezi pe loc dacă poza ajunge și faci fișierul corect, fără să-l urci pe vreun server și fără să plătești pe fiecare poză.</p>
+      <h2>Răspunsul pe loc: ajunge poza?</h2>
+      <p>Butoanele de mărime sunt <strong>verzi</strong> (iese foarte bine), <strong>galbene</strong> (iese bine) sau <strong>roșii</strong> (poza e prea mică). Aplicația te avertizează când o poză ar trebui mărită de prea multe ori pentru o calitate cinstită.</p>
+      <h2>Fișierul corect pentru tipar</h2>
+      <ul class="feat">
+        <li>DPI automat după mărime (300 până la 45 cm, 240 până la 90 cm, 200 până la 150 cm, 150 peste) sau fix: 100–300.</li>
+        <li>Margine pentru ramă (implicit 3 cm), din poză sau oglindită.</li>
+        <li>Panouri: de la 1 la 5 (triptic = 3), fiecare panou în fișierul lui.</li>
+        <li>TIFF sau JPG sRGB, cu limita de MB aleasă; DPI scris în fișier.</li>
+        <li>„Arată-mi de aproape cum va arăta tipărit”: o bucată la mărimea reală, ca să-i arăți clientului.</li>
+      </ul>
+      <h2>Comenzi scurte</h2>
+      <p>„60x90 cu 4 cm pentru ramă, margine oglindită”, „200 dpi”, „tiff”: scrii, vezi planul, apeși „Fă asta”.</p>`,
+    'poster-canva-din-poza-de-telefon': `
+      <p>Ai o poză de pe telefon sau un story salvat și vrei un poster în Canva. Dacă o pui direct, la mărime mare se văd pixelii. BOBO Foto o mărește întâi și îți dă un fișier care încape în Canva.</p>
+      <h2>Pașii</h2>
+      <ol class="vsteps">
+        <li><div>Deschizi poza. Dacă e un story cu benzi negre sau albe sus și jos, scrie „taie benzile de story”.</div></li>
+        <li><div>Scrii, de exemplu, „fă-o poster 50x70 pentru Canva”. Vezi planul și apeși „Fă asta”.</div></li>
+        <li><div>Verifici de aproape și salvezi. Fișierul e JPG de cel mult 48 MB, limita Canva; aplicația scade singură DPI-ul ca să încapă.</div></li>
+        <li><div>În Canva, încarci fișierul și îl pui pe toată pagina posterului.</div></li>
+      </ol>
+      <h2>Texte și emoji de pe story</h2>
+      <p>Textele albe și etichetele le poate găsi singur: „Șterge ceva” → „🔎 Găsește automat texte și etichete”, verifici, apoi „Șterge acum”.</p>`,
+  };
+  for (const [slug, cine, titlu, rezumat] of GHIDURI) {
+    const rel = `foto/ghiduri/${slug}/index.html`;
+    pagina(rel, `${titlu} — BOBO Foto`, rezumat, `
+<div class="page-head"><div class="wrap">
+  <div class="eyebrow"><a href="../../index.html">BOBO Foto</a> › <a href="../index.html">Ghiduri</a> › ${esc(cine)}</div>
+  <h1>${esc(titlu)}</h1>
+</div></div>
+<section class="sec"><div class="wrap"><article class="prose" style="max-width:none">
+${continut[slug]}
+  <div class="cta" style="margin-top:28px"><a class="btn gold" href="../../descarcare/index.html">Descarcă și încearcă 30 de zile gratuit</a><a class="btn ghost" href="../../folosire/index.html">Tutorialul de folosire</a></div>
+</article></div></section>`);
+  }
 }
 
 // ---------------------------------------------------------------- tutoriale
@@ -230,7 +625,12 @@ function legal(fisier, rel, titlu, descriere) {
   write(rel, pageShell({ rel, title: `${titlu} — BOBO Foto`, description: descriere, body }));
 }
 
-prezentare();
+acasa();
+functii();
+preturi();
+descarcare();
+intrebari();
+ghiduri();
 tutorial('tutorial-instalare.md', 'foto/instalare/index.html', 'reel-1-instalare',
   'Cum instalezi BOBO Foto pe Windows, pas cu pas: descărcarea, avertismentul Windows, installerul, prima pornire, activarea.');
 tutorial('tutorial-folosire.md', 'foto/folosire/index.html', 'reel-2-folosire',
