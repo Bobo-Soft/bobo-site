@@ -33,6 +33,15 @@ export const SUBNAV = {
       ['browser/confidentialitate/index.html', 'Confidențialitate'],
     ],
   },
+  mypc: {
+    titlu: 'My PC',
+    linkuri: [
+      ['mypc/index.html', 'Prezentare'],
+      ['mypc/index.html#descarcare', 'Descărcare'],
+      ['mypc/index.html#instalare', 'Instalare și folosire'],
+      ['mypc/index.html#siguranta', 'Siguranță'],
+    ],
+  },
 };
 
 /** prefixul relativ către rădăcina site-ului pentru o pagină (cale cu „/”, relativă la ROOT) */
