@@ -33,6 +33,16 @@ export const SUBNAV = {
       ['browser/confidentialitate/index.html', 'Confidențialitate'],
     ],
   },
+  foto: {
+    titlu: 'BOBO Foto',
+    linkuri: [
+      ['foto/index.html', 'Prezentare'],
+      ['foto/index.html#descarcare', 'Descărcare'],
+      ['foto/instalare/index.html', 'Instalare'],
+      ['foto/folosire/index.html', 'Cum se folosește'],
+      ['foto/index.html#confidentialitate', 'Siguranța datelor'],
+    ],
+  },
   mypc: {
     titlu: 'My PC',
     linkuri: [
