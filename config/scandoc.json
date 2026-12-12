@@ -1,21 +1,21 @@
 {
   "_despre": "Descărcările ScanDoc (GitHub Releases, Bobo-Soft/scandoc-releases) și cumpărarea. Citit de scripts/genereaza-scandoc.mjs. Dovezile .ots stau în scandoc/fisiere/. Cumpărarea trece prin worker-ul bobo-scandoc-licente (ruta /api/scandoc/*), separat de BOBO Transcriere; cât timp e în mod de test, pagina publică arată „Disponibil în curând”.",
-  "versiune": "1.3.0",
+  "versiune": "1.3.1",
   "data": "2026-12-12",
   "android_min": "Android 9",
   "universal": {
-    "fisier": "ScanDoc-1.3.0.apk",
-    "url": "https://github.com/Bobo-Soft/scandoc-releases/releases/download/v1.3.0/ScanDoc-1.3.0.apk",
-    "marime_octeti": 161958247,
-    "sha256": "19e6c73ca10e0eb18d04d6a96b71ef033437b8f228fb80fe8e2053b8d6c5e930"
+    "fisier": "ScanDoc-1.3.1.apk",
+    "url": "https://github.com/Bobo-Soft/scandoc-releases/releases/download/v1.3.1/ScanDoc-1.3.1.apk",
+    "marime_octeti": 161961479,
+    "sha256": "28a99a697cb9b0fc4ae0f11a950375e010a5b565f0b560513a5050bd95a7582b"
   },
   "arm64": {
-    "fisier": "ScanDoc-1.3.0-arm64.apk",
-    "url": "https://github.com/Bobo-Soft/scandoc-releases/releases/download/v1.3.0/ScanDoc-1.3.0-arm64.apk",
-    "marime_octeti": 70592220,
-    "sha256": "395b9f0b5f66052c8a9afcaad26482cbb0e32d0b66d58996c903a73880f8cf35"
+    "fisier": "ScanDoc-1.3.1-arm64.apk",
+    "url": "https://github.com/Bobo-Soft/scandoc-releases/releases/download/v1.3.1/ScanDoc-1.3.1-arm64.apk",
+    "marime_octeti": 70595452,
+    "sha256": "ff725c482987c8088ae682acf77c3b4ade664377a274847080be1c87a3423343"
   },
-  "release_url": "https://github.com/Bobo-Soft/scandoc-releases/releases/tag/v1.3.0",
+  "release_url": "https://github.com/Bobo-Soft/scandoc-releases/releases/tag/v1.3.1",
   "certificat_sha256": "8C:7A:F1:95:3C:14:F2:EF:47:1A:C7:EC:E3:98:2B:BD:1C:CB:26:74:13:81:6A:16:39:9A:91:4F:B5:83:20:1A",
   "cumparare": {
     "deschisa": false,

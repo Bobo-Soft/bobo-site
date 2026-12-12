@@ -318,7 +318,7 @@ function preturi() {
           <li><div>Pe pagina de după plată primești cheia (începe cu <code>SD1-</code>) și codul ei QR. O poți copia, salva ca imagine sau trimite pe e-mailul tău.</div></li>
           <li><div>În ScanDoc: ⚙ Setări → ScanDoc Pro → „Ai deja o cheie de licență?” → QR sau cheia lipită → „Activează”. Merge fără internet.</div></li>
         </ol>
-        <p class="small muted">Păstrează cheia: cu ea activezi din nou ScanDoc pe un telefon nou. În versiunea 1.3.0, butonul „Cumpără pe site” din aplicație nu duce încă aici; folosește această pagină.</p>
+        <p class="small muted">Păstrează cheia: cu ea activezi din nou ScanDoc pe un telefon nou. Din versiunea 1.3.1, butonul „Cumpără pe site” din aplicație deschide plata de pe site; în 1.3.0 nu duce încă acolo, deci actualizează aplicația sau folosește această pagină.</p>
       </div>
       <div>
         <h2>Magazin Play și App Store</h2>
@@ -490,7 +490,7 @@ function intrebari() {
     ${q('cheie', 'Cum activez licența?', '<p>Setări → ScanDoc Pro → „Ai deja o cheie de licență?”: scanezi codul QR, îl citești dintr-o imagine sau lipești cheia (SD1-…), apoi „Activează”. Merge fără internet.</p>')}
     ${q('telefon-nou', 'Am schimbat telefonul. Pierd licența?', '<p>Nu. Cheia nu e legată de un anumit telefon: o activezi din nou pe telefonul nou. Documentele le muți exportându-le înainte.</p>')}
     ${q('cheie-pierduta', 'Am pierdut cheia. Ce fac?', `<p>Scrie-ne la <a href="mailto:${EMAIL}?subject=ScanDoc%20cheie">${EMAIL}</a> de pe adresa folosită la plată.</p>`)}
-    ${q('buton-aplicatie', '„Cumpără pe site” din aplicație nu merge. De ce?', '<p>În versiunea 1.3.0 butonul nu duce încă la pagina de plată. Cumperi de pe <a href="../preturi/index.html">pagina de prețuri</a>. Se repară în versiunea următoare.</p>')}
+    ${q('buton-aplicatie', 'Ce face „Cumpără pe site” din aplicație?', '<p>Din versiunea 1.3.1 deschide în browser pagina de plată de pe site. Cât timp plata pe site nu e deschisă, pagina spune „în curând” și îți arată cum ne scrii. În versiunea 1.3.0 butonul nu duce încă acolo: actualizează aplicația sau cumpără de pe <a href="../preturi/index.html">pagina de prețuri</a>.</p>')}
     <h2>Instalarea</h2>
     ${q('sursa', 'Android spune că aplicația e dintr-o sursă necunoscută. E periculos?', '<p>Mesajul apare la orice aplicație instalată din afara Magazinului Play. Ca să fii sigur că ai fișierul nostru, compară codul SHA-256 de pe <a href="../descarcare/index.html">pagina de descărcare</a>.</p>')}
     ${q('actualizare', 'Cum actualizez?', '<p>Instalezi versiunea nouă peste cea veche. Documentele, perioada de test și licența rămân. Nu dezinstala înainte.</p>')}

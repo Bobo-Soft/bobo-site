@@ -47,7 +47,7 @@ for n in ('ScanDoc-Ghid-instalare.pdf', 'ScanDoc-Ghid-utilizare.pdf'):
     shutil.copyfile(os.path.join(SRC, 'docs/scandoc/tutorial', n), D('ghid', n))
 
 # dovezile OpenTimestamps ale APK-urilor
-kit = os.path.join(SRC, 'livrabile/scandoc/kit-1.3.0')
+kit = os.path.join(SRC, 'livrabile/scandoc/kit-1.3.1')
 for f in os.listdir(kit):
     if f.endswith('.ots'): shutil.copyfile(os.path.join(kit, f), D('fisiere', f))
 shutil.copyfile(os.path.join(kit, 'SHA256SUMS'), D('fisiere', 'SHA256SUMS.txt'))
