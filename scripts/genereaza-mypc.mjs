@@ -238,7 +238,8 @@ function functii() {
     <p>Repornire și oprire de la distanță, cu 20 de secunde în care poți apăsa „Anulează”.</p>`, 'app-procese', 'Lista proceselor de pe calculator', true) +
   sec('blocare', 'Blocare automată la deconectare', `
     <p>Un comutator la fiecare calculator: când te deconectezi, calculatorul trece singur la ecranul de blocare Windows (ca la Win+L). Dacă legătura cade singură, calculatorul te așteaptă un minut și abia apoi se blochează.</p>
-    <p>Se vede tot timpul: în listă scrie „🔒 se blochează la deconectare”, iar butonul din meniu devine „Deconectare (PC-ul se blochează)”.</p>`, 'app-autolock', 'Comutatorul de blocare automată') +
+    <p>Se vede tot timpul: în listă scrie „🔒 se blochează la deconectare”, iar butonul din meniu devine „Deconectare (PC-ul se blochează)”.</p>
+    <p><strong>Ai nevoie de parola Windows.</strong> Calculatorul blocat se deschide doar cu parola (sau PIN-ul) contului. Dacă Windows intră singur în cont la pornire, fără să tastezi nimic, programul My PC Host 1.1.1 nu blochează deloc acel calculator și aplicația îți spune de ce: nu rămâi niciodată în fața unei parole pe care n-o știi.</p>`, 'app-autolock', 'Comutatorul de blocare automată') +
   sec('afara', 'Din afara casei, tot direct', `
     <p>Pe calculator bifezi „Acces din afara casei (criptat)”. Programul cere singur routerului să deschidă portul, când routerul permite, și îți arată adresa casei în internet. În aplicație o scrii la „Adresă din afara casei”; aplicația o încearcă singură când nu ești acasă.</p>
     <p class="small muted">Merge dacă internetul de acasă are o adresă publică (de exemplu Digi). La furnizorii cu CGNAT, accesul din afară nu merge încă; în casă merge oricum. <a href="${R}mypc/instalare/index.html#partea-6">Pașii, în tutorial</a>.</p>`, 'schema-directa', 'Telefonul ajunge prin internet la router, iar routerul la calculator', true, true) +
@@ -275,7 +276,7 @@ function descarcare() {
       <article class="dl">
         <h3>Calculator · Windows</h3>
         <p class="muted" style="margin:0">Windows 10 sau 11 · program sub 150 KB, fără alte instalări</p>
-        <dl class="meta"><dt>Versiune</dt><dd>${V}</dd><dt>Fișier</dt><dd>${cfg.windows.fisier}</dd><dt>Mărime</dt><dd>${kb(cfg.windows.marime_octeti)}</dd><dt>SHA-256</dt><dd><code>${cfg.windows.sha256}</code></dd><dt>Blockchain</dt><dd>${ots(cfg.windows.fisier)}</dd></dl>
+        <dl class="meta"><dt>Versiune</dt><dd>${(cfg.windows.fisier.match(/(\d+\.\d+\.\d+)/) || [, V])[1]}</dd><dt>Fișier</dt><dd>${cfg.windows.fisier}</dd><dt>Mărime</dt><dd>${kb(cfg.windows.marime_octeti)}</dd><dt>SHA-256</dt><dd><code>${cfg.windows.sha256}</code></dd><dt>Blockchain</dt><dd>${ots(cfg.windows.fisier)}</dd></dl>
         <div class="actions">${btnWindows('Descarcă pentru Windows')}</div>
         <p class="small muted" style="margin:0"><strong>Dacă apare „Windows a protejat computerul” (SmartScreen):</strong> „Mai multe informații”, apoi „Rulați oricum”. Apare la programele noi, încă nesemnate cu un certificat de firmă.</p>
       </article>
@@ -475,6 +476,7 @@ function intrebari() {
     ${q('cgnat', 'Furnizorul meu folosește CGNAT. Merge din afară?', '<p>Încă nu. Cu CGNAT, casa ta nu are o adresă proprie în internet, deci nimeni din afară nu poate ajunge direct la calculator. Poți cere furnizorului o adresă IP publică. În casă, My PC merge oricum.</p>')}
     ${q('monitor', 'Pot stinge monitorul?', '<p>Da. Calculatorul trebuie doar să rămână pornit și să nu intre în repaus (Setări Windows → Sistem → Alimentare → Repaus: Niciodată).</p>')}
     ${q('blocat', 'Calculatorul s-a blocat singur și nu-l mai văd. De ce?', '<p>Ai pornit blocarea automată: la deconectare, Windows trece la ecranul de blocare, iar ecranul de parolă nu se transmite. Cineva trebuie să-l deblocheze de la tastatură. Blocarea automată o oprești din „Modifică”.</p>')}
+    ${q('parola', 'Calculatorul blocat îmi cere o parolă pe care n-o știu. Ce fac?', '<p>Repornește calculatorul: dacă Windows intră singur în cont la pornire, intră din nou fără parolă. Apoi instalează programul de PC 1.1.1: pe un asemenea calculator nu mai blochează niciodată. Uneori parola contului e goală și ajunge să apeși Enter.</p>')}
     <h2>Instalarea</h2>
     ${q('smartscreen', 'Windows spune „Windows a protejat computerul”. E periculos?', '<p>Nu. Apare la programele noi, încă nesemnate cu un certificat de firmă. „Mai multe informații” → „Rulați oricum”. Dacă vrei să fii sigur, verifică întâi codul SHA-256 de pe pagina de descărcare.</p>')}
     ${q('actualizare', 'Cum actualizez?', '<p>Instalezi versiunea nouă peste cea veche, pe calculator și pe telefon. Codul de împerechere și lista calculatoarelor rămân.</p>')}
