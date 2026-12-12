@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src https://*.opentimestamps.org https://*.eternitywall.com https://*.catallaxy.com https://blockstream.info https://mempool.space; base-uri 'none'; form-action 'none'">
+<title>ScanDoc – verificare semnături / signature check</title>
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="stil.css">
+<link rel="canonical" href="https://bobobrowser.eu/scandoc/verificare.html">
+<meta property="og:url" content="https://bobobrowser.eu/scandoc/verificare.html">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BOBO Soft">
+<meta property="og:title" content="ScanDoc – verificare semnături / signature check">
+<meta property="og:image" content="https://bobobrowser.eu/img/og-bobo-soft-2026.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-root="../">
+<header>
+  <img src="favicon.png" alt="">
+  <div><h1>ScanDoc</h1><p>Verificare semnături și proveniență · Signature and provenance check</p></div>
+</header>
+<main>
+  <div id="zone" role="button" tabindex="0"><p class="hint"></p></div>
+  <input id="file" type="file" accept="application/pdf,image/jpeg,.ots" multiple hidden>
+  <p id="privacy" class="muted"></p>
+  <div id="out" aria-live="polite"></div>
+  <p id="honest" class="muted"></p>
+</main>
+<footer>Bobo-Soft · Denciuț Grigore Bogdan I.I.</footer>
+<script src="scandoc-site.js"></script>
+<script src="verificare.js"></script>
+</body>
+</html>

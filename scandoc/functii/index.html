@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Funcții — ScanDoc</title>
+<meta name="description" content="Scanare cu detectarea foii, PDF căutabil, Word, Excel din poze, editor, conversii, unelte PDF, anonimizare, parolă AES-256, semnătură electronică PAdES, verificarea semnăturilor, proveniență.">
+<link rel="canonical" href="https://bobobrowser.eu/scandoc/functii/">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../css/site.css">
+<meta property="og:url" content="https://bobobrowser.eu/scandoc/functii/">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BOBO Soft">
+<meta property="og:title" content="Funcții — ScanDoc">
+<meta property="og:description" content="Scanare cu detectarea foii, PDF căutabil, Word, Excel din poze, editor, conversii, unelte PDF, anonimizare, parolă AES-256, semnătură electronică PAdES, verificarea semnăturilor, proveniență.">
+<meta property="og:image" content="https://bobobrowser.eu/img/og-bobo-soft-2026.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-root="../../">
+<!-- #antet -->
+<a class="skip" href="#continut">Sari la conținut</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../../index.html" aria-label="BOBO — prima pagină"><img src="../../img/bobo-wordmark.png" alt="BOBO" width="108" height="30"><span data-i18n="brandSub">Soft</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="main" id="nav" aria-label="Meniu principal">
+      <a href="../../index.html#produse" data-nav="produse" data-i18n="navProducts">Produse</a>
+      <a href="../../index.html#aplicatii" data-nav="atlase" data-i18n="navAtlases">Atlase</a>
+      <a href="../../transcriere/index.html" data-nav="transcriere">BOBO Transcriere</a>
+      <a href="../../browser/index.html" data-nav="browser">BOBO Browser</a>
+      <a href="../../foto/index.html" data-nav="foto">BOBO Foto</a>
+      <a href="../../mypc/index.html" data-nav="mypc">My PC</a>
+      <a href="../../scandoc/index.html" data-nav="scandoc" aria-current="page">ScanDoc</a>
+      <a href="../../index.html#noutati" data-nav="noutati" data-i18n="navNews">Noutăți</a>
+      <a href="../../index.html#despre" data-nav="despre" data-i18n="navAbout">Despre noi</a>
+      <a href="../../index.html#contact" data-nav="contact" data-i18n="navContact">Contact</a>
+    </nav>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Stil">
+        <button type="button" id="stVintage" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l2.2 9L12 21l-2.2-9z" fill="currentColor"/></svg><span data-i18n="vintage">Vintage</span></button>
+        <button type="button" id="stModern" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15l3-3 2 2 3-4"/></svg><span data-i18n="modern">Modern</span></button>
+      </div>
+      <div class="seg" role="group" aria-label="Limba / Language" id="langSeg" hidden>
+        <button type="button" id="lnRo" aria-pressed="true">RO</button>
+        <button type="button" id="lnEn" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- /antet -->
+<!-- #subnav -->
+<nav class="subnav" aria-label="Pagini ScanDoc">
+  <div class="wrap">
+    <b>ScanDoc</b>
+    <a href="../../scandoc/index.html">Prezentare</a>
+    <a href="../../scandoc/functii/index.html" aria-current="page">Funcții</a>
+    <a href="../../scandoc/preturi/index.html">Prețuri</a>
+    <a href="../../scandoc/descarcare/index.html">Descărcare</a>
+    <a href="../../scandoc/instalare/index.html">Instalare</a>
+    <a href="../../scandoc/folosire/index.html">Cum se folosește</a>
+    <a href="../../scandoc/ghiduri/index.html">Pentru cine</a>
+    <a href="../../scandoc/intrebari-frecvente/index.html">Întrebări</a>
+    <a href="../../scandoc/confidentialitate/index.html">Confidențialitate</a>
+  </div>
+</nav>
+<!-- /subnav -->
+<main id="continut">
+<div class="page-head"><div class="wrap">
+    <div class="eyebrow">Funcții</div>
+    <h1>Tot ce face ScanDoc</h1>
+    <p class="lead">Totul rulează pe telefon. ★ = funcție Pro: deblocată în primele 30 de zile, apoi cu licența.</p>
+  </div></div>
+<section class="sec" id="scanare">
+  <div class="wrap"><div class="g2" style="align-items:center">
+    <div><h2>Scanare și import</h2>
+    <ul class="feat">
+      <li><span>Detectarea foii în timp real și declanșare automată, sau buton manual.</span></li>
+      <li><span>Colțurile se ajustează cu degetul; pagina se îndreaptă singură.</span></li>
+      <li><span>Filtre: Original, Document, Gri, Alb-negru; rotire, decupare, ordine.</span></li>
+      <li><span>Import din galerie sau din fișiere: JPG, PNG, HEIC, WEBP, mai multe deodată.</span></li>
+      <li><span>„Deschide cu” și „Partajează” din alte aplicații: PDF, DOCX, imagini, XLSX, ODS, ODT, CSV, TXT.</span></li>
+    </ul></div>
+    <div class="center"><div class="phones"><figure><img src="../../scandoc/img/tut/tel-ajustare.jpg" width="270" height="600" loading="lazy" alt="Ajustarea colțurilor unei pagini scanate"><figcaption></figcaption></figure></div></div>
+  </div></div>
+</section>
+<section class="sec alt" id="export">
+  <div class="wrap"><div class="g2" style="align-items:center">
+    <div><h2>PDF, Word și Excel</h2>
+    <ul class="feat">
+      <li><span>PDF imagine și PDF căutabil: originalul exact, plus text pentru căutare și copiere. Gratuite mereu.</span></li>
+      <li><span>PDF editabil ★ și DOCX ★: text și tabele reale. Pe paginile complexe pot fi nevoie de corecturi.</span></li>
+      <li><span>Excel ★: tabelele recunoscute devin foi de calcul, cu numere, sume și date ca valori reale. CNP-ul, IBAN-ul și codurile cu 0 la început rămân text.</span></li>
+      <li><span>Recunoașterea textului pe telefon, în cele 24 de limbi ale UE, inclusiv greacă și bulgară.</span></li>
+      <li><span>Căutare după nume sau după conținut în toate documentele.</span></li>
+    </ul></div>
+    <div class="center"><div class="phones"><figure><img src="../../scandoc/img/tut/tel-excel-optiuni.jpg" width="270" height="600" loading="lazy" alt="Opțiunile exportului în Excel"><figcaption></figcaption></figure></div></div>
+  </div></div>
+</section>
+<section class="sec" id="editor">
+  <div class="wrap"><div class="g2" style="align-items:center">
+    <div><h2>Editor și conversii</h2>
+    <ul class="feat">
+      <li><span>Editorul ★ modifică textul și tabelele documentelor scanate sau deschise.</span></li>
+      <li><span>Conversii în lot ★: PDF ↔ DOCX; XLSX, ODS, ODT, CSV și TXT în PDF.</span></li>
+      <li><span>Deschide PDF, DOCX, ODT, XLSX, ODS, CSV și TXT; PDF-urile cu parolă cer parola, care nu se salvează.</span></li>
+    </ul></div>
+    <div class="center"><div class="phones"><figure><img src="../../scandoc/img/tut/tel-editor.jpg" width="270" height="600" loading="lazy" alt="Editorul de documente"><figcaption></figcaption></figure></div></div>
+  </div></div>
+</section>
+<section class="sec alt" id="unelte">
+  <div class="wrap"><div class="g2" style="align-items:center">
+    <div><h2>Instrumente PDF</h2>
+    <ul class="feat">
+      <li><span>Unește PDF-uri și imagini ★; organizează, rotește, împarte, extrage pagini ★.</span></li>
+      <li><span>Comprimă PDF ★, și sub o mărime aleasă (pentru e-mail sau portaluri).</span></li>
+      <li><span>Filigran ★ (COPIE, CONFIDENȚIAL, „Pentru dosarul …”) și numerotare ★.</span></li>
+      <li><span>Completează și semnează ★: formulare PDF, text, bife, data, semnătura desenată.</span></li>
+      <li><span>Act de identitate ★: față și verso pe A4, la mărimea reală.</span></li>
+      <li><span>Anonimizare ★ reală: CNP, IBAN, telefon, e-mail, zone; textul șters nu mai există în fișier.</span></li>
+      <li><span>Parolă AES-256 ★; export ca imagini sau text ★.</span></li>
+      <li><span>Fiecare unealtă scrie un fișier nou; originalul rămâne neschimbat.</span></li>
+    </ul></div>
+    <div class="center"><div class="phones"><figure><img src="../../scandoc/img/tut/tel-unelte-1.jpg" width="270" height="600" loading="lazy" alt="Lista instrumentelor PDF"><figcaption></figcaption></figure></div></div>
+  </div></div>
+</section>
+<section class="sec" id="semnatura">
+  <div class="wrap"><div class="g2" style="align-items:center">
+    <div><h2>Semnătură electronică ★</h2>
+    <p>Semnezi PDF-ul cu certificatul tău digital (.pfx / .p12), după standardul european PAdES, pe telefon, fără internet. Semnătura poate fi invizibilă sau vizibilă pe pagina aleasă. Certificatul se poate păstra pe telefon, protejat cu amprenta sau fața; parola lui nu se salvează.</p>
+    <div class="notice"><p><strong>Ce nivel are semnătura:</strong> ScanDoc creează o semnătură electronică avansată cu certificatul tău. Ea e calificată doar dacă certificatul e calificat și cheia stă pe un dispozitiv calificat (token, card sau semnarea la distanță a furnizorului). Un fișier .pfx nu e un astfel de dispozitiv.</p></div>
+    <p><strong>Semnează cu altă aplicație</strong> (gratuit): pentru token, cartea de identitate electronică sau semnarea la distanță, ScanDoc dă PDF-ul aplicației furnizorului tău și îl verifică la întoarcere.</p></div>
+    <div class="center"><div class="phones"><figure><img src="../../scandoc/img/tut/tel-semnatura.jpg" width="270" height="600" loading="lazy" alt="Ecranul de semnătură electronică"><figcaption></figcaption></figure></div></div>
+  </div></div>
+</section>
+<section class="sec alt" id="verificare">
+  <div class="wrap"><div class="g2" style="align-items:center">
+    <div><h2>Verifică semnăturile (gratuit)</h2>
+    <p>Pentru fiecare semnătură dintr-un PDF: dacă e validă, dacă documentul a fost modificat după semnare, cine a semnat, cine a emis certificatul, data declarată, marca temporală și dacă certificatul se declară calificat. „Salvează versiunea semnată” scoate exact ce s-a semnat.</p>
+    <p class="small muted">Fără internet nu se poate verifica Lista de încredere a UE și revocarea certificatului; pentru o validare completă folosește validatorul Comisiei Europene. Același lucru îl poți face și în browser, pe <a href="../../scandoc/verificare.html">pagina de verificare</a>.</p></div>
+    <div class="center"><div class="phones"><figure><img src="../../scandoc/img/tut/tel-verificare.jpg" width="270" height="600" loading="lazy" alt="Rezultatul verificării unui PDF cu două semnături"><figcaption></figcaption></figure></div></div>
+  </div></div>
+</section>
+<section class="sec" id="provenienta">
+  <div class="wrap"><div class="g2" style="align-items:center">
+    <div><h2>Proveniență ★</h2>
+    <p>Semnezi poze și PDF-uri cu o cheie creată pe telefon, ca oricine să poată verifica de la cine vin și dacă au fost modificate. În semnătură nu intră nimic din conținut. Opțional, ancorezi data în blockchain-ul Bitcoin (OpenTimestamps), din browser: pleacă doar amprenta fișierului.</p>
+    <p class="small muted">Proveniența dovedește cheia și integritatea; numele emitentului e declarat de tine; blockchain-ul dovedește doar momentul. <a href="../../scandoc/verificare.html">Verificare</a> · <a href="../../scandoc/ancorare.html">Ancorare</a></p></div>
+    <div class="center"><div class="phones"><figure><img src="../../scandoc/img/tut/tel-provenienta.jpg" width="270" height="600" loading="lazy" alt="Ecranul Proveniență"><figcaption></figcaption></figure></div></div>
+  </div></div>
+</section>
+<section class="sec alt"><div class="wrap center">
+  <h2>30 de zile gratuit, apoi 49,50 € pe viață</h2>
+  <div class="cta" style="justify-content:center;margin-top:18px"><a class="btn gold" href="../descarcare/index.html">Descarcă</a><a class="btn ghost" href="../preturi/index.html">Prețuri</a></div>
+</div></section>
+</main>
+<!-- #subsol -->
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <img src="../../img/bobo-wordmark.png" alt="BOBO" width="94" height="26" loading="lazy">
+        <p><strong>Denciuț Grigore Bogdan I.I.</strong></p>
+        <p>Baia Mare, România</p>
+        <p data-i18n="fNote">Software creat cu ajutorul AI, verificat de om.</p>
+      </div>
+      <div>
+        <h2 data-i18n="fProducts">Produse</h2>
+        <ul>
+          <li><a href="../../transcriere/index.html">BOBO Transcriere</a></li>
+          <li><a href="../../browser/index.html">BOBO Browser</a></li>
+          <li><a href="../../foto/index.html">BOBO Foto</a></li>
+          <li><a href="../../mypc/index.html">My PC</a></li>
+          <li><a href="../../scandoc/index.html">ScanDoc</a></li>
+          <li><a href="https://atlasistoric.ro" rel="noopener">Atlas Istoric</a></li>
+          <li><a href="https://atlasbiblic.ro" rel="noopener">Atlas Biblic</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fContact">Contact</h2>
+        <ul>
+          <li><a href="mailto:grigore.bobo.d@gmail.com">grigore.bobo.d@gmail.com</a></li>
+          <li><a href="https://wa.me/40758078781" rel="noopener">WhatsApp +40 758 078 781</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61597302142231" rel="noopener">Facebook</a></li>
+          <li><a href="../../index.html#contact" data-i18n="fWrite">Scrie-ne</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fLegal">Legal</h2>
+        <ul>
+          <li><a href="../../transcriere/legal/index.html" data-i18n="fLegalTr">Documente BOBO Transcriere</a></li>
+          <li><a href="../../foto/index.html#confidentialitate">Confidențialitate BOBO Foto</a></li>
+          <li><a href="../../browser/confidentialitate/index.html" data-i18n="fLegalBr">Confidențialitate BOBO Browser</a></li>
+          <li><a href="../../mypc/confidentialitate/index.html">Confidențialitate My PC</a></li>
+          <li><a href="../../scandoc/confidentialitate/index.html">Confidențialitate ScanDoc</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>© 2026 BOBO · Denciuț Grigore Bogdan I.I., Baia Mare</span>
+      <span class="coords">47°39′N · 23°34′E</span>
+    </div>
+  </div>
+</footer>
+<!-- /subsol -->
+<script src="../../js/site.js"></script>
+</body>
+</html>

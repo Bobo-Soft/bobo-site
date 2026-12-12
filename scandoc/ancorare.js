@@ -1,0 +1,1 @@
+ScanDocSite.initAnchor();

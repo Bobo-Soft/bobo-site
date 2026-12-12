@@ -60,6 +60,20 @@ export const SUBNAV = {
       ['mypc/confidentialitate/index.html', 'Confidențialitate'],
     ],
   },
+  scandoc: {
+    titlu: 'ScanDoc',
+    linkuri: [
+      ['scandoc/index.html', 'Prezentare'],
+      ['scandoc/functii/index.html', 'Funcții'],
+      ['scandoc/preturi/index.html', 'Prețuri'],
+      ['scandoc/descarcare/index.html', 'Descărcare'],
+      ['scandoc/instalare/index.html', 'Instalare'],
+      ['scandoc/folosire/index.html', 'Cum se folosește'],
+      ['scandoc/ghiduri/index.html', 'Pentru cine'],
+      ['scandoc/intrebari-frecvente/index.html', 'Întrebări'],
+      ['scandoc/confidentialitate/index.html', 'Confidențialitate'],
+    ],
+  },
 };
 
 /** prefixul relativ către rădăcina site-ului pentru o pagină (cale cu „/”, relativă la ROOT) */

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ScanDoc — instalarea pas cu pas — ScanDoc</title>
+<meta name="description" content="Cum instalezi ScanDoc pe Android pas cu pas: descărcarea, permisiunea pentru sursă, instalarea, prima pornire, verificarea fișierului.">
+<link rel="canonical" href="https://bobobrowser.eu/scandoc/instalare/">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../css/site.css">
+<meta property="og:url" content="https://bobobrowser.eu/scandoc/instalare/">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BOBO Soft">
+<meta property="og:title" content="ScanDoc — instalarea pas cu pas — ScanDoc">
+<meta property="og:description" content="Cum instalezi ScanDoc pe Android pas cu pas: descărcarea, permisiunea pentru sursă, instalarea, prima pornire, verificarea fișierului.">
+<meta property="og:image" content="https://bobobrowser.eu/img/og-bobo-soft-2026.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-root="../../">
+<!-- #antet -->
+<a class="skip" href="#continut">Sari la conținut</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../../index.html" aria-label="BOBO — prima pagină"><img src="../../img/bobo-wordmark.png" alt="BOBO" width="108" height="30"><span data-i18n="brandSub">Soft</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="main" id="nav" aria-label="Meniu principal">
+      <a href="../../index.html#produse" data-nav="produse" data-i18n="navProducts">Produse</a>
+      <a href="../../index.html#aplicatii" data-nav="atlase" data-i18n="navAtlases">Atlase</a>
+      <a href="../../transcriere/index.html" data-nav="transcriere">BOBO Transcriere</a>
+      <a href="../../browser/index.html" data-nav="browser">BOBO Browser</a>
+      <a href="../../foto/index.html" data-nav="foto">BOBO Foto</a>
+      <a href="../../mypc/index.html" data-nav="mypc">My PC</a>
+      <a href="../../scandoc/index.html" data-nav="scandoc" aria-current="page">ScanDoc</a>
+      <a href="../../index.html#noutati" data-nav="noutati" data-i18n="navNews">Noutăți</a>
+      <a href="../../index.html#despre" data-nav="despre" data-i18n="navAbout">Despre noi</a>
+      <a href="../../index.html#contact" data-nav="contact" data-i18n="navContact">Contact</a>
+    </nav>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Stil">
+        <button type="button" id="stVintage" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l2.2 9L12 21l-2.2-9z" fill="currentColor"/></svg><span data-i18n="vintage">Vintage</span></button>
+        <button type="button" id="stModern" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15l3-3 2 2 3-4"/></svg><span data-i18n="modern">Modern</span></button>
+      </div>
+      <div class="seg" role="group" aria-label="Limba / Language" id="langSeg" hidden>
+        <button type="button" id="lnRo" aria-pressed="true">RO</button>
+        <button type="button" id="lnEn" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- /antet -->
+<!-- #subnav -->
+<nav class="subnav" aria-label="Pagini ScanDoc">
+  <div class="wrap">
+    <b>ScanDoc</b>
+    <a href="../../scandoc/index.html">Prezentare</a>
+    <a href="../../scandoc/functii/index.html">Funcții</a>
+    <a href="../../scandoc/preturi/index.html">Prețuri</a>
+    <a href="../../scandoc/descarcare/index.html">Descărcare</a>
+    <a href="../../scandoc/instalare/index.html" aria-current="page">Instalare</a>
+    <a href="../../scandoc/folosire/index.html">Cum se folosește</a>
+    <a href="../../scandoc/ghiduri/index.html">Pentru cine</a>
+    <a href="../../scandoc/intrebari-frecvente/index.html">Întrebări</a>
+    <a href="../../scandoc/confidentialitate/index.html">Confidențialitate</a>
+  </div>
+</nav>
+<!-- /subnav -->
+<main id="continut">
+
+<section class="sec"><div class="wrap">
+  <div class="g2 tut" style="align-items:start">
+    <article class="prose" style="max-width:none"><h1>ScanDoc — instalarea pas cu pas</h1><p>Versiunea 1.3.0 · BOBO · Denciuț Grigore Bogdan I.I. · bobobrowser.eu/scandoc</p>
+<p>ScanDoc transformă telefonul într-un scaner de documente: PDF, PDF căutabil, Word (DOCX), Excel (XLSX), unelte PDF, semnătură electronică și proveniență. Totul se face pe telefon, fără cont și fără internet. Instalarea durează cam 3 minute.</p>
+<div class="table-wrap"><table class="cmp"><thead><tr><th>Ai nevoie de</th><th>Detalii</th></tr></thead><tbody><tr><td>Un telefon sau o tabletă cu Android 9 sau mai nou</td><td>orice marcă; capturile de aici sunt de pe un Android 14</td></tr><tr><td>Cam 170 MB liberi pentru descărcare</td><td>după instalare, aplicația ocupă mai puțin dacă alegi varianta arm64</td></tr><tr><td>Internet doar pentru descărcare</td><td>ScanDoc nu are permisiunea de internet; documentele rămân pe telefon</td></tr></tbody></table></div>
+<div class="notice"><p><strong>Important:</strong> iPhone: ScanDoc pentru iOS este în pregătire și va apărea în App Store. De pe site se instalează doar pe Android.</p></div>
+<h2 id="partea-1">Partea 1 — Descărcarea</h2>
+<ol class="vsteps"><li><div>Pe telefon, deschide bobobrowser.eu/scandoc și apasă „Descarcă”. Pe pagina de descărcare alege „Descarcă ScanDoc” (fișierul ScanDoc-1.3.0.apk, merge pe orice telefon).</div></li><li><div>Ai un telefon din ultimii ani și vrei un fișier mai mic? Alege varianta arm64 (ScanDoc-1.3.0-arm64.apk). Dacă nu știi ce să alegi, ia varianta universală.</div></li><li><div>Browserul poate întreba dacă păstrezi fișierul. Răspunde „Descarcă” sau „Păstrează”: fișierul vine de pe pagina oficială.</div></li></ol>
+<h2 id="partea-2">Partea 2 — Instalarea</h2>
+<ol class="vsteps"><li><div>Deschide fișierul descărcat: din notificarea browserului sau din aplicația Fișiere → Descărcări.</div></li><li><div>Prima dată, Android spune: „Din motive de securitate, telefonul nu are permisiunea să instaleze aplicații necunoscute din această sursă.” Apasă „Setări”.</div></li><li><div>Pornește comutatorul „Permiți din această sursă” (pe Samsung: „Permiteți din această sursă”), apoi apasă săgeata înapoi.</div></li><li><div>La întrebarea „Vrei să instalezi această aplicație?” apasă „Instalează”.</div></li><li><div>Dacă Google Play Protect întreabă, alege „Mai multe detalii” → „Instalează oricum”. ScanDoc de pe site nu e din Magazin Play, de aceea Play Protect nu o cunoaște.</div></li><li><div>La „Aplicație instalată.” apasă „Deschide”.</div></li></ol>
+<div class="phones" style="margin:18px 0"><figure><img src="../../scandoc/img/tut/inst-2-permisiune.jpg" width="270" height="600" loading="lazy" alt="Android cere o singură dată voie să instaleze din această sursă: „Setări”."><figcaption>Android cere o singură dată voie să instaleze din această sursă: „Setări”.</figcaption></figure><figure><img src="../../scandoc/img/tut/inst-3-permite-sursa.jpg" width="270" height="600" loading="lazy" alt="Comutatorul „Permiți din această sursă” pornit."><figcaption>Comutatorul „Permiți din această sursă” pornit.</figcaption></figure><figure><img src="../../scandoc/img/tut/inst-4-instalezi.jpg" width="270" height="600" loading="lazy" alt="„Vrei să instalezi această aplicație?” → „Instalează”."><figcaption>„Vrei să instalezi această aplicație?” → „Instalează”.</figcaption></figure><figure><img src="../../scandoc/img/tut/inst-5-instalata.jpg" width="270" height="600" loading="lazy" alt="„Aplicație instalată.” → „Deschide”."><figcaption>„Aplicație instalată.” → „Deschide”.</figcaption></figure></div>
+<h2 id="partea-3">Partea 3 — Prima pornire</h2>
+<p>ScanDoc se deschide direct pe ecranul principal. Nu îți cere cont, e-mail sau card. Sub butoane scrie „Zile rămase din perioada de test: 30”: primele 30 de zile ai toate funcțiile deblocate.</p>
+<div class="phones" style="margin:18px 0"><figure><img src="../../scandoc/img/tut/tel-acasa-prima.jpg" width="270" height="600" loading="lazy" alt="Ecranul principal la prima pornire."><figcaption>Ecranul principal la prima pornire.</figcaption></figure></div>
+<p>Limba aplicației este cea a telefonului. O schimbi din ⚙ „Setări” → „Limba aplicației” (24 de limbi ale UE).</p>
+<p>Prima dată când apeși „Scanează”, ScanDoc cere acces la cameră: „ScanDoc folosește camera doar ca să îți fotografieze documentele. Imaginile rămân pe acest dispozitiv.” Apasă „Permite camera”.</p>
+<div class="table-wrap"><table class="cmp"><thead><tr><th>Permisiune</th><th>De ce</th></tr></thead><tbody><tr><td>Camera</td><td>pentru scanare și pentru citirea codului QR al licenței</td></tr><tr><td>Biometrie (amprentă sau față)</td><td>doar dacă păstrezi pe telefon un certificat de semnătură electronică</td></tr><tr><td>Internet</td><td>nu există: ScanDoc nu poate trimite nimic nicăieri</td></tr></tbody></table></div>
+<h2 id="partea-4">Partea 4 — Verificarea fișierului (opțional)</h2>
+<p>Pe pagina de descărcare găsești codul SHA-256 al fiecărui fișier. Pe calculator, în PowerShell: Get-FileHash .\ScanDoc-1.3.0.apk. Dacă rezultatul e identic, ai exact fișierul publicat de noi.</p>
+<p>Pentru fiecare fișier publicăm și o dovadă OpenTimestamps (.ots): arată, prin blockchain-ul Bitcoin, că exact acel fișier exista la data publicării. O verifici gratuit pe opentimestamps.org.</p>
+<h2 id="partea-5">Partea 5 — Actualizarea și dezinstalarea</h2>
+<ol class="vsteps"><li><div>Actualizarea: descarci versiunea nouă de pe pagină și o instalezi peste cea veche. Documentele, perioada de test și licența rămân.</div></li><li><div>Nu dezinstala înainte de actualizare: dezinstalarea șterge documentele din aplicație.</div></li><li><div>Dezinstalarea: ții apăsat pe iconița ScanDoc → „Dezinstalează”. Înainte, salvează ce vrei să păstrezi cu „Salvează pe dispozitiv”.</div></li></ol>
+<div class="notice"><p><strong>Important:</strong> Varianta din Google Play / App Store, când va apărea, are plata prin magazin și nu citește cheile de licență de pe site. Cine are licență de pe site rămâne pe varianta de pe site.</p></div></article>
+    <aside class="center" style="position:sticky;top:90px">
+      <video src="../../scandoc/video/1-instalare.mp4?v=1.3.0" poster="../../scandoc/img/reel-1-instalare.jpg" controls playsinline preload="none" style="width:min(300px,80vw);aspect-ratio:9/16;border-radius:16px;border:1px solid var(--line);background:#120820"></video>
+      <p class="small muted">Pe scurt, în filmuleț.</p>
+      <p><a class="btn" href="../../scandoc/ghid/ScanDoc-Ghid-instalare.pdf">Ghidul în PDF</a></p>
+      <p><a href="../folosire/index.html">Mai departe: cum se folosește →</a></p>
+      <p><a class="btn gold" href="../../scandoc/descarcare/index.html">Descarcă ScanDoc</a></p>
+    </aside>
+  </div>
+</div></section>
+</main>
+<!-- #subsol -->
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <img src="../../img/bobo-wordmark.png" alt="BOBO" width="94" height="26" loading="lazy">
+        <p><strong>Denciuț Grigore Bogdan I.I.</strong></p>
+        <p>Baia Mare, România</p>
+        <p data-i18n="fNote">Software creat cu ajutorul AI, verificat de om.</p>
+      </div>
+      <div>
+        <h2 data-i18n="fProducts">Produse</h2>
+        <ul>
+          <li><a href="../../transcriere/index.html">BOBO Transcriere</a></li>
+          <li><a href="../../browser/index.html">BOBO Browser</a></li>
+          <li><a href="../../foto/index.html">BOBO Foto</a></li>
+          <li><a href="../../mypc/index.html">My PC</a></li>
+          <li><a href="../../scandoc/index.html">ScanDoc</a></li>
+          <li><a href="https://atlasistoric.ro" rel="noopener">Atlas Istoric</a></li>
+          <li><a href="https://atlasbiblic.ro" rel="noopener">Atlas Biblic</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fContact">Contact</h2>
+        <ul>
+          <li><a href="mailto:grigore.bobo.d@gmail.com">grigore.bobo.d@gmail.com</a></li>
+          <li><a href="https://wa.me/40758078781" rel="noopener">WhatsApp +40 758 078 781</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61597302142231" rel="noopener">Facebook</a></li>
+          <li><a href="../../index.html#contact" data-i18n="fWrite">Scrie-ne</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fLegal">Legal</h2>
+        <ul>
+          <li><a href="../../transcriere/legal/index.html" data-i18n="fLegalTr">Documente BOBO Transcriere</a></li>
+          <li><a href="../../foto/index.html#confidentialitate">Confidențialitate BOBO Foto</a></li>
+          <li><a href="../../browser/confidentialitate/index.html" data-i18n="fLegalBr">Confidențialitate BOBO Browser</a></li>
+          <li><a href="../../mypc/confidentialitate/index.html">Confidențialitate My PC</a></li>
+          <li><a href="../../scandoc/confidentialitate/index.html">Confidențialitate ScanDoc</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>© 2026 BOBO · Denciuț Grigore Bogdan I.I., Baia Mare</span>
+      <span class="coords">47°39′N · 23°34′E</span>
+    </div>
+  </div>
+</footer>
+<!-- /subsol -->
+<script src="../../js/site.js"></script>
+</body>
+</html>

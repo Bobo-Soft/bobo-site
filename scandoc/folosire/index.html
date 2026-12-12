@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ScanDoc — cum se folosește — ScanDoc</title>
+<meta name="description" content="Cum folosești ScanDoc: scanare, export în PDF, Word și Excel, unelte PDF, semnătură electronică, verificare, proveniență, licența Pro.">
+<link rel="canonical" href="https://bobobrowser.eu/scandoc/folosire/">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../css/site.css">
+<meta property="og:url" content="https://bobobrowser.eu/scandoc/folosire/">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BOBO Soft">
+<meta property="og:title" content="ScanDoc — cum se folosește — ScanDoc">
+<meta property="og:description" content="Cum folosești ScanDoc: scanare, export în PDF, Word și Excel, unelte PDF, semnătură electronică, verificare, proveniență, licența Pro.">
+<meta property="og:image" content="https://bobobrowser.eu/img/og-bobo-soft-2026.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-root="../../">
+<!-- #antet -->
+<a class="skip" href="#continut">Sari la conținut</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../../index.html" aria-label="BOBO — prima pagină"><img src="../../img/bobo-wordmark.png" alt="BOBO" width="108" height="30"><span data-i18n="brandSub">Soft</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="main" id="nav" aria-label="Meniu principal">
+      <a href="../../index.html#produse" data-nav="produse" data-i18n="navProducts">Produse</a>
+      <a href="../../index.html#aplicatii" data-nav="atlase" data-i18n="navAtlases">Atlase</a>
+      <a href="../../transcriere/index.html" data-nav="transcriere">BOBO Transcriere</a>
+      <a href="../../browser/index.html" data-nav="browser">BOBO Browser</a>
+      <a href="../../foto/index.html" data-nav="foto">BOBO Foto</a>
+      <a href="../../mypc/index.html" data-nav="mypc">My PC</a>
+      <a href="../../scandoc/index.html" data-nav="scandoc" aria-current="page">ScanDoc</a>
+      <a href="../../index.html#noutati" data-nav="noutati" data-i18n="navNews">Noutăți</a>
+      <a href="../../index.html#despre" data-nav="despre" data-i18n="navAbout">Despre noi</a>
+      <a href="../../index.html#contact" data-nav="contact" data-i18n="navContact">Contact</a>
+    </nav>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Stil">
+        <button type="button" id="stVintage" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l2.2 9L12 21l-2.2-9z" fill="currentColor"/></svg><span data-i18n="vintage">Vintage</span></button>
+        <button type="button" id="stModern" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15l3-3 2 2 3-4"/></svg><span data-i18n="modern">Modern</span></button>
+      </div>
+      <div class="seg" role="group" aria-label="Limba / Language" id="langSeg" hidden>
+        <button type="button" id="lnRo" aria-pressed="true">RO</button>
+        <button type="button" id="lnEn" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- /antet -->
+<!-- #subnav -->
+<nav class="subnav" aria-label="Pagini ScanDoc">
+  <div class="wrap">
+    <b>ScanDoc</b>
+    <a href="../../scandoc/index.html">Prezentare</a>
+    <a href="../../scandoc/functii/index.html">Funcții</a>
+    <a href="../../scandoc/preturi/index.html">Prețuri</a>
+    <a href="../../scandoc/descarcare/index.html">Descărcare</a>
+    <a href="../../scandoc/instalare/index.html">Instalare</a>
+    <a href="../../scandoc/folosire/index.html" aria-current="page">Cum se folosește</a>
+    <a href="../../scandoc/ghiduri/index.html">Pentru cine</a>
+    <a href="../../scandoc/intrebari-frecvente/index.html">Întrebări</a>
+    <a href="../../scandoc/confidentialitate/index.html">Confidențialitate</a>
+  </div>
+</nav>
+<!-- /subnav -->
+<main id="continut">
+
+<section class="sec"><div class="wrap">
+  <div class="g2 tut" style="align-items:start">
+    <article class="prose" style="max-width:none"><h1>ScanDoc — cum se folosește</h1><p>Versiunea 1.3.0 · BOBO · Denciuț Grigore Bogdan I.I. · bobobrowser.eu/scandoc</p>
+<p>Ghidul trece prin toate funcțiile, în ordinea în care le găsești în aplicație. Simbolul ★ lângă un buton înseamnă funcție Pro: în primele 30 de zile e deblocată, apoi cere licența.</p>
+<h2 id="partea-1">Partea 1 — Ecranul principal</h2>
+<p>De sus în jos: „Scanează” și „Importă”, „Deschide fișier” și „Convertește”, „Poză → Excel” și „Instrumente PDF”, zilele rămase din perioada de test, căutarea „Caută după nume sau conținut”, sortarea „Cele mai noi” / „Nume” și lista documentelor. Butonul ⋯ de lângă un document îl redenumește, îl mută într-un folder sau îl șterge. Rotița ⚙ deschide „Setări”.</p>
+<div class="phones" style="margin:18px 0"><figure><img src="../../scandoc/img/tut/tel-acasa.jpg" width="270" height="600" loading="lazy" alt="Ecranul principal, cu documente."><figcaption>Ecranul principal, cu documente.</figcaption></figure><figure><img src="../../scandoc/img/tut/tel-cautare.jpg" width="270" height="600" loading="lazy" alt="Căutarea găsește și cuvintele din interiorul documentelor scanate."><figcaption>Căutarea găsește și cuvintele din interiorul documentelor scanate.</figcaption></figure></div>
+<h2 id="partea-2">Partea 2 — Scanarea cu camera</h2>
+<ol class="vsteps"><li><div>Apasă „Scanează”. Așază foaia pe o suprafață mai închisă la culoare decât ea.</div></li><li><div>Alege „Automat” (poza se face singură când foaia stă nemișcată) sau „Manual” (apeși „Fotografiază” când ești gata).</div></li><li><div>Sub vizor vezi „Caut pagina…”, apoi „Pagina a fost găsită”.</div></li><li><div>După fiecare poză apare „Ajustează pagina”: tragi cele 4 colțuri la marginile foii și apeși „Îndreaptă” (sau „Păstrează așa”).</div></li><li><div>Mai fotografiezi pagini sau apeși „Gata (N)”.</div></li></ol>
+<div class="phones" style="margin:18px 0"><figure><img src="../../scandoc/img/tut/tel-ajustare.jpg" width="270" height="600" loading="lazy" alt="„Ajustează pagina”: colțurile găsite automat, apoi „Îndreaptă”."><figcaption>„Ajustează pagina”: colțurile găsite automat, apoi „Îndreaptă”.</figcaption></figure></div>
+<p>Pe ecranul „Pagini” alegi pentru fiecare pagină filtrul „Original”, „Document”, „Gri” sau „Alb-negru”, o decupezi, o rotești, o muți (↑ ↓) sau o ștergi. „Cameră” și „Galerie” adaugă pagini; „Continuă” duce la export.</p>
+<div class="phones" style="margin:18px 0"><figure><img src="../../scandoc/img/tut/tel-pagini.jpg" width="270" height="600" loading="lazy" alt="Ecranul „Pagini”, cu filtrele și butoanele fiecărei pagini."><figcaption>Ecranul „Pagini”, cu filtrele și butoanele fiecărei pagini.</figcaption></figure></div>
+<h2 id="partea-3">Partea 3 — Importul de poze și fișiere</h2>
+<p>„Importă” → „Galerie” sau „Fișiere”: alegi una sau mai multe poze (JPG, PNG, HEIC, WEBP). Ajung în același ecran „Pagini” ca scanarea. ScanDoc vede doar pozele pe care le alegi tu; nu are acces la toată galeria.</p>
+<p>Poți trimite fișiere în ScanDoc și din alte aplicații: „Partajează” sau „Deschide cu” → ScanDoc, pentru PDF, DOCX, imagini, XLSX, ODS, ODT, CSV și TXT.</p>
+<h2 id="partea-4">Partea 4 — Exportul: PDF, Word, Excel</h2>
+<div class="table-wrap"><table class="cmp"><thead><tr><th>Format</th><th>Ce primești</th><th>După 30 de zile</th></tr></thead><tbody><tr><td>PDF imagine</td><td>exact ca în fotografie</td><td>gratuit</td></tr><tr><td>PDF căutabil</td><td>imaginea originală, cu ștampile și semnături, plus text invizibil pe care îl poți căuta și copia</td><td>gratuit</td></tr><tr><td>PDF editabil ★</td><td>text și tabele reale, refăcute</td><td>Pro</td></tr><tr><td>DOCX ★</td><td>document Word cu text, tabele și imagini</td><td>Pro</td></tr><tr><td>Excel (XLSX) ★</td><td>tabelele recunoscute, cu numerele, sumele și datele ca valori reale</td><td>Pro</td></tr></tbody></table></div>
+<ol class="vsteps"><li><div>Alege formatul, „Limba documentului” („Automat” merge aproape mereu) și numele fișierului.</div></li><li><div>Apasă „Creează fișierul”. Textul se recunoaște pe telefon, fără internet.</div></li><li><div>La „Fișierul este gata” ai „Partajează sau salvează” (WhatsApp, e-mail, Drive), „Salvează pe dispozitiv”, „Deschide” și „Înapoi la documente”.</div></li></ol>
+<div class="phones" style="margin:18px 0"><figure><img src="../../scandoc/img/tut/tel-export.jpg" width="270" height="600" loading="lazy" alt="Ecranul „Export”, cu formatele."><figcaption>Ecranul „Export”, cu formatele.</figcaption></figure><figure><img src="../../scandoc/img/tut/tel-gata.jpg" width="270" height="600" loading="lazy" alt="„Fișierul este gata”: partajezi, salvezi sau deschizi."><figcaption>„Fișierul este gata”: partajezi, salvezi sau deschizi.</figcaption></figure></div>
+<div class="notice"><p><strong>Important:</strong> Pe documente complexe, PDF-ul editabil și DOCX-ul pot avea nevoie de corecturi. PDF-ul căutabil păstrează mereu originalul exact.</p></div>
+<h2 id="partea-5">Partea 5 — Poză → Excel</h2>
+<ol class="vsteps"><li><div>Acasă → „Poză → Excel” → „Scanează”, „Galerie” sau „Fișiere”.</div></li><li><div>Pe „Pagini” apeși „Continuă”; formatul Excel e deja ales.</div></li><li><div>„Tabelele”: „Un tabel pe foaie” sau „Toate pe o foaie”. „Textul din afara tabelelor”: „Nu include” sau „Include” (pe o foaie separată).</div></li><li><div>„Creează fișierul”. Numerele, procentele, sumele și datele devin valori cu care se poate calcula.</div></li></ol>
+<div class="phones" style="margin:18px 0"><figure><img src="../../scandoc/img/tut/tel-poza-excel.jpg" width="270" height="600" loading="lazy" alt="„Poză → Excel”: de unde vine documentul."><figcaption>„Poză → Excel”: de unde vine documentul.</figcaption></figure><figure><img src="../../scandoc/img/tut/tel-excel-optiuni.jpg" width="270" height="600" loading="lazy" alt="Opțiunile Excel și avertismentul „Verifică cifrele”."><figcaption>Opțiunile Excel și avertismentul „Verifică cifrele”.</figcaption></figure></div>
+<div class="notice"><p><strong>Important:</strong> Verifică cifrele: recunoașterea poate greși. Codurile cu 0 la început, CNP-ul, IBAN-ul și numerele de telefon rămân intenționat text, ca să nu se strice.</p></div>
+<h2 id="partea-6">Partea 6 — Deschiderea, căutarea, editorul, conversiile</h2>
+<p>„Deschide fișier” deschide PDF, DOCX, ODT, XLSX, ODS, CSV și TXT. În vizualizator ai mărire, căutare și butoanele „Editează” ★, „Exportă”, „Partajează sau salvează”, „Salvează pe dispozitiv” și ⋯ (Excel și uneltele PDF). Un PDF cu parolă cere parola, care nu se salvează.</p>
+<p>„Editează” ★ deschide editorul: schimbi textul și celulele tabelelor, adaugi rânduri, „Îngroșat”, „Cursiv”, „Adaugă text”, „Anulează acțiunea”, „Salvează”.</p>
+<div class="phones" style="margin:18px 0"><figure><img src="../../scandoc/img/tut/tel-editor.jpg" width="270" height="600" loading="lazy" alt="Editorul: textul și tabelul se pot modifica."><figcaption>Editorul: textul și tabelul se pot modifica.</figcaption></figure></div>
+<p>„Convertește” ★ transformă mai multe fișiere deodată: în DOCX sau în PDF. XLSX, ODS, CSV și TXT devin întotdeauna PDF.</p>
+<div class="phones" style="margin:18px 0"><figure><img src="../../scandoc/img/tut/tel-converteste.jpg" width="270" height="600" loading="lazy" alt="„Conversie”: alegi DOCX sau PDF, apoi „Alege fișiere”."><figcaption>„Conversie”: alegi DOCX sau PDF, apoi „Alege fișiere”.</figcaption></figure></div>
+<h2 id="partea-7">Partea 7 — Instrumentele PDF</h2>
+<p>Acasă → „Instrumente PDF”. Fiecare unealtă scrie un fișier nou; originalul rămâne neschimbat. Rezultatul apare și în lista de documente.</p>
+<div class="table-wrap"><table class="cmp"><thead><tr><th>Unealta</th><th>Ce face</th></tr></thead><tbody><tr><td>Unește PDF-uri ★</td><td>combină PDF-uri, poze și documente ScanDoc într-un singur PDF, în ordinea aleasă</td></tr><tr><td>Organizează paginile ★</td><td>reordonează, rotește, șterge, împarte sau extrage pagini</td></tr><tr><td>Completează și semnează ★</td><td>completează formulare PDF; adaugă text, bife, data și semnătura desenată, inclusiv pe scanări</td></tr><tr><td>Comprimă PDF ★</td><td>micșorează fișierul, și sub o mărime aleasă (de exemplu sub 2 MB pentru un portal)</td></tr><tr><td>Filigran ★</td><td>COPIE, CONFIDENȚIAL, „Pentru dosarul …” sau text propriu</td></tr><tr><td>Numerotare pagini ★</td><td>„Pagina N din M”, sus sau jos</td></tr><tr><td>Export ca imagini / text ★</td><td>JPG sau PNG, ori textul ca .txt</td></tr><tr><td>Act de identitate ★</td><td>fața și versoul unui card pe o pagină A4, la mărimea reală (la tipărire alegi 100%)</td></tr><tr><td>Anonimizează ★</td><td>șterge definitiv CNP, IBAN, telefon, e-mail sau zone desenate; textul șters nu mai există în fișier</td></tr><tr><td>Protecție cu parolă ★</td><td>parolă AES-256 la deschidere; opțional fără tipărire și copiere</td></tr><tr><td>Semnătură electronică ★</td><td>semnătură PAdES cu certificatul tău (.pfx / .p12)</td></tr><tr><td>Proveniență ★</td><td>semnezi poze și PDF-uri cu cheia telefonului, ca oricine să verifice de la cine vin</td></tr><tr><td>Verifică semnăturile</td><td>cine a semnat și dacă fișierul a fost modificat; gratuit mereu</td></tr></tbody></table></div>
+<div class="phones" style="margin:18px 0"><figure><img src="../../scandoc/img/tut/tel-unelte.jpg" width="270" height="600" loading="lazy" alt="Instrumentele PDF."><figcaption>Instrumentele PDF.</figcaption></figure><figure><img src="../../scandoc/img/tut/tel-unire.jpg" width="270" height="600" loading="lazy" alt="„Unește PDF-uri”: ordinea se schimbă trăgând de ≡."><figcaption>„Unește PDF-uri”: ordinea se schimbă trăgând de ≡.</figcaption></figure><figure><img src="../../scandoc/img/tut/tel-completeaza.jpg" width="270" height="600" loading="lazy" alt="„Completează și semnează”: text, bife, data, semnătura desenată."><figcaption>„Completează și semnează”: text, bife, data, semnătura desenată.</figcaption></figure><figure><img src="../../scandoc/img/tut/tel-act.jpg" width="270" height="600" loading="lazy" alt="„Act de identitate”: fața și versoul (aici un specimen, nu un act real)."><figcaption>„Act de identitate”: fața și versoul (aici un specimen, nu un act real).</figcaption></figure></div>
+<div class="notice"><p><strong>Important:</strong> Semnătura desenată este o imagine a scrisului tău. Nu este o semnătură electronică calificată și nu o înlocuiește acolo unde legea o cere.</p></div>
+<h2 id="partea-8">Partea 8 — Semnătura electronică</h2>
+<ol class="vsteps"><li><div>„Instrumente PDF” → „Semnătură electronică” (sau meniul ⋯ din vizualizator) și alegi PDF-ul.</div></li><li><div>„Alege certificatul (.pfx sau .p12)”, scrii parola certificatului și „Deschide certificatul”. Vezi numele, emitentul și valabilitatea. Parola nu se salvează.</div></li><li><div>Opțional: „Păstrează certificatul pe acest telefon, protejat cu amprenta sau fața”.</div></li><li><div>„Aspectul semnăturii”: „Invizibilă” sau „Vizibilă pe pagină”. Opțional, „Motivul”.</div></li><li><div>„Semnează”. Primești un fișier nou, „(semnat)”; originalul rămâne neschimbat, iar semnăturile existente rămân valabile.</div></li></ol>
+<div class="phones" style="margin:18px 0"><figure><img src="../../scandoc/img/tut/tel-semnatura.jpg" width="270" height="600" loading="lazy" alt="„Semnătură electronică”: certificatul, aspectul, motivul și explicația nivelului."><figcaption>„Semnătură electronică”: certificatul, aspectul, motivul și explicația nivelului.</figcaption></figure></div>
+<div class="notice"><p><strong>Important:</strong> ScanDoc creează o semnătură electronică avansată cu certificatul tău. Semnătura este calificată doar dacă certificatul este calificat și cheia stă pe un dispozitiv calificat (token, card sau serviciul de semnare la distanță al furnizorului). Un certificat dintr-un fișier .pfx nu stă pe un astfel de dispozitiv.</p></div>
+<p>„Semnează cu altă aplicație” (gratuit): pentru semnătura calificată de pe token, de pe cartea de identitate electronică sau la distanță, „Trimite PDF-ul la aplicația de semnare” îl dă aplicației furnizorului tău. PDF-ul semnat îl deschizi apoi cu „Deschide cu” → ScanDoc, ca să verifici semnătura.</p>
+<h2 id="partea-9">Partea 9 — Verifică semnăturile (gratuit)</h2>
+<p>„Instrumente PDF” → „Verifică semnăturile” → „Alege fișierul”. Pentru fiecare semnătură vezi dacă e validă, dacă documentul a fost modificat după semnare, cine a semnat, cine a emis certificatul, data declarată și dacă certificatul se declară calificat. „Salvează versiunea semnată” scoate exact ce s-a semnat.</p>
+<div class="phones" style="margin:18px 0"><figure><img src="../../scandoc/img/tut/tel-verificare.jpg" width="270" height="600" loading="lazy" alt="Un PDF cu două semnături (certificate de test): prima e validă pentru versiunea semnată, a doua pentru tot documentul."><figcaption>Un PDF cu două semnături (certificate de test): prima e validă pentru versiunea semnată, a doua pentru tot documentul.</figcaption></figure></div>
+<div class="notice"><p><strong>Important:</strong> Fără internet, ScanDoc nu poate verifica dacă emitentul certificatului este pe Lista de încredere a UE și nici dacă certificatul a fost revocat. Pentru o verificare completă folosește validatorul Comisiei Europene sau Adobe Acrobat pe calculator.</p></div>
+<h2 id="partea-10">Partea 10 — Proveniența</h2>
+<ol class="vsteps"><li><div>„Instrumente PDF” → „Proveniență”. Prima dată scrii „Numele tău de emitent” (numele tău sau al firmei; fără CNP sau adresă) și apeși „Creează cheia”.</div></li><li><div>Alegi un PDF sau o poză JPEG și o semnezi. Cheia rămâne în stocarea sigură a telefonului.</div></li><li><div>Opțional, „Ancorează în blockchain”: se deschide în browser pagina de ancorare, care primește doar amprenta fișierului și îți dă o dovadă .ots. O legi de fișier cu „Importă dovada .ots”.</div></li><li><div>Oricine verifică fișierul în ScanDoc („Verifică semnăturile”) sau pe bobobrowser.eu/scandoc/verificare.html, direct în browser.</div></li></ol>
+<div class="phones" style="margin:18px 0"><figure><img src="../../scandoc/img/tut/tel-provenienta.jpg" width="270" height="600" loading="lazy" alt="„Proveniență”: numele de emitent și crearea cheii."><figcaption>„Proveniență”: numele de emitent și crearea cheii.</figcaption></figure></div>
+<div class="notice"><p><strong>Important:</strong> Semnătura de proveniență dovedește că fișierul a fost semnat cu această cheie și nu s-a schimbat de atunci. Nu dovedește identitatea reală a emitentului: numele este declarat de tine. Blockchain-ul dovedește doar momentul în care fișierul exista.</p></div>
+<h2 id="partea-11">Partea 11 — Perioada de test și licența Pro</h2>
+<p>Primele 30 de zile ai totul deblocat. Apoi rămân gratuite pentru totdeauna: scanarea, importul, PDF-ul imagine, PDF-ul căutabil, vizualizarea, partajarea, „Verifică semnăturile” și „Semnează cu altă aplicație”. Fișierele create se deschid mereu, fără filigran și fără reclame.</p>
+<p>Licența Pro de pe site costă 49,50 € (TVA inclus), o singură plată, pe viață. După plată primești o cheie care începe cu SD1- și codul ei QR.</p>
+<ol class="vsteps"><li><div>⚙ „Setări” → „ScanDoc Pro”, apoi derulezi la „Ai deja o cheie de licență?”.</div></li><li><div>Alegi „Scanează codul QR” (cu camera, de pe ecranul calculatorului), „Citește codul QR dintr-o imagine” (poza salvată pe telefon) sau lipești cheia în câmpul „Cheia de licență (SD1-…)” și apeși „Activează”.</div></li><li><div>Apare „Licența este activă. Mulțumim!”. Activarea merge fără internet.</div></li><li><div>În „Setări” scrie „Pro este activ” și „Licențiat pentru: …” cu adresa ta de e-mail.</div></li></ol>
+<div class="phones" style="margin:18px 0"><figure><img src="../../scandoc/img/tut/tel-pro.jpg" width="270" height="600" loading="lazy" alt="Ecranul „ScanDoc Pro” în varianta de pe site: licența pe viață."><figcaption>Ecranul „ScanDoc Pro” în varianta de pe site: licența pe viață.</figcaption></figure><figure><img src="../../scandoc/img/tut/tel-cheie.jpg" width="270" height="600" loading="lazy" alt="„Ai deja o cheie de licență?”: QR cu camera, QR din imagine sau cheia lipită."><figcaption>„Ai deja o cheie de licență?”: QR cu camera, QR din imagine sau cheia lipită.</figcaption></figure><figure><img src="../../scandoc/img/tut/tel-licenta-activa.jpg" width="270" height="600" loading="lazy" alt="„Licența este activă. Mulțumim!” (aici, cheia unei plăți de test)."><figcaption>„Licența este activă. Mulțumim!” (aici, cheia unei plăți de test).</figcaption></figure><figure><img src="../../scandoc/img/tut/tel-setari-licentiat.jpg" width="270" height="600" loading="lazy" alt="„Setări”: „Pro este activ” și „Licențiat pentru”."><figcaption>„Setări”: „Pro este activ” și „Licențiat pentru”.</figcaption></figure></div>
+<div class="notice"><p><strong>Important:</strong> Păstrează cheia: e licența ta. Pe un telefon nou o activezi din nou cu aceeași cheie. În versiunea 1.3.0, butonul „Cumpără pe site” din aplicație nu duce încă la pagina de plată; cumpără de pe bobobrowser.eu/scandoc/preturi/.</p></div>
+<h2 id="partea-12">Partea 12 — Setările și confidențialitatea</h2>
+<p>„Setări”: limba aplicației, tema (sistem, luminoasă, întunecată), limba implicită a documentelor, calitatea implicită, ScanDoc Pro, „Semnături salvate” (le ștergi de aici), certificatul de semnătură păstrat, licențele open-source și „Despre”, cu butonul „Politica de confidențialitate”.</p>
+<p>Confidențialitate: ScanDoc nu are permisiunea de internet, nu are cont, reclame sau statistici. Documentele, semnăturile și licența stau în spațiul privat al aplicației și nu intră în backup-ul în cloud. Ca să muți documentele pe alt telefon, le exporți.</p>
+<div class="table-wrap"><table class="cmp"><thead><tr><th>Ce</th><th>Unde stă</th></tr></thead><tbody><tr><td>Documentele și scanările</td><td>în aplicație, pe telefon</td></tr><tr><td>Semnăturile desenate salvate</td><td>în aplicație; le ștergi din Setări</td></tr><tr><td>Certificatul păstrat (opțional)</td><td>criptat, deblocat doar cu amprenta, fața sau codul telefonului</td></tr><tr><td>Cheia de licență</td><td>în stocarea sigură a telefonului</td></tr><tr><td>Date trimise la BOBO</td><td>niciuna</td></tr></tbody></table></div>
+<p>Ai o întrebare? Scrie la grigore.bobo.d@gmail.com sau pe WhatsApp, +40 758 078 781. Întrebări frecvente: bobobrowser.eu/scandoc/intrebari-frecvente/.</p></article>
+    <aside class="center" style="position:sticky;top:90px">
+      <video src="../../scandoc/video/2-scanare-pdf-excel.mp4?v=1.3.0" poster="../../scandoc/img/reel-2-scanare-pdf-excel.jpg" controls playsinline preload="none" style="width:min(300px,80vw);aspect-ratio:9/16;border-radius:16px;border:1px solid var(--line);background:#120820"></video>
+      <p class="small muted">Pe scurt, în filmuleț.</p>
+      <p><a class="btn" href="../../scandoc/ghid/ScanDoc-Ghid-utilizare.pdf">Ghidul în PDF</a></p>
+      <p><a href="../instalare/index.html">Înapoi la instalare →</a></p>
+      <p><a class="btn gold" href="../../scandoc/descarcare/index.html">Descarcă ScanDoc</a></p>
+    </aside>
+  </div>
+</div></section>
+</main>
+<!-- #subsol -->
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <img src="../../img/bobo-wordmark.png" alt="BOBO" width="94" height="26" loading="lazy">
+        <p><strong>Denciuț Grigore Bogdan I.I.</strong></p>
+        <p>Baia Mare, România</p>
+        <p data-i18n="fNote">Software creat cu ajutorul AI, verificat de om.</p>
+      </div>
+      <div>
+        <h2 data-i18n="fProducts">Produse</h2>
+        <ul>
+          <li><a href="../../transcriere/index.html">BOBO Transcriere</a></li>
+          <li><a href="../../browser/index.html">BOBO Browser</a></li>
+          <li><a href="../../foto/index.html">BOBO Foto</a></li>
+          <li><a href="../../mypc/index.html">My PC</a></li>
+          <li><a href="../../scandoc/index.html">ScanDoc</a></li>
+          <li><a href="https://atlasistoric.ro" rel="noopener">Atlas Istoric</a></li>
+          <li><a href="https://atlasbiblic.ro" rel="noopener">Atlas Biblic</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fContact">Contact</h2>
+        <ul>
+          <li><a href="mailto:grigore.bobo.d@gmail.com">grigore.bobo.d@gmail.com</a></li>
+          <li><a href="https://wa.me/40758078781" rel="noopener">WhatsApp +40 758 078 781</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61597302142231" rel="noopener">Facebook</a></li>
+          <li><a href="../../index.html#contact" data-i18n="fWrite">Scrie-ne</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fLegal">Legal</h2>
+        <ul>
+          <li><a href="../../transcriere/legal/index.html" data-i18n="fLegalTr">Documente BOBO Transcriere</a></li>
+          <li><a href="../../foto/index.html#confidentialitate">Confidențialitate BOBO Foto</a></li>
+          <li><a href="../../browser/confidentialitate/index.html" data-i18n="fLegalBr">Confidențialitate BOBO Browser</a></li>
+          <li><a href="../../mypc/confidentialitate/index.html">Confidențialitate My PC</a></li>
+          <li><a href="../../scandoc/confidentialitate/index.html">Confidențialitate ScanDoc</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>© 2026 BOBO · Denciuț Grigore Bogdan I.I., Baia Mare</span>
+      <span class="coords">47°39′N · 23°34′E</span>
+    </div>
+  </div>
+</footer>
+<!-- /subsol -->
+<script src="../../js/site.js"></script>
+</body>
+</html>
