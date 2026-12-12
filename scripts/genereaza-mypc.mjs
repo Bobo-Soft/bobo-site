@@ -101,7 +101,22 @@ function acasa() {
   </div>
 </section>
 
-<section class="sec alt">
+<section class="sec alt" id="clienti">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:30px"><div class="eyebrow">Cine folosește My PC</div><h2>Fiecare îl folosește altfel</h2>
+      <p class="lead">Câteva feluri de oameni și ce fac ei cu My PC, în viața de zi cu zi.</p></div>
+    <div class="g3">
+      <div class="box"><div class="eyebrow">Familii</div><h3>Calculatorul de la televizor</h3><p>Filmul, YouTube, pozele de vacanță pe ecranul mare. Pornești, oprești și cauți din canapea, cu telefonul în mână.</p><p><a href="ghiduri/calculator-la-televizor/index.html">Cum se face →</a></p></div>
+      <div class="box"><div class="eyebrow">Profesori și formatori</div><h3>Ora sau cursul, din mijlocul clasei</h3><p>Laptopul stă la proiector, tu te miști printre elevi. Dai slide-urile, pornești clipul, deschizi alt fișier de pe telefon.</p><p><a href="ghiduri/prezentari-la-proiector/index.html">Cum se face →</a></p></div>
+      <div class="box"><div class="eyebrow">Preoți și parohii</div><h3>Cateheze și conferințe în parohie</h3><p>Prezentarea sau cântările pe proiector, conduse din sală. Laptopul parohiei se blochează singur când pleci.</p><p><a href="ghiduri/prezentari-la-proiector/index.html">Cum se face →</a></p></div>
+      <div class="box"><div class="eyebrow">Creatori și pasionați</div><h3>Lucrări lungi, peste noapte</h3><p>Randări, descărcări mari, transcrieri cu BOBO Transcriere, poze mărite cu BOBO Foto: vezi progresul din pat și închizi ce s-a blocat.</p><p><a href="ghiduri/calculatorul-care-lucreaza-singur/index.html">Cum se face →</a></p></div>
+      <div class="box"><div class="eyebrow">Birouri mici, ateliere</div><h3>Calculatorul din camera de alături</h3><p>Verifici o comandă, deschizi un fișier, repornești calculatorul din magazin sau din atelier, fără să lași clientul singur.</p><p><a href="folosire/index.html">Cum se folosește →</a></p></div>
+      <div class="box"><div class="eyebrow">Cine ține la datele lui</div><h3>Fără cont, fără server</h3><p>Pentru cine nu vrea ca ecranul și tastele lui să treacă prin serverele cuiva: legătura e directă și criptată cap‑la‑cap.</p><p><a href="ghiduri/siguranta-datelor/index.html">Ce înseamnă asta →</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
   <div class="wrap">
     <div class="center" style="margin-bottom:30px"><div class="eyebrow">De ce My PC</div><h2>Al tău, fără intermediari</h2></div>
     <div class="g3">
@@ -116,7 +131,7 @@ function acasa() {
   </div>
 </section>
 
-<section class="sec">
+<section class="sec alt">
   <div class="wrap">
     <div class="g2" style="align-items:center">
       <div>
@@ -134,7 +149,7 @@ function acasa() {
   </div>
 </section>
 
-<section class="sec alt" id="capturi">
+<section class="sec" id="capturi">
   <div class="wrap">
     <div class="center" style="margin-bottom:30px"><div class="eyebrow">Capturi</div><h2>Cum arată pe telefon</h2></div>
     <div class="phones">
@@ -146,7 +161,7 @@ function acasa() {
   </div>
 </section>
 
-<section class="sec" id="ghiduri">
+<section class="sec alt" id="ghiduri">
   <div class="wrap">
     <div class="center" style="margin-bottom:24px"><div class="eyebrow">Ghiduri</div><h2>Pentru ce poți folosi My PC</h2></div>
     <div class="g2" style="max-width:980px;margin:0 auto">
@@ -155,7 +170,7 @@ ${GHIDURI.map(([slug, cine, titlu, rez]) => `      <div class="box"><div class="
   </div>
 </section>
 
-<section class="sec alt" id="siguranta">
+<section class="sec" id="siguranta">
   <div class="wrap center">
     <div class="eyebrow">Siguranța</div>
     <h2>Cine poate intra pe calculatorul tău</h2>
@@ -176,7 +191,7 @@ ${GHIDURI.map(([slug, cine, titlu, rez]) => `      <div class="box"><div class="
   </div>
 </section>
 
-<section class="sec">
+<section class="sec alt">
   <div class="wrap center">
     <div class="eyebrow">Gratuit</div>
     <h2>Încearcă acum</h2>
