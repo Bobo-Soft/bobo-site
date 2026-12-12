@@ -92,6 +92,9 @@ nav.main a:hover{color:var(--gold);background:var(--surface)}
 .medallion svg.rose{position:absolute;inset:0;width:100%;height:100%;opacity:.0;transition:opacity .4s}
 :root[data-style="vintage"] .medallion{border-radius:50%;box-shadow:0 0 0 6px var(--bg),0 0 0 8px var(--gold2),var(--shadow)}
 :root[data-style="vintage"] .medallion svg.rose{opacity:.28}
+.medallion.photo svg.rose,:root[data-style="vintage"] .medallion.photo svg.rose{display:none}
+.medallion.photo picture{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+.medallion.photo img{width:100%;height:100%;object-fit:cover;display:block}
 .hero .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
 .hero .facts div{font-size:.85rem;color:var(--muted)}
 .hero .facts b{display:block;font-family:var(--display);font-size:1.4rem;color:var(--fg);font-variant-numeric:tabular-nums}
