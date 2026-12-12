@@ -184,8 +184,9 @@ function functii() {
   const body = cap('Funcții', 'Tot ce face ScanDoc', 'Totul rulează pe telefon. ★ = funcție Pro: deblocată în primele 30 de zile, apoi cu licența.') +
   sec('scanare', 'Scanare și import', `
     <ul class="feat">
-      <li>Detectarea foii în timp real și declanșare automată, sau buton manual.</li>
-      <li>Colțurile se ajustează cu degetul; pagina se îndreaptă singură.</li>
+      <li>Din orice unghi: fotografiezi foaia din lateral, înclinat sau cu susul în jos, iar ScanDoc corectează perspectiva, o întoarce după rândurile de text și o aduce dreaptă. Singura condiție: textul să se vadă în poză.</li>
+      <li>Textul de pe margini nu se taie: dacă un colț ar tăia un rând, conturul se lărgește singur, iar dacă tragi tu colțul peste text, aplicația te întreabă înainte.</li>
+      <li>Detectarea foii în timp real și declanșare automată, sau buton manual; colțurile se ajustează cu degetul.</li>
       <li>Filtre: Original, Document, Gri, Alb-negru; rotire, decupare, ordine.</li>
       <li>Import din galerie sau din fișiere: JPG, PNG, HEIC, WEBP, mai multe deodată.</li>
       <li>„Deschide cu” și „Partajează” din alte aplicații: PDF, DOCX, imagini, XLSX, ODS, ODT, CSV, TXT.</li>
@@ -493,6 +494,7 @@ function intrebari() {
     ${q('buton-aplicatie', 'Ce face „Cumpără pe site” din aplicație?', '<p>Din versiunea 1.3.1 deschide în browser pagina de plată de pe site. Cât timp plata pe site nu e deschisă, pagina spune „în curând” și îți arată cum ne scrii. În versiunea 1.3.0 butonul nu duce încă acolo: actualizează aplicația sau cumpără de pe <a href="../preturi/index.html">pagina de prețuri</a>.</p>')}
     <h2>Instalarea</h2>
     ${q('sursa', 'Android spune că aplicația e dintr-o sursă necunoscută. E periculos?', '<p>Mesajul apare la orice aplicație instalată din afara Magazinului Play. Ca să fii sigur că ai fișierul nostru, compară codul SHA-256 de pe <a href="../descarcare/index.html">pagina de descărcare</a>.</p>')}
+    ${q('unghi', 'Trebuie să țin telefonul exact deasupra foii?', '<p>Nu. Din versiunea 1.3.3 poți fotografia foaia din lateral, cu telefonul înclinat, cu foaia rotită sau cu susul în jos: ScanDoc corectează perspectiva, întoarce pagina după direcția rândurilor și o aduce dreaptă, fără să taie textul de pe margini. La fel și pozele importate din galerie. Condiția e ca textul să se vadă și să se poată citi în poză. Unde poate greși: o foaie albă pe o masă albă, fără umbră între ele (atunci păstrează toată poza și tragi colțurile cu degetul), și o pagină fără text, care se îndreaptă din margini, dar nu se întoarce singură.</p>')}
     ${q('actualizare', 'Cum actualizez?', '<p>Instalezi versiunea nouă peste cea veche. Documentele, perioada de test și licența rămân. Nu dezinstala înainte.</p>')}
     ${q('arm64', 'Ce aleg: universal sau arm64?', '<p>Dacă nu știi, universal: merge pe orice telefon. Varianta arm64 e mai mică și merge pe aproape toate telefoanele din ultimii ani.</p>')}
 </div></section>`;
