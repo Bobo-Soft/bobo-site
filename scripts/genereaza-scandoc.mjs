@@ -215,15 +215,15 @@ function functii() {
       <li>Parolă AES-256 ★; export ca imagini sau text ★.</li>
       <li>Fiecare unealtă scrie un fișier nou; originalul rămâne neschimbat.</li>
     </ul>`, 'tel-unelte-1', 'Lista instrumentelor PDF', true) +
-  sec('semnatura', 'Semnătură electronică ★', `
-    <p>Semnezi PDF-ul cu certificatul tău digital (.pfx / .p12), după standardul european PAdES, pe telefon, fără internet. Semnătura poate fi invizibilă sau vizibilă pe pagina aleasă. Certificatul se poate păstra pe telefon, protejat cu amprenta sau fața; parola lui nu se salvează.</p>
+  sec('semnatura', 'Semnătură electronică', `
+    <p>Semnezi PDF-ul ★ cu certificatul tău digital (.pfx / .p12), după standardul european PAdES, pe telefon, fără internet. Semnătura poate fi invizibilă sau vizibilă pe pagina aleasă. Certificatul se poate păstra pe telefon, protejat cu amprenta sau fața; parola lui nu se salvează.</p>
     <div class="notice"><p><strong>Ce nivel are semnătura:</strong> ScanDoc creează o semnătură electronică avansată cu certificatul tău. Ea e calificată doar dacă certificatul e calificat și cheia stă pe un dispozitiv calificat (token, card sau semnarea la distanță a furnizorului). Un fișier .pfx nu e un astfel de dispozitiv.</p></div>
-    <p><strong>Semnează cu altă aplicație</strong> (gratuit): pentru token, cartea de identitate electronică sau semnarea la distanță, ScanDoc dă PDF-ul aplicației furnizorului tău și îl verifică la întoarcere.</p>`, 'tel-semnatura', 'Ecranul de semnătură electronică') +
+    <p><strong>Semnează cu altă aplicație</strong> (gratuit, și după cele 30 de zile): pentru token, cartea de identitate electronică sau semnarea la distanță, ScanDoc dă PDF-ul aplicației furnizorului tău și îl verifică la întoarcere.</p>`, 'tel-semnatura', 'Ecranul de semnătură electronică') +
   sec('verificare', 'Verifică semnăturile (gratuit)', `
     <p>Pentru fiecare semnătură dintr-un PDF: dacă e validă, dacă documentul a fost modificat după semnare, cine a semnat, cine a emis certificatul, data declarată, marca temporală și dacă certificatul se declară calificat. „Salvează versiunea semnată” scoate exact ce s-a semnat.</p>
     <p class="small muted">Fără internet nu se poate verifica Lista de încredere a UE și revocarea certificatului; pentru o validare completă folosește validatorul Comisiei Europene. Același lucru îl poți face și în browser, pe <a href="${R}scandoc/verificare.html">pagina de verificare</a>.</p>`, 'tel-verificare', 'Rezultatul verificării unui PDF cu două semnături', true) +
   sec('provenienta', 'Proveniență ★', `
-    <p>Semnezi poze și PDF-uri cu o cheie creată pe telefon, ca oricine să poată verifica de la cine vin și dacă au fost modificate. În semnătură nu intră nimic din conținut. Opțional, ancorezi data în blockchain-ul Bitcoin (OpenTimestamps), din browser: pleacă doar amprenta fișierului.</p>
+    <p>Semnezi poze și PDF-uri cu o cheie creată pe telefon. Oricine poate verifica dacă au fost modificate după semnare și cu ce cheie au fost semnate; numele emitentului îl declari tu, nu e verificat de vreo autoritate. În semnătură nu intră nimic din conținut. Opțional, ancorezi data în blockchain-ul Bitcoin (OpenTimestamps), din browser: fișierul și datele din el nu pleacă de pe telefon, iar serverele OpenTimestamps primesc doar o amprentă derivată din amprenta fișierului și dintr-un număr aleator.</p>
     <p class="small muted">Proveniența dovedește cheia și integritatea; numele emitentului e declarat de tine; blockchain-ul dovedește doar momentul. <a href="${R}scandoc/verificare.html">Verificare</a> · <a href="${R}scandoc/ancorare.html">Ancorare</a></p>`, 'tel-provenienta', 'Ecranul Proveniență') + `
 <section class="sec alt"><div class="wrap center">
   <h2>30 de zile gratuit, apoi ${PRET} pe viață</h2>
@@ -318,7 +318,7 @@ function preturi() {
           <li><div>Pe pagina de după plată primești cheia (începe cu <code>SD1-</code>) și codul ei QR. O poți copia, salva ca imagine sau trimite pe e-mailul tău.</div></li>
           <li><div>În ScanDoc: ⚙ Setări → ScanDoc Pro → „Ai deja o cheie de licență?” → QR sau cheia lipită → „Activează”. Merge fără internet.</div></li>
         </ol>
-        <p class="small muted">Păstrează cheia: cu ea activezi din nou ScanDoc pe un telefon nou. Din versiunea 1.3.1, butonul „Cumpără pe site” din aplicație deschide plata de pe site; în 1.3.0 nu duce încă acolo, deci actualizează aplicația sau folosește această pagină.</p>
+        <p class="small muted">Păstrează cheia: cu ea activezi din nou ScanDoc pe un telefon nou. Din versiunea 1.3.1, butonul „Cumpără pe site” din aplicație deschide pagina de cumpărare de pe site; în 1.3.0 nu duce încă acolo, deci actualizează aplicația sau folosește această pagină.</p>
       </div>
       <div>
         <h2>Magazin Play și App Store</h2>
@@ -394,7 +394,7 @@ ${card(cfg.arm64, 'ScanDoc · arm64', 'Mai mic, pentru telefoanele din ultimii a
       </div>
       <div>
         <h2>Dovada de dată în blockchain</h2>
-        <p>Pentru fiecare fișier publicăm o dovadă OpenTimestamps (.ots): arată că exact acest fișier exista la data publicării, ancorat în blockchain-ul Bitcoin. O verifici gratuit pe <a href="https://opentimestamps.org" rel="noopener">opentimestamps.org</a>, trăgând acolo fișierul și dovada lui. Pe internet ajunge doar amprenta fișierului.</p>
+        <p>Pentru fiecare fișier publicăm o dovadă OpenTimestamps (.ots): arată că exact acest fișier exista la data publicării, ancorat în blockchain-ul Bitcoin. O verifici gratuit pe <a href="https://opentimestamps.org" rel="noopener">opentimestamps.org</a>, trăgând acolo fișierul și dovada lui.</p>
       </div>
     </div>
   </div>
@@ -472,7 +472,7 @@ function intrebari() {
   const body = cap('Întrebări frecvente', 'Întrebări și răspunsuri', `Nu găsești răspunsul? Scrie-ne la <a href="mailto:${EMAIL}?subject=ScanDoc">${EMAIL}</a> sau pe <a href="https://wa.me/${WA}" rel="noopener">WhatsApp</a>.`) + `
 <section class="sec"><div class="wrap faq">
     <h2>Despre ScanDoc</h2>
-    ${q('cost', 'Cât costă?', `<p>Primele 30 de zile ai totul, gratuit. Apoi scanarea, PDF-ul imagine și cel căutabil, vizualizarea, partajarea și verificarea semnăturilor rămân gratuite pe viață. ScanDoc Pro de pe site costă ${PRET}, o singură plată, pe viață. <a href="../preturi/index.html">Prețuri</a></p>`)}
+    ${q('cost', 'Cât costă?', `<p>Primele 30 de zile ai totul, gratuit. Apoi scanarea, PDF-ul imagine și cel căutabil, vizualizarea, partajarea și verificarea semnăturilor rămân gratuite pe viață, la fel și „Semnează cu altă aplicație” (trimiterea PDF-ului la aplicația de semnare a furnizorului). ScanDoc Pro de pe site costă ${PRET}, o singură plată, pe viață. <a href="../preturi/index.html">Prețuri</a></p>`)}
     ${q('dupa-test', 'Ce se întâmplă după cele 30 de zile?', '<p>Funcțiile Pro primesc ★ și cer licența. Tot ce ai creat se deschide și se poate trimite în continuare. Nu apare filigran și nu apar reclame.</p>')}
     ${q('iphone', 'Merge pe iPhone?', '<p>Încă nu. Versiunea pentru iPhone e în pregătire și va apărea în App Store. De pe site se instalează doar pe Android 9 sau mai nou.</p>')}
     ${q('magazin', 'De ce nu e în Magazin Play?', '<p>Va fi. Până atunci îl instalezi de pe acest site. Licența de pe site merge doar în aplicația de pe site; în magazine plata se va face prin magazin.</p>')}
@@ -510,7 +510,7 @@ function confidentialitate() {
     <li>Aplicația nu are permisiunea de internet pe Android: nu poate trimite nimic. Nu există cont, reclame, statistici sau rapoarte de utilizare.</li>
     <li>Documentele, semnăturile salvate, certificatul păstrat (opțional) și licența stau doar pe telefon, în spațiul privat al aplicației, excluse din backup.</li>
     <li>Camera se folosește doar pentru scanare și pentru codul QR al licenței. Biometria, doar pentru deblocarea certificatului de semnătură păstrat; datele biometrice rămân la sistemul telefonului.</li>
-    <li>Ancorarea în blockchain (opțională) se face în browser, pe pagina noastră: pleacă doar amprenta fișierului, către serverele publice OpenTimestamps.</li>
+    <li>Ancorarea în blockchain (opțională) se face în browser, pe pagina noastră. Fișierul și datele din el nu pleacă de pe telefon: amprenta fișierului ajunge la pagină în partea adresei de după #, pe care browserul nu o trimite serverului, iar serverele publice OpenTimestamps primesc doar o amprentă derivată din ea și dintr-un număr aleator.</li>
     <li>La cumpărarea pe site, plata o procesează Stripe; noi primim adresa de e-mail pentru licență.</li>
     <li>Operatorul: Denciuț Grigore Bogdan I.I. (BOBO), Baia Mare. Contact: <a href="mailto:${EMAIL}">${EMAIL}</a>.</li>
   </ul>
