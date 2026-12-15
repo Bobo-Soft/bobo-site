@@ -68,8 +68,8 @@ const GHIDURI = [
     'Laptopul e la proiector, tu ești în mijlocul sălii. Dai slide-urile, pornești un clip, deschizi alt fișier, fără să te întorci la masă.'],
   ['calculatorul-care-lucreaza-singur', 'Lucrări lungi', 'Calculatorul care lucrează singur: verifici din altă cameră sau din oraș',
     'Descărcări mari, randări, transcrieri peste noapte: vezi cum merg, închizi ce s-a blocat, repornești, fără să mergi până la calculator.'],
-  ['siguranta-datelor', 'Cine ține la datele lui', 'De ce My PC nu are nevoie de server: datele tale rămân la tine',
-    'Fără cont și fără server: telefonul vorbește direct cu calculatorul, criptat cap‑la‑cap. Ce înseamnă asta, pe înțelesul tuturor.'],
+  ['siguranta-datelor', 'Cine ține la datele lui', 'De ce nimeni nu-ți poate vedea ecranul: datele tale rămân la tine',
+    'Fără cont, criptat cap‑la‑cap între telefon și calculator, acasă și de oriunde. Ce înseamnă asta, pe înțelesul tuturor.'],
 ];
 
 // ---------------------------------------------------------------- prezentare
@@ -81,7 +81,7 @@ function acasa() {
     <div>
       <div class="eyebrow">My PC · Android + Windows · gratuit</div>
       <h1>Calculatorul tău, în buzunar. <span class="gold">Direct, criptat, fără nimeni la mijloc.</span></h1>
-      <p class="lead">Vezi ecranul calculatorului pe telefon și lucrezi pe el ca și cum ai fi lângă el: miști mouse-ul, scrii, deschizi programe, închizi aplicații blocate, repornești calculatorul. Fără cont, fără server intermediar, fără alt program.</p>
+      <p class="lead">Vezi ecranul calculatorului pe telefon și lucrezi pe el ca și cum ai fi lângă el: miști mouse-ul, scrii, deschizi programe, închizi aplicații blocate, repornești calculatorul. Acasă sau de oriunde, pe date mobile sau alt Wi‑Fi, fără cont și fără setări în router.</p>
       <div class="cta">
         <a class="btn gold" href="descarcare/index.html">Descarcă gratuit</a>
         <a class="btn ghost" href="instalare/index.html">Cum se instalează</a>
@@ -111,7 +111,7 @@ function acasa() {
       <div class="box"><div class="eyebrow">Preoți și parohii</div><h3>Cateheze și conferințe în parohie</h3><p>Prezentarea sau cântările pe proiector, conduse din sală. Laptopul parohiei se blochează singur când pleci.</p><p><a href="ghiduri/prezentari-la-proiector/index.html">Cum se face →</a></p></div>
       <div class="box"><div class="eyebrow">Creatori și pasionați</div><h3>Lucrări lungi, peste noapte</h3><p>Randări, descărcări mari, transcrieri cu BOBO Transcriere, poze mărite cu BOBO Foto: vezi progresul din pat și închizi ce s-a blocat.</p><p><a href="ghiduri/calculatorul-care-lucreaza-singur/index.html">Cum se face →</a></p></div>
       <div class="box"><div class="eyebrow">Birouri mici, ateliere</div><h3>Calculatorul din camera de alături</h3><p>Verifici o comandă, deschizi un fișier, repornești calculatorul din magazin sau din atelier, fără să lași clientul singur.</p><p><a href="folosire/index.html">Cum se folosește →</a></p></div>
-      <div class="box"><div class="eyebrow">Cine ține la datele lui</div><h3>Fără cont, fără server</h3><p>Pentru cine nu vrea ca ecranul și tastele lui să treacă prin serverele cuiva: legătura e directă și criptată cap‑la‑cap.</p><p><a href="ghiduri/siguranta-datelor/index.html">Ce înseamnă asta →</a></p></div>
+      <div class="box"><div class="eyebrow">Cine ține la datele lui</div><h3>Fără cont, criptat cap‑la‑cap</h3><p>Pentru cine nu vrea ca ecranul și tastele lui să fie văzute de altcineva: cheile le au doar telefonul și calculatorul tău.</p><p><a href="ghiduri/siguranta-datelor/index.html">Ce înseamnă asta →</a></p></div>
     </div>
   </div>
 </section>
@@ -120,7 +120,7 @@ function acasa() {
   <div class="wrap">
     <div class="center" style="margin-bottom:30px"><div class="eyebrow">De ce My PC</div><h2>Al tău, fără intermediari</h2></div>
     <div class="g3">
-      <div class="box">${ico('scut')}<h3>Direct, fără server</h3><p>Telefonul vorbește direct cu calculatorul tău. Între ele nu stă niciun server: nici al nostru, nici al altcuiva. Nu există cont.</p></div>
+      <div class="box">${ico('scut')}<h3>De oriunde, fără router</h3><p>Acasă, telefonul vorbește direct cu calculatorul. Plecat, se întâlnesc la punctul de întâlnire BOBO, care trece mai departe doar date criptate. Nu există cont.</p></div>
       <div class="box">${ico('lacat')}<h3>Criptat cap‑la‑cap</h3><p>Imaginea, mouse-ul și tastele circulă criptat, cu chei noi la fiecare conectare. Codul de împerechere nu trece niciodată prin rețea.</p></div>
       <div class="box">${ico('putere')}<h3>Se blochează când pleci</h3><p>Cu un comutator, calculatorul trece singur la ecranul de blocare Windows în clipa în care te deconectezi de pe telefon.</p></div>
       <div class="box">${ico('cursor')}<h3>Touchpad și tastatură</h3><p>Clic, dublu clic, clic dreapta, tragere, derulare, tastatura telefonului și tastele speciale: Ctrl, Alt, Win, F1–F12.</p></div>
@@ -182,9 +182,9 @@ ${GHIDURI.map(([slug, cine, titlu, rez]) => `      <div class="box"><div class="
           <tr><td>Cod de împerechere</td><td>20 de caractere, făcut pe calculatorul tău. Nu circulă prin rețea: se verifică printr-o semnătură.</td></tr>
           <tr><td>Coduri greșite</td><td>După 5 încercări greșite, adresa respectivă e blocată 15 minute.</td></tr>
           <tr><td>Criptare cap‑la‑cap</td><td class="yes">Chei noi la fiecare conectare (ECDH P‑256), conținut criptat cu ChaCha20 și verificat cu HMAC‑SHA256. Cheile le au doar telefonul și calculatorul tău.</td></tr>
-          <tr><td>De unde se acceptă legături</td><td>La început, numai din rețeaua casei. Accesul din afara casei îl pornești tu, de pe calculator, și acceptă doar legături criptate.</td></tr>
+          <tr><td>De unde se acceptă legături</td><td>Din rețeaua casei și, prin punctul de întâlnire BOBO, de oriunde, numai criptat și numai cu codul tău. Accesul de oriunde se oprește dintr-un clic pe calculator.</td></tr>
           <tr><td>Blocare automată</td><td>Când te deconectezi, calculatorul trece la ecranul de blocare Windows. Dacă legătura cade singură, după un minut.</td></tr>
-          <tr><td>Date colectate de BOBO</td><td class="yes">Niciuna. Fără cont, fără statistici, fără server. <a href="confidentialitate/index.html">Politica de confidențialitate</a></td></tr>
+          <tr><td>Date colectate de BOBO</td><td class="yes">Niciuna. Fără cont, fără statistici; punctul de întâlnire vede doar date criptate și nu le salvează. <a href="confidentialitate/index.html">Politica de confidențialitate</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -200,8 +200,8 @@ ${GHIDURI.map(([slug, cine, titlu, rez]) => `      <div class="box"><div class="
     <p style="margin-top:14px"><a href="intrebari-frecvente/index.html">Întrebări frecvente →</a></p>
   </div>
 </section>`;
-  pagina(rel, 'My PC — calculatorul tău pe telefon, direct și criptat, fără server',
-    'Controlează calculatorul cu Windows de pe telefonul Android: mouse, tastatură, programe, Task Manager, repornire. Legătură directă, criptată cap-la-cap, fără cont și fără server. Gratuit.', body);
+  pagina(rel, 'My PC — calculatorul tău pe telefon, de oriunde, criptat',
+    'Controlează calculatorul cu Windows de pe telefonul Android: mouse, tastatură, programe, Task Manager, repornire. De acasă sau de oriunde, criptat cap-la-cap, fără cont și fără setări în router. Gratuit.', body);
 }
 
 // ---------------------------------------------------------------- funcții
@@ -240,22 +240,22 @@ function functii() {
     <p>Un comutator la fiecare calculator: când te deconectezi, calculatorul trece singur la ecranul de blocare Windows (ca la Win+L). Dacă legătura cade singură, calculatorul te așteaptă un minut și abia apoi se blochează.</p>
     <p>Se vede tot timpul: în listă scrie „🔒 se blochează la deconectare”, iar butonul din meniu devine „Deconectare (PC-ul se blochează)”.</p>
     <p><strong>Ai nevoie de parola Windows.</strong> Calculatorul blocat se deschide doar cu parola (sau PIN-ul) contului. Dacă Windows intră singur în cont la pornire, fără să tastezi nimic, programul My PC Host 1.1.1 nu blochează deloc acel calculator și aplicația îți spune de ce: nu rămâi niciodată în fața unei parole pe care n-o știi.</p>`, 'app-autolock', 'Comutatorul de blocare automată') +
-  sec('afara', 'Din afara casei, tot direct', `
-    <p>Pe calculator bifezi „Acces din afara casei (criptat)”. Programul cere singur routerului să deschidă portul, când routerul permite, și îți arată adresa casei în internet. În aplicație o scrii la „Adresă din afara casei”; aplicația o încearcă singură când nu ești acasă.</p>
-    <p class="small muted">Merge dacă internetul de acasă are o adresă publică (de exemplu Digi). La furnizorii cu CGNAT, accesul din afară nu merge încă; în casă merge oricum. <a href="${R}mypc/instalare/index.html#partea-6">Pașii, în tutorial</a>.</p>`, 'schema-directa', 'Telefonul ajunge prin internet la router, iar routerul la calculator', true, true) +
+  sec('afara', 'De oriunde, fără setări în router', `
+    <p>Legi telefonul o singură dată, acasă: pe calculator deschizi „Date de conectare” și scanezi codul QR cu camera telefonului. Din acel moment apeși „Conectează” oriunde ai fi: pe date mobile (orice cartelă, și eSIM), la birou sau pe Wi‑Fi-ul dintr-o cafenea.</p>
+    <p class="small muted">Programul de pe calculator ține singur legătura cu punctul de întâlnire BOBO, deci nu umbli în router, nu ai nevoie de adresa casei și nu activezi nimic când ești plecat. Merge și la furnizorii cu CGNAT. <a href="${R}mypc/instalare/index.html#partea-6">Cum merge</a>.</p>`, 'schema-punct', 'Acasă, telefonul vorbește direct cu calculatorul; plecat, se întâlnesc la punctul de întâlnire BOBO, criptat cap-la-cap', true, true) +
   sec('siguranta', 'Siguranța, fără compromisuri', `
     <ul class="feat">
       <li>Criptare cap‑la‑cap: ECDH P‑256 pentru chei noi la fiecare conectare, ChaCha20 pentru conținut, HMAC‑SHA256 pentru verificare. Un mesaj repetat, stricat sau sărit închide legătura.</li>
       <li>Codul de împerechere (20 de caractere) nu trece prin rețea. După 5 coduri greșite, adresa e blocată 15 minute.</li>
       <li>După prima conectare criptată, aplicația refuză varianta necriptată pentru acel calculator. Un „calculator” fals dintr-o rețea străină nu primește nimic.</li>
-      <li>Fără cont, fără server, fără statistici. Programul de calculator are sub 150 KB și nu instalează nimic altceva.</li>
+      <li>Fără cont, fără statistici. Programul de calculator are sub 200 KB și nu instalează nimic altceva.</li>
       <li>Fișierele publicate au amprentă SHA-256 și dovadă de dată OpenTimestamps (blockchain Bitcoin).</li>
     </ul>`, 'app-adauga', 'Ecranul de adăugare a unui calculator, cu cele două adrese') + `
 <section class="sec alt"><div class="wrap center">
   <h2>Gratuit, pentru Android și Windows</h2>
   <div class="cta" style="justify-content:center;margin-top:18px"><a class="btn gold" href="../descarcare/index.html">Descarcă</a><a class="btn ghost" href="../instalare/index.html">Cum se instalează</a></div>
 </div></section>`;
-  pagina(rel, 'Funcții — My PC', 'Ecranul calculatorului pe telefon, touchpad și tastatură, mărire până la 10×, Task Manager, repornire, blocare automată la deconectare, acces din afara casei, criptare cap-la-cap.', body);
+  pagina(rel, 'Funcții — My PC', 'Ecranul calculatorului pe telefon, touchpad și tastatură, mărire până la 10×, Task Manager, repornire, blocare automată la deconectare, acces de oriunde fără setări în router, criptare cap-la-cap.', body);
 }
 
 // ---------------------------------------------------------------- descărcare
@@ -301,8 +301,8 @@ function descarcare() {
         <ul class="feat">
           <li>Un calculator cu Windows 10 sau 11, pornit.</li>
           <li>Un telefon cu Android 7.0 sau mai nou. iPhone: în pregătire.</li>
-          <li>La prima conectare, telefonul și calculatorul în aceeași rețea (același router).</li>
-          <li>Din afara casei: o adresă publică la internetul de acasă (de exemplu Digi).</li>
+          <li>La prima legare: telefonul lângă calculator, ca să scanezi codul QR de pe ecran.</li>
+          <li>Calculatorul pornit și conectat la internet. Atât: fără setări în router.</li>
         </ul>
         <p><a href="${R}mypc/ghid/My-PC-Ghid-de-la-zero.pdf">Ghidul complet (PDF)</a> · <a href="${R}mypc/ghid/My-PC-Tutorial-instalare.pdf">Instalarea (PDF)</a> · <a href="${R}mypc/ghid/My-PC-Tutorial-utilizare.pdf">Folosirea (PDF)</a></p>
       </div>
@@ -419,20 +419,20 @@ ${GHIDURI.map(([slug, cine, titlu, rez]) => `  <div class="box"><div class="eyeb
         <li>Ai terminat? „Oprește PC-ul”. Atenție: după oprire, doar cineva de la buton îl mai poate porni.</li>
       </ul>
       <h2>Din oraș</h2>
-      <p>Merge și pe date mobile, tot direct și criptat, dacă internetul de acasă are o adresă publică (de exemplu Digi). Pașii, o singură dată: <a href="${R3}mypc/instalare/index.html#partea-6">Din afara casei</a>.</p>
+      <p>Merge și pe date mobile sau pe alt Wi‑Fi, criptat cap‑la‑cap, fără setări în router: trebuie doar să fi legat telefonul o dată cu codul QR. <a href="${R3}mypc/instalare/index.html#partea-6">De oriunde</a>.</p>
       <h2>Ca să nu adoarmă calculatorul</h2>
       <p>Setări Windows → Sistem → Alimentare → Repaus: „Niciodată”. Monitorul poate fi stins; calculatorul trebuie doar să rămână pornit.</p>`,
     'siguranta-datelor': `
-      <p>Cele mai multe programe de control de la distanță trec prin serverele firmei care le face: îți faci cont, iar legătura se face prin ei. My PC nu are nici cont, nici server. Telefonul tău vorbește direct cu calculatorul tău.</p>
-      <figure class="figure"><img src="${R3}mypc/img/tut/schema-directa.jpg" alt="Telefonul ajunge la router, iar routerul la calculator; nimic nu trece pe la altcineva" loading="lazy"></figure>
+      <p>Cele mai multe programe de control de la distanță îți cer un cont și trec prin serverele firmei care le face. My PC nu are cont. Acasă, telefonul vorbește direct cu calculatorul. Plecat, cele două se întâlnesc la punctul de întâlnire BOBO, care doar leagă capetele și trece mai departe date criptate: nu le poate citi și nu le salvează.</p>
+      <figure class="figure"><img src="${R3}mypc/img/tut/schema-punct.jpg" alt="Acasă, telefonul vorbește direct cu calculatorul; plecat, se întâlnesc la punctul de întâlnire BOBO, criptat cap-la-cap" loading="lazy"></figure>
       <h2>Ce înseamnă „criptat cap‑la‑cap”</h2>
       <p>La fiecare conectare, telefonul și calculatorul își fac împreună chei noi, pe care le au doar ele. Imaginea, mouse-ul și tastele circulă criptate cu aceste chei. Furnizorul de internet, rețeaua Wi‑Fi din cafenea sau oricine ar asculta pe drum vede doar zgomot. Codul de împerechere nu trece niciodată prin rețea: calculatorul verifică doar că telefonul îl cunoaște.</p>
       <h2>Ce date strângem</h2>
-      <p>Niciuna. Nu avem cont, statistici, reclame sau server. Lista calculatoarelor și codul stau pe telefonul tău (codul, în spațiul protejat al sistemului). Jurnalul conectărilor stă pe calculatorul tău. Detalii: <a href="${R3}mypc/confidentialitate/index.html">politica de confidențialitate</a>.</p>
+      <p>Niciuna. Nu avem cont, statistici sau reclame. Punctul de întâlnire ține doar un număr aleatoriu al calculatorului, ca să-l găsească telefonul, și două amprente (ale cheii PC-ului și ale codului), din care nu se poate afla nimic. Lista calculatoarelor și codul stau pe telefonul tău (codul, în spațiul protejat al sistemului). Jurnalul conectărilor stă pe calculatorul tău. Detalii: <a href="${R3}mypc/confidentialitate/index.html">politica de confidențialitate</a>.</p>
       <h2>Ce mai te apără</h2>
       <ul class="feat">
         <li>5 coduri greșite blochează adresa respectivă 15 minute.</li>
-        <li>Din internet se acceptă doar legături criptate, și numai dacă tu ai pornit accesul din afara casei.</li>
+        <li>Prin punctul de întâlnire se acceptă doar legături criptate, numai cu codul tău. Accesul de oriunde se oprește dintr-un clic pe calculator.</li>
         <li>După prima conectare criptată, aplicația nu mai acceptă acel calculator necriptat: un „calculator” fals dintr-o rețea străină nu primește nimic.</li>
         <li>Blocarea automată încuie calculatorul când pleci.</li>
         <li>Cod nou oricând: clic dreapta pe iconița de lângă ceas → „Cod nou de împerechere”. Telefoanele vechi nu mai pot intra.</li>
@@ -465,24 +465,24 @@ function intrebari() {
     ${q('telefoane', 'Câte telefoane se pot conecta?', '<p>Unul odată. Un telefon nou îl deconectează pe cel vechi. Poți avea oricâte calculatoare în listă.</p>')}
     ${q('sunet', 'Aud sunetul calculatorului pe telefon?', '<p>Nu. My PC trimite imaginea, nu sunetul. Sunetul rămâne la calculator.</p>')}
     <h2>Siguranța</h2>
-    ${q('date', 'Unde ajung datele mele?', '<p>Nicăieri. Nu există cont și nu există server BOBO sau al altcuiva: telefonul vorbește direct cu calculatorul tău, și acasă, și din afară. <a href="../confidentialitate/index.html">Politica de confidențialitate</a>.</p>')}
+    ${q('date', 'Unde ajung datele mele?', '<p>Nicăieri. Nu există cont. Acasă, telefonul vorbește direct cu calculatorul; plecat, trece prin punctul de întâlnire BOBO, care vede doar date criptate, pe care nu le poate citi și nu le salvează. <a href="../confidentialitate/index.html">Politica de confidențialitate</a>.</p>')}
     ${q('criptare', 'Este criptată legătura?', '<p>Da, cap‑la‑cap: chei noi la fiecare conectare (ECDH P‑256), conținut criptat cu ChaCha20 și verificat cu HMAC‑SHA256. Codul de împerechere nu circulă niciodată prin rețea. În colțul ecranului, lacătul arată că legătura e criptată; „⚠ necriptat” înseamnă că programul de pe calculator e vechi și trebuie actualizat.</p>')}
     ${q('cod-dat', 'Am dat codul cuiva din greșeală. Ce fac?', '<p>Pe calculator: clic dreapta pe iconița My PC de lângă ceas → „Cod nou de împerechere”. Telefoanele care știau codul vechi nu mai pot intra.</p>')}
     ${q('vede-cineva', 'Vede cineva din cameră ce fac?', '<p>Da. Lucrezi pe ecranul real: cursorul și ferestrele se mișcă pe monitor. De aceea My PC e pentru calculatoarele tale, nu pentru ale altora fără acordul lor.</p>')}
     ${q('blockchain', 'Ce e dovada din blockchain de la descărcare?', '<p>Un fișier .ots (OpenTimestamps) care arată că exact acel fișier exista la data publicării, ancorat în blockchain-ul Bitcoin. Îl verifici gratuit pe opentimestamps.org. Pe internet a ajuns doar amprenta fișierului.</p>')}
     <h2>Conectarea</h2>
-    ${q('nu-raspunde', 'Scrie „Calculatorul nu răspunde”. Ce fac?', '<p>Verifică: telefonul e pe Wi‑Fi-ul casei (pe date mobile merge doar după pașii pentru acces din afară), calculatorul e pornit și nu doarme, adresa e scrisă exact ca în „Date de conectare”.</p>')}
-    ${q('afara', 'Merge din afara casei?', '<p>Da, dacă internetul de acasă are o adresă publică (de exemplu Digi). Pe calculator bifezi „Acces din afara casei (criptat)”; programul deschide singur portul în router, când routerul permite, sau îți arată regula de făcut de mână. <a href="../instalare/index.html#partea-6">Pașii</a>.</p>')}
-    ${q('cgnat', 'Furnizorul meu folosește CGNAT. Merge din afară?', '<p>Încă nu. Cu CGNAT, casa ta nu are o adresă proprie în internet, deci nimeni din afară nu poate ajunge direct la calculator. Poți cere furnizorului o adresă IP publică. În casă, My PC merge oricum.</p>')}
+    ${q('nu-raspunde', 'Scrie „Calculatorul nu răspunde”. Ce fac?', '<p>Verifică: calculatorul e pornit, nu doarme și are internet. Dacă ești plecat de acasă, telefonul trebuie să fi fost legat o dată cu codul QR (sub numele calculatorului apare „🌍 de oriunde”). Dacă l-ai adăugat de mână, scanează codul QR din „Date de conectare”.</p>')}
+    ${q('afara', 'Merge din afara casei?', '<p>Da, de oriunde: pe date mobile (orice cartelă, și eSIM) sau pe alt Wi‑Fi, fără setări în router. Legi telefonul o dată cu codul QR de pe calculator și gata. <a href="../instalare/index.html#partea-6">Cum merge</a>.</p>')}
+    ${q('cgnat', 'Furnizorul meu folosește CGNAT. Merge din afară?', '<p>Da. Calculatorul ține el legătura spre punctul de întâlnire BOBO, deci nu contează dacă internetul de acasă are o adresă publică sau nu.</p>')}
     ${q('monitor', 'Pot stinge monitorul?', '<p>Da. Calculatorul trebuie doar să rămână pornit și să nu intre în repaus (Setări Windows → Sistem → Alimentare → Repaus: Niciodată).</p>')}
     ${q('blocat', 'Calculatorul s-a blocat singur și nu-l mai văd. De ce?', '<p>Ai pornit blocarea automată: la deconectare, Windows trece la ecranul de blocare, iar ecranul de parolă nu se transmite. Cineva trebuie să-l deblocheze de la tastatură. Blocarea automată o oprești din „Modifică”.</p>')}
     ${q('parola', 'Calculatorul blocat îmi cere o parolă pe care n-o știu. Ce fac?', '<p>Repornește calculatorul: dacă Windows intră singur în cont la pornire, intră din nou fără parolă. Apoi instalează programul de PC 1.1.1: pe un asemenea calculator nu mai blochează niciodată. Uneori parola contului e goală și ajunge să apeși Enter.</p>')}
     <h2>Instalarea</h2>
     ${q('smartscreen', 'Windows spune „Windows a protejat computerul”. E periculos?', '<p>Nu. Apare la programele noi, încă nesemnate cu un certificat de firmă. „Mai multe informații” → „Rulați oricum”. Dacă vrei să fii sigur, verifică întâi codul SHA-256 de pe pagina de descărcare.</p>')}
     ${q('actualizare', 'Cum actualizez?', '<p>Instalezi versiunea nouă peste cea veche, pe calculator și pe telefon. Codul de împerechere și lista calculatoarelor rămân.</p>')}
-    ${q('dezinstalare', 'Cum dezinstalez?', '<p>Pe calculator: Dezinstaleaza.cmd din folderul extras (șterge programul, setările, jurnalul și regula din router). Pe telefon: ții apăsat pe iconiță → Dezinstalare.</p>')}
+    ${q('dezinstalare', 'Cum dezinstalez?', '<p>Pe calculator: Dezinstaleaza.cmd din folderul extras (șterge programul, setările, jurnalul și, dacă ai folosit accesul direct prin router, regula din router). Pe telefon: ții apăsat pe iconiță → Dezinstalare.</p>')}
 </div></section>`;
-  pagina(rel, 'Întrebări frecvente — My PC', 'Răspunsuri despre My PC: cost, iPhone, siguranță și criptare, date personale, conectare din afara casei, CGNAT, instalare și actualizare.', body);
+  pagina(rel, 'Întrebări frecvente — My PC', 'Răspunsuri despre My PC: cost, iPhone, siguranță și criptare, date personale, conectare de oriunde, CGNAT, instalare și actualizare.', body);
 }
 
 // ---------------------------------------------------------------- confidențialitate
@@ -491,14 +491,39 @@ function confidentialitate() {
   let md = fs.readFileSync(path.join(SRC, 'docs/my-pc/POLITICA-CONFIDENTIALITATE-MY-PC.md'), 'utf8');
   const m = /^#\s+(.+)$/m.exec(md); md = md.replace(m[0], '');
   const body = `<section class="sec"><div class="wrap"><article class="prose"><h1>${esc(m[1])}</h1>${markdown(md)}</article></div></section>`;
-  write(rel, pageShell({ rel, title: 'Politica de confidențialitate — My PC', description: 'My PC nu colectează date: fără cont, fără server, legătură directă și criptată cap-la-cap între telefonul și calculatorul tău.', body }));
+  write(rel, pageShell({ rel, title: 'Politica de confidențialitate — My PC', description: 'My PC nu colectează date: fără cont, legătură criptată cap-la-cap între telefonul și calculatorul tău, acasă și de oriunde.', body }));
+}
+
+// Pagina din codul QR al PC-ului: datele de legare stau dupa „#” (nu ajung la server). Daca Android n-a deschis direct
+// aplicatia, pagina o deschide cu un buton (mypc://leaga?d=...), iar fara aplicatie arata unde se descarca.
+function leaga() {
+  const rel = 'mypc/leaga/index.html', R = '../../';
+  const body = `<section class="sec"><div class="wrap" style="max-width:640px;text-align:center">
+  <h1>Leagă telefonul de calculator</h1>
+  <p id="lg-stare" class="muted">Se deschide aplicația My PC…</p>
+  <div class="actions" style="justify-content:center"><a class="btn green" id="lg-deschide" href="#">Deschide în My PC</a></div>
+  <p class="small muted">Nu ai încă aplicația? <a href="${R}mypc/descarcare/index.html">Descarc-o de aici</a> (gratuit), instaleaz-o, apoi scanează din nou codul QR de pe calculator.</p>
+  <p class="small muted">Datele de legare rămân pe telefonul tău: partea de după „#” din adresă nu este trimisă niciodată site-ului.</p>
+</div></section>
+<script>
+(function () {
+  var d = location.hash.replace(/^#/, '');
+  var a = document.getElementById('lg-deschide'), st = document.getElementById('lg-stare');
+  if (!/^v1\\.[a-z2-7-]+\\.[A-Za-z0-9-]+\\.[0-9.-]+\\.\\d+\\./.test(d)) { st.textContent = 'Legătura nu e completă. Pe calculator: iconița My PC de lângă ceas → „Date de conectare”, apoi scanează codul QR.'; a.style.display = 'none'; return; }
+  var url = 'mypc://leaga?d=' + encodeURIComponent(d);
+  a.href = url;
+  setTimeout(function () { location.href = url; }, 300);
+  setTimeout(function () { st.textContent = 'Dacă aplicația nu s-a deschis singură, apasă butonul de mai jos.'; }, 2500);
+})();
+</script>`;
+  write(rel, pageShell({ rel, title: 'Leagă telefonul de calculator — My PC', description: 'Deschide aplicația My PC cu datele din codul QR al calculatorului.', body }));
 }
 
 acasa();
 functii();
 descarcare();
 tutorial(tut.instalare, 'mypc/instalare/index.html', '1-instalare', 'My-PC-Tutorial-instalare.pdf',
-  'Cum instalezi My PC pas cu pas: programul pe calculator, aplicația pe telefon, prima conectare, accesul din afara casei.',
+  'Cum instalezi My PC pas cu pas: programul pe calculator, aplicația pe telefon, prima conectare cu codul QR, accesul de oriunde.',
   ['../folosire/index.html', 'Mai departe: cum se folosește']);
 tutorial(tut.utilizare, 'mypc/folosire/index.html', '2-utilizare', 'My-PC-Tutorial-utilizare.pdf',
   'Cum folosești My PC: gesturi, tastatură, meniul de comenzi, procese, repornire și blocarea automată.',
@@ -506,3 +531,4 @@ tutorial(tut.utilizare, 'mypc/folosire/index.html', '2-utilizare', 'My-PC-Tutori
 ghiduri();
 intrebari();
 confidentialitate();
+leaga();

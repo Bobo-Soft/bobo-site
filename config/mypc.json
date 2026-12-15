@@ -1,17 +1,17 @@
 {
   "_despre": "Descărcările My PC (GitHub Releases, Bobo-Soft/my-pc-releases). Citit de scripts/genereaza-mypc.mjs. Dovezile .ots (OpenTimestamps) stau în mypc/fisiere/.",
-  "versiune": "1.1.2",
-  "data": "2026-12-12",
+  "versiune": "1.2.0",
+  "data": "2026-12-15",
   "android": {
-    "fisier": "MyPC-1.1.2.apk",
-    "url": "https://github.com/Bobo-Soft/my-pc-releases/releases/download/v1.1.2/MyPC-1.1.2.apk",
-    "marime_octeti": 95141395,
-    "sha256": "d940b182d6be0fde88391a224bafa8a01c151170ad93e1ba74fa2ead2a3a4531"
+    "fisier": "MyPC-1.2.0.apk",
+    "url": "https://github.com/Bobo-Soft/my-pc-releases/releases/download/v1.2.0/MyPC-1.2.0.apk",
+    "marime_octeti": 72216350,
+    "sha256": "de772adbf6c04e04baa34f0807ca86b1523dca1fe92ba166a770254576993d5d"
   },
   "windows": {
-    "fisier": "MyPC-PC-1.1.1.zip",
-    "url": "https://github.com/Bobo-Soft/my-pc-releases/releases/download/v1.1.2/MyPC-PC-1.1.1.zip",
-    "marime_octeti": 114719,
-    "sha256": "c00acec2e86cb4118fa36f5d7bb8da3bab1f41ab388370d965ad0265148cff86"
+    "fisier": "MyPC-PC-1.2.0.zip",
+    "url": "https://github.com/Bobo-Soft/my-pc-releases/releases/download/v1.2.0/MyPC-PC-1.2.0.zip",
+    "marime_octeti": 124038,
+    "sha256": "8514c8aa8ff938af5ec0a226e0c3584dbc98703611c9fdd04acc594563496668"
   }
 }

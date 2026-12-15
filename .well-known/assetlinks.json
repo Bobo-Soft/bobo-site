@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.bobosoft.mypc",
+    "sha256_cert_fingerprints": ["2E:52:0F:AC:79:BC:6D:95:DE:0F:9A:F8:61:89:A5:C6:B3:C7:B3:49:93:0D:04:64:62:CA:1A:FE:92:BA:12:8A"]
+  }
+}]
