@@ -1,8 +1,18 @@
 {
-    "checkout_url":  "https://bobobrowser.eu/api/licente/checkout/start",
-    "checkout_url_test":  "https://bobobrowser.eu/api/licente/checkout/start",
-    "pret":  "49,45 € / 248 lei",
-    "pret_eur":  "49,45 €",
-    "pret_ron":  "248 lei",
-    "mod":  "live"
+    "checkout_url": "https://bobobrowser.eu/api/licente/checkout/start",
+    "checkout_url_test": "https://bobobrowser.eu/api/licente/checkout/start",
+    "pret": "49,45 € / 248 lei",
+    "pret_eur": "49,45 €",
+    "pret_ron": "248 lei",
+    "mod": "live",
+    "lansare": {
+        "pret": "29,90 € / 149 lei",
+        "pret_eur": "29,90 €",
+        "pret_ron": "149 lei",
+        "pret_normal_eur": "49,45 €",
+        "pret_normal_ron": "248 lei",
+        "pana_la": "2027-01-01T00:00:00+02:00",
+        "text_ro": "până pe 31 decembrie",
+        "text_en": "until 31 December"
+    }
 }

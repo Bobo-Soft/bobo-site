@@ -7,7 +7,7 @@
 // Rulare:  node scripts/actualizeaza-pagini.mjs   [--domeniu https://bobobrowser.eu]
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, applyTemplate, allPages, esc } from './lib/sablon.mjs';
+import { ROOT, applyTemplate, allPages, esc, rootPrefix } from './lib/sablon.mjs';
 import { applySeo } from './lib/seo.mjs';
 
 const arg = process.argv.indexOf('--domeniu');
@@ -16,7 +16,13 @@ const DOMAIN = (arg > 0 ? process.argv[arg + 1] : 'https://bobobrowser.eu').repl
 const descarcari = JSON.parse(fs.readFileSync(path.join(ROOT, 'config/descarcari.json'), 'utf8'));
 const plati = JSON.parse(fs.readFileSync(path.join(ROOT, 'config/plati.json'), 'utf8'));
 const checkout = typeof plati.checkout_url === 'string' && /^https:\/\//.test(plati.checkout_url.trim()) ? plati.checkout_url.trim() : '';
-const pret = plati.pret || '49,45 € / 248 lei';
+// Oferta de lansare (config/plati.json → lansare): activă dacă acum < pana_la. După expirare, o nouă rulare
+// golește blocurile <!-- lansare:… --> și pune la loc prețul normal; până atunci, js/site.js le ascunde în browser.
+const L = plati.lansare && typeof plati.lansare === 'object' ? plati.lansare : null;
+const lansareMs = L ? Date.parse(L.pana_la || '') : NaN;
+const lansareActiva = Number.isFinite(lansareMs) && Date.now() < lansareMs;
+const pretNormal = plati.pret || '49,45 € / 248 lei';
+const pret = lansareActiva ? L.pret : pretNormal;
 
 function fmtSize(b) {
   if (typeof b !== 'number' || !isFinite(b) || b <= 0) return '';
@@ -51,6 +57,25 @@ function bakeDownloads(html) {
   });
 }
 
+// blocurile ofertei: <!-- lansare:TIP -->…<!-- /lansare:TIP -->, cu TIP = banda | linie | linie-en | scurt
+function lansareBlock(tip, R) {
+  if (!lansareActiva) return '';
+  const pana = esc(L.pana_la);
+  const ro = `<strong>${esc(L.pret_ron)}</strong> în loc de <s>${esc(L.pret_normal_ron)}</s> · <strong>${esc(L.pret_eur)}</strong> în loc de <s>${esc(L.pret_normal_eur)}</s> · preț de lansare ${esc(L.text_ro)}`;
+  const en = `<strong>${esc(L.pret_eur)}</strong> instead of <s>${esc(L.pret_normal_eur)}</s> · <strong>${esc(L.pret_ron)}</strong> instead of <s>${esc(L.pret_normal_ron)}</s> · launch price ${esc(L.text_en)}`;
+  if (tip === 'banda') {
+    return `<div class="launch-bar" data-lansare-pana="${pana}" role="note"><div class="wrap"><span>${ro}</span> <a href="${R}transcriere/preturi/index.html">Vezi prețurile →</a></div></div>`;
+  }
+  if (tip === 'linie') return `<p class="launch-line" data-lansare-pana="${pana}">${ro}</p>`;
+  if (tip === 'scurt') return `<span class="launch-line" data-lansare-pana="${pana}" data-i18n-html="trLaunch">${ro}</span>`;
+  return '';
+}
+
+function bakeLaunch(html, rel) {
+  const R = rootPrefix(rel);
+  return html.replace(/<!-- lansare:([\w-]+) -->[\s\S]*?<!-- \/lansare:\1 -->/g, (_, tip) => `<!-- lansare:${tip} -->${lansareBlock(tip, R)}<!-- /lansare:${tip} -->`);
+}
+
 function bakeBuy(html) {
   html = html.replace(/(<\w+[^>]*data-pret[^>]*>)[^<]*(<\/\w+>)/g, (_, a, b) => a + esc(pret) + b);
   html = html.replace(/<a ([^>]*?)data-buy[^>]*>([\s\S]*?)<\/a>/g, (all, _a, inner) => {
@@ -71,6 +96,7 @@ for (const rel of pages) {
   if (/http-equiv="refresh"/i.test(before)) continue; // paginile de redirecționare rămân minimale
   let html = applyTemplate(before, rel);
   html = bakeDownloads(html);
+  html = bakeLaunch(html, rel);
   html = bakeBuy(html);
   html = applySeo(html, rel, DOMAIN);
   if (html !== before) { fs.writeFileSync(f, html); changed++; }
@@ -86,4 +112,4 @@ fs.writeFileSync(path.join(ROOT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n</urlset>\n');
 
-console.log(`actualizeaza-pagini: ${pages.length} pagini, ${changed} modificate; sitemap: ${urls.length} adrese (${DOMAIN}); checkout: ${checkout ? 'setat' : 'gol → „Disponibil în curând”'}`);
+console.log(`actualizeaza-pagini: ${pages.length} pagini, ${changed} modificate; sitemap: ${urls.length} adrese (${DOMAIN}); checkout: ${checkout ? 'setat' : 'gol → „Disponibil în curând”'}; preț de lansare: ${lansareActiva ? 'activ până la ' + L.pana_la : 'inactiv'}`);

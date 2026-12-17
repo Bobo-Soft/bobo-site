@@ -100,17 +100,25 @@
     $$('[data-ref-note]').forEach(function (e) { e.hidden = false; });
   }
 
+  // ---------- preț de lansare: după data din data-lansare-pana (ora României), oferta dispare singură ----------
+  // (ca să nu rămână o ofertă expirată pe site dacă actualizarea paginilor întârzie)
+  function lansareActiva(iso) { var t = Date.parse(iso || ''); return isFinite(t) && Date.now() < t; }
+  $$('[data-lansare-pana]').forEach(function (e) { if (!lansareActiva(e.getAttribute('data-lansare-pana'))) e.hidden = true; });
+
   // ---------- plată: config/plati.json ----------
   var buyBtns = $$('[data-buy]');
-  if (buyBtns.length) {
+  if (buyBtns.length || $$('[data-pret]').length) {
     getJSON('config/plati.json').then(function (cfg) {
       var url = (cfg && typeof cfg.checkout_url === 'string') ? cfg.checkout_url.trim() : '';
       // plata de TEST (Stripe sandbox) doar pe o pagină deschisă cu ?plata=test; publicul vede „Disponibil în curând”
       if (!url && /[?&]plata=test\b/.test(location.search) && cfg && cfg.checkout_url_test) url = cfg.checkout_url_test.trim();
-      var pret = (cfg && cfg.pret) || '49,45 € / 248 lei';
+      var P = cfg || {};
+      // în perioada de lansare: prețurile de lansare; după pana_la: automat cele normale
+      if (P.lansare && lansareActiva(P.lansare.pana_la)) P = P.lansare;
+      var pret = P.pret || '49,45 € / 248 lei';
       // vizitatorii cu limba română văd întâi prețul în lei (serverul alege oricum lei pentru România)
       var ro = (navigator.languages || [navigator.language || '']).some(function (l) { return /^ro\b/i.test(l || ''); });
-      if (ro && cfg && cfg.pret_ron && cfg.pret_eur) pret = cfg.pret_ron + ' / ' + cfg.pret_eur;
+      if (ro && P.pret_ron && P.pret_eur) pret = P.pret_ron + ' / ' + P.pret_eur;
       $$('[data-pret]').forEach(function (e) { e.textContent = pret; });
       if (!/^https:\/\//.test(url)) return; // rămâne „Disponibil în curând”
       var q = [];
@@ -208,6 +216,26 @@
         b.onclick = function () { var m = $('img.main', g); if (m) m.src = im.src; $$('button', th).forEach(function (x) { x.removeAttribute('aria-current'); }); b.setAttribute('aria-current', 'true'); };
         th.appendChild(b);
       };
+    });
+  });
+
+  // ---------- cereri (ofertă pentru organizații, înscriere promotori): email sau WhatsApp, nimic salvat pe site ----------
+  $$('form[data-cerere]').forEach(function (f) {
+    function text() {
+      var lines = [f.getAttribute('data-cerere')];
+      $$('[data-camp]', f).forEach(function (i) { var v = (i.value || '').trim(); if (v) lines.push(i.getAttribute('data-camp') + ': ' + v); });
+      return lines.join('\n');
+    }
+    f.addEventListener('submit', function (e) { e.preventDefault(); });
+    $$('[data-via]', f).forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (!f.reportValidity()) return;
+        var body = text();
+        if (b.getAttribute('data-via') === 'whatsapp') window.open('https://wa.me/40758078781?text=' + encodeURIComponent(body), '_blank', 'noopener');
+        else location.href = 'mailto:grigore.bobo.d@gmail.com?subject=' + encodeURIComponent(f.getAttribute('data-cerere')) + '&body=' + encodeURIComponent(body);
+        var ok = $('[data-cerere-ok]', f); if (ok) ok.hidden = false;
+      });
     });
   });
 

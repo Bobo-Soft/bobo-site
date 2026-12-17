@@ -18,6 +18,7 @@ export const SUBNAV = {
       ['transcriere/functii/index.html', 'Funcții'],
       ['transcriere/preturi/index.html', 'Prețuri'],
       ['transcriere/descarcare/index.html', 'Descărcare'],
+      ['transcriere/organizatii/index.html', 'Pentru organizații'],
       ['transcriere/manual/index.html', 'Manual'],
       ['transcriere/ghiduri/index.html', 'Ghiduri'],
       ['transcriere/intrebari-frecvente/index.html', 'Întrebări frecvente'],
@@ -101,7 +102,9 @@ function subnavHtml(rel, R) {
     active = cand[0]?.[0];
   }
   const links = s.linkuri.map(([href, label]) => `<a href="${R}${href}"${href === active ? ' aria-current="page"' : ''}>${label}</a>`).join('\n    ');
-  return `<nav class="subnav" aria-label="Pagini ${s.titlu}">\n  <div class="wrap">\n    <b>${s.titlu}</b>\n    ${links}\n  </div>\n</nav>`;
+  // banda ofertei de lansare (umplută de actualizeaza-pagini.mjs din config/plati.json; goală după expirare)
+  const banda = sec === 'transcriere' ? '<!-- lansare:banda --><!-- /lansare:banda -->\n' : '';
+  return `${banda}<nav class="subnav" aria-label="Pagini ${s.titlu}">\n  <div class="wrap">\n    <b>${s.titlu}</b>\n    ${links}\n  </div>\n</nav>`;
 }
 
 function headerHtml(rel, R) {

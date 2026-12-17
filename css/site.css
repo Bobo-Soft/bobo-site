@@ -428,3 +428,20 @@ footer.site .fbottom{margin-top:30px;padding-top:18px;border-top:1px solid var(-
 /* My PC: tutoriale cu text lat si filmulet alaturi; pe telefon, o coloana */
 .g2.tut{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
 @media (max-width:700px){.g2.tut{grid-template-columns:1fr}.g2.tut aside{position:static!important}}
+
+/* ---------- preț de lansare BOBO Transcriere ---------- */
+.launch-bar{background:linear-gradient(90deg,rgba(224,181,90,.16),rgba(224,181,90,.08));border-bottom:1px solid var(--line);font-family:var(--label);font-size:.86rem;color:var(--fg)}
+.launch-bar .wrap{padding-block:7px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:center;text-align:center}
+.launch-bar a{color:var(--gold);font-weight:600;white-space:nowrap}
+.launch-bar s,.launch-line s{color:var(--muted);text-decoration-thickness:1px}
+.launch-bar[hidden],.launch-line[hidden]{display:none}
+.launch-line{display:block;margin:8px 0 0;font-family:var(--label);font-size:.92rem;color:var(--fg)}
+.launch-line strong{color:var(--gold)}
+.guarantee{margin:10px 0 0;font-family:var(--label);font-size:.9rem;color:var(--fg)}
+.guarantee::before{content:"✓ ";color:var(--gold);font-weight:700}
+:root[data-style="vintage"] .launch-bar{font-size:1rem}
+.offer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.req-form{display:grid;gap:12px;max-width:560px}
+.req-form label{display:grid;gap:6px;font-family:var(--label);font-size:.9rem}
+.req-form input,.req-form textarea{padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;max-width:100%}
+.req-form .row{display:flex;flex-wrap:wrap;gap:10px}
