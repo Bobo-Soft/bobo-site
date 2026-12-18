@@ -11,6 +11,18 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
 export const SUBNAV = {
+  'bac-istorie': {
+    titlu: 'BAC Istorie',
+    linkuri: [
+      ['bac-istorie/index.html', 'Prezentare'],
+      ['bac-istorie/aplicatie/index.html', 'Aplicația'],
+      ['bac-istorie/teme/index.html', 'Fișe gratuite'],
+      ['bac-istorie/index.html#pret', 'Preț'],
+      ['bac-istorie/index.html#intrebari', 'Întrebări'],
+      ['bac-istorie/termeni/index.html', 'Termeni și confidențialitate'],
+      ['bac-istorie/retragere/index.html', 'Retrage-te din contract'],
+    ],
+  },
   transcriere: {
     titlu: 'BOBO Transcriere',
     linkuri: [
@@ -139,8 +151,7 @@ export function pageShell({ rel, title, description, body, lang = 'ro' }) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="icon" href="${R}favicon.ico" sizes="any">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/fonts/fonturi.css">
 <link rel="stylesheet" href="${R}css/site.css">
 </head>
 <body>
