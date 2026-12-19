@@ -37,7 +37,7 @@ ${body}
 }
 
 const cta = (R) => `<div class="notice" style="margin-top:28px">
-  <p><strong>Exersează tema în aplicație:</strong> teste grilă cu explicații, eseuri cu barem pe care te verifici singur și variante complete în formatul modelului oficial BAC 2027.</p>
+  <p><strong>Exersează tema în aplicație:</strong> teste grilă cu explicații, eseuri cu barem pe care te verifici singur și variante complete în formatul modelului oficial BAC 2027. Ai și un plan de învățare lună cu lună în <a href="${R}bac-istorie/ghid/index.html">ghid</a>.</p>
   <p style="margin-top:12px"><a class="btn gold" href="${R}bac-istorie/aplicatie/index.html">Deschide aplicația (gratuit)</a> <a class="btn ghost" href="${R}bac-istorie/index.html#pret">Vezi versiunea completă</a></p>
 </div>`;
 

@@ -17,6 +17,7 @@ export const SUBNAV = {
       ['bac-istorie/index.html', 'Prezentare'],
       ['bac-istorie/aplicatie/index.html', 'Aplicația'],
       ['bac-istorie/teme/index.html', 'Fișe gratuite'],
+      ['bac-istorie/ghid/index.html', 'Ghid de învățare'],
       ['bac-istorie/index.html#pret', 'Preț'],
       ['bac-istorie/index.html#intrebari', 'Întrebări'],
       ['bac-istorie/termeni/index.html', 'Termeni și confidențialitate'],
