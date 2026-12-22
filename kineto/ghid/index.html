@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ghid BOBO Kineto: instalare și folosire pas cu pas</title>
+<meta name="description" content="Cum instalezi BOBO Kineto, cum îți pui antetul și sigla, cum lucrezi cu pacienți, evaluări, planuri, exerciții, registru și facturi și cum faci copia de siguranță.">
+<link rel="canonical" href="https://bobobrowser.eu/kineto/ghid/">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="stylesheet" href="/fonts/fonturi.css">
+<link rel="stylesheet" href="../../css/site.css">
+<meta property="og:url" content="https://bobobrowser.eu/kineto/ghid/">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BOBO Soft">
+<meta property="og:title" content="Ghid BOBO Kineto: instalare și folosire pas cu pas">
+<meta property="og:description" content="Cum instalezi BOBO Kineto, cum îți pui antetul și sigla, cum lucrezi cu pacienți, evaluări, planuri, exerciții, registru și facturi și cum faci copia de siguranță.">
+<meta property="og:image" content="https://bobobrowser.eu/img/og-bobo-soft-2026.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-root="../../">
+<!-- #antet -->
+<a class="skip" href="#continut">Sari la conținut</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../../index.html" aria-label="BOBO — prima pagină"><img src="../../img/bobo-wordmark.png" alt="BOBO" width="108" height="30"><span data-i18n="brandSub">Soft</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="main" id="nav" aria-label="Meniu principal">
+      <a href="../../index.html#produse" data-nav="produse" data-i18n="navProducts">Produse</a>
+      <a href="../../index.html#aplicatii" data-nav="atlase" data-i18n="navAtlases">Atlase</a>
+      <a href="../../transcriere/index.html" data-nav="transcriere">BOBO Transcriere</a>
+      <a href="../../cabinet/index.html" data-nav="cabinet">BOBO Cabinet</a>
+      <a href="../../kineto/index.html" data-nav="kineto" aria-current="page">BOBO Kineto</a>
+      <a href="../../bac-istorie/index.html" data-nav="bac-istorie">BAC Istorie</a>
+      <a href="../../browser/index.html" data-nav="browser">BOBO Browser</a>
+      <a href="../../foto/index.html" data-nav="foto">BOBO Foto</a>
+      <a href="../../mypc/index.html" data-nav="mypc">My PC</a>
+      <a href="../../scandoc/index.html" data-nav="scandoc">ScanDoc</a>
+      <a href="../../index.html#noutati" data-nav="noutati" data-i18n="navNews">Noutăți</a>
+      <a href="../../index.html#despre" data-nav="despre" data-i18n="navAbout">Despre noi</a>
+      <a href="../../index.html#contact" data-nav="contact" data-i18n="navContact">Contact</a>
+    </nav>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Stil">
+        <button type="button" id="stVintage" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l2.2 9L12 21l-2.2-9z" fill="currentColor"/></svg><span data-i18n="vintage">Vintage</span></button>
+        <button type="button" id="stModern" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15l3-3 2 2 3-4"/></svg><span data-i18n="modern">Modern</span></button>
+      </div>
+      <div class="seg" role="group" aria-label="Limba / Language" id="langSeg" hidden>
+        <button type="button" id="lnRo" aria-pressed="true">RO</button>
+        <button type="button" id="lnEn" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- /antet -->
+<!-- #subnav -->
+<nav class="subnav" aria-label="Pagini BOBO Kineto">
+  <div class="wrap">
+    <b>BOBO Kineto</b>
+    <a href="../../kineto/index.html">Prezentare</a>
+    <a href="../../kineto/index.html#functii">Funcții</a>
+    <a href="../../kineto/index.html#pret">Preț</a>
+    <a href="../../kineto/ghid/index.html" aria-current="page">Instalare și ghid</a>
+    <a href="../../kineto/index.html#intrebari">Întrebări</a>
+    <a href="../../kineto/termeni/index.html">Termeni și confidențialitate</a>
+    <a href="../../kineto/retragere/index.html">Retrage-te din contract</a>
+  </div>
+</nav>
+<!-- /subnav -->
+<main id="continut">
+<style>
+.cab-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.cab-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:26px;align-items:center;margin-top:34px}
+.shot{display:block}.shot img,.cab-video{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.cab-reel{display:flex;flex-wrap:wrap;gap:26px;margin:22px 0}.cab-reel figure{margin:0;width:min(100%,300px)}
+.cab-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 10px}
+.cab-pret{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:18px;margin-top:22px}
+.cab-pret .plan{display:flex;flex-direction:column}.cab-pret .actions{margin-top:auto}
+.cab-pasi{counter-reset:p;list-style:none;padding:0;display:grid;gap:20px}.cab-pasi>li{counter-increment:p;padding-left:52px;position:relative}
+.cab-pasi>li::before{content:counter(p);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#ecc874,#c08f3c);color:#24103a;font-weight:700}
+.cab-sha{word-break:break-all;font-family:Consolas,monospace;font-size:.85rem}
+.cab-form{display:grid;gap:6px;max-width:560px}.cab-form label{font-weight:600;margin-top:8px}
+.cab-form input,.cab-form textarea{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.2);color:var(--fg)}
+:root[data-style="vintage"] .cab-form input,:root[data-style="vintage"] .cab-form textarea{background:rgba(255,255,255,.6)}
+.cab-form .btn{justify-self:start;margin-top:10px}.cab-err{color:#ffb4a8}:root[data-style="vintage"] .cab-err{color:#a3261a}
+.cab-conf{white-space:pre-wrap;font-size:.92rem;border:1px solid var(--line);border-radius:10px;padding:14px;max-height:420px;overflow:auto}
+</style>
+<div class="page-head"><div class="wrap">
+  <p class="crumbs"><a href="../index.html">BOBO Kineto</a> › Ghid</p>
+  <h1>De la instalare la prima foaie cu exerciții</h1>
+  <p class="lead">Prima parte îți ia vreo zece minute. Restul îl citești când ai nevoie.</p>
+  <p><a href="#instalare">Instalare</a> · <a href="#pornire">Prima pornire</a> · <a href="#pregatire">Antet, siglă, prețuri</a> · <a href="#lucru">Lucrul de zi cu zi</a> · <a href="#registru">Registrul de pacienți</a> · <a href="#bani">Pachete și facturi</a> · <a href="#colegi">Colegii</a> · <a href="#copii">Copii de siguranță</a> · <a href="#licenta">Licența</a> · <a href="#probleme">Dacă nu merge</a></p>
+</div></div>
+<section class="sec" id="instalare"><div class="wrap prose">
+  <h2>1. Instalarea</h2>
+  <figure style="margin:26px 0"><video class="cab-video" controls preload="none" playsinline poster="../img/azi.jpg"><source src="../video/instalare.mp4" type="video/mp4"></video><figcaption class="muted small">Instalarea și prima pornire</figcaption></figure>
+  <ol class="cab-pasi">
+    <li><b>Descarcă programul.</b> <p><a class="btn gold" href="https://github.com/Bobo-Soft/bobo-kineto-releases/releases/download/v1.0.0/BOBO.Kineto_1.0.0_x64-setup.exe" rel="noopener">Descarcă gratuit pentru Windows</a></p><p class="muted small">BOBO.Kineto_1.0.0_x64-setup.exe, 4,0 MB. Windows 10 sau 11, pe 64 de biți.</p></li>
+    <li><b>Deschide fișierul descărcat.</b> Windows poate arăta o fereastră albastră: „Windows v-a protejat PC-ul”. Apare la programele noi, fără certificat plătit. Apasă <b>Mai multe informații</b>, apoi <b>Executare în orice caz</b>.</li>
+    <li><b>Mergi înainte până la capăt.</b> Nu îți trebuie parolă de administrator. Dacă Windows nu are componenta WebView2, instalatorul o ia de la Microsoft, deci ai nevoie de internet.</li>
+    <li><b>Pornește programul</b> din meniul Start: BOBO Kineto.</li>
+  </ol>
+  <details><summary>Vrei să verifici fișierul?</summary><p>Din meniul Start deschizi „PowerShell”, lipești rândul de mai jos și apeși Enter.</p><p><code>Get-FileHash "$env:USERPROFILE\Downloads\BOBO.Kineto_1.0.0_x64-setup.exe"</code></p><p>Codul trebuie să fie acesta (literele mari sau mici nu contează):</p><p class="cab-sha">773256474f1fcb542f61280e1f1a4a7ea0ad4b902718ea9ab1d4ee52ff117486</p><p>Dacă este altul, nu instala fișierul și scrie-ne.</p></details>
+</div></section>
+<section class="sec" id="pornire"><div class="wrap prose">
+  <h2>2. Prima pornire</h2>
+  <ol class="cab-pasi">
+    <li><b>Pornește proba.</b> Citești termenii, bifezi cele două acorduri și apeși „Pornește proba”. Ai nevoie de internet doar în acest moment. Nimic despre pacienți nu se trimite.</li>
+    <li><b>Creează cabinetul.</b> Scrii numele, alegi o parolă de cel puțin 10 caractere (o propoziție scurtă e foarte bună) și culorile.</li>
+    <li><b>Tipărește codul de recuperare</b> și pune-l sub cheie, nu lângă calculator. Este singura cale de a intra dacă uiți parola.</li>
+  </ol>
+  <p class="notice">Fă-ți mâna pe doi pacienți inventați. Îi poți șterge după aceea; ajung în Coș. Nu trece vizitele lor în registru: o poziție din registru nu se șterge, doar se anulează.</p>
+</div></section>
+<section class="sec" id="pregatire"><div class="wrap prose">
+  <h2>3. Antetul, sigla și prețurile</h2>
+  <ol class="cab-pasi">
+    <li><b>Setări → Cabinet și antet.</b> Completează denumirea, numărul din registrul Colegiului, avizul, CIF-ul și adresa. Apasă „Pune sigla” și alege imaginea. La „Așa arată pe hârtie” vezi rezultatul. La sfârșit apasă „Salvează”.</li>
+    <li><b>Setări → Servicii.</b> Scrie serviciile, durata și prețul. Se completează singure la programare și la factură.</li>
+    <li><b>Setări → Săli și aparate.</b> Dacă ai mai multe, scrie câte locuri are fiecare. Calendarul te avertizează când se umplu.</li>
+    <li><b>Setări → Facturare și registre.</b> Dacă ai deja facturi și registru, scrie numărul de la care continui, apoi „Salvează”.</li>
+    <li><b>Setări → Culori.</b> Alege o temă sau culorile tale pentru fundal, scris și butoane, apoi „Păstrează culorile”.</li>
+  </ol>
+  <a class="shot" href="../img/culori.jpg"><img src="../img/culori.jpg" width="1366" height="820" alt="Setări, fila Culori" loading="lazy"></a>
+</div></section>
+<section class="sec" id="lucru"><div class="wrap prose">
+  <h2>4. Lucrul de zi cu zi</h2>
+  <figure style="margin:26px 0"><video class="cab-video" controls preload="none" playsinline poster="../img/dosar.jpg"><source src="../video/folosire.mp4" type="video/mp4"></video><figcaption class="muted small">O zi de lucru în BOBO Kineto</figcaption></figure>
+  <ol class="cab-pasi">
+    <li><b>Pacient nou.</b> Din „Azi” sau din „Pacienți”. La minori alegi tipul „Copil / adolescent”, apoi treci și părinții. Ai lista în Excel? O salvezi ca CSV și o aduci cu „Import din Excel (CSV)”.</li>
+    <li><b>Prescripția.</b> În dosar, fila „Prescripții”: medicul, diagnosticul, numărul, data. Poți atașa și copia scanată. Completează „Valabilă până la” și programul te avertizează cu 10 zile înainte.</li>
+    <li><b>Acordul și nota de informare.</b> „Document nou”, alegi șablonul: numele și datele se completează singure. Citești, completezi golurile și tipărești. Pacientul poate semna și pe ecran, dar aceasta este o semnătură electronică simplă, care poate fi contestată; acordurile importante semnează-le pe hârtie.</li>
+    <li><b>Evaluarea.</b> Fila „Evaluări” → „Evaluare inițială”. Completezi doar ce ai măsurat. La „Reevaluare” vezi, la mobilitate, forță și teste, valoarea de data trecută.</li>
+    <li><b>Planul.</b> Fila „Plan” → „Plan nou”: procedurile, câte ședințe, obiectivele cu valoarea de pornire și ținta. Cu „Programează ședințele” le pui pe toate în calendar.</li>
+    <li><b>Ședința.</b> În „Azi”, apeși „A avut loc” în dreptul pacientului: ședința apare în dosar, cu data și prețul ei, și scrii ce ai lucrat. „Ședință nouă” din dosar este doar pentru ședințele fără programare; altfel, aceeași ședință apare de două ori la plată.</li>
+    <li><b>Exerciții pentru acasă.</b> Fila „Exerciții” → „Program nou”. Alegi exercițiile, apoi „Mai departe: dozarea”, unde scrii seriile și repetările. Tipărești foaia. După „Salvează”, îi poți trimite textul și pe WhatsApp, din lista programelor, dacă pacientul are telefonul scris în dosar.</li>
+    <li><b>Reamintiri.</b> În „Azi”, la „De reamintit pentru mâine”, mesajul e gata scris; îl trimiți tu, cu un clic.</li>
+    <li><b>Pleci de la birou?</b> Ctrl+L încuie programul. Ce ai început rămâne ca ciornă. Cu Ctrl+K cauți în tot cabinetul.</li>
+  </ol>
+  <a class="shot" href="../img/dosar.jpg"><img src="../img/dosar.jpg" width="1366" height="820" alt="Dosarul unui pacient" loading="lazy"></a>
+</div></section>
+<section class="sec" id="registru"><div class="wrap prose">
+  <h2>5. Registrul de pacienți</h2>
+  <p>Când ai prezentări netrecute, „Azi” îți arată câte sunt. Apeși „Trece-le în registru”: se scriu în ordinea zilelor, cu numere date automat. În „Registre” le vezi, le tipărești sau le scoți în Excel. O greșeală se îndreaptă cu motiv, iar varianta veche rămâne în istoric. O poziție nu se șterge, doar se anulează.</p>
+  <p class="notice">Coloanele urmează modelul Colegiului Fizioterapeuților, în forma cunoscută la data versiunii. Verifică forma în vigoare și cerințele direcției de sănătate publică înainte să renunți la registrul pe hârtie.</p>
+</div></section>
+<section class="sec" id="bani"><div class="wrap prose">
+  <h2>6. Pachete, chitanțe și facturi</h2>
+  <ol class="cab-pasi">
+    <li><b>Pachet de ședințe.</b> În dosar, fila „Plăți”, apeși „Vinde pachet sau abonament” și scrii câte ședințe are și prețul. Fiecare ședință făcută se scade singură. Dacă pacientul renunță, apeși în aceeași filă pe rândul cu ședințele folosite, apoi „Renunță la ce a rămas”: programul socotește ce s-a folosit și cât ai de dat înapoi. Dacă pachetul este deja pe o factură, stornează întâi factura, din Financiar.</li>
+    <li><b>Factură din dosar.</b> Fila „Plăți” → „Factură”. Programul ia ședințele și pachetele nefacturate, cu data și prețul lor.</li>
+    <li><b>Încasarea.</b> La „Plata” alegi cum s-a plătit. Dacă plata vine mai târziu, apeși „Încasează” în dreptul facturii.</li>
+    <li><b>e-Factura.</b> Apeși „e-Factura” și salvezi fișierul XML, pe care îl încarci tu în SPV. Programul nu trimite nimic la ANAF.</li>
+    <li><b>Ai greșit?</b> O factură emisă nu se modifică. Apeși „Stornează” și faci alta. Dacă factura greșită era deja plătită, apasă „Încasează” în dreptul celei noi: programul te întreabă dacă muți banii. Nu îi scrie a doua oară.</li>
+    <li><b>Registrul-jurnal.</b> Se face singur din încasări și cheltuieli. Îl tipărești pe an sau îl exporți pentru contabil.</li>
+  </ol>
+  <p class="notice">Obligațiile și termenele (e-Factura, TVA, casa de marcat) depind de forma cabinetului și se schimbă. O societate comercială (SRL, SA) trece încasările în numerar și cu cardul prin casa de marcat; chitanța din program nu înlocuiește bonul fiscal. Confirmă totul cu contabilul tău.</p>
+</div></section>
+<section class="sec" id="colegi"><div class="wrap prose">
+  <h2>7. Colegii</h2>
+  <p>În Setări → Echipa scrii fizioterapeuții, cu datele lor profesionale și cu partea care li se cuvine din ședință, dacă e cazul. În Setări → Conturi le faci câte un cont, pe același calculator: administrator, fizioterapeut sau recepție. Fiecare intră cu parola lui și își alege culorile.</p>
+  <p class="notice">Drepturile împart munca în program, dar nu sunt o criptare separată pentru fiecare. Dă conturi numai celor obligați la confidențialitate.</p>
+</div></section>
+<section class="sec" id="copii"><div class="wrap prose">
+  <h2>8. Copiile de siguranță</h2>
+  <ol class="cab-pasi">
+    <li><b>Alege un loc în afara calculatorului.</b> Setări → Copii de siguranță → „Alege folderul”: un stick sau un disc extern. Un folder sincronizat online merge și el, dar citește întâi ce scrie acolo despre informarea pacienților și contractul cu furnizorul. La fiecare închidere, programul pune acolo o copie completă și criptată.</li>
+    <li><b>Ai șters ceva din greșeală?</b> Uită-te întâi în „Coș” și apasă „Refă”. Numai dacă nu este acolo: încui programul (Ctrl+L), apoi „Alte opțiuni” → „Revino la o stare anterioară” și alegi una dintre ultimele 30 de zile de lucru. Atenție: tot cabinetul revine la acea stare, iar ce ai scris după aceea nu mai apare. Starea de acum se păstrează în aceeași listă, ca să te poți întoarce.</li>
+    <li><b>Calculator nou.</b> Instalezi programul. Pe primul ecran apeși „Am deja o cheie”, bifezi cele două acorduri, scrii cheia și apeși „Activează”. Pe ecranul „Bine ai venit!” nu crea alt cabinet: apeși „Am deja o copie de siguranță”, apoi „Deschide o copie de siguranță (.bobokineto)”, alegi fișierul de pe stick, scrii parola din ziua copiei și apeși „Restaurează”. La sfârșit compari ultimele numere de facturi și de registru cu hârtiile.</li>
+  </ol>
+  <p class="notice"><b>O copie de pe același calculator nu te ajută dacă se strică discul sau se fură laptopul.</b> Pune una pe un stick chiar din prima zi.</p>
+</div></section>
+<section class="sec" id="licenta"><div class="wrap prose">
+  <h2>9. Licența</h2>
+  <p>După plată, cheia apare pe loc pe pagina de confirmare. O copiezi și o pui în Setări → Licență → „Activează”. Descarcă și fișierul cu confirmarea: cheia nu vine pe email.</p>
+  <p>Schimbi calculatorul? Pe cel vechi apeși „Mută pe alt calculator” și locul se eliberează. Dacă s-a stricat, ne scrii și îl eliberăm noi.</p>
+  <p><a class="btn gold" href="../index.html#pret">Vezi prețurile</a></p>
+</div></section>
+<section class="sec" id="probleme"><div class="wrap prose">
+  <h2>10. Dacă nu merge</h2>
+  <ul>
+    <li><b>Antivirusul oprește instalarea.</b> Verifică întâi codul SHA-256 de la <a href="#instalare">Instalare</a>, apoi scrie-ne ce mesaj ai primit.</li>
+    <li><b>„Doar citire”.</b> Proba s-a terminat, licența nu s-a mai putut verifica de 30 de zile sau ai retras acordul. În Setări → Licență scrie care dintre ele este.</li>
+    <li><b>Programul s-a închis și a cerut parola în timpul tipăririi.</b> Fereastra de tipărire a rămas deschisă mai mult decât timpul ales la „Încuiere automată”. Ce începuseși este păstrat; deschizi cabinetul și tipărești din nou.</li>
+    <li><b>O eroare care se repetă.</b> Ne poți trimite fișierul <code>jurnal-erori.txt</code>. Îl găsești dacă scrii <code>%LocalAppData%\BoboSoft\Kineto</code> în bara de adrese din Explorer. Cuprinde ora, comanda și felul erorii, fără date despre pacienți.</li>
+    <li><b>Vrei PDF, nu hârtie.</b> La imprimantă alegi „Salvare ca PDF”.</li>
+    <li><b>Dezinstalare.</b> Se face din Windows. Datele cabinetului rămân pe calculator. Un pacient se șterge definitiv din „Coș”, înainte de dezinstalare. Dacă dai sau vinzi calculatorul, scrie-ne: îți spunem ce folder se șterge.</li>
+  </ul>
+  <p>Scrie-ne la <a href="mailto:grigore.bobo.d@gmail.com">grigore.bobo.d@gmail.com</a> sau pe <a href="https://wa.me/40758078781" rel="noopener">WhatsApp</a>. Te rugăm să nu trimiți date despre pacienți și nici capturi în care se văd nume.</p>
+</div></section>
+</main>
+<!-- #subsol -->
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <img src="../../img/bobo-wordmark.png" alt="BOBO" width="94" height="26" loading="lazy">
+        <p><strong>Denciuț Grigore Bogdan I.I.</strong></p>
+        <p>Baia Mare, România</p>
+        <p data-i18n="fNote">Software creat cu ajutorul AI, verificat de om.</p>
+      </div>
+      <div>
+        <h2 data-i18n="fProducts">Produse</h2>
+        <ul>
+          <li><a href="../../transcriere/index.html">BOBO Transcriere</a></li>
+          <li><a href="../../cabinet/index.html">BOBO Cabinet</a></li>
+          <li><a href="../../kineto/index.html">BOBO Kineto</a></li>
+          <li><a href="../../bac-istorie/index.html">BAC Istorie cu BOBO</a></li>
+          <li><a href="../../browser/index.html">BOBO Browser</a></li>
+          <li><a href="../../foto/index.html">BOBO Foto</a></li>
+          <li><a href="../../mypc/index.html">My PC</a></li>
+          <li><a href="../../scandoc/index.html">ScanDoc</a></li>
+          <li><a href="https://atlasistoric.ro" rel="noopener">Atlas Istoric</a></li>
+          <li><a href="https://atlasbiblic.ro" rel="noopener">Atlas Biblic</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fContact">Contact</h2>
+        <ul>
+          <li><a href="mailto:grigore.bobo.d@gmail.com">grigore.bobo.d@gmail.com</a></li>
+          <li><a href="https://wa.me/40758078781" rel="noopener">WhatsApp +40 758 078 781</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61597302142231" rel="noopener">Facebook</a></li>
+          <li><a href="../../index.html#contact" data-i18n="fWrite">Scrie-ne</a></li>
+          <li><a href="../../transcriere/promotori/index.html" data-i18n="fPromo">Devino promotor BOBO Transcriere</a></li>
+          <li><a href="../../transcriere/organizatii/index.html" data-i18n="fOrg">Licențe pentru organizații</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fLegal">Legal</h2>
+        <ul>
+          <li><a href="../../transcriere/legal/index.html" data-i18n="fLegalTr">Documente BOBO Transcriere</a></li>
+          <li><a href="../../bac-istorie/termeni/index.html">Termeni BAC Istorie</a></li>
+          <li><a href="../../bac-istorie/retragere/index.html">Retrage-te din contract aici (BAC Istorie)</a></li>
+          <li><a href="../../cabinet/termeni/index.html">Termeni BOBO Cabinet</a></li>
+          <li><a href="../../kineto/termeni/index.html">Termeni BOBO Kineto</a></li>
+          <li><a href="../../cabinet/retragere/index.html">Retrage-te din contract aici (BOBO Cabinet)</a></li>
+          <li><a href="../../kineto/retragere/index.html">Retrage-te din contract aici (BOBO Kineto)</a></li>
+          <li><a href="../../foto/index.html#confidentialitate">Confidențialitate BOBO Foto</a></li>
+          <li><a href="../../browser/confidentialitate/index.html" data-i18n="fLegalBr">Confidențialitate BOBO Browser</a></li>
+          <li><a href="../../mypc/confidentialitate/index.html">Confidențialitate My PC</a></li>
+          <li><a href="../../scandoc/confidentialitate/index.html">Confidențialitate ScanDoc</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbottom">
+      <a class="anpc-sal" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener nofollow" aria-label="ANPC: Soluționarea alternativă a litigiilor (SAL)"><img src="https://www.anpc.ro/download/sal/SAL-PICTOGRAMA.png" alt="ANPC SAL: Soluționarea alternativă a litigiilor" width="250" height="50" loading="lazy" style="width:250px;height:50px;object-fit:contain;background:#fff;border-radius:4px"></a>
+      <span>© 2026 BOBO · Denciuț Grigore Bogdan I.I., Baia Mare · CUI 42531849</span>
+      <span class="coords">47°39′N · 23°34′E</span>
+    </div>
+  </div>
+</footer>
+<!-- /subsol -->
+<script src="../../js/site.js"></script>
+</body>
+</html>
