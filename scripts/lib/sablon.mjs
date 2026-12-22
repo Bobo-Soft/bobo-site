@@ -11,6 +11,18 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
 export const SUBNAV = {
+  cabinet: {
+    titlu: 'BOBO Cabinet',
+    linkuri: [
+      ['cabinet/index.html', 'Prezentare'],
+      ['cabinet/index.html#functii', 'Funcții'],
+      ['cabinet/index.html#pret', 'Preț'],
+      ['cabinet/ghid/index.html', 'Instalare și ghid'],
+      ['cabinet/index.html#intrebari', 'Întrebări'],
+      ['cabinet/termeni/index.html', 'Termeni și confidențialitate'],
+      ['cabinet/retragere/index.html', 'Retrage-te din contract'],
+    ],
+  },
   'bac-istorie': {
     titlu: 'BAC Istorie',
     linkuri: [

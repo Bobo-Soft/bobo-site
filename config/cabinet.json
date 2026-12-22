@@ -1,0 +1,11 @@
+{
+  "_despre": "Descărcarea BOBO Cabinet (GitHub Releases, Bobo-Soft/bobo-cabinet-releases). Citit de scripts/genereaza-cabinet.mjs. Prețurile trebuie să fie aceleași cu cele din Stripe și din serverul de licențe (PACHETE_CABINET).",
+  "versiune": "1.0.0",
+  "data": "2026-12-22",
+  "fisier": "BOBO.Cabinet_1.0.0_x64-setup.exe",
+  "url": "https://github.com/Bobo-Soft/bobo-cabinet-releases/releases/download/v1.0.0/BOBO.Cabinet_1.0.0_x64-setup.exe",
+  "marime_octeti": 4015875,
+  "sha256": "761842286ff7941d9494c17835c6c788764e713b7ececb90a5787acb942c12f5",
+  "video_instalare": "../video/instalare.mp4",
+  "video_folosire": "../video/folosire.mp4"
+}
