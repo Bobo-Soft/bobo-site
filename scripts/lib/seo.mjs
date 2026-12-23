@@ -4,9 +4,36 @@
 //   - og:url, og:locale, og:type, og:site_name, og:title, og:description, og:image absolute (previzualizări Facebook/WhatsApp);
 //   - twitter:card;
 //   - pe paginile cu întrebări <details><summary> (cel puțin 3): date structurate FAQPage, generate din text.
+//   - date structurate despre produs (PRODUSE), filme (FILME) și firul de navigare (BreadcrumbList), dacă pagina nu le are deja;
+//   - noindex pe arhivele termenilor (…/termeni/vX-Y/), ca să nu concureze cu versiunea curentă.
 // Totul e idempotent: rularea de mai multe ori dă același rezultat.
 
 const OG_IMG = '/img/og-bobo-soft-2026.png';
+
+const D = 'https://bobobrowser.eu';
+const ORG = { '@type': 'Organization', name: 'BOBO Soft', url: D + '/' };
+const oferta = (price, priceCurrency, url, extra = {}) => ({ '@type': 'Offer', price: String(price), priceCurrency, availability: 'https://schema.org/InStock', url, ...extra });
+const cabinetLd = (id, nume, desc, sub) => ({
+  '@type': 'SoftwareApplication', name: nume, description: desc, url: `${D}/${id}/`, image: `${D}/${id}/img/azi.jpg`, screenshot: [`${D}/${id}/img/azi.jpg`, `${D}/${id}/img/calendar.jpg`, `${D}/${id}/img/dosar.jpg`],
+  operatingSystem: 'Windows 10, Windows 11', applicationCategory: 'BusinessApplication', applicationSubCategory: sub, inLanguage: 'ro', publisher: ORG,
+  offers: [oferta(299, 'RON', `${D}/${id}/#pret`, { eligibleRegion: 'RO', description: 'Licență pe viață pentru o persoană, o singură plată. 30 de zile de probă gratuită.' }), oferta(59, 'EUR', `${D}/${id}/#pret`, { description: 'Prețul pentru cumpărătorii din afara României.' })],
+});
+// Prețurile trebuie să fie cele afișate pe pagină (verificate mai jos: dacă suma nu apare în pagină, rularea se oprește).
+const PRODUSE = {
+  'cabinet/index.html': cabinetLd('cabinet', 'BOBO Cabinet', 'Program pentru cabinetul de psihologie: programări, dosare, notițe, contracte, registre profesionale, chitanțe și facturi, criptate pe calculatorul psihologului.', 'Program pentru psihologi'),
+  'kineto/index.html': cabinetLd('kineto', 'BOBO Kineto', 'Program pentru cabinetul de kinetoterapie: programări, evaluări, planuri, exerciții cu desene, registru de pacienți, chitanțe și facturi, criptate pe calculatorul fizioterapeutului.', 'Program pentru fizioterapeuți'),
+  'bac-istorie/index.html': {
+    '@type': 'WebApplication', name: 'BAC Istorie cu BOBO', description: 'Aplicație web pentru proba de istorie la bacalaureat 2027: fișe gratuite pe toate temele, teste grilă, eseuri cu barem și variante complete.', url: D + '/bac-istorie/', image: D + OG_IMG,
+    operatingSystem: 'Orice sistem, în browser', applicationCategory: 'EducationalApplication', inLanguage: 'ro', publisher: ORG,
+    offers: [oferta(99, 'RON', D + '/bac-istorie/#pret', { eligibleRegion: 'RO', description: 'Versiunea completă, o singură plată. Fișele sunt gratuite.' }), oferta('19.90', 'EUR', D + '/bac-istorie/#pret', { description: 'Prețul pentru cumpărătorii din afara României.' })],
+  },
+};
+const film = (id, f, name, description, duration, poster) => ({ '@type': 'VideoObject', name, description, duration, uploadDate: '2026-12-22T12:00:00+02:00', inLanguage: 'ro', thumbnailUrl: `${D}/${id}/img/${poster}.jpg`, contentUrl: `${D}/${id}/video/${f}.mp4`, publisher: ORG });
+const FILME = {
+  'cabinet/ghid/index.html': [film('cabinet', 'instalare', 'Cum instalezi BOBO Cabinet', 'Instalarea programului pentru psihologi BOBO Cabinet și prima pornire, pas cu pas.', 'PT1M24S', 'azi'), film('cabinet', 'folosire', 'O zi de lucru în BOBO Cabinet', 'Programări, dosarul clientului, notițe și facturi în BOBO Cabinet.', 'PT1M27S', 'dosar')],
+  'kineto/ghid/index.html': [film('kineto', 'instalare', 'Cum instalezi BOBO Kineto', 'Instalarea programului pentru fizioterapeuți BOBO Kineto și prima pornire, pas cu pas.', 'PT1M25S', 'azi'), film('kineto', 'folosire', 'O zi de lucru în BOBO Kineto', 'Programări, evaluare, plan, exerciții și registrul de pacienți în BOBO Kineto.', 'PT1M57S', 'dosar')],
+};
+export const eArhiva = (rel) => /\/termeni\/v\d+-\d+\/index\.html$/.test(rel);
 
 const decode = (s) => s
   .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
@@ -36,7 +63,29 @@ function faqJsonLd(html) {
   return JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items });
 }
 
-export function applySeo(html, rel, domain) {
+/** pune sau înlocuiește un bloc JSON-LD marcat; fără date, îl scoate */
+function blocLd(head, marcaj, obj) {
+  head = head.replace(new RegExp(`\\n?<script type="application/ld\\+json" data-seo="${marcaj}">[\\s\\S]*?</script>`, 'i'), '');
+  if (!obj) return head;
+  const j = JSON.stringify({ '@context': 'https://schema.org', ...obj }).replace(/</g, '\\u003c');
+  return head.replace(/\n?<\/head>/i, () => `\n<script type="application/ld+json" data-seo="${marcaj}">${j}</script>\n</head>`);
+}
+
+/** firul: BOBO Soft › secțiune › (folder părinte cu pagină) › pagina; numele vin din h1-ul fiecărei pagini, prin `nume(rel)` */
+function firLd(rel, url, domain, nume) {
+  const parti = rel.replace(/(^|\/)index\.html$/, '').replace(/\.html$/, '').split('/').filter(Boolean);
+  if (!parti.length) return null;
+  const el = [['BOBO Soft', domain + '/']];
+  for (let i = 1; i < parti.length; i++) {
+    const n = nume(parti.slice(0, i).join('/') + '/index.html');
+    if (n) el.push([n, `${domain}/${parti.slice(0, i).join('/')}/`]);
+  }
+  el.push([nume(rel), url]);
+  if (el.some(([n]) => !n)) return null;
+  return { '@type': 'BreadcrumbList', itemListElement: el.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) };
+}
+
+export function applySeo(html, rel, domain, nume = () => '') {
   if (rel === '404.html' || /http-equiv="refresh"/i.test(html)) return html;
   const hm = html.match(/<head>([\s\S]*?)<\/head>/i);
   if (!hm) return html;
@@ -70,5 +119,15 @@ export function applySeo(html, rel, domain) {
   const faq = faqJsonLd(html);
   if (faq) head = head.replace(/<\/head>/i, `<script type="application/ld+json" data-seo="faq">${faq.replace(/</g, '\\u003c')}</script>\n</head>`);
 
-  return html.replace(hm[0], head);
+  // produs, filme, fir
+  const p = PRODUSE[rel];
+  if (p) for (const o of p.offers) if (!html.includes(o.price.replace('.', ',') + (o.priceCurrency === 'RON' ? ' lei' : ' €'))) throw new Error(`${rel}: prețul ${o.price} ${o.priceCurrency} din datele structurate nu apare în pagină`);
+  head = blocLd(head, 'produs', p);
+  head = blocLd(head, 'filme', FILME[rel] && { '@graph': FILME[rel] });
+  head = blocLd(head, 'fir', null);
+  if (!/"BreadcrumbList"/.test(head)) head = blocLd(head, 'fir', firLd(rel, url, domain, nume));
+
+  if (eArhiva(rel)) head = upsertMeta(head, 'name', 'robots', 'noindex,follow');
+
+  return html.replace(hm[0], () => head);
 }

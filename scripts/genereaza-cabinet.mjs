@@ -129,6 +129,11 @@ out('cabinet/index.html', {
   <details><summary>Pot primi banii înapoi?</summary><p>Da, în 14 zile de la plată, fără motiv, și dacă ai cumpărat pe cabinet. Cel mai simplu este pe pagina <a href="retragere/index.html">Retrage-te din contract aici</a>. Primești toți banii în cel mult 14 zile.</p></details>
 </div></section>
 
+<section class="sec" id="ghiduri"><div class="wrap">
+  <h2>Ghiduri utile pentru cabinet</h2>
+  <p><a href="ghiduri/registre-profesionale-psiholog/index.html">Registrele profesionale ale psihologului</a> · <a href="ghiduri/pastrarea-dosarelor-psiholog/index.html">Cât timp se păstrează dosarele</a></p>
+</div></section>
+
 <section class="sec" id="descarca"><div class="wrap">
   <h2>Încearcă-l pe un cabinet inventat</h2>
   <p class="lead">Instalezi, faci doi clienți de probă și vezi într-o jumătate de oră dacă ți se potrivește.</p>
