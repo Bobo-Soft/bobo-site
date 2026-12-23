@@ -1,6 +1,6 @@
 # Termeni și confidențialitate: BOBO Cabinet
 
-Versiunea 1.1, în vigoare din {DATA}
+Versiunea 1.1, în vigoare din 24 decembrie 2026
 
 # Partea I. Contractul de licență și termenii de vânzare
 
