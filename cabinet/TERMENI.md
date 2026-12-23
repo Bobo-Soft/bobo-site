@@ -1,6 +1,6 @@
 # Termeni și confidențialitate: BOBO Cabinet
 
-Versiunea 1.0, în vigoare din 22 decembrie 2026
+Versiunea 1.1, în vigoare din {DATA}
 
 # Partea I. Contractul de licență și termenii de vânzare
 
@@ -48,11 +48,11 @@ Componentele open-source au licențele lor, din fișierul THIRD_PARTY_NOTICES.md
 
 Vânzătorul și furnizorul Programului suntem noi, cu datele de la pct. 1. Plata se face prin Stripe Managed Payments; entitatea Stripe numită pe pagina de plată acționează ca „merchant of record”: încasează plata, calculează și plătește TVA, emite documentul de plată și tratează disputele. Stripe poate aproba o rambursare și potrivit propriilor reguli; ele nu îți reduc drepturile de la pct. 8. Datele cardului sunt prelucrate doar de Stripe; noi nu le vedem.
 
-Contractul se încheie în limba română, când apeși butonul de plată și plata este acceptată. Până atunci poți corecta datele sau poți închide pagina. Versiunea acestor termeni rămâne publicată la bobobrowser.eu/cabinet/termeni/v1-0/. Confirmarea comenzii, cu datele ei, acești termeni în întregime și modelul de retragere, este într-un fișier pe care îl descarci de pe pagina de confirmare; îl poți păstra și tipări. Dacă îl pierzi, ne scrii și ți-l trimitem pe email. Chitanța plății o primești de la Stripe.
+Contractul se încheie în limba română, când apeși butonul de plată și plata este acceptată. Până atunci poți corecta datele sau poți închide pagina. Versiunea acestor termeni rămâne publicată la bobobrowser.eu/cabinet/termeni/v1-1/. Confirmarea comenzii, cu datele ei, acești termeni în întregime și modelul de retragere, este într-un fișier pe care îl descarci de pe pagina de confirmare și pe care îl trimitem, când adresa folosită la plată îl poate primi, și pe email; îl poți păstra și tipări. Dacă îl pierzi, ne scrii și ți-l trimitem pe email. Chitanța plății o primești de la Stripe.
 
 ## 7. Livrarea
 
-Cheia apare imediat după plată, pe pagina de confirmare, cu butoane de copiere și de descărcare. Nu se trimite pe email. Dacă o pierzi, ne scrii de pe adresa folosită la plată și ți-o retrimitem.
+Cheia apare imediat după plată, pe pagina de confirmare, cu butoane de copiere și de descărcare. O trimitem și pe email, la adresa folosită la plată, de obicei în câteva minute. Dacă emailul nu poate fi trimis, nu ajunge la tine sau pierzi cheia, ne scrii de pe adresa folosită la plată și ți-o retrimitem.
 
 ## 8. Banii înapoi în 14 zile
 
@@ -129,7 +129,7 @@ Nu facem profilare și nu luăm decizii automate cu efecte juridice.
 
 ## 17. Cui transmitem datele
 
-Cloudflare, Inc. (serverul de licențe, ca persoană împuternicită), GitHub, Inc. (site-ul și descărcările), Stripe, inclusiv Sold through Link, LLC (plăți, operator independent). Dacă ne scrii, mesajele trec prin Gmail (Google) sau WhatsApp (Meta). Unii furnizori sunt în SUA; transferul se face pe baza Cadrului UE-SUA pentru protecția datelor sau a clauzelor contractuale standard. Autorităților, doar dacă legea ne obligă.
+Cloudflare, Inc. (serverul de licențe, ca persoană împuternicită), Resend (Plus Five Five, Inc., trimiterea emailului cu cheia și confirmarea comenzii, ca persoană împuternicită), GitHub, Inc. (site-ul și descărcările), Stripe, inclusiv Sold through Link, LLC (plăți, operator independent). Dacă ne scrii, mesajele trec prin Gmail (Google) sau WhatsApp (Meta). Unii furnizori sunt în SUA; transferul se face pe baza Cadrului UE-SUA pentru protecția datelor sau a clauzelor contractuale standard. Resend păstrează mesajul trimis o perioadă limitată, potrivit politicii sale. Autorităților, doar dacă legea ne obligă.
 
 ## 18. Drepturile tale
 
