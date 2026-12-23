@@ -7,8 +7,9 @@
 // Rulare:  node scripts/actualizeaza-pagini.mjs   [--domeniu https://bobobrowser.eu]
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, applyTemplate, allPages, esc, rootPrefix } from './lib/sablon.mjs';
-import { applySeo } from './lib/seo.mjs';
+import { ROOT, SUBNAV, applyTemplate, allPages, esc, rootPrefix } from './lib/sablon.mjs';
+import crypto from 'node:crypto';
+import { applySeo, eArhiva } from './lib/seo.mjs';
 
 const arg = process.argv.indexOf('--domeniu');
 const DOMAIN = (arg > 0 ? process.argv[arg + 1] : 'https://bobobrowser.eu').replace(/\/+$/, '');
@@ -88,6 +89,29 @@ function bakeBuy(html) {
   return html;
 }
 
+// prețul din datele structurate ale paginii BOBO Transcriere = prețul afișat (cu termen, cât ține oferta)
+function bakeOferta(html, rel) {
+  if (rel !== 'transcriere/index.html') return html;
+  const eur = (s) => s.replace(/[^\d,]/g, '').replace(',', '.');
+  return html.replace(/"offers": ?\{"@type": ?"Offer", ?"price": ?"[^"]*"(, ?"priceValidUntil": ?"[^"]*")?/, () => `"offers": {"@type": "Offer", "price": "${eur(lansareActiva ? L.pret_eur : plati.pret_eur)}"` + (lansareActiva ? `, "priceValidUntil": "${new Date(lansareMs).toISOString()}"` : ''));
+}
+
+// numele scurt al unei pagini, pentru firul de navigare: numele produsului la pagina lui, altfel h1
+const numeCache = new Map();
+function nume(rel) {
+  if (!numeCache.has(rel)) {
+    const f = path.join(ROOT, rel), sec = rel.replace(/\/index\.html$/, '');
+    let n = '';
+    if (SUBNAV[sec]) n = SUBNAV[sec].titlu;
+    else if (fs.existsSync(f)) {
+      const h = fs.readFileSync(f, 'utf8');
+      if (!/http-equiv="refresh"/i.test(h)) n = ((h.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [, ''])[1]).replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+    }
+    numeCache.set(rel, n);
+  }
+  return numeCache.get(rel);
+}
+
 const pages = allPages();
 let changed = 0;
 for (const rel of pages) {
@@ -98,18 +122,28 @@ for (const rel of pages) {
   html = bakeDownloads(html);
   html = bakeLaunch(html, rel);
   html = bakeBuy(html);
-  html = applySeo(html, rel, DOMAIN);
+  html = bakeOferta(html, rel);
+  html = applySeo(html, rel, DOMAIN, nume);
   if (html !== before) { fs.writeFileSync(f, html); changed++; }
 }
 
-// sitemap.xml: paginile reale (fără redirecționări și 404)
-const urls = pages
-  .filter((rel) => rel !== '404.html' && !/http-equiv="refresh"/i.test(fs.readFileSync(path.join(ROOT, rel), 'utf8')))
-  .map((rel) => DOMAIN + '/' + rel.replace(/(^|\/)index\.html$/, '$1'))
-  .sort();
+// sitemap.xml: paginile reale (fără redirecționări, 404 și arhivele termenilor). lastmod = ziua în care s-a schimbat
+// conținutul din <main>, ținută în config/sitemap-date.json; dacă toate paginile ar avea data de azi, Google ar ignora datele.
+const DATE_F = path.join(ROOT, 'config/sitemap-date.json');
+const vechi = fs.existsSync(DATE_F) ? JSON.parse(fs.readFileSync(DATE_F, 'utf8')) : {};
+const noi = {};
 const today = new Date().toISOString().slice(0, 10);
+const reale = pages.filter((rel) => rel !== '404.html' && !eArhiva(rel)).map((rel) => [rel, fs.readFileSync(path.join(ROOT, rel), 'utf8')]).filter(([, h]) => !/http-equiv="refresh"|name="robots" content="noindex/i.test(h));
+for (const [rel, h] of reale) {
+  const main = (h.match(/<main[\s\S]*<\/main>/i) || [h])[0].replace(/\r\n/g, '\n');
+  const amprenta = crypto.createHash('sha256').update(main).digest('hex').slice(0, 16);
+  const v = vechi[rel];
+  noi[rel] = v && (v.amprenta === amprenta || !v.amprenta) ? { data: v.data, amprenta } : { data: today, amprenta };
+}
+fs.writeFileSync(DATE_F, JSON.stringify(noi, null, 1) + '\n');
+const urls = reale.map(([rel]) => [DOMAIN + '/' + rel.replace(/(^|\/)index\.html$/, '$1'), noi[rel].data]).sort((a, b) => (a[0] < b[0] ? -1 : 1));
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n</urlset>\n');
+  urls.map(([u, d]) => `  <url><loc>${u}</loc><lastmod>${d}</lastmod></url>`).join('\n') + '\n</urlset>\n');
 
 console.log(`actualizeaza-pagini: ${pages.length} pagini, ${changed} modificate; sitemap: ${urls.length} adrese (${DOMAIN}); checkout: ${checkout ? 'setat' : 'gol → „Disponibil în curând”'}; preț de lansare: ${lansareActiva ? 'activ până la ' + L.pana_la : 'inactiv'}`);

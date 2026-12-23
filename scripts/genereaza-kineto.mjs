@@ -135,6 +135,11 @@ out('kineto/index.html', {
   <details><summary>Pot primi banii înapoi?</summary><p>Da, în 14 zile de la plată, fără motiv, și dacă ai cumpărat pe cabinet. Cel mai simplu este pe pagina <a href="retragere/index.html">Retrage-te din contract aici</a>. Primești toți banii în cel mult 14 zile.</p></details>
 </div></section>
 
+<section class="sec" id="ghiduri"><div class="wrap">
+  <h2>Ghiduri utile pentru cabinet</h2>
+  <p><a href="ghiduri/registru-de-pacienti-fizioterapeut/index.html">Registrul de pacienți, coloană cu coloană</a> · <a href="ghiduri/fisa-de-evaluare-kinetoterapie/index.html">Fișa de evaluare în kinetoterapie</a></p>
+</div></section>
+
 <section class="sec" id="descarca"><div class="wrap">
   <h2>Încearcă-l cu doi pacienți inventați</h2>
   <p class="lead">Instalezi, faci un dosar, o evaluare și o foaie cu exerciții și vezi într-o jumătate de oră dacă ți se potrivește.</p>
