@@ -61,6 +61,18 @@ export const SUBNAV = {
       ['nutritie/retragere/index.html', 'Retrage-te din contract'],
     ],
   },
+  ssm: {
+    titlu: 'BOBO SSM',
+    linkuri: [
+      ['ssm/index.html', 'Prezentare'],
+      ['ssm/index.html#functii', 'Funcții'],
+      ['ssm/index.html#pret', 'Preț'],
+      ['ssm/ghid/index.html', 'Instalare și ghid'],
+      ['ssm/index.html#intrebari', 'Întrebări'],
+      ['ssm/termeni/index.html', 'Termeni și confidențialitate'],
+      ['ssm/retragere/index.html', 'Retrage-te din contract'],
+    ],
+  },
   'bac-istorie': {
     titlu: 'BAC Istorie',
     linkuri: [

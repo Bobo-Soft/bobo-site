@@ -1,0 +1,11 @@
+{
+  "_despre": "Descărcarea BOBO SSM (GitHub Releases, Bobo-Soft/bobo-ssm-releases). Citit de scripts/genereaza-ssm.mjs. Prețurile trebuie să fie aceleași cu cele din Stripe și din serverul de licențe (PACHETE_SSM).",
+  "versiune": "1.0.0",
+  "data": "2026-12-24",
+  "fisier": "BOBO.SSM_1.0.0_x64-setup.exe",
+  "url": "https://github.com/Bobo-Soft/bobo-ssm-releases/releases/download/v1.0.0/BOBO.SSM_1.0.0_x64-setup.exe",
+  "marime_octeti": 4248530,
+  "sha256": "b67f495eb658283c431be3f9fce338c6a53983881eaba7f9342d2d4a01e091bc",
+  "video_instalare": "../video/instalare.mp4",
+  "video_folosire": "../video/folosire.mp4"
+}

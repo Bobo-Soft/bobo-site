@@ -185,7 +185,7 @@
  },
  "index.html": {
   "data": "2026-12-24",
-  "amprenta": "9ff2cb3bfdf207bd"
+  "amprenta": "59b4eb84b6178326"
  },
  "kineto/ghid/index.html": {
   "data": "2026-12-23",
@@ -378,6 +378,22 @@
  "scandoc/verificare.html": {
   "data": "2026-12-12",
   "amprenta": "b1f128b753b51c37"
+ },
+ "ssm/ghid/index.html": {
+  "data": "2026-12-24",
+  "amprenta": "042572384f9b10c0"
+ },
+ "ssm/index.html": {
+  "data": "2026-12-24",
+  "amprenta": "10aa411f6cd0b0ba"
+ },
+ "ssm/retragere/index.html": {
+  "data": "2026-12-24",
+  "amprenta": "e30443d243c3ab46"
+ },
+ "ssm/termeni/index.html": {
+  "data": "2026-12-24",
+  "amprenta": "a65a416c62d8575f"
  },
  "traducator/ghid/index.html": {
   "data": "2026-12-24",
