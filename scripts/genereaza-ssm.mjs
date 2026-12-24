@@ -231,7 +231,7 @@ out('ssm/ghid/index.html', {
     <li><b>Testul pe ecran.</b> Fila „Teste” → alegi testul și lucrătorul → „Dă-i lucrătorului să completeze pe ecran”. Ca să te întorci în program scrii parola.</li>
     <li><b>Testul pe telefon.</b> „Fișier pentru telefon” salvează un fișier pe care îl trimiți pe WhatsApp sau pe email. Pe unele telefoane trebuie întâi salvat în fișiere, apoi deschis. Mesajul primit îl lipești la „Răspunsuri primite de pe telefon”.</li>
   </ol>
-  <p class="notice">Fișa electronică este admisă numai în condițiile din lege (Legea 319/2006, art. 20, și norme, art. 81). Semnătura desenată în program nu este semnătură calificată. Cel mai sigur tipărești și semnați de mână. Materialul trimis pe telefon completează instruirea, nu o înlocuiește.</p>
+  <p class="notice">Fișa electronică este admisă numai în condițiile din lege (Legea 319/2006, art. 21, și norme, art. 81). Semnătura desenată în program nu este semnătură calificată. Cel mai sigur tipărești și semnați de mână. Materialul trimis pe telefon completează instruirea, nu o înlocuiește.</p>
   ${poza('instruire', 'O instruire cu tematică, participanți și semnătură pe ecran', '../')}
 </div></section>
 <section class="sec" id="eip"><div class="wrap prose">
