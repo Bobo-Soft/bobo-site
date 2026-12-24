@@ -14,7 +14,7 @@ const poza = (n, alt, R = '', eager = false) => `<a class="shot" href="${R}img/$
 const STIL = `<style>
 .cab-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
 .cab-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:26px;align-items:center;margin-top:34px}
-.shot{display:block}.shot img,.cab-video{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.shot{display:block;aspect-ratio:auto;background:none}.faq details>p{padding:0 18px 14px;margin:0}.shot img,.cab-video{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)}
 .cab-reel{display:flex;flex-wrap:wrap;gap:26px;margin:22px 0}.cab-reel figure{margin:0;width:min(100%,300px)}
 .cab-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 10px}
 .cab-pret{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:18px;margin-top:22px}
@@ -65,7 +65,7 @@ out('nutritie/index.html', {
   <div class="cab-duo">${poza('necesar', 'Reevaluare: formula energiei de repaus, activitatea, ținta și macronutrienții')}<div><h3>Evaluarea și necesarul de energie</h3><p>Măsurători, circumferințe, pliuri, bioimpedanță, analize. Alegi formula (Mifflin–St Jeor, Henry, Schofield, Harris–Benedict, Katch–McArdle sau Cunningham), activitatea și împărțirea pe proteine, grăsimi și carbohidrați. Fiecare formulă are sursa scrisă lângă ea, iar ținta o poți schimba cu mâna.</p></div></div>
   <div class="cab-duo"><div><h3>Planul alimentar, cu totalurile la vedere</h3><p>Cauți alimentul, scrii grame, linguri sau felii și vezi pe loc energia și macronutrienții față de ținta clientului. Copiezi o masă sau o zi, pui variante „sau”, potrivești repede toată ziua la calorii. „Înlocuiește” îți arată alimente apropiate și cantitatea care păstrează aceeași energie sau aceleași proteine.</p></div>${poza('plan', 'Plan alimentar: mesele zilei, cu energie, proteine, grăsimi, carbohidrați și fibre față de țintă')}</div>
   <div class="cab-duo">${poza('client', 'Dosarul clientului: pași, alergii, greutate, ședințe')}<div><h3>Alergii și ce nu mănâncă</h3><p>Notezi alergiile și alimentele evitate în dosar. Programul ți le arată în plan, inclusiv la planurile făcute înainte, și te întreabă înainte să tipărești. Este un ajutor, nu o garanție: eticheta produsului se citește de fiecare dată.</p></div></div>
-  <div class="cab-duo"><div><h3>Vitamine și minerale lângă valorile EFSA</h3><p>Pentru fiecare zi sau pentru media planului vezi vitaminele și mineralele lângă valorile de referință EFSA pentru vârsta și sexul clientului, sarcină sau alăptare. Programul pune numerele alături. Ce înseamnă hotărăști tu.</p></div>${poza('vitamine', 'Vitamine și minerale din plan, lângă valorile de referință EFSA')}</div>
+  <div class="cab-duo"><div><h3>Vitamine și minerale lângă valorile EFSA</h3><p>Pentru fiecare zi sau pentru media planului vezi vitaminele și mineralele lângă valorile de referință EFSA pentru vârsta și sexul clientului, sarcină sau alăptare. Programul pune numerele alături și îți arată ce depășește limitele. Ce înseamnă hotărăști tu.</p></div>${poza('vitamine', 'Vitamine și minerale din plan, lângă valorile de referință EFSA')}</div>
   <div class="cab-duo">${poza('telefon', 'Fișierul pentru telefon: planul și jurnalul zilei')}<div><h3>Planul ajunge pe telefonul clientului, fără cont și fără server</h3><p>Trimiți un fișier pe WhatsApp sau pe email. Se deschide în telefon, fără internet și fără aplicație: mesele, rețetele, lista de cumpărături cu bife și jurnalul zilei. Clientul îți trimite jurnalul înapoi ca mesaj, iar tu îl lipești în program.</p></div></div>
   <div class="cab-duo"><div><h3>Foi tipărite cu antetul tău</h3><p>Planul, lista de cumpărături, rețetele, fișa de evaluare, raportul de evoluție și documentele ies cu numele, sigla și culoarea cabinetului.</p></div>${poza('plan-tiparit', 'Plan alimentar tipărit cu antetul cabinetului')}</div>
   <div class="cab-duo">${poza('evolutie', 'Evoluția clientului: grafice și tabel cu prima și ultima măsurare')}<div><h3>Evoluția, de la o măsurare la alta</h3><p>Greutatea din evaluări, ședințe și jurnal intră singură în grafic. Vezi prima și ultima valoare, diferența și obiectivele stabilite împreună, apoi tipărești raportul pentru client.</p></div></div>
@@ -144,9 +144,9 @@ out('nutritie/index.html', {
   <details><summary>Are mâncăruri românești?</summary><p>Are alimente obișnuite la noi și câteva mâncăruri gătite, cu valori medii: sarmale, ardei umpluți, musaca, mămăligă. Pentru zacuscă, ciorbă sau felul în care gătești tu faci o rețetă: pui ingredientele, iar programul calculează porția.</p></details>
   <details><summary>Dacă se strică laptopul, pierd datele?</summary><p>Nu, dacă ai o copie pe un stick sau pe un disc extern. În Setări, la Copii de siguranță, alegi folderul, iar programul pune acolo o copie completă și criptată la fiecare închidere. Pe calculatorul nou instalezi programul și deschizi copia cu parola ta.</p></details>
   <details><summary>Ce fac dacă uit parola?</summary><p>Folosești codul de recuperare pe care îl primești la început. Păstrează-l pe hârtie. Dacă le pierzi pe amândouă, nimeni nu mai poate deschide datele, nici noi.</p></details>
-  <details><summary>Pot lucra pe două calculatoare?</summary><p>Licența merge pe cel mult 3 calculatoare, dar fiecare își ține datele lui. Ca să treci pe altul, duci copia de siguranță. Nu lucra în paralel pe două calculatoare la aceiași clienți.</p></details>
+  <details><summary>Pot lucra pe două calculatoare?</summary><p>Licența pentru un nutriționist merge pe cel mult 3 calculatoare (9 și 15 la pachetele mai mari), dar fiecare își ține datele lui. Ca să treci pe altul, duci copia de siguranță. Nu lucra în paralel pe două calculatoare la aceiași clienți.</p></details>
   <details><summary>Suntem mai mulți în cabinet. Merge?</summary><p>Da, pe același calculator. Fiecare coleg are contul lui: administrator, nutriționist sau recepție. Drepturile împart munca în program, dar nu sunt o criptare separată pentru fiecare. Pentru mai mulți nutriționiști alegi pachetul de 3 sau de 5.</p></details>
-  <details><summary>Pot aduce clienții din alt program?</summary><p>Da, din Excel salvat ca CSV: nume, contact, date de bază. Planurile și măsurătorile din alte programe nu se importă.</p></details>
+  <details><summary>Pot aduce clienții din alt program?</summary><p>Da, din Excel salvat ca CSV: nume, contact, date de bază. Butonul este în „Clienți” → „Import din Excel (CSV)”. Planurile și măsurătorile din alte programe nu se importă.</p></details>
   <details><summary>De ce îmi arată Windows un avertisment la instalare?</summary><p>Programul este nou și nu are încă un certificat Windows plătit, așa că SmartScreen avertizează. Apeși „Mai multe informații”, apoi „Executare în orice caz”. Poți verifica fișierul descărcat după codul SHA-256 din <a href="ghid/index.html#instalare">ghid</a>.</p></details>
   <details><summary>Primesc factură?</summary><p>Plata o încasează Stripe, care îți trimite pe email documentul de plată. Noi nu emitem separat o factură și nu îți putem garanta că pe document apare CUI-ul cabinetului. Dacă ai nevoie de el pentru contabilitate, scrie-ne înainte să cumperi.</p></details>
   <details><summary>Pot primi banii înapoi?</summary><p>Da, în 14 zile de la plată, fără motiv, și dacă ai cumpărat pe cabinet. Cel mai simplu este pe pagina <a href="retragere/index.html">Retrage-te din contract aici</a>. Primești toți banii în cel mult 14 zile.</p></details>
@@ -193,9 +193,9 @@ out('nutritie/ghid/index.html', {
 <section class="sec" id="pregatire"><div class="wrap prose">
   <h2>3. Antetul și serviciile</h2>
   <ol class="cab-pasi">
-    <li><b>Setări → Cabinet și antet.</b> Scrie denumirea, numele tău, profesia și, dacă ai, autorizația. Apasă „Pune sigla” și alege imaginea. La sfârșit apasă „Salvează”.</li>
+    <li><b>Setări → Cabinet și antet.</b> Scrie denumirea, numele tău, profesia și, dacă ai, autorizația. Pentru facturi și proforme completează și codul fiscal, adresa, localitatea și județul. Apasă „Pune sigla” și alege imaginea. La sfârșit apasă „Salvează”.</li>
     <li><b>Setări → Servicii.</b> Adaugă ce oferi, cu preț și durată: consultație, evaluare, bioimpedanță.</li>
-    <li><b>Setări → Facturare și registre.</b> Dacă ai deja facturi și chitanțe, scrie numărul de la care continui.</li>
+    <li><b>Setări → Facturare și registre.</b> Dacă ai deja facturi și chitanțe, scrie numărul de la care continui. Alege și dacă ești plătitor de TVA.</li>
     <li><b>Documente → Șabloane.</b> Citește nota GDPR, consimțământul și contractul și adaptează-le. Pentru efectele lor juridice întreabă un jurist.</li>
   </ol>
   ${poza('culori', 'Setări, fila Culori', '../')}
@@ -204,7 +204,7 @@ out('nutritie/ghid/index.html', {
   <h2>4. Un client, de la început la sfârșit</h2>
   ${video(C.video_folosire, 'Un client în BOBO Nutriție', '../img/plan.jpg')}
   <ol class="cab-pasi">
-    <li><b>Client nou.</b> Scrii numele, data nașterii și sexul (formulele au nevoie de ele), apoi bifezi alergiile și scrii ce nu mănâncă.</li>
+    <li><b>Client nou.</b> Dacă ai deja o listă în Excel, o aduci din „Clienți” → „Import din Excel (CSV)”. Altfel scrii numele, data nașterii și sexul (formulele au nevoie de ele), apoi bifezi alergiile și scrii ce nu mănâncă.</li>
     <li><b>Actele.</b> Din dosar, „Document nou”: nota GDPR, consimțământul și contractul se completează singure. Le tipărești, clientul le semnează, tu treci data semnării.</li>
     <li><b>Evaluarea.</b> Fila „Evaluări” → „Evaluare inițială”: măsurători, analize, apoi „Necesar de energie”. Alegi formula, activitatea și cât scazi sau adaugi. Ținta se socotește singură, dar o poți scrie și tu.</li>
     <li><b>Planul.</b> Fila „Plan alimentar” → „Plan nou”. Ținta vine din evaluare. La „Mese” cauți alimentele și scrii cantitățile. „Potrivește la calorii” schimbă cantitățile zilei în aceeași proporție. „Copiază ziua” te scutește de rescris.</li>
@@ -234,7 +234,7 @@ out('nutritie/ghid/index.html', {
     <li><b>Clientul</b> vede mesele, bifează cumpărăturile și scrie jurnalul. Ce scrie rămâne pe telefonul lui până apasă „Trimite nutriționistului”.</li>
     <li><b>Primești jurnalul</b> ca mesaj. În dosar, fila „Jurnal alimentar” → „Primit de pe telefon”, lipești textul și apeși „Deschide ziua”. Alimentele și cantitățile le alegi tu, ca să fie corecte.</li>
   </ol>
-  <p class="notice">Fișierul nu este criptat. Trimite-l numai clientului, iar dacă schimbi planul, trimite fișierul nou.</p>
+  <p class="notice">Fișierul nu este criptat. Trimite-l numai clientului, apoi șterge copia de pe calculator. Dacă schimbi planul, trimite fișierul nou.</p>
   ${poza('telefon', 'Planul și jurnalul pe telefon', '../')}
 </div></section>
 <section class="sec" id="calendar"><div class="wrap prose">
@@ -246,9 +246,12 @@ out('nutritie/ghid/index.html', {
   <h2>8. Pachete, chitanțe și facturi</h2>
   <ol class="cab-pasi">
     <li><b>Pachet.</b> În dosar, fila „Plăți” → „Vinde pachet sau abonament”. Ședințele se scad singure.</li>
-    <li><b>Încasarea.</b> „Încasare nouă”, apoi chitanță sau factură, cu antetul tău.</li>
+    <li><b>Factura.</b> În fila „Plăți” apeși „Factură”: programul propune ce nu ai facturat încă. La „Plata” alegi dacă s-a plătit acum și cum. La numerar iese și chitanța.</li>
+    <li><b>Numai încasare.</b> Apeși „Încasare nouă”. La numerar poți bifa „Emite și chitanță”. Dacă faci factura mai târziu, programul te întreabă dacă banii sunt deja trecuți: apeși „Da, leag-o”.</li>
+    <li><b>În rate sau cu reducere.</b> Pe factură scrii suma mai mică. Programul te întreabă ce este diferența: „Rămâne de plată” (factura următoare propune restul) sau „Este o reducere”.</li>
+    <li><b>Proforma.</b> O faci cu butonul „Proformă”. Când clientul acceptă, apeși „Fă factură” în dreptul ei.</li>
     <li><b>e-Factura.</b> În „Financiar”, în dreptul facturii, apeși „e-Factura” și salvezi fișierul XML, pe care îl încarci tu în SPV. Programul nu trimite nimic la ANAF.</li>
-    <li><b>Ai greșit?</b> O factură emisă nu se modifică. Apeși „Stornează” și faci alta.</li>
+    <li><b>Ai greșit?</b> O factură emisă nu se modifică. Administratorul apasă „Stornează”, apoi faci alta. Dacă factura greșită era plătită, apeși „Încasează” pe cea nouă și alegi „Da, mută-i”. Dacă ai dat banii înapoi, apeși „Am dat banii înapoi” lângă cea stornată. Chitanțele și proformele greșite se anulează cu „Anulează”.</li>
   </ol>
   <p class="notice">Obligațiile și termenele (e-Factura, TVA, casa de marcat) depind de forma în care lucrezi și se schimbă. Confirmă totul cu contabilul tău.</p>
 </div></section>
@@ -262,7 +265,7 @@ out('nutritie/ghid/index.html', {
   <ol class="cab-pasi">
     <li><b>Alege un loc în afara calculatorului.</b> Setări → Copii de siguranță → „Alege folderul”: un stick sau un disc extern. Un folder sincronizat online merge și el, dar citește întâi ce scrie acolo despre informarea clienților și contractul cu furnizorul. La fiecare închidere, programul pune acolo o copie completă și criptată.</li>
     <li><b>Ai șters ceva din greșeală?</b> Uită-te întâi în „Coș” și apasă „Refă”. Numai dacă nu este acolo: încui programul (Ctrl+L), apoi „Alte opțiuni” → „Revino la o stare anterioară”, scrii parola din ziua acelei copii și apeși „Revino aici” în dreptul uneia dintre ultimele 30 de zile de lucru. Atenție: tot cabinetul revine la acea stare, iar ce ai scris după aceea nu mai apare. Starea de acum se păstrează în aceeași listă, ca să te poți întoarce.</li>
-    <li><b>Calculator nou.</b> Instalezi programul. Pe primul ecran apeși „Am deja o cheie”, bifezi cele două acorduri, scrii cheia și apeși „Activează”. Pe ecranul „Bine ai venit!” nu crea alt cabinet: apeși „Am deja o copie de siguranță”, apoi „Deschide o copie de siguranță (.bobonutritie)”, alegi fișierul de pe stick, scrii parola din ziua copiei și apeși „Restaurează”. La sfârșit compari ultimele numere de facturi și de chitanțe cu hârtiile.</li>
+    <li><b>Calculator nou.</b> Instalezi programul. Pe primul ecran apeși „Am deja o cheie”, bifezi cele două acorduri, scrii cheia și apeși „Activează”. Pe ecranul „Bine ai venit!” nu crea alt cabinet: apeși „Am deja o copie de siguranță”, apoi „Deschide o copie de siguranță (.bobonutritie)”, alegi fișierul de pe stick, scrii parola din ziua copiei și apeși „Restaurează”. La sfârșit compari ultimele numere de facturi și de chitanțe cu hârtiile. Dacă ești încă în probă și nu ai cheie, apeși „Pornește proba” în loc de „Am deja o cheie”.</li>
   </ol>
   <p class="notice"><b>O copie de pe același calculator nu te ajută dacă se strică discul sau se fură laptopul.</b> Pune una pe un stick chiar din prima zi.</p>
 </div></section>
