@@ -3,14 +3,19 @@
 // Reguli: doar funcții care există în programe; textele legale doar din actul citat, cu data la care a fost citit.
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { ROOT, pageShell, esc } from './lib/sablon.mjs';
 
 const DOMENIU = 'https://bobobrowser.eu';
+const NUTRITIE_V = JSON.parse(fs.readFileSync(path.join(ROOT, 'config/nutritie.json'), 'utf8')).la_vanzare !== false;
 const PRODUS = {
   cabinet: { nume: 'BOBO Cabinet', cta: `<section class="sec"><div class="wrap center"><div class="eyebrow">Program pentru psihologi, pe Windows</div><h2>Încearcă BOBO Cabinet 30 de zile, gratuit</h2><p class="lead">Dosare, programări, documente, facturi și registre, criptate pe calculatorul tău. Fără card, fără cont. Apoi 299 lei, o singură dată.</p><p><a class="btn gold" href="../../index.html">Vezi programul</a> <a class="btn ghost" href="../../ghid/index.html">Cum se instalează</a></p></div></section>`, nota: 'BOBO Cabinet este un produs independent al Denciuț Grigore Bogdan I.I. Nu este realizat, aprobat sau recomandat de Colegiul Psihologilor din România.' },
   kineto: { nume: 'BOBO Kineto', cta: `<section class="sec"><div class="wrap center"><div class="eyebrow">Program pentru fizioterapeuți, pe Windows</div><h2>Încearcă BOBO Kineto 30 de zile, gratuit</h2><p class="lead">Registru, evaluări, planuri, exerciții cu desene, programări și facturi, criptate pe calculatorul tău. Fără card, fără cont. Apoi 299 lei, o singură dată.</p><p><a class="btn gold" href="../../index.html">Vezi programul</a> <a class="btn ghost" href="../../ghid/index.html">Cum se instalează</a></p></div></section>`, nota: 'BOBO Kineto este un produs independent al Denciuț Grigore Bogdan I.I. Nu este realizat, aprobat sau recomandat de Colegiul Fizioterapeuților din România.' },
+  traducator: { nume: 'BOBO Traducător', cta: `<section class="sec"><div class="wrap center"><div class="eyebrow">Program pentru traducători autorizați, pe Windows</div><h2>Încearcă BOBO Traducător 30 de zile, gratuit</h2><p class="lead">Comenzi, termene, numărarea paginilor, certificări, registre și facturi, criptate pe calculatorul tău. Fără card, fără cont. Apoi 299 lei, o singură dată.</p><p><a class="btn gold" href="../../index.html">Vezi programul</a> <a class="btn ghost" href="../../ghid/index.html">Cum se instalează</a></p></div></section>`, nota: 'BOBO Traducător este un produs independent al Denciuț Grigore Bogdan I.I. Nu este realizat, aprobat sau recomandat de Ministerul Justiției ori de camerele notarilor publici.' },
+  nutritie: { nume: 'BOBO Nutriție', cta: NUTRITIE_V ? `<section class="sec"><div class="wrap center"><div class="eyebrow">Program pentru nutriționiști și dieteticieni, pe Windows</div><h2>Încearcă BOBO Nutriție 30 de zile, gratuit</h2><p class="lead">Evaluări, planuri alimentare, programări, acte și facturi, criptate pe calculatorul tău. Fără card, fără cont. Apoi 299 lei, o singură dată.</p><p><a class="btn gold" href="../../index.html">Vezi programul</a> <a class="btn ghost" href="../../ghid/index.html">Cum se instalează</a></p></div></section>` : `<section class="sec"><div class="wrap center"><div class="eyebrow">Program pentru nutriționiști și dieteticieni, pe Windows</div><h2>BOBO Nutriție vine în curând</h2><p class="lead">Evaluări, planuri alimentare, programări, acte și facturi, criptate pe calculatorul tău. Facem ultimele probe înainte de vânzare.</p><p><a class="btn gold" href="../../index.html">Vezi programul</a></p></div></section>`, nota: 'BOBO Nutriție este un produs independent al Denciuț Grigore Bogdan I.I. Nu este realizat, aprobat sau recomandat de vreun colegiu profesional.' },
   transcriere: { nume: 'BOBO Transcriere', cta: `<section class="sec"><div class="wrap center"><div class="eyebrow">30 de zile complet gratuit</div><h2>Încearcă pe înregistrările tale</h2><p class="lead">Toate funcțiile, fără card și fără email. Apoi, dacă vrei, licență pe viață <span data-pret>49,45 € / 248 lei</span>, o singură plată. Fără licență, transcrii în continuare gratuit înregistrări de până la 5 minute.</p><p><a class="btn gold" href="../../descarcare/index.html">Descarcă BOBO Transcriere</a> <a class="btn ghost" href="../../functii/index.html">Vezi toate funcțiile</a></p></div></section>`, nota: '' },
 };
+// Ghidurile din scripts/ghiduri/<sectiune>.mjs (export default [ {id,data,img,titlu,scurt,desc,lead,corp,surse,citit} ]) se adaugă celor de mai jos.
 const tabel = (cap, randuri) => `<div class="table-wrap"><table><thead><tr>${cap.map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${randuri.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const HCD3 = 'https://legislatie.just.ro/Public/DetaliiDocument/152041', HG788 = 'https://legislatie.just.ro/Public/DetaliiDocumentAfis/147885';
 
@@ -237,6 +242,11 @@ ${tabel(['Nr.', 'Coloana', 'Ce scrii'], [
   },
 ];
 
+for (const sec of Object.keys(PRODUS)) {
+  const f = path.join(ROOT, 'scripts/ghiduri', `${sec}.mjs`);
+  if (fs.existsSync(f)) GHIDURI.push(...(await import(pathToFileURL(f).href)).default.map((g) => ({ sec, surse: [], citit: '', ...g })));
+}
+
 const org = { '@type': 'Organization', name: 'BOBO Soft', url: DOMENIU + '/', logo: { '@type': 'ImageObject', url: DOMENIU + '/icon-512.png' } };
 for (const g of GHIDURI) {
   const P = PRODUS[g.sec], rel = `${g.sec}/ghiduri/${g.id}/index.html`, url = `${DOMENIU}/${g.sec}/ghiduri/${g.id}/`;
@@ -259,11 +269,15 @@ const card = (g) => `<a class="card" style="display:block;text-decoration:none" 
 for (const [sec, titlu, lead, desc] of [
   ['cabinet', 'Ghiduri pentru cabinetul de psihologie', 'Regulile pe înțeles, cu sursa lângă ele.', 'Ghiduri pe înțeles pentru psihologi: registrele profesionale obligatorii, păstrarea dosarelor timp de 10 ani și siguranța datelor clienților, cu surse.'],
   ['kineto', 'Ghiduri pentru cabinetul de kinetoterapie', 'Modelele Colegiului, explicate pe rând.', 'Ghiduri pe înțeles pentru fizioterapeuți și kinetoterapeuți: registrul de pacienți și fișa de evaluare din modelele Colegiului, explicate pe rând, cu surse.'],
+  ['traducator', 'Ghiduri pentru traducătorii autorizați', 'Regulile pe înțeles, cu sursa lângă ele.', 'Ghiduri pe înțeles pentru traducători și interpreți autorizați: formula de certificare, numărarea paginilor, registre și tarife, cu surse.'],
+  ['nutritie', 'Ghiduri pentru cabinetul de nutriție', 'Pași practici, cu surse.', 'Ghiduri pentru nutriționiști și dieteticieni: evaluarea, calculul necesarului și planul alimentar, pe pași, cu surse.'],
 ]) {
   const P = PRODUS[sec], lista = GHIDURI.filter((g) => g.sec === sec);
+  if (!lista.length) continue;
+  fs.mkdirSync(path.join(ROOT, sec, 'ghiduri'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, `${sec}/ghiduri/index.html`), pageShell({ rel: `${sec}/ghiduri/index.html`, title: `${titlu} | ${P.nume}`, description: desc,
     body: `<div class="page-head"><div class="wrap"><p class="crumbs"><a href="../index.html">${P.nume}</a> › Ghiduri</p><h1>${titlu}</h1><p class="lead">${lead}</p></div></div>
 <section class="sec"><div class="wrap" style="display:grid;gap:18px">${lista.map(card).join('\n')}</div></section>
 ${P.cta.replaceAll('../../', '../')}` }));
 }
-console.log(`genereaza-ghiduri: ${GHIDURI.length} ghiduri, 2 cuprinsuri`);
+console.log(`genereaza-ghiduri: ${GHIDURI.length} ghiduri`);

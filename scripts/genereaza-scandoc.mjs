@@ -3,6 +3,7 @@
 // Sursele (proiectul F:\BOBO-MOBILE):
 //   - docs\scandoc\tutorial\continut.py  (INSTALARE, UTILIZARE)  → scandoc/instalare/, scandoc/folosire/
 //   - docs\scandoc\tutorial\promovare.py (CLIENTI)               → scandoc/ghiduri/
+//   - scripts/ghiduri/scandoc.mjs (ghidurile practice)     → scandoc/ghiduri/
 //   - config/scandoc.json (versiune, linkuri, mărimi, SHA-256, starea cumpărării)
 // Imaginile, filmele, PDF-urile și paginile de verificare se pregătesc înainte cu:  python scripts/pregateste-scandoc.py
 // Rulare:  node scripts/genereaza-scandoc.mjs   apoi   node scripts/actualizeaza-pagini.mjs
@@ -11,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { ROOT, pageShell, esc } from './lib/sablon.mjs';
+import PRACTICE from './ghiduri/scandoc.mjs';
 
 const SRC = process.env.BOBO_SCANDOC_SRC || 'F:/BOBO-MOBILE';
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'config/scandoc.json'), 'utf8'));
@@ -25,13 +27,69 @@ const src = JSON.parse(execFileSync('python', ['-I', '-c',
   + 'print(json.dumps({"instalare": INSTALARE, "utilizare": UTILIZARE, "clienti": CLIENTI, "general": GENERAL}))',
   path.join(SRC, 'docs/scandoc/tutorial')], { encoding: 'utf8' }));
 
+// Titlul și descrierea fiecărei pagini, pentru Google: întâi ce caută omul, apoi ScanDoc; titlu de cel mult 60 de caractere,
+// descriere de 120-158. Titlurile vizibile (h1) rămân cele din continut.py și promovare.py.
+const SEO = {
+  'scandoc/index.html': ['Scanare documente cu telefonul, fără internet | ScanDoc',
+    'Scaner de documente pentru Android: PDF căutabil, Word și Excel din poze, semnătură electronică. Merge fără internet și fără cont. 30 de zile gratuit.'],
+  'scandoc/functii/index.html': ['PDF căutabil, Word și Excel din poze: funcții ScanDoc',
+    'Ce face ScanDoc pe Android: scanare, PDF căutabil, tabele din poze în Excel, unelte PDF, anonimizare, semnătură electronică și verificarea semnăturilor.'],
+  'scandoc/preturi/index.html': ['Preț ScanDoc: ce e gratuit și ce e Pro', cfg.cumparare.deschisa === true
+    ? `Compară varianta gratuită cu ScanDoc Pro: scanarea și PDF-ul căutabil rămân gratuite după cele 30 de zile de test. Pro pe viață: ${PRET}, o singură plată.`
+    : `Ce rămâne gratuit după cele 30 de zile de test și ce ține de ScanDoc Pro (${PRET}, o singură plată). Plata pe site nu este deschisă încă.`],
+  'scandoc/descarcare/index.html': ['Descarcă ScanDoc pentru Android (APK), scaner PDF',
+    `ScanDoc ${V} pentru ${cfg.android_min} sau mai nou: APK universal sau arm64, cu amprenta SHA-256 pentru verificare. 30 de zile cu toate funcțiile, fără cont.`],
+  'scandoc/instalare/index.html': ['Cum instalezi ScanDoc pe Android, pas cu pas',
+    'Instalezi ScanDoc din fișierul APK în câțiva pași: descărcarea, permisiunea pentru sursă, prima pornire, verificarea fișierului și actualizarea.'],
+  'scandoc/folosire/index.html': ['Cum folosești ScanDoc: scanare, PDF, Excel, semnare',
+    'Ghidul complet ScanDoc, cu capturi: scanezi cu telefonul, exporți în PDF, Word sau Excel, folosești uneltele PDF, semnezi și verifici semnături.'],
+  'scandoc/ghiduri/index.html': ['Ghiduri de scanare a actelor, pe meserii | ScanDoc',
+    'Cum scanezi, ordonezi și semnezi acte de pe telefon: ghiduri practice și situații concrete pentru avocați, contabili, școli, firme, ONG-uri și acasă.'],
+  'scandoc/intrebari-frecvente/index.html': ['Întrebări frecvente despre ScanDoc: scanare, semnătură',
+    'Răspunsuri scurte despre ScanDoc: ce rămâne gratuit, dacă merge pe iPhone, ce nivel are semnătura electronică, cât de sigur e textul recunoscut.'],
+  'scandoc/confidentialitate/index.html': ['Confidențialitate ScanDoc: fără internet, fără cont',
+    'ScanDoc nu are permisiunea de internet și nu are cont, reclame sau statistici. Vezi ce rămâne pe telefon și citește politica în 24 de limbi.'],
+  'scandoc/ghiduri/avocati/index.html': ['Scanare acte pentru avocați, pe telefon | ScanDoc',
+    'Cum scanează un avocat actele clientului cu telefonul: PDF căutabil, înscrisuri unite și numerotate, date anonimizate, semnătură cu certificat.'],
+  'scandoc/ghiduri/notari/index.html': ['Scanare acte și copii pentru notari | ScanDoc',
+    'Pentru birouri notariale: acte de identitate la mărimea reală pe A4, copii cu filigran, PDF cu parolă și verificarea semnăturilor electronice primite.'],
+  'scandoc/ghiduri/executori-judecatoresti/index.html': ['Scanare acte pe teren, pentru executori | ScanDoc',
+    'Pentru executori judecătorești: scanezi acte pe teren, chiar fără semnal, le unești într-un PDF numerotat și anonimizezi datele înainte de comunicare.'],
+  'scandoc/ghiduri/firme-prestari-servicii/index.html': ['Proces-verbal semnat pe telefon, la client | ScanDoc',
+    'Pentru firme de servicii: completezi procesul-verbal în PDF, clientul semnează cu degetul, iar documentul pleacă pe loc. Plus devize din poze în Excel.'],
+  'scandoc/ghiduri/brokeri-asigurari/index.html': ['Dosar de daună scanat cu telefonul, pentru brokeri | ScanDoc',
+    'Pentru brokeri de asigurări: scanezi buletinul și talonul, unești constatarea, pozele și actele într-un PDF, îl comprimi și îl protejezi cu parolă.'],
+  'scandoc/ghiduri/inmatriculari-auto-dealeri/index.html': ['Acte auto scanate într-un singur PDF | ScanDoc',
+    'Pentru dealeri și înmatriculări auto: scanezi actele mașinii și ale cumpărătorului, le unești într-un PDF numerotat și pui filigranul COPIE.'],
+  'scandoc/ghiduri/contabili/index.html': ['Facturi din poze în Excel, pentru contabili | ScanDoc',
+    'Din poza unei facturi sau a unui extras faci un tabel Excel cu numere reale, pe telefon. Plus arhivă PDF în care cauți după furnizor, număr sau sumă.'],
+  'scandoc/ghiduri/agenti-imobiliari/index.html': ['Contract semnat la vizionare, pe telefon | ScanDoc',
+    'Pentru agenți imobiliari: completezi contractul de intermediere în PDF, clientul semnează pe ecran, scanezi acte și anonimizezi datele proprietarului.'],
+  'scandoc/ghiduri/resurse-umane/index.html': ['Dosarul angajatului scanat cu telefonul | ScanDoc',
+    'Pentru resurse umane: scanezi actul de identitate, diplomele și adeverințele într-un singur PDF, anonimizezi CNP-ul și pui parolă înainte de trimitere.'],
+  'scandoc/ghiduri/medici-clinici/index.html': ['Scanare acte la recepție, pentru clinici | ScanDoc',
+    'Pentru partea administrativă a cabinetelor și clinicilor: scanezi acte și formulare pe telefon, fără cloud, iar tabelele din facturi ajung în Excel.'],
+  'scandoc/ghiduri/scoli-secretariate/index.html': ['Scanare dosare și adeverințe, pentru școli | ScanDoc',
+    'Pentru secretariate: dosarul fiecărui elev într-un singur PDF, tabelele de pe hârtie în Excel, adeverințe semnate cu certificat și fișiere cu parolă.'],
+  'scandoc/ghiduri/ong-uri/index.html': ['Dosare de finanțare și deconturi scanate | ScanDoc',
+    'Pentru ONG-uri: unești și numerotezi actele dosarului de finanțare, treci sumele din facturi și bonuri în Excel și anonimizezi listele de beneficiari.'],
+  'scandoc/ghiduri/persoane-fizice/index.html': ['Cum scanezi buletinul și actele acasă | ScanDoc',
+    'Faci copia buletinului la mărimea reală, unești actele cerute de o instituție într-un PDF și găsești ușor facturile și garanțiile scanate cu telefonul.'],
+  // paginile copiate neschimbate de pregateste-scandoc.py: aici primesc doar titlu și descriere în <head>
+  'scandoc/verificare.html': ['Verifică semnătura electronică dintr-un PDF | ScanDoc',
+    'Vezi gratuit, în browser, cine a semnat un PDF și dacă a fost modificat după semnare. Fișierul nu pleacă de pe dispozitivul tău și nu îți trebuie cont.'],
+  'scandoc/ancorare.html': ['Ancorează un fișier în blockchain (OTS) | ScanDoc',
+    'Obții o dovadă OpenTimestamps (.ots) că fișierul exista la o anumită dată, ancorată în Bitcoin. Se face în browser, iar fișierul nu pleacă de la tine.'],
+};
+
 function write(rel, html) {
   const f = path.join(ROOT, rel);
   fs.mkdirSync(path.dirname(f), { recursive: true });
   fs.writeFileSync(f, html);
   console.log('scris', rel);
 }
-function pagina(rel, title, description, body) {
+function pagina(rel, body) {
+  const [title, description] = SEO[rel] || (() => { throw new Error(`${rel}: lipsesc titlul și descrierea în SEO`); })();
   body = body.replace(/<ul class="feat"([^>]*)>([\s\S]*?)<\/ul>/g, (_, attrs, inner) =>
     `<ul class="feat"${attrs}>` + inner.replace(/<li>/g, '<li><span>').replace(/<\/li>/g, '</span></li>') + '</ul>');
   write(rel, pageShell({ rel, title, description, body }));
@@ -60,6 +118,8 @@ function cap(eyebrow, titlu, lead) {
 const video = (R, n, w = 320) => `<video src="${R}scandoc/video/${n}.mp4?v=${V}" poster="${R}scandoc/img/reel-${n}.jpg" controls playsinline preload="none" style="width:min(${w}px,80vw);aspect-ratio:9/16;border-radius:16px;border:1px solid var(--line);background:#120820"></video>`;
 const tel = (R, img, alt, capt) => `<figure><img src="${R}scandoc/img/tut/${img}.jpg" width="270" height="600" loading="lazy" alt="${esc(alt)}"><figcaption>${capt}</figcaption></figure>`;
 const btnDl = (R, txt = 'Descarcă pentru Android') => `<a class="btn green" href="${R}scandoc/descarcare/index.html">${txt}</a>`;
+
+const carduriPractice = p => PRACTICE.map(g => `    <div class="box"><h3><a href="${p}${g.id}/index.html">${esc(g.titlu)}</a></h3><p>${esc(g.lead)}</p></div>`).join('\n');
 
 // ---------------------------------------------------------------- prezentare
 function acasa() {
@@ -134,6 +194,10 @@ function acasa() {
     <div class="g3">
 ${src.clienti.map(([slug, cine, titlu, rez]) => `      <div class="box"><div class="eyebrow">${esc(cine)}</div><h3><a href="ghiduri/${slug}/index.html">${esc(titlu.replace(/^[^:]+: /, ''))}</a></h3><p>${esc(rez)}</p></div>`).join('\n')}
     </div>
+    <h3 class="center" style="margin:34px 0 18px">Ghiduri practice</h3>
+    <div class="g2">
+${carduriPractice('ghiduri/')}
+    </div>
   </div>
 </section>
 
@@ -167,8 +231,7 @@ ${src.clienti.map(([slug, cine, titlu, rez]) => `      <div class="box"><div cla
     <p style="margin-top:14px"><a href="intrebari-frecvente/index.html">Întrebări frecvente →</a> · <a href="verificare.html">Verifică un fișier semnat →</a></p>
   </div>
 </section>`;
-  pagina(rel, 'ScanDoc — scaner de documente: PDF, Word, Excel și semnătură electronică, totul pe telefon',
-    'Scanează documente în PDF, PDF căutabil, Word și Excel direct pe telefonul Android. Unelte PDF, semnătură electronică PAdES, verificarea semnăturilor, proveniență. Fără internet, fără cont. 30 de zile gratuit.', body);
+  pagina(rel, body);
 }
 
 // ---------------------------------------------------------------- funcții
@@ -199,7 +262,8 @@ function functii() {
       <li>Excel ★: tabelele recunoscute devin foi de calcul, cu numere, sume și date ca valori reale. CNP-ul, IBAN-ul și codurile cu 0 la început rămân text.</li>
       <li>Recunoașterea textului pe telefon, în cele 24 de limbi ale UE, inclusiv greacă și bulgară.</li>
       <li>Căutare după nume sau după conținut în toate documentele.</li>
-    </ul>`, 'tel-excel-optiuni', 'Opțiunile exportului în Excel', true) +
+    </ul>
+    <p><a href="../ghiduri/scanare-pdf-cautabil-telefon/index.html">Cum scanezi în PDF căutabil, pas cu pas →</a></p>`, 'tel-excel-optiuni', 'Opțiunile exportului în Excel', true) +
   sec('editor', 'Editor și conversii', `
     <ul class="feat">
       <li>Editorul ★ modifică textul și tabelele documentelor scanate sau deschise.</li>
@@ -220,7 +284,8 @@ function functii() {
   sec('semnatura', 'Semnătură electronică', `
     <p>Semnezi PDF-ul ★ cu certificatul tău digital (.pfx / .p12), după standardul european PAdES, pe telefon, fără internet. Semnătura poate fi invizibilă sau vizibilă pe pagina aleasă. Certificatul se poate păstra pe telefon, protejat cu amprenta sau fața; parola lui nu se salvează.</p>
     <div class="notice"><p><strong>Ce nivel are semnătura:</strong> ScanDoc creează o semnătură electronică avansată cu certificatul tău. Ea e calificată doar dacă certificatul e calificat și cheia stă pe un dispozitiv calificat (token, card sau semnarea la distanță a furnizorului). Un fișier .pfx nu e un astfel de dispozitiv.</p></div>
-    <p><strong>Semnează cu altă aplicație</strong> (gratuit, și după cele 30 de zile): pentru token, cartea de identitate electronică sau semnarea la distanță, ScanDoc dă PDF-ul aplicației furnizorului tău și îl verifică la întoarcere.</p>`, 'tel-semnatura', 'Ecranul de semnătură electronică') +
+    <p><strong>Semnează cu altă aplicație</strong> (gratuit, și după cele 30 de zile): pentru token, cartea de identitate electronică sau semnarea la distanță, ScanDoc dă PDF-ul aplicației furnizorului tău și îl verifică la întoarcere.</p>
+    <p><a href="../ghiduri/semnatura-electronica-pdf-telefon/index.html">Cum semnezi un PDF de pe telefon, pas cu pas →</a></p>`, 'tel-semnatura', 'Ecranul de semnătură electronică') +
   sec('verificare', 'Verifică semnăturile (gratuit)', `
     <p>Pentru fiecare semnătură dintr-un PDF: dacă e validă, dacă documentul a fost modificat după semnare, cine a semnat, cine a emis certificatul, data declarată, marca temporală și dacă certificatul se declară calificat. „Salvează versiunea semnată” scoate exact ce s-a semnat.</p>
     <p class="small muted">Fără internet nu se poate verifica Lista de încredere a UE și revocarea certificatului; pentru o validare completă folosește validatorul Comisiei Europene. Același lucru îl poți face și în browser, pe <a href="${R}scandoc/verificare.html">pagina de verificare</a>.</p>`, 'tel-verificare', 'Rezultatul verificării unui PDF cu două semnături', true) +
@@ -231,7 +296,7 @@ function functii() {
   <h2>30 de zile gratuit, apoi ${PRET} pe viață</h2>
   <div class="cta" style="justify-content:center;margin-top:18px"><a class="btn gold" href="../descarcare/index.html">Descarcă</a><a class="btn ghost" href="../preturi/index.html">Prețuri</a></div>
 </div></section>`;
-  pagina(rel, 'Funcții — ScanDoc', 'Scanare cu detectarea foii, PDF căutabil, Word, Excel din poze, editor, conversii, unelte PDF, anonimizare, parolă AES-256, semnătură electronică PAdES, verificarea semnăturilor, proveniență.', body);
+  pagina(rel, body);
 }
 
 // ---------------------------------------------------------------- prețuri
@@ -334,7 +399,7 @@ function preturi() {
   // Mod de test: ?plata=test arată legătura către pagina de cumpărare în mod de test (cere codul de test al BOBO).
   if (/[?&]plata=test\\b/.test(location.search)) document.getElementById('sd-test').hidden = false;
 </script>`;
-  pagina(rel, 'Prețuri — ScanDoc', `ScanDoc: 30 de zile complet gratuit, apoi varianta gratuită pe viață sau ScanDoc Pro pe viață, ${PRET}, o singură plată. Fără abonament obligatoriu, fără reclame.`, body);
+  pagina(rel, body);
 }
 
 // ---------------------------------------------------------------- descărcare
@@ -401,7 +466,7 @@ ${card(cfg.arm64, 'ScanDoc · arm64', 'Mai mic, pentru telefoanele din ultimii a
     </div>
   </div>
 </section>`;
-  pagina(rel, 'Descarcă ScanDoc pentru Android', `Descarcă ScanDoc ${V} pentru Android: APK universal sau arm64, cu amprentă SHA-256 și dovadă de dată în blockchain. 30 de zile gratuit.`, body);
+  pagina(rel, body);
 }
 
 // ---------------------------------------------------------------- tutoriale (din continut.py)
@@ -421,7 +486,7 @@ function tutorialHtml(items, R) {
   flush();
   return o.join('\n');
 }
-function tutorial(items, rel, reel, pdf, descriere, alt) {
+function tutorial(items, rel, reel, pdf, alt) {
   const R = '../../';
   const titlu = items[0][1];
   const body = `
@@ -437,18 +502,24 @@ function tutorial(items, rel, reel, pdf, descriere, alt) {
     </aside>
   </div>
 </div></section>`;
-  write(rel, pageShell({ rel, title: `${titlu} — ScanDoc`, description: descriere, body }));
+  pagina(rel, body);
 }
 
 // ---------------------------------------------------------------- ghiduri pe clienți (din promovare.py)
 function ghiduri() {
-  pagina('scandoc/ghiduri/index.html', 'Pentru cine — ScanDoc', 'ScanDoc pentru avocați, notari, executori, firme de servicii, brokeri de asigurări, dealeri auto, contabili, agenți imobiliari, HR, clinici, școli, ONG-uri și acasă.',
+  pagina('scandoc/ghiduri/index.html',
     cap('Cu dedicație', 'ScanDoc pentru meseria ta', 'Situații concrete pentru fiecare fel de birou. Toate se fac pe telefon, fără internet.') + `
 <section class="sec"><div class="wrap"><div class="g3">
 ${src.clienti.map(([slug, cine, titlu, rez]) => `  <div class="box"><div class="eyebrow">${esc(cine)}</div><h3><a href="${slug}/index.html">${esc(titlu.replace(/^[^:]+: /, ''))}</a></h3><p>${esc(rez)}</p></div>`).join('\n')}
-</div></div></section>`);
+</div></div></section>
+<section class="sec alt" id="practice"><div class="wrap">
+  <div class="center" style="margin-bottom:24px"><div class="eyebrow">Pas cu pas</div><h2>Ghiduri practice</h2></div>
+  <div class="g2">
+${carduriPractice('')}
+  </div>
+</div></section>`);
   for (const [slug, cine, titlu, rez, scen, nota] of src.clienti) {
-    pagina(`scandoc/ghiduri/${slug}/index.html`, `${titlu} — ScanDoc`, rez, `
+    pagina(`scandoc/ghiduri/${slug}/index.html`, `
 <div class="page-head"><div class="wrap">
   <div class="eyebrow"><a href="../../index.html">ScanDoc</a> › <a href="../index.html">Pentru cine</a> › ${esc(cine)}</div>
   <h1>${esc(titlu)}</h1>
@@ -464,6 +535,39 @@ ${scen.map(([t, x]) => `    <div class="box"><h3>${esc(t)}</h3><p>${esc(x)}</p><
   <p>ScanDoc nu are permisiunea de internet: actele clienților nu ajung pe serverele nimănui, nici pe ale noastre. Pleacă de pe telefon doar când le trimiți tu. Documentele nu intră în backup-ul în cloud.</p>
   <div class="cta" style="margin-top:28px"><a class="btn gold" href="../../descarcare/index.html">Descarcă: 30 de zile gratuit</a><a class="btn ghost" href="../../folosire/index.html">Cum se folosește</a><a class="btn ghost" href="../../preturi/index.html">Prețuri</a></div>
 </article></div></section>`);
+  }
+}
+
+// ---------------------------------------------------------------- ghiduri practice (din scripts/ghiduri/scandoc.mjs)
+function practice() {
+  const D = 'https://bobobrowser.eu', org = { '@type': 'Organization', name: 'BOBO Soft', url: D + '/', logo: { '@type': 'ImageObject', url: D + '/icon-512.png' } };
+  const poza = (img, alt, capt) => `<div class="phones" style="margin:18px 0">${tel('../../../', img, alt, capt)}</div>`;
+  for (const g of PRACTICE) {
+    const rel = `scandoc/ghiduri/${g.id}/index.html`, url = `${D}/scandoc/ghiduri/${g.id}/`;
+    const body = `<div class="page-head"><div class="wrap">
+  <div class="eyebrow"><a href="../../index.html">ScanDoc</a> › <a href="../index.html">Ghiduri</a></div>
+  <h1>${esc(g.titlu)}</h1>
+  <p class="lead">${esc(g.lead)}</p>
+</div></div>
+<section class="sec"><div class="wrap"><article class="prose">
+${g.corp(poza)}
+${g.citit ? `<p class="muted small">${g.citit}</p>` : ''}
+</article></div></section>
+<section class="sec alt"><div class="wrap center"><h2>Încearcă ScanDoc 30 de zile, gratuit</h2><p class="lead">Pe ${cfg.android_min} sau mai nou, fără cont și fără card.</p><div class="cta" style="justify-content:center;margin-top:18px">${btnDl('../../../')}<a class="btn ghost" href="../../functii/index.html">Toate funcțiile</a></div></div></section>`;
+    const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: g.titlu, description: g.desc, inLanguage: 'ro', datePublished: g.data, dateModified: g.modificat || g.data, image: `${D}/${g.img}`, mainEntityOfPage: url, author: org, publisher: org }).replace(/</g, '\\u003c');
+    write(rel, pageShell({ rel, title: `${g.scurt} | ScanDoc`, description: g.desc, body })
+      .replace('</head>', () => `<meta property="og:type" content="article">\n<meta property="og:title" content="${esc(g.titlu)}">\n<meta property="og:image" content="${D}/${g.img}">\n<script type="application/ld+json" data-seo="pagina">${ld}</script>\n</head>`));
+  }
+}
+
+// ---------------------------------------------------------------- verificare.html și ancorare.html: doar titlul și descrierea
+function capVerificare() {
+  for (const rel of ['scandoc/verificare.html', 'scandoc/ancorare.html']) {
+    const f = path.join(ROOT, rel), [t, d] = SEO[rel].map(esc);
+    let h = fs.readFileSync(f, 'utf8').replace(/\n<meta (?:name="description"|property="og:(?:title|description)")[^>]*>/g, '');
+    h = h.replace(/<title>[^<]*<\/title>/, () => `<title>${t}</title>\n<meta name="description" content="${d}">`);
+    fs.writeFileSync(f, h); // og:title și og:description le pune la loc actualizeaza-pagini.mjs, din titlu și descriere
+    console.log('scris', rel);
   }
 }
 
@@ -500,7 +604,7 @@ function intrebari() {
     ${q('actualizare', 'Cum actualizez?', '<p>Instalezi versiunea nouă peste cea veche. Documentele, perioada de test și licența rămân. Nu dezinstala înainte.</p>')}
     ${q('arm64', 'Ce aleg: universal sau arm64?', '<p>Dacă nu știi, universal: merge pe orice telefon. Varianta arm64 e mai mică și merge pe aproape toate telefoanele din ultimii ani.</p>')}
 </div></section>`;
-  pagina(rel, 'Întrebări frecvente — ScanDoc', 'Răspunsuri despre ScanDoc: cost și perioada de test, iPhone, confidențialitate, semnătura electronică și nivelul ei, licența, instalarea și actualizarea.', body);
+  pagina(rel, body);
 }
 
 // ---------------------------------------------------------------- confidențialitate
@@ -522,7 +626,7 @@ function confidentialitate() {
   <p>${LIMBI.map(([c, n]) => `<a href="${PRIVACY}${c}.html" rel="noopener" hreflang="${c}">${n}</a>`).join(' · ')}</p>
   <p class="small muted">Varianta în limba română prevalează. Același link e în aplicație: Setări → Despre → „Politica de confidențialitate”.</p>
 </article></div></section>`;
-  pagina(rel, 'Confidențialitate — ScanDoc', 'ScanDoc nu are permisiunea de internet, nu are cont, reclame sau statistici. Documentele rămân pe telefon. Politica completă în 24 de limbi.', body);
+  pagina(rel, body);
 }
 
 acasa();
@@ -530,11 +634,11 @@ functii();
 preturi();
 descarcare();
 tutorial(src.instalare, 'scandoc/instalare/index.html', '1-instalare', 'ScanDoc-Ghid-instalare.pdf',
-  'Cum instalezi ScanDoc pe Android pas cu pas: descărcarea, permisiunea pentru sursă, instalarea, prima pornire, verificarea fișierului.',
   ['../folosire/index.html', 'Mai departe: cum se folosește']);
 tutorial(src.utilizare, 'scandoc/folosire/index.html', '2-scanare-pdf-excel', 'ScanDoc-Ghid-utilizare.pdf',
-  'Cum folosești ScanDoc: scanare, export în PDF, Word și Excel, unelte PDF, semnătură electronică, verificare, proveniență, licența Pro.',
   ['../instalare/index.html', 'Înapoi la instalare']);
 ghiduri();
+practice();
+capVerificare();
 intrebari();
 confidentialitate();

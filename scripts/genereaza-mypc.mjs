@@ -18,7 +18,8 @@ const EMAIL = 'grigore.bobo.d@gmail.com';
 const WA = '40758078781';
 const V = cfg.versiune;
 
-const tut = JSON.parse(execFileSync('python', ['-I', '-c',
+const ARE_SURSE = fs.existsSync(path.join(SRC, 'docs/my-pc/tutorial/continut.py'));
+const tut = !ARE_SURSE ? {} : JSON.parse(execFileSync('python', ['-I', '-c',
   'import json,sys; sys.path.insert(0, sys.argv[1]); from continut import INSTALARE, UTILIZARE; print(json.dumps({"instalare": INSTALARE, "utilizare": UTILIZARE}))',
   path.join(SRC, 'docs/my-pc/tutorial')], { encoding: 'utf8' }));
 
@@ -27,6 +28,18 @@ function write(rel, html) {
   fs.mkdirSync(path.dirname(f), { recursive: true });
   fs.writeFileSync(f, html);
   console.log('scris', rel);
+}
+// Fără sursele proiectului (altă mașină), pagina publicată rămâne cum e; se schimbă doar titlul și descrierea din <head>.
+function pastreaza(rel, title, description) {
+  const f = path.join(ROOT, rel);
+  const pune = (h, re, v) => h.replace(re, (_, a, b) => a + esc(v) + b);
+  let h = fs.readFileSync(f, 'utf8');
+  h = pune(h, /(<title>)[^<]*(<\/title>)/, title);
+  h = pune(h, /(<meta property="og:title" content=")[^"]*(")/, title);
+  h = pune(h, /(<meta name="description" content=")[^"]*(")/, description);
+  h = pune(h, /(<meta property="og:description" content=")[^"]*(")/, description);
+  fs.writeFileSync(f, h);
+  console.log('păstrat (sursa lipsește)', rel);
 }
 function pagina(rel, title, description, body) {
   body = body.replace(/<ul class="feat"([^>]*)>([\s\S]*?)<\/ul>/g, (_, attrs, inner) =>
@@ -63,13 +76,29 @@ const tel = (R, img, alt, cap) => `<figure><img src="${R}mypc/img/tut/${img}.jpg
 
 const GHIDURI = [
   ['calculator-la-televizor', 'Acasă', 'Calculatorul legat la televizor: filme și YouTube din canapea',
-    'Calculatorul e legat la televizor, tu stai pe canapea. Pornești filmul, dai pe tot ecranul, scrii în căutare, totul de pe telefon.'],
+    'Calculatorul e legat la televizor, tu stai pe canapea. Pornești filmul, dai pe tot ecranul, scrii în căutare, totul de pe telefon.',
+    'PC la televizor, comandat de pe telefon',
+    'Ai calculatorul legat prin HDMI la televizor? Cum pornești un film, cauți pe YouTube și pui pe tot ecranul din canapea, cu telefonul ca telecomandă.'],
   ['prezentari-la-proiector', 'Profesori, preoți, vorbitori', 'Prezentări la proiector: dai slide-urile de pe telefon',
-    'Laptopul e la proiector, tu ești în mijlocul sălii. Dai slide-urile, pornești un clip, deschizi alt fișier, fără să te întorci la masă.'],
+    'Laptopul e la proiector, tu ești în mijlocul sălii. Dai slide-urile, pornești un clip, deschizi alt fișier, fără să te întorci la masă.',
+    'Schimbă slide-urile de pe telefon',
+    'Cum folosești telefonul ca telecomandă pentru prezentare: pregătirea în sală, slide înainte și înapoi, clipuri, alte fișiere. Pentru laptop cu Windows.'],
   ['calculatorul-care-lucreaza-singur', 'Lucrări lungi', 'Calculatorul care lucrează singur: verifici din altă cameră sau din oraș',
-    'Descărcări mari, randări, transcrieri peste noapte: vezi cum merg, închizi ce s-a blocat, repornești, fără să mergi până la calculator.'],
+    'Descărcări mari, randări, transcrieri peste noapte: vezi cum merg, închizi ce s-a blocat, repornești, fără să mergi până la calculator.',
+    'Verifică PC-ul de la distanță, de pe telefon',
+    'Descărcări, randări sau copii de siguranță care durează ore: cum vezi progresul de pe telefon, închizi un program blocat și ții calculatorul treaz.'],
   ['siguranta-datelor', 'Cine ține la datele lui', 'De ce nimeni nu-ți poate vedea ecranul: datele tale rămân la tine',
-    'Fără cont, criptat cap‑la‑cap între telefon și calculator, acasă și de oriunde. Ce înseamnă asta, pe înțelesul tuturor.'],
+    'Fără cont, criptat cap‑la‑cap între telefon și calculator, acasă și de oriunde. Ce înseamnă asta, pe înțelesul tuturor.',
+    'Control PC de la distanță, în siguranță',
+    'Ce înseamnă criptat cap-la-cap, cine poate intra pe calculatorul tău și ce date se strâng. Cum funcționează My PC fără cont și fără server la mijloc.'],
+  ['telefonul-ca-mouse-si-tastatura', 'Fără mouse la îndemână', 'Cum folosești telefonul ca mouse și tastatură pentru calculator',
+    'Ce instalezi, ce gest face clic dreapta sau derulare, cum scrii și cum apeși Ctrl, Alt sau F5 de pe telefon.',
+    'Telefonul ca mouse și tastatură pentru PC',
+    'Cum folosești telefonul Android ca mouse și tastatură pentru un calculator cu Windows: legarea cu cod QR, gesturile, tastele speciale și scurtăturile.'],
+  ['cum-opresti-calculatorul-de-pe-telefon', 'De la distanță', 'Cum oprești sau repornești calculatorul de pe telefon',
+    'Oprirea și repornirea de pe telefon, oprirea programată din Windows și ce verifici înainte, ca să nu pierzi ce ai lucrat.',
+    'Cum oprești calculatorul de pe telefon',
+    'Ai lăsat calculatorul pornit? Cum îl oprești sau îl repornești de pe telefon, cum anulezi și cum programezi oprirea din Windows cu comanda shutdown.'],
 ];
 
 // ---------------------------------------------------------------- prezentare
@@ -200,8 +229,7 @@ ${GHIDURI.map(([slug, cine, titlu, rez]) => `      <div class="box"><div class="
     <p style="margin-top:14px"><a href="intrebari-frecvente/index.html">Întrebări frecvente →</a></p>
   </div>
 </section>`;
-  pagina(rel, 'My PC — calculatorul tău pe telefon, de oriunde, criptat',
-    'Controlează calculatorul cu Windows de pe telefonul Android: mouse, tastatură, programe, Task Manager, repornire. De acasă sau de oriunde, criptat cap-la-cap, fără cont și fără setări în router. Gratuit.', body);
+  pagina(rel, 'Controlează calculatorul de pe telefon, gratuit | My PC', 'Vezi și controlezi calculatorul cu Windows de pe telefonul Android: mouse, tastatură, programe, repornire. De acasă sau de oriunde, criptat, fără cont.', body);
 }
 
 // ---------------------------------------------------------------- funcții
@@ -255,7 +283,7 @@ function functii() {
   <h2>Gratuit, pentru Android și Windows</h2>
   <div class="cta" style="justify-content:center;margin-top:18px"><a class="btn gold" href="../descarcare/index.html">Descarcă</a><a class="btn ghost" href="../instalare/index.html">Cum se instalează</a></div>
 </div></section>`;
-  pagina(rel, 'Funcții — My PC', 'Ecranul calculatorului pe telefon, touchpad și tastatură, mărire până la 10×, Task Manager, repornire, blocare automată la deconectare, acces de oriunde fără setări în router, criptare cap-la-cap.', body);
+  pagina(rel, 'Ecranul PC-ului pe telefon, mouse, taste: funcții | My PC', 'Ce poți face de pe telefon: vezi ecranul calculatorului, miști mouse-ul, scrii, mărești până la 10×, închizi programe blocate, repornești și blochezi PC-ul.', body);
 }
 
 // ---------------------------------------------------------------- descărcare
@@ -325,7 +353,7 @@ function descarcare() {
     <p class="small muted">Dezinstalarea: pe calculator, <strong>Dezinstaleaza.cmd</strong> din folderul extras (șterge programul, setările și regula din router); pe telefon, ții apăsat pe iconiță → Dezinstalare.</p>
   </div>
 </section>`;
-  pagina(rel, 'Descarcă My PC pentru Android și Windows', `Descarcă My PC ${V}: aplicația pentru Android și programul pentru Windows 10/11. Gratuit, cu amprentă SHA-256 și dovadă de dată în blockchain.`, body);
+  pagina(rel, 'Descarcă aplicația de control PC de pe Android | My PC', 'Descarcă gratuit My PC: aplicația pentru telefon cu Android 7 sau mai nou și programul pentru Windows 10 sau 11. Fără cont și fără reclame, cu SHA-256.', body);
 }
 
 // ---------------------------------------------------------------- tutoriale (din continut.py)
@@ -349,7 +377,8 @@ function tutorialHtml(items, R) {
   flush();
   return o.join('\n');
 }
-function tutorial(items, rel, reel, pdf, descriere, alt) {
+function tutorial(items, rel, reel, pdf, title, descriere, alt) {
+  if (!items) return pastreaza(rel, title, descriere);
   const R = '../../';
   const titlu = items[0][1];
   const body = `
@@ -365,12 +394,12 @@ function tutorial(items, rel, reel, pdf, descriere, alt) {
     </aside>
   </div>
 </div></section>`;
-  write(rel, pageShell({ rel, title: `${titlu} — My PC`, description: descriere, body }));
+  write(rel, pageShell({ rel, title, description: descriere, body }));
 }
 
 // ---------------------------------------------------------------- ghiduri
 function ghiduri() {
-  pagina('mypc/ghiduri/index.html', 'Ghiduri — My PC', 'Ghiduri My PC: calculatorul la televizor, prezentări la proiector, lucrări lungi verificate de la distanță, siguranța datelor.',
+  pagina('mypc/ghiduri/index.html', 'Ghiduri: PC controlat de pe telefon, pas cu pas | My PC', 'Ghiduri gratuite: telefonul ca mouse și tastatură, cum oprești calculatorul de pe telefon, PC la televizor, prezentări la proiector, siguranța datelor.',
     cap('Ghiduri', 'Ghiduri My PC', 'Pentru fiecare fel de folosire, pașii potriviți.') + `
 <section class="sec"><div class="wrap"><div class="g2">
 ${GHIDURI.map(([slug, cine, titlu, rez]) => `  <div class="box"><div class="eyebrow">${esc(cine)}</div><h3><a href="${slug}/index.html">${esc(titlu)}</a></h3><p>${esc(rez)}</p></div>`).join('\n')}
@@ -438,9 +467,100 @@ ${GHIDURI.map(([slug, cine, titlu, rez]) => `  <div class="box"><div class="eyeb
         <li>Cod nou oricând: clic dreapta pe iconița de lângă ceas → „Cod nou de împerechere”. Telefoanele vechi nu mai pot intra.</li>
         <li>Fișierele publicate au amprentă SHA-256 și dovadă de dată în blockchain: știi sigur că ai exact ce am publicat noi.</li>
       </ul>`,
+    'telefonul-ca-mouse-si-tastatura': `
+      <p>Stai departe de calculator, mouse-ul a rămas fără baterie sau vrei să scrii de pe canapea. Un telefon cu Android poate ține locul mouse-ului și al tastaturii pentru un calculator cu Windows. Ai nevoie de o aplicație pe telefon și de un program pe calculator, care primește comenzile.</p>
+      <h2>Ce pregătești</h2>
+      <ul class="feat">
+        <li>Un calculator cu Windows 10 sau 11, pornit, cu cineva intrat în contul Windows.</li>
+        <li>Un telefon cu Android 7.0 sau mai nou. My PC nu merge deocamdată pe iPhone.</li>
+        <li>Un mouse sau o tastatură care încă merge, pentru instalare. Fă legătura din timp, nu în ziua în care mouse-ul s-a stricat.</li>
+      </ul>
+      <h2>Cum legi telefonul de calculator</h2>
+      <ol class="vsteps">
+        <li><div>Pe calculator instalezi programul My PC Host, pe telefon aplicația My PC. Ambele sunt gratuite, iar pașii sunt în <a href="${R3}mypc/instalare/index.html">tutorialul de instalare</a>.</div></li>
+        <li><div>Pe calculator: clic dreapta pe iconița mov de lângă ceas → „Date de conectare”. Apare un cod QR.</div></li>
+        <li><div>Pe telefon: scanezi codul cu camera, atingi legătura, apoi „Salvează” și „Conectează”.</div></li>
+      </ol>
+      <p>Scanarea se face o singură dată. Data viitoare apeși doar „Conectează”. Vezi și ecranul calculatorului pe telefon, deci nu trebuie să ghicești unde e cursorul.</p>
+      <h2>Telefonul ca mouse: ce face fiecare gest</h2>
+      <div class="table-wrap"><table class="cmp">
+        <thead><tr><th>Pe telefon</th><th>Pe calculator</th></tr></thead>
+        <tbody>
+          <tr><td>Plimbi un deget</td><td>Miști cursorul, ca pe touchpad-ul unui laptop</td></tr>
+          <tr><td>Atingere scurtă</td><td>Clic</td></tr>
+          <tr><td>Două atingeri rapide</td><td>Dublu clic</td></tr>
+          <tr><td>Apăsare lungă sau atingere cu două degete</td><td>Clic dreapta</td></tr>
+          <tr><td>Atingere, apoi imediat atingi și tragi</td><td>Muți o fereastră, un fișier sau selectezi text</td></tr>
+          <tr><td>Trei degete sus sau jos</td><td>Derulezi pagina</td></tr>
+          <tr><td>Depărtezi două degete</td><td>Mărești imaginea pe telefon, până la 10×</td></tr>
+        </tbody>
+      </table></div>
+      <p>Din bara de jos schimbi între „Touchpad” și „Atingere”. În modul touchpad miști cursorul. În modul atingere, clicul cade exact unde pui degetul. Pentru butoane mici, mărește întâi imaginea.</p>
+      <h2>Telefonul ca tastatură</h2>
+      <ul class="feat">
+        <li><strong>Text:</strong> dai clic în câmpul în care vrei să scrii, apoi apeși butonul cu tastatura. Ce scrii pe telefon apare pe calculator.</li>
+        <li><strong>Taste speciale:</strong> butonul „Taste” are Esc, Tab, Ctrl, Alt, Shift, Win, săgeți și F1–F12.</li>
+        <li><strong>Combinații:</strong> Ctrl, Alt, Shift și Win rămân apăsate până la tasta următoare. Pentru Alt+Tab apeși Alt, apoi Tab.</li>
+        <li><strong>Scurtături gata făcute:</strong> în ☰ Comenzi găsești Copiază, Lipește, Anulează, Salvează, Desktop, Explorer și altele.</li>
+      </ul>
+      <div class="phones" style="margin:18px 0">${tel(R3, 'app-control', 'Ecranul calculatorului pe telefon, cu tastatura, tastele speciale și modul Touchpad în bara de jos', 'Tastatură, Taste, Touchpad, lupă și Comenzi')}${tel(R3, 'app-meniu', 'Meniul Comenzi cu scurtături de tastatură', 'Scurtăturile din Comenzi')}</div>
+      <h2>Ce nu poate face</h2>
+      <ul class="feat">
+        <li>Ecranul de parolă Windows nu se transmite pe telefon. Un calculator blocat se deschide de la tastatura lui.</li>
+        <li>Sunetul rămâne la calculator.</li>
+        <li>Se conectează un singur telefon odată. Al doilea îl deconectează pe primul.</li>
+      </ul>
+      <h2>Dacă se mișcă greu sau nu se leagă</h2>
+      <p>La semnal slab, alege calitatea „mică” sau „medie” din ☰ Comenzi. Dacă scrie „Calculatorul nu răspunde”, verifică să fie pornit, să aibă internet și să nu fie în repaus. Unele rețele de firmă, hotel sau școală opresc legătura directă de la distanță; atunci treci telefonul pe date mobile.</p>
+      <h2>Ține codul pentru tine</h2>
+      <p>Codul QR e cheia calculatorului: cine îl scanează poate intra. Nu-l fotografia și nu-l trimite. Dacă l-a văzut cineva, alege „Cod nou de împerechere” din meniul iconiței mov. Folosește telefonul așa doar pe calculatoarele tale sau pe cele pentru care ai acordul proprietarului.</p>
+      <p>Mai departe: <a href="../calculator-la-televizor/index.html">calculatorul la televizor</a>, <a href="../prezentari-la-proiector/index.html">prezentări la proiector</a>.</p>`,
+    'cum-opresti-calculatorul-de-pe-telefon': `
+      <p>Ai plecat și calculatorul a rămas pornit. Sau ești deja în pat și o descărcare tocmai s-a terminat. Îl poți opri de pe telefon, cu o aplicație instalată dinainte. Dacă știi de la început la ce oră trebuie să se oprească, ajunge o comandă din Windows.</p>
+      <h2>Oprești calculatorul de pe telefon, cu My PC</h2>
+      <p>My PC e gratuit și merge cu Windows 10 sau 11 și cu un telefon Android. Trebuie <a href="${R3}mypc/instalare/index.html">instalat și legat o dată</a>, cât ești lângă calculator. Apoi:</p>
+      <ol class="vsteps">
+        <li><div>Deschizi My PC și apeși „Conectează”. Vezi ecranul calculatorului.</div></li>
+        <li><div>Salvezi documentele deschise și te uiți dacă mai lucrează ceva: o copiere, o actualizare, o descărcare.</div></li>
+        <li><div>Apeși ☰ Comenzi → „Oprește PC-ul” sau „Repornește PC-ul”.</div></li>
+        <li><div>Ai 20 de secunde să te răzgândești: „Anulează repornirea/oprirea”.</div></li>
+      </ol>
+      <div class="phones" style="margin:18px 0">${tel(R3, 'app-meniu', 'Meniul Comenzi din My PC, cu Repornește PC-ul, Oprește PC-ul și Anulează repornirea/oprirea', 'Oprirea, repornirea și anularea')}</div>
+      <p>Merge din altă cameră, pe Wi‑Fi, dar și din oraș, pe date mobile, fără setări în router. Calculatorul trebuie să fie pornit, cu internet, și cineva să fie intrat în contul Windows.</p>
+      <h2>Oprire, repornire sau blocare?</h2>
+      <div class="table-wrap"><table class="cmp">
+        <thead><tr><th>Alegi</th><th>Când</th><th>Mai intri de pe telefon după?</th></tr></thead>
+        <tbody>
+          <tr><td>Oprește PC-ul</td><td>Nu mai ai nevoie de el</td><td>Nu, până îl pornește cineva de la buton</td></tr>
+          <tr><td>Repornește PC-ul</td><td>S-a îngreunat sau un program cere repornire</td><td>Doar dacă Windows intră singur în cont, fără parolă</td></tr>
+          <tr><td>Blochează PC-ul</td><td>Vrei să meargă mai departe, dar să nu umble nimeni</td><td>Nu, până îl deblochează cineva de la tastatură. Dacă Windows intră singur în cont, fără parolă, My PC nu îl blochează</td></tr>
+        </tbody>
+      </table></div>
+      <p>Dacă s-a blocat un singur program, nu e nevoie să oprești tot. Din ☰ Comenzi → „Procese (închide aplicații)” îl găsești și apeși „Închide”. Ce nu era salvat în el se poate pierde.</p>
+      <h2>Fără telefon: programezi oprirea din Windows</h2>
+      <p>Pe calculator, deschizi Start, scrii <code>cmd</code> și apeși Enter. În fereastra apărută scrii una dintre comenzi:</p>
+      <div class="table-wrap"><table class="cmp">
+        <thead><tr><th>Comanda</th><th>Ce face</th></tr></thead>
+        <tbody>
+          <tr><td><code>shutdown /s /t 3600</code></td><td>Oprește calculatorul peste o oră (3600 de secunde)</td></tr>
+          <tr><td><code>shutdown /r /t 600</code></td><td>Îl repornește peste 10 minute</td></tr>
+          <tr><td><code>shutdown /a</code></td><td>Anulează oprirea programată, cât timp nu s-a scurs timpul</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Atenție:</strong> când pui un timp mai mare decât 0, Windows închide forțat programele deschise la final, fără să te întrebe. Salvează tot înainte. Pentru orice alt interval, înmulțești minutele cu 60: două ore înseamnă 7200.</p>
+      <p class="small muted">Sursa comenzilor: <a href="https://github.com/MicrosoftDocs/windowsserverdocs/blob/main/WindowsServerDocs/administration/windows-commands/shutdown.md" rel="noopener">documentația Microsoft pentru shutdown</a>, versiunea din 1 mai 2025, citită la 25 decembrie 2026.</p>
+      <h2>Îl poți și porni de pe telefon?</h2>
+      <p>Cu My PC, nu. După oprire, programul de pe calculator nu mai rulează și nu are cine să primească comanda. Nici din repaus nu răspunde. Dacă știi că mai ai nevoie de calculator în ziua aceea, lasă-l pornit și stinge doar monitorul. În Setări Windows → Sistem → Alimentare → Repaus alegi „Niciodată”.</p>
+      <h2>Înainte să apeși „Oprește”</h2>
+      <ul class="feat">
+        <li>Mai folosește cineva calculatorul? Oprirea îl prinde în mijlocul lucrului.</li>
+        <li>Instalează Windows actualizări? Lasă-l să termine.</li>
+        <li>Ai o copie de siguranță sau o randare în curs? Vezi <a href="../calculatorul-care-lucreaza-singur/index.html">cum urmărești o lucrare lungă de la distanță</a>.</li>
+      </ul>
+      <p>Oprește de la distanță doar calculatoarele tale sau pe cele pentru care ai acordul proprietarului.</p>`,
   };
-  for (const [slug, cine, titlu, rez] of GHIDURI) {
-    pagina(`mypc/ghiduri/${slug}/index.html`, `${titlu} — My PC`, rez, `
+  for (const [slug, cine, titlu, , scurt, descriere] of GHIDURI) {
+    pagina(`mypc/ghiduri/${slug}/index.html`, `${scurt} | My PC`, descriere, `
 <div class="page-head"><div class="wrap">
   <div class="eyebrow"><a href="../../index.html">My PC</a> › <a href="../index.html">Ghiduri</a> › ${esc(cine)}</div>
   <h1>${esc(titlu)}</h1>
@@ -482,16 +602,19 @@ function intrebari() {
     ${q('actualizare', 'Cum actualizez?', '<p>Instalezi versiunea nouă peste cea veche, pe calculator și pe telefon. Codul de împerechere și lista calculatoarelor rămân.</p>')}
     ${q('dezinstalare', 'Cum dezinstalez?', '<p>Pe calculator: Dezinstaleaza.cmd din folderul extras (șterge programul, setările, jurnalul și, dacă ai folosit accesul direct prin router, regula din router). Pe telefon: ții apăsat pe iconiță → Dezinstalare.</p>')}
 </div></section>`;
-  pagina(rel, 'Întrebări frecvente — My PC', 'Răspunsuri despre My PC: cost, iPhone, siguranță și criptare, date personale, conectare de oriunde, CGNAT, instalare și actualizare.', body);
+  pagina(rel, 'Control PC de pe telefon: întrebări frecvente | My PC', 'Merge pe iPhone? Se aude sunetul? Este criptat? Ce fac dacă nu răspunde calculatorul? Răspunsuri despre My PC, conectarea de oriunde și instalare.', body);
 }
 
 // ---------------------------------------------------------------- confidențialitate
 function confidentialitate() {
   const rel = 'mypc/confidentialitate/index.html';
+  const title = 'Politica de confidențialitate — My PC';
+  const description = 'My PC nu colectează date: fără cont, legătură criptată cap-la-cap între telefonul și calculatorul tău, acasă și de oriunde.';
+  if (!fs.existsSync(path.join(SRC, 'docs/my-pc/POLITICA-CONFIDENTIALITATE-MY-PC.md'))) return pastreaza(rel, title, description);
   let md = fs.readFileSync(path.join(SRC, 'docs/my-pc/POLITICA-CONFIDENTIALITATE-MY-PC.md'), 'utf8');
   const m = /^#\s+(.+)$/m.exec(md); md = md.replace(m[0], '');
   const body = `<section class="sec"><div class="wrap"><article class="prose"><h1>${esc(m[1])}</h1>${markdown(md)}</article></div></section>`;
-  write(rel, pageShell({ rel, title: 'Politica de confidențialitate — My PC', description: 'My PC nu colectează date: fără cont, legătură criptată cap-la-cap între telefonul și calculatorul tău, acasă și de oriunde.', body }));
+  write(rel, pageShell({ rel, title, description, body }));
 }
 
 // Pagina din codul QR al PC-ului: datele de legare stau dupa „#” (nu ajung la server). Daca Android n-a deschis direct
@@ -516,17 +639,19 @@ function leaga() {
   setTimeout(function () { st.textContent = 'Dacă aplicația nu s-a deschis singură, apasă butonul de mai jos.'; }, 2500);
 })();
 </script>`;
-  write(rel, pageShell({ rel, title: 'Leagă telefonul de calculator — My PC', description: 'Deschide aplicația My PC cu datele din codul QR al calculatorului.', body }));
+  write(rel, pageShell({ rel, title: 'Leagă telefonul de calculator cu cod QR | My PC', description: 'Ai scanat codul QR de pe calculator? Deschide aplicația My PC cu datele completate. Dacă nu ai aplicația, o descarci gratuit și scanezi codul din nou.', body }));
 }
 
 acasa();
 functii();
 descarcare();
 tutorial(tut.instalare, 'mypc/instalare/index.html', '1-instalare', 'My-PC-Tutorial-instalare.pdf',
-  'Cum instalezi My PC pas cu pas: programul pe calculator, aplicația pe telefon, prima conectare cu codul QR, accesul de oriunde.',
+  'Leagă telefonul de calculator: instalare pas cu pas | My PC',
+  'Cum instalezi My PC în cam 10 minute: programul pe Windows, aplicația pe Android, prima conectare cu codul QR și accesul de oriunde, fără setări în router.',
   ['../folosire/index.html', 'Mai departe: cum se folosește']);
 tutorial(tut.utilizare, 'mypc/folosire/index.html', '2-utilizare', 'My-PC-Tutorial-utilizare.pdf',
-  'Cum folosești My PC: gesturi, tastatură, meniul de comenzi, procese, repornire și blocarea automată.',
+  'Gesturi și comenzi pentru PC de pe telefon | My PC',
+  'Cum folosești My PC: gesturile pentru clic, dublu clic și derulare, tastele speciale, închiderea programelor blocate, repornirea și blocarea automată.',
   ['../instalare/index.html', 'Înapoi la instalare']);
 ghiduri();
 intrebari();
