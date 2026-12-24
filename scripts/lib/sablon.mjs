@@ -49,6 +49,18 @@ export const SUBNAV = {
       ['traducator/retragere/index.html', 'Retrage-te din contract'],
     ],
   },
+  nutritie: {
+    titlu: 'BOBO Nutriție',
+    linkuri: [
+      ['nutritie/index.html', 'Prezentare'],
+      ['nutritie/index.html#functii', 'Funcții'],
+      ['nutritie/index.html#pret', 'Preț'],
+      ['nutritie/ghid/index.html', 'Instalare și ghid'],
+      ['nutritie/index.html#intrebari', 'Întrebări'],
+      ['nutritie/termeni/index.html', 'Termeni și confidențialitate'],
+      ['nutritie/retragere/index.html', 'Retrage-te din contract'],
+    ],
+  },
   'bac-istorie': {
     titlu: 'BAC Istorie',
     linkuri: [
