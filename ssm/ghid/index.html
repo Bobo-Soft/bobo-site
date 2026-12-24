@@ -76,7 +76,7 @@
 <style>
 .cab-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
 .cab-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:26px;align-items:center;margin-top:34px}
-.shot{display:block}.shot img,.cab-video{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.shot{display:block;aspect-ratio:auto;background:none}.faq details>p{padding:0 18px 14px;margin:0}.shot img,.cab-video{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)}
 .cab-reel{display:flex;flex-wrap:wrap;gap:26px;margin:22px 0}.cab-reel figure{margin:0;width:min(100%,300px)}
 .cab-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 10px}
 .cab-pret{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:18px;margin-top:22px}
@@ -87,7 +87,7 @@
 .cab-form{display:grid;gap:6px;max-width:560px}.cab-form label{font-weight:600;margin-top:8px}
 .cab-form input,.cab-form textarea{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.2);color:var(--fg)}
 :root[data-style="vintage"] .cab-form input,:root[data-style="vintage"] .cab-form textarea{background:rgba(255,255,255,.6)}
-.cab-form .btn{justify-self:start;margin-top:10px}.cab-err{color:#ffb4a8}:root[data-style="vintage"] .cab-err{color:#a3261a}
+.cab-form .btn{justify-self:start;margin-top:10px}.cab-err,#rMsg.cab-err{color:#ffb4a8}:root[data-style="vintage"] .cab-err,:root[data-style="vintage"] #rMsg.cab-err{color:#a3261a}
 .cab-conf{white-space:pre-wrap;font-size:.92rem;border:1px solid var(--line);border-radius:10px;padding:14px;max-height:420px;overflow:auto}
 .cab-form[hidden],#rGata[hidden]{display:none}
 .sec[id]{scroll-margin-top:90px}
@@ -107,7 +107,7 @@
     <li><b>Mergi înainte până la capăt.</b> Nu îți trebuie parolă de administrator. Dacă Windows nu are componenta WebView2, instalatorul o ia de la Microsoft, deci ai nevoie de internet.</li>
     <li><b>Pornește programul</b> din meniul Start: BOBO SSM.</li>
   </ol>
-  <details><summary>Vrei să verifici fișierul?</summary><p>Din meniul Start deschizi „PowerShell”, lipești rândul de mai jos și apeși Enter.</p><p><code style="overflow-wrap:anywhere">Get-FileHash "$env:USERPROFILE\Downloads\BOBO.SSM_1.0.0_x64-setup.exe"</code></p><p>Codul trebuie să fie acesta (literele mari sau mici nu contează):</p><p class="cab-sha">cf8d447c6819975a7051a2c5a836b2628876ec389cd3d1d970184e00e010510b</p><p>Dacă este altul, nu instala fișierul și scrie-ne.</p></details>
+  <details><summary>Vrei să verifici fișierul?</summary><p>Din meniul Start deschizi „PowerShell”, lipești rândul de mai jos și apeși Enter.</p><p><code style="overflow-wrap:anywhere">Get-FileHash "$env:USERPROFILE\Downloads\BOBO.SSM_1.0.0_x64-setup.exe"</code></p><p>Codul trebuie să fie acesta (literele mari sau mici nu contează):</p><p class="cab-sha">5413ff4c023fcf8dd48af6de22daea38b10ac1ee09fea066e9ca499f74345a67</p><p>Dacă este altul, nu instala fișierul și scrie-ne.</p></details>
 </div></section>
 <section class="sec" id="pornire"><div class="wrap prose">
   <h2>2. Prima pornire</h2>
@@ -178,7 +178,7 @@
 </div></section>
 <section class="sec" id="vizite"><div class="wrap prose">
   <h2>8. Vizite și programări</h2>
-  <p>În „Calendar” apeși „Programare nouă” sau pe ora dorită. După vizită apeși „A avut loc”. În vizită alegi o listă de verificare și bifezi; ce nu este în regulă îl poți trece direct în planul firmei. „Export pentru telefon” scoate un fișier pentru calendarul telefonului tău.</p>
+  <p>În „Calendar” apeși „Programare nouă” sau pe ora dorită. După vizită apeși „A avut loc” pe ecranul „Azi” sau deschizi programarea din calendar și apeși „Vizita a avut loc”. În vizită alegi o listă de verificare și bifezi; ce nu este în regulă îl poți trece direct în planul firmei. „Export pentru telefon” scoate un fișier pentru calendarul telefonului tău.</p>
   <p>Pentru serviciile externe, „Rapoarte” adună din vizite, evenimente și controale datele pentru raportul semestrial. Îl verifici, îl completezi și îl depui tu.</p>
 </div></section>
 <section class="sec" id="bani"><div class="wrap prose">

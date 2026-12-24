@@ -15,7 +15,7 @@ const poza = (n, alt, R = '', eager = false) => `<a class="shot" href="${R}img/$
 const STIL = `<style>
 .cab-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
 .cab-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:26px;align-items:center;margin-top:34px}
-.shot{display:block}.shot img,.cab-video{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.shot{display:block;aspect-ratio:auto;background:none}.faq details>p{padding:0 18px 14px;margin:0}.shot img,.cab-video{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)}
 .cab-reel{display:flex;flex-wrap:wrap;gap:26px;margin:22px 0}.cab-reel figure{margin:0;width:min(100%,300px)}
 .cab-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 10px}
 .cab-pret{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:18px;margin-top:22px}
@@ -26,7 +26,7 @@ const STIL = `<style>
 .cab-form{display:grid;gap:6px;max-width:560px}.cab-form label{font-weight:600;margin-top:8px}
 .cab-form input,.cab-form textarea{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.2);color:var(--fg)}
 :root[data-style="vintage"] .cab-form input,:root[data-style="vintage"] .cab-form textarea{background:rgba(255,255,255,.6)}
-.cab-form .btn{justify-self:start;margin-top:10px}.cab-err{color:#ffb4a8}:root[data-style="vintage"] .cab-err{color:#a3261a}
+.cab-form .btn{justify-self:start;margin-top:10px}.cab-err,#rMsg.cab-err{color:#ffb4a8}:root[data-style="vintage"] .cab-err,:root[data-style="vintage"] #rMsg.cab-err{color:#a3261a}
 .cab-conf{white-space:pre-wrap;font-size:.92rem;border:1px solid var(--line);border-radius:10px;padding:14px;max-height:420px;overflow:auto}
 .cab-form[hidden],#rGata[hidden]{display:none}
 .sec[id]{scroll-margin-top:90px}
@@ -137,7 +137,7 @@ out('ssm/index.html', {
     <li>Legea nu impune o metodă de evaluare. Programul propune o grilă gravitate și probabilitate folosită pe scară largă în România. Limita de la care un risc intră în plan pornește de la 3,5; este o alegere, nu o cerință legală, și o poți schimba.</li>
     <li>Listele de factori de risc, măsurile, tematicile, testele și șabloanele sunt scrise de noi, ca punct de plecare. Nu sunt complete și nu cunosc locul de muncă real.</li>
   </ul>
-  <p class="muted small">Am citit textele pe un site care publică legislație actualizată, nu pe portalul oficial. Legea se schimbă: verifici textul în vigoare pe <a href="https://legislatie.just.ro" rel="noopener">legislatie.just.ro</a> înainte să te bazezi pe un termen.</p>
+  <p class="muted small">Am comparat textele la 24 decembrie 2026 cu forma consolidată de pe Portalul Legislativ al Ministerului Justiției, <a href="https://legislatie.just.ro" rel="noopener">legislatie.just.ro</a>. Nu am deschis paginile scanate din Monitorul Oficial. Legea se schimbă: verifici textul în vigoare înainte să te bazezi pe un termen.</p>
 </div></section>
 
 <section class="sec" id="intrebari"><div class="wrap faq">
@@ -152,9 +152,9 @@ out('ssm/index.html', {
   <details><summary>Ce fac dacă uit parola?</summary><p>Folosești codul de recuperare pe care îl primești la început. Păstrează-l pe hârtie. Dacă le pierzi pe amândouă, nimeni nu mai poate deschide datele, nici noi.</p></details>
   <details><summary>Pot lucra pe două calculatoare?</summary><p>Licența merge pe cel mult 3 calculatoare, dar fiecare își ține datele lui. Ca să treci pe altul, duci copia de siguranță. Nu lucra în paralel pe două calculatoare la aceleași firme.</p></details>
   <details><summary>Suntem mai mulți specialiști. Merge?</summary><p>Da, pe același calculator. Fiecare coleg are contul lui: administrator, specialist sau recepție. Drepturile împart munca în program, dar nu sunt o criptare separată pentru fiecare. Pentru mai mulți specialiști alegi pachetul de 3 sau de 5.</p></details>
-  <details><summary>De ce îmi arată Windows un avertisment la instalare?</summary><p>Programul este nou și nu are încă un certificat Windows plătit, așa că SmartScreen avertizează. Apeși „Mai multe informații”, apoi „Executare în orice caz”. Poți verifica fișierul descărcat după codul SHA-256 din <a href="ghid/index.html#instalare">ghid</a>.</p></details>
+  <details><summary>De ce îmi arată Windows un avertisment la instalare?</summary><p>Programul este nou și nu are încă un certificat Windows plătit, așa că SmartScreen avertizează. Apeși „Mai multe informații”, apoi „Executare în orice caz”. Poți verifica fișierul descărcat după codul SHA-256 din <a href="ghid/index.html#instalare">ghid.</a></p></details>
   <details><summary>Primesc factură?</summary><p>Plata o încasează Stripe, care îți trimite pe email documentul de plată. Noi nu emitem separat o factură și nu îți putem garanta că pe document apare CUI-ul biroului. Dacă ai nevoie de el pentru contabilitate, scrie-ne înainte să cumperi.</p></details>
-  <details><summary>Pot primi banii înapoi?</summary><p>Da, în 14 zile de la plată, fără motiv, și dacă ai cumpărat pe firmă. Cel mai simplu este pe pagina <a href="retragere/index.html">Retrage-te din contract aici</a>. Primești toți banii în cel mult 14 zile.</p></details>
+  <details><summary>Pot primi banii înapoi?</summary><p>Da, în 14 zile de la plată, fără motiv, și dacă ai cumpărat pe firmă. Cel mai simplu este pe pagina <a href="retragere/index.html">Retrage-te din contract aici.</a> Primești toți banii în cel mult 14 zile.</p></details>
 </div></section>
 
 <section class="sec" id="descarca"><div class="wrap">
@@ -255,7 +255,7 @@ out('ssm/ghid/index.html', {
 </div></section>
 <section class="sec" id="vizite"><div class="wrap prose">
   <h2>8. Vizite și programări</h2>
-  <p>În „Calendar” apeși „Programare nouă” sau pe ora dorită. După vizită apeși „A avut loc”. În vizită alegi o listă de verificare și bifezi; ce nu este în regulă îl poți trece direct în planul firmei. „Export pentru telefon” scoate un fișier pentru calendarul telefonului tău.</p>
+  <p>În „Calendar” apeși „Programare nouă” sau pe ora dorită. După vizită apeși „A avut loc” pe ecranul „Azi” sau deschizi programarea din calendar și apeși „Vizita a avut loc”. În vizită alegi o listă de verificare și bifezi; ce nu este în regulă îl poți trece direct în planul firmei. „Export pentru telefon” scoate un fișier pentru calendarul telefonului tău.</p>
   <p>Pentru serviciile externe, „Rapoarte” adună din vizite, evenimente și controale datele pentru raportul semestrial. Îl verifici, îl completezi și îl depui tu.</p>
 </div></section>
 <section class="sec" id="bani"><div class="wrap prose">
