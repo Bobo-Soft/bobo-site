@@ -13,8 +13,8 @@ const OG_IMG = '/img/og-bobo-soft-2026.png';
 const D = 'https://bobobrowser.eu';
 const ORG = { '@type': 'Organization', name: 'BOBO Soft', url: D + '/' };
 const oferta = (price, priceCurrency, url, extra = {}) => ({ '@type': 'Offer', price: String(price), priceCurrency, availability: 'https://schema.org/InStock', url, ...extra });
-const cabinetLd = (id, nume, desc, sub) => ({
-  '@type': 'SoftwareApplication', name: nume, description: desc, url: `${D}/${id}/`, image: `${D}/${id}/img/azi.jpg`, screenshot: [`${D}/${id}/img/azi.jpg`, `${D}/${id}/img/calendar.jpg`, `${D}/${id}/img/dosar.jpg`],
+const cabinetLd = (id, nume, desc, sub, poza = 'dosar') => ({
+  '@type': 'SoftwareApplication', name: nume, description: desc, url: `${D}/${id}/`, image: `${D}/${id}/img/azi.jpg`, screenshot: ['azi', 'calendar', poza].map((x) => `${D}/${id}/img/${x}.jpg`),
   operatingSystem: 'Windows 10, Windows 11', applicationCategory: 'BusinessApplication', applicationSubCategory: sub, inLanguage: 'ro', publisher: ORG,
   offers: [oferta(299, 'RON', `${D}/${id}/#pret`, { eligibleRegion: 'RO', description: 'Licență pe viață pentru o persoană, o singură plată. 30 de zile de probă gratuită.' }), oferta(59, 'EUR', `${D}/${id}/#pret`, { description: 'Prețul pentru cumpărătorii din afara României.' })],
 });
@@ -22,6 +22,7 @@ const cabinetLd = (id, nume, desc, sub) => ({
 const PRODUSE = {
   'cabinet/index.html': cabinetLd('cabinet', 'BOBO Cabinet', 'Program pentru cabinetul de psihologie: programări, dosare, notițe, contracte, registre profesionale, chitanțe și facturi, criptate pe calculatorul psihologului.', 'Program pentru psihologi'),
   'kineto/index.html': cabinetLd('kineto', 'BOBO Kineto', 'Program pentru cabinetul de kinetoterapie: programări, evaluări, planuri, exerciții cu desene, registru de pacienți, chitanțe și facturi, criptate pe calculatorul fizioterapeutului.', 'Program pentru fizioterapeuți'),
+  'traducator/index.html': cabinetLd('traducator', 'BOBO Traducător', 'Program pentru traducători și interpreți autorizați: comenzi, termene, numărarea paginilor, formula de certificare, registre, chitanțe și facturi, criptate pe calculatorul traducătorului.', 'Program pentru traducători autorizați', 'lucrare'),
   'bac-istorie/index.html': {
     '@type': 'WebApplication', name: 'BAC Istorie cu BOBO', description: 'Aplicație web pentru proba de istorie la bacalaureat 2027: fișe gratuite pe toate temele, teste grilă, eseuri cu barem și variante complete.', url: D + '/bac-istorie/', image: D + OG_IMG,
     operatingSystem: 'Orice sistem, în browser', applicationCategory: 'EducationalApplication', inLanguage: 'ro', publisher: ORG,
@@ -32,6 +33,7 @@ const film = (id, f, name, description, duration, poster) => ({ '@type': 'VideoO
 const FILME = {
   'cabinet/ghid/index.html': [film('cabinet', 'instalare', 'Cum instalezi BOBO Cabinet', 'Instalarea programului pentru psihologi BOBO Cabinet și prima pornire, pas cu pas.', 'PT1M24S', 'azi'), film('cabinet', 'folosire', 'O zi de lucru în BOBO Cabinet', 'Programări, dosarul clientului, notițe și facturi în BOBO Cabinet.', 'PT1M27S', 'dosar')],
   'kineto/ghid/index.html': [film('kineto', 'instalare', 'Cum instalezi BOBO Kineto', 'Instalarea programului pentru fizioterapeuți BOBO Kineto și prima pornire, pas cu pas.', 'PT1M25S', 'azi'), film('kineto', 'folosire', 'O zi de lucru în BOBO Kineto', 'Programări, evaluare, plan, exerciții și registrul de pacienți în BOBO Kineto.', 'PT1M57S', 'dosar')],
+  'traducator/ghid/index.html': [film('traducator', 'instalare', 'Cum instalezi BOBO Traducător', 'Instalarea programului pentru traducători autorizați BOBO Traducător și prima pornire, pas cu pas.', 'PT1M32S', 'azi'), film('traducator', 'folosire', 'O zi de lucru în BOBO Traducător', 'De la cererea clientului la traducerea certificată, registru și factură, în BOBO Traducător.', 'PT1M53S', 'lucrare')].map((v) => ({ ...v, uploadDate: '2026-12-24T12:00:00+02:00' })),
 };
 export const eArhiva = (rel) => /\/termeni\/v\d+-\d+\/index\.html$/.test(rel);
 

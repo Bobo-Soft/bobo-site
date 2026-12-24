@@ -37,6 +37,18 @@ export const SUBNAV = {
       ['kineto/retragere/index.html', 'Retrage-te din contract'],
     ],
   },
+  traducator: {
+    titlu: 'BOBO Traducător',
+    linkuri: [
+      ['traducator/index.html', 'Prezentare'],
+      ['traducator/index.html#functii', 'Funcții'],
+      ['traducator/index.html#pret', 'Preț'],
+      ['traducator/ghid/index.html', 'Instalare și ghid'],
+      ['traducator/index.html#intrebari', 'Întrebări'],
+      ['traducator/termeni/index.html', 'Termeni și confidențialitate'],
+      ['traducator/retragere/index.html', 'Retrage-te din contract'],
+    ],
+  },
   'bac-istorie': {
     titlu: 'BAC Istorie',
     linkuri: [

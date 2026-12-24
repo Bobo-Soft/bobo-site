@@ -1,0 +1,11 @@
+{
+  "_despre": "Descărcarea BOBO Traducător (GitHub Releases, Bobo-Soft/bobo-traducator-releases). Citit de scripts/genereaza-traducator.mjs. Prețurile trebuie să fie aceleași cu cele din Stripe și din serverul de licențe (PACHETE_TRADUCATOR).",
+  "versiune": "1.0.0",
+  "data": "2026-12-24",
+  "fisier": "BOBO.Traducator_1.0.0_x64-setup.exe",
+  "url": "https://github.com/Bobo-Soft/bobo-traducator-releases/releases/download/v1.0.0/BOBO.Traducator_1.0.0_x64-setup.exe",
+  "marime_octeti": 4654516,
+  "sha256": "6d6d8893c95e32e6e848a38b244f8be7146cf33f3c3588fe8c53e1e612f63c77",
+  "video_instalare": "../video/instalare.mp4",
+  "video_folosire": "../video/folosire.mp4"
+}
