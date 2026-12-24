@@ -17,6 +17,8 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
+/* atributul hidden ascunde mereu, chiar dacă elementul are o clasă cu display (ex. .grid, .card) */
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;transition:background .4s,color .4s;overflow-x:hidden}
