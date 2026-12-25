@@ -4,8 +4,8 @@
   "data": "2026-12-25",
   "fisier": "BOBO.HACCP_1.0.0_x64-setup.exe",
   "url": "https://github.com/Bobo-Soft/bobo-haccp-releases/releases/download/v1.0.0/BOBO.HACCP_1.0.0_x64-setup.exe",
-  "marime_octeti": 4626496,
-  "sha256": "ca309c45c32754969c67c01d86ca6b5a4d975aa2d10b5ef0fccca57031e231ae",
+  "marime_octeti": 4644132,
+  "sha256": "ee3db4de324e7a74a88309686851055971e44d0653422a9a8773f0c4ff57c4d8",
   "video_instalare": "../video/instalare.mp4",
   "video_folosire": "../video/folosire.mp4"
 }
