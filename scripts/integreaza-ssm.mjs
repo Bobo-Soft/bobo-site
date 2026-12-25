@@ -13,7 +13,9 @@ console.log('reper: BOBO', nume);
 /** Copia unei bucăți, cu numele SSM. Paginile pe care SSM nu le are („ghiduri”) nu se copiază. */
 const K = (t) => t.replace(new RegExp(`^.*\\b${id}/ghiduri/.*\\r?\\n`, 'gm'), '').replaceAll(`${id}/`, 'ssm/').replaceAll(`"${id}"`, '"ssm"').replaceAll(nume, 'SSM');
 const LINK = new RegExp(`^[ \\t]*(?:<li>)?<a href="(?:\\{\\{R\\}\\})?${id}\\/[^"]*"[^>]*>[^<]*<\\/a>(?:<\\/li>)?\\r?\\n`, 'gm');
-const ART = new RegExp(`[ \\t]*<article class="prod">(?:(?!<\\/article>)[\\s\\S])*?${id}\\/index\\.html(?:(?!<\\/article>)[\\s\\S])*?<\\/article>\\r?\\n`);
+const ART_DE = (x) => new RegExp(`[ \\t]*<article class="prod">(?:(?!<\\/article>)[\\s\\S])*?${x}\\/index\\.html(?:(?!<\\/article>)[\\s\\S])*?<\\/article>\\r?\\n`);
+/** Cardurile „De vânzare” au pastila „sale”; un program scos de la vânzare (Nutriția, 25.12.2026) are cardul numai în „În lucru”. */
+const DE_VANZARE = (x, t) => /class="pill sale"/.test(t.match(CARD(x))?.[0] ?? '');
 /** Cardul din fila „De vânzare”: un rând. Dacă reperul nu are card, se folosește cel al lui BOBO Kineto. */
 const CARD = (x) => new RegExp(`^[ \\t]*<div class="card">.*${x}\\/index\\.html.*<\\/div>\\r?\\n`, 'm');
 const TEXT = 'Evaluarea riscurilor, planul de prevenire, instruiri, echipament de protecție, registre și termene pentru toate firmele tale. Datele stau criptate pe calculatorul tău.';
@@ -25,10 +27,12 @@ function dubleaza(t, re, minim, rel, schimba = K) {
 }
 /** Prima pagină: articolul produsului, cardul de vânzare, apoi legăturile din meniu și subsol, fără cele din articole. */
 function primaPagina(t) {
-  if (!ART.test(t)) throw new Error(`index.html: lipsește articolul BOBO ${nume}`);
-  const c = [id, 'kineto'].find((x) => CARD(x).test(t)); if (!c) throw new Error('index.html: lipsește cardul din „De vânzare”');
+  // articolul și cardul se copiază după ultimul program aflat la vânzare; legăturile din meniu și subsol, după reper
+  const [ia, na] = [[id, nume], ['traducator', 'Traducător'], ['kineto', 'Kineto']].find(([x]) => ART_DE(x).test(t) && DE_VANZARE(x, t)) ?? []; if (!ia) throw new Error('index.html: niciun program cu articol și card de vânzare');
+  const ART = ART_DE(ia), c = ia, KA = (x) => x.replaceAll(`${ia}/`, 'ssm/').replaceAll(na, 'SSM');
+  console.log('index.html: articolul și cardul după BOBO', na);
   const nou = t.split(/(<article[\s\S]*?<\/article>)/).map((b) => (b.startsWith('<article') ? b : b.replace(LINK, (x) => x + K(x)))).join('')
-    .replace(ART, (x) => x + K(x).replace(/<div class="eyebrow">[^<]*<\/div>/, '<div class="eyebrow">Pentru specialiști SSM · Windows 10 și 11</div>').replace(/alt="[^"]*"/, 'alt="BOBO SSM: vizitele zilei și termenele de la firme"')
+    .replace(ART, (x) => x + KA(x).replace(/<div class="eyebrow">[^<]*<\/div>/, '<div class="eyebrow">Pentru specialiști SSM · Windows 10 și 11</div>').replace(/alt="[^"]*"/, 'alt="BOBO SSM: vizitele zilei și termenele de la firme"')
       .replace(/<h3>BOBO SSM<\/h3>(\s*)<p>[^<]*<\/p>/, `<h3>BOBO SSM</h3>$1<p>${TEXT}</p>`))
     .replace(CARD(c), (x) => x + x.replaceAll(`${c}/`, 'ssm/').replace(/<div class="eyebrow"[^>]*>[^<]*<\/div><h3>[^<]*<\/h3><p[^>]*>[^<]*<\/p>/, '<div class="eyebrow" data-i18n="sSsmE">Securitatea muncii · Windows</div><h3>BOBO SSM</h3><p data-i18n="sSsmP">Riscuri, plan de prevenire, instruiri, registre și termene, criptate pe calculatorul tău. 30 de zile gratuit, apoi 299 lei, o singură plată.</p>'));
   // cardul „Urmează” din fila „În lucru” nu mai este adevărat
@@ -43,7 +47,7 @@ function primaPagina(t) {
 function seo(t) {
   const rand = (re, nou) => { let n = 0; const r = t.replace(re, (x) => (n++, x + nou)); if (n !== 1) throw new Error(`seo.mjs: ${re} se potrivește de ${n} ori`); t = r; };
   rand(/^  'kineto\/index\.html': cabinetLd\(.*\),\r?\n/m, "  'ssm/index.html': cabinetLd('ssm', 'BOBO SSM', 'Program pentru specialiști în securitatea și sănătatea în muncă: evaluarea riscurilor, plan de prevenire, instruiri, echipament de protecție, registre și termene, criptate pe calculatorul specialistului.', 'Program pentru securitatea și sănătatea în muncă'),\n");
-  rand(/^  'kineto\/ghid\/index\.html': \[film\(.*\],\r?\n/m, "  'ssm/ghid/index.html': [{ ...film('ssm', 'instalare', 'Cum instalezi BOBO SSM', 'Instalarea programului BOBO SSM și prima pornire, pas cu pas.', 'PT1M32S', 'azi'), uploadDate: '2026-12-24T12:00:00+02:00' }, { ...film('ssm', 'folosire', 'O firmă în BOBO SSM', 'Posturi, evaluarea riscurilor, plan de prevenire, instruiri și registre în BOBO SSM.', 'PT2M14S', 'dosar'), uploadDate: '2026-12-24T12:00:00+02:00' }],\n");
+  rand(/^  'kineto\/ghid\/index\.html': \[film\(.*\],\r?\n/m, "  'ssm/ghid/index.html': [{ ...film('ssm', 'instalare', 'Cum instalezi BOBO SSM', 'Instalarea programului BOBO SSM și prima pornire, pas cu pas.', 'PT1M32S', 'azi'), uploadDate: '2026-12-24T12:00:00+02:00' }, { ...film('ssm', 'folosire', 'O firmă în BOBO SSM', 'Posturi, evaluarea riscurilor, plan de prevenire, instruiri, test pe telefon și echipament de protecție în BOBO SSM.', 'PT2M14S', 'dosar'), uploadDate: '2026-12-24T12:00:00+02:00' }],\n");
   return t;
 }
 // întâi se pregătește tot, apoi se scrie: o greșeală la un fișier nu lasă site-ul pe jumătate

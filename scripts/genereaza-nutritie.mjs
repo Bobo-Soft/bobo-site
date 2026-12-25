@@ -29,20 +29,23 @@ const STIL = `<style>
 .cab-conf{white-space:pre-wrap;font-size:.92rem;border:1px solid var(--line);border-radius:10px;padding:14px;max-height:420px;overflow:auto}
 </style>`;
 const video = (src, titlu, poster) => src ? `<figure style="margin:26px 0"><video class="cab-video" controls preload="none" playsinline aria-label="${titlu}" poster="${poster}"><source src="${src}" type="video/mp4"></video><figcaption class="muted small">${titlu}</figcaption></figure>` : '';
-const descarca = `<a class="btn gold" href="${C.url}" rel="noopener">Descarcă gratuit pentru Windows</a>`;
+// config/nutritie.json → la_vanzare: false = pagina rămâne, fără descărcare, prețuri și cumpărare
+const V = C.la_vanzare !== false;
+const CURAND = 'În curând. Facem ultimele probe înainte de vânzare.';
+const descarca = !V ? `<strong>${CURAND}</strong>` : `<a class="btn gold" href="${C.url}" rel="noopener">Descarcă gratuit pentru Windows</a>`;
 
 /* ------------------------------------------------ prezentarea */
 const plan = (id, titlu, lei, eur, cine, linii, ales) => `<div class="plan${ales ? ' featured' : ''}"><h3>${titlu}</h3><p class="price">${lei} lei <span class="muted small">/ ${eur} €</span></p><p class="per">${cine}</p><ul>${linii.map((x) => `<li>${x}</li>`).join('')}</ul><div class="actions"><a class="btn ${ales ? 'gold' : 'ghost'}" href="${COS}${id}" rel="nofollow">Cumpără: ${lei} lei</a></div></div>`;
 out('nutritie/index.html', {
   title: 'BOBO Nutriție: program pentru nutriționiști și dieteticieni',
-  description: 'Planuri alimentare, calorii și nutrienți din surse oficiale, evaluări, evoluție, programări, acte și facturi pentru cabinete de nutriție. Fără abonament: 299 lei o singură dată. 30 de zile gratuit.',
+  description: 'Planuri alimentare, calorii și nutrienți din surse oficiale, evaluări, evoluție, programări, acte și facturi pentru cabinete de nutriție. ' + (V ? 'Fără abonament: 299 lei o singură dată. 30 de zile gratuit.' : CURAND),
   body: `${STIL}
 <div class="page-head"><div class="wrap">
   <div class="eyebrow">BOBO Nutriție · pentru nutriționiști și dieteticieni · Windows 10 și 11</div>
   <h1>De la prima evaluare la planul din telefonul clientului, într-un singur program.</h1>
   <p class="lead">Calculezi necesarul, faci planul cu alimente din tabele oficiale, urmărești evoluția și tipărești cu antetul tău. Dosarele rămân pe calculatorul tău, criptate. Plătești o singură dată, fără abonament.</p>
-  <p class="cab-row">${descarca} <a class="btn ghost" href="#pret">299 lei, o singură dată</a></p>
-  <p class="price-line">30 de zile gratuit, cu toate funcțiile · fără card, fără cont, fără email · ${MB}</p>
+  ${V ? `<p class="cab-row">${descarca} <a class="btn ghost" href="#pret">299 lei, o singură dată</a></p>
+  <p class="price-line">30 de zile gratuit, cu toate funcțiile · fără card, fără cont, fără email · ${MB}</p>` : `<p class="notice">${descarca}</p>`}
   <p><a href="ghid/index.html">Cum se instalează și cum se folosește, pas cu pas</a></p>
   ${poza('plan', 'BOBO Nutriție: un plan alimentar, cu totalurile zilei față de ținta clientului', '', true)}
   <p class="muted small">Numele și datele din imagini sunt inventate.</p>
@@ -97,7 +100,12 @@ out('nutritie/index.html', {
   </div>
   <p>Filmele întregi, cu <a href="ghid/index.html#instalare">instalarea</a> și cu <a href="ghid/index.html#lucru">un client de la început la sfârșit</a>, sunt în ghid.</p>
 </div></section>
-<section class="sec" id="pret"><div class="wrap">
+${!V ? `<section class="sec" id="pret"><div class="wrap">
+  <div class="eyebrow">Preț</div>
+  <h2>O singură plată. Fără abonament.</h2>
+  <p class="notice">${descarca}</p>
+  <p class="muted small">Vânzător: Denciuț Grigore Bogdan I.I., str. Miron Costin nr. 2A, Baia Mare, Reg. Com. F24/262/2020, CUI 42531849, telefon +40 758 078 781, email grigore.bobo.d@gmail.com. <a href="termeni/index.html">Termenii</a>. <a href="retragere/index.html">Retrage-te din contract aici</a>.</p>
+</div></section>` : `<section class="sec" id="pret"><div class="wrap">
   <div class="eyebrow">Preț</div>
   <h2>O singură plată. Fără abonament.</h2>
   <p class="lead">Încerci 30 de zile gratuit, cu toate funcțiile. Dacă îți place, plătești o dată și folosești versiunea cumpărată fără limită de timp.</p>
@@ -109,7 +117,7 @@ out('nutritie/index.html', {
   </div>
   <p class="guarantee" style="margin-top:22px"><strong>Ai 14 zile în care te poți retrage și primești toți banii înapoi, fără să spui motivul.</strong> Prețurile sunt cu TVA inclus: în lei dacă plătești din România, în euro din alte țări. Plata se face prin Stripe; pe pagina de plată vezi prețul final înainte să plătești. Cheia apare imediat după plată și o trimitem și pe email. Actualizări gratuite, inclusiv de securitate, cel puțin până la 31 decembrie 2029.</p>
   <p class="muted small">Fiecare calculator își ține propriile date; programul nu le sincronizează între calculatoare. Licența se verifică pe internet cel puțin o dată la 30 de zile; altfel programul trece pe „doar citire” până la următoarea conectare. Consumatorii au și garanția legală de conformitate (OUG 141/2021). Vânzător: Denciuț Grigore Bogdan I.I., str. Miron Costin nr. 2A, Baia Mare, Reg. Com. F24/262/2020, CUI 42531849, telefon +40 758 078 781, email grigore.bobo.d@gmail.com. Prin plată accepți <a href="termeni/index.html">termenii</a>. <a href="retragere/index.html">Retrage-te din contract aici</a>.</p>
-</div></section>
+</div></section>`}
 
 <section class="sec"><div class="wrap">
   <div class="eyebrow">Sincer</div>
@@ -152,12 +160,16 @@ out('nutritie/index.html', {
   <details><summary>Pot primi banii înapoi?</summary><p>Da, în 14 zile de la plată, fără motiv, și dacă ai cumpărat pe cabinet. Cel mai simplu este pe pagina <a href="retragere/index.html">Retrage-te din contract aici</a>. Primești toți banii în cel mult 14 zile.</p></details>
 </div></section>
 
-<section class="sec" id="descarca"><div class="wrap">
+${!V ? `<section class="sec" id="descarca"><div class="wrap">
+  <h2>Descărcarea</h2>
+  <p class="notice">${descarca}</p>
+  <p class="cab-row"><a class="btn ghost" href="ghid/index.html">Ghidul pas cu pas</a></p>
+</div></section>` : `<section class="sec" id="descarca"><div class="wrap">
   <h2>Încearcă-l cu un client inventat</h2>
   <p class="lead">Instalezi, scrii un client de probă, îi faci evaluarea și un plan pe o zi. Într-o jumătate de oră vezi dacă ți se potrivește.</p>
   <p class="cab-row">${descarca} <a class="btn ghost" href="ghid/index.html">Ghidul pas cu pas</a></p>
   <p class="muted small">Versiunea ${C.versiune} · ${MB} · Windows 10 sau 11, pe 64 de biți · SHA-256: <span class="cab-sha">${C.sha256}</span></p>
-</div></section>` });
+</div></section>`}` });
 
 /* ------------------------------------------------ ghidul */
 out('nutritie/ghid/index.html', {
@@ -174,12 +186,12 @@ out('nutritie/ghid/index.html', {
   <h2>1. Instalarea</h2>
   ${video(C.video_instalare, 'Instalarea și prima pornire', '../img/azi.jpg')}
   <ol class="cab-pasi">
-    <li><b>Descarcă programul.</b> <p>${descarca}</p><p class="muted small">${C.fisier}, ${MB}. Windows 10 sau 11, pe 64 de biți.</p></li>
+    <li><b>Descarcă programul.</b> <p>${descarca}</p>${V ? `<p class="muted small">${C.fisier}, ${MB}. Windows 10 sau 11, pe 64 de biți.</p>` : ''}</li>
     <li><b>Deschide fișierul descărcat.</b> Windows poate arăta o fereastră albastră: „Windows v-a protejat PC-ul”. Apare la programele noi, fără certificat plătit. Apasă <b>Mai multe informații</b>, apoi <b>Executare în orice caz</b>.</li>
     <li><b>Mergi înainte până la capăt.</b> Nu îți trebuie parolă de administrator. Dacă Windows nu are componenta WebView2, instalatorul o ia de la Microsoft, deci ai nevoie de internet.</li>
     <li><b>Pornește programul</b> din meniul Start: BOBO Nutriție.</li>
   </ol>
-  <details><summary>Vrei să verifici fișierul?</summary><p>Din meniul Start deschizi „PowerShell”, lipești rândul de mai jos și apeși Enter.</p><p><code style="overflow-wrap:anywhere">Get-FileHash "$env:USERPROFILE\\Downloads\\${C.fisier}"</code></p><p>Codul trebuie să fie acesta (literele mari sau mici nu contează):</p><p class="cab-sha">${C.sha256}</p><p>Dacă este altul, nu instala fișierul și scrie-ne.</p></details>
+  ${!V ? '' : `<details><summary>Vrei să verifici fișierul?</summary><p>Din meniul Start deschizi „PowerShell”, lipești rândul de mai jos și apeși Enter.</p><p><code style="overflow-wrap:anywhere">Get-FileHash "$env:USERPROFILE\\Downloads\\${C.fisier}"</code></p><p>Codul trebuie să fie acesta (literele mari sau mici nu contează):</p><p class="cab-sha">${C.sha256}</p><p>Dacă este altul, nu instala fișierul și scrie-ne.</p></details>`}
 </div></section>
 <section class="sec" id="pornire"><div class="wrap prose">
   <h2>2. Prima pornire</h2>
@@ -273,7 +285,7 @@ out('nutritie/ghid/index.html', {
   <h2>11. Licența</h2>
   <p>După plată, cheia apare pe loc pe pagina de confirmare. O copiezi și o pui în Setări → Licență → „Activează”. O trimitem și pe email. Descarcă și fișierul cu confirmarea comenzii.</p>
   <p>Schimbi calculatorul? Pe cel vechi apeși „Mută pe alt calculator” și locul se eliberează. Dacă s-a stricat, ne scrii și îl eliberăm noi.</p>
-  <p><a class="btn gold" href="../index.html#pret">Vezi prețurile</a></p>
+  ${V ? '<p><a class="btn gold" href="../index.html#pret">Vezi prețurile</a></p>' : `<p class="notice">${descarca}</p>`}
 </div></section>
 <section class="sec" id="probleme"><div class="wrap prose">
   <h2>12. Dacă nu merge</h2>
