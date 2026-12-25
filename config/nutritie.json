@@ -1,12 +1,12 @@
 {
   "_despre": "Descărcarea BOBO Nutriție (GitHub Releases, Bobo-Soft/bobo-nutritie-releases). Citit de scripts/genereaza-nutritie.mjs. Prețurile trebuie să fie aceleași cu cele din Stripe și din serverul de licențe (PACHETE_NUTRITIE).",
-  "la_vanzare": false,
-  "versiune": "1.0.0",
-  "data": "2026-12-24",
-  "fisier": "BOBO.Nutritie_1.0.0_x64-setup.exe",
-  "url": "https://github.com/Bobo-Soft/bobo-nutritie-releases/releases/download/v1.0.0/BOBO.Nutritie_1.0.0_x64-setup.exe",
-  "marime_octeti": 4859328,
-  "sha256": "d262285900b040fbe10e3a550c167486481b7332681dcd37870d80ed34657820",
+  "la_vanzare": true,
+  "versiune": "1.0.1",
+  "data": "2026-12-25",
+  "fisier": "BOBO.Nutritie_1.0.1_x64-setup.exe",
+  "url": "https://github.com/Bobo-Soft/bobo-nutritie-releases/releases/download/v1.0.1/BOBO.Nutritie_1.0.1_x64-setup.exe",
+  "marime_octeti": 4879228,
+  "sha256": "b4641140599c48febd5926499cda8f7798a8ba471224bc25a27c9881469901f1",
   "video_instalare": "../video/instalare.mp4",
   "video_folosire": "../video/folosire.mp4"
 }

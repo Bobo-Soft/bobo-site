@@ -1,6 +1,7 @@
 // BOBO Nutriție: generează paginile nutritie/ (prezentare, ghid, termeni, retragere).
 // Datele descărcării vin din config/nutritie.json, termenii din nutritie/TERMENI.md (copia lui bobo-nutritie/legal/TERMENI.md).
 // Rulare: node scripts/genereaza-nutritie.mjs && node scripts/actualizeaza-pagini.mjs
+// Cu la_vanzare: false în config/nutritie.json (sau VANZARE=nu) paginile ies fără prețuri, cumpărare și descărcare: „În curând. Facem ultimele probe înainte de vânzare.”
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, pageShell } from './lib/sablon.mjs';
@@ -29,23 +30,21 @@ const STIL = `<style>
 .cab-conf{white-space:pre-wrap;font-size:.92rem;border:1px solid var(--line);border-radius:10px;padding:14px;max-height:420px;overflow:auto}
 </style>`;
 const video = (src, titlu, poster) => src ? `<figure style="margin:26px 0"><video class="cab-video" controls preload="none" playsinline aria-label="${titlu}" poster="${poster}"><source src="${src}" type="video/mp4"></video><figcaption class="muted small">${titlu}</figcaption></figure>` : '';
-// config/nutritie.json → la_vanzare: false = pagina rămâne, fără descărcare, prețuri și cumpărare
-const V = C.la_vanzare !== false;
-const CURAND = 'În curând. Facem ultimele probe înainte de vânzare.';
-const descarca = !V ? `<strong>${CURAND}</strong>` : `<a class="btn gold" href="${C.url}" rel="noopener">Descarcă gratuit pentru Windows</a>`;
+const VANZARE = C.la_vanzare !== false && process.env.VANZARE !== 'nu', CURAND = 'În curând. Facem ultimele probe înainte de vânzare.', v = (da, nu = '') => (VANZARE ? da : nu);
+const descarca = v(`<a class="btn gold" href="${C.url}" rel="noopener">Descarcă gratuit pentru Windows</a>`, `<strong>${CURAND}</strong>`);
 
 /* ------------------------------------------------ prezentarea */
 const plan = (id, titlu, lei, eur, cine, linii, ales) => `<div class="plan${ales ? ' featured' : ''}"><h3>${titlu}</h3><p class="price">${lei} lei <span class="muted small">/ ${eur} €</span></p><p class="per">${cine}</p><ul>${linii.map((x) => `<li>${x}</li>`).join('')}</ul><div class="actions"><a class="btn ${ales ? 'gold' : 'ghost'}" href="${COS}${id}" rel="nofollow">Cumpără: ${lei} lei</a></div></div>`;
 out('nutritie/index.html', {
   title: 'BOBO Nutriție: program pentru nutriționiști și dieteticieni',
-  description: 'Planuri alimentare, calorii și nutrienți din surse oficiale, evaluări, evoluție, programări, acte și facturi pentru cabinete de nutriție. ' + (V ? 'Fără abonament: 299 lei o singură dată. 30 de zile gratuit.' : CURAND),
+  description: 'Planuri alimentare, calorii și nutrienți din surse oficiale, evaluări, evoluție, programări, acte și facturi pentru cabinete de nutriție. ' + v('Fără abonament: 299 lei o singură dată. 30 de zile gratuit.', 'În curând.'),
   body: `${STIL}
 <div class="page-head"><div class="wrap">
   <div class="eyebrow">BOBO Nutriție · pentru nutriționiști și dieteticieni · Windows 10 și 11</div>
   <h1>De la prima evaluare la planul din telefonul clientului, într-un singur program.</h1>
   <p class="lead">Calculezi necesarul, faci planul cu alimente din tabele oficiale, urmărești evoluția și tipărești cu antetul tău. Dosarele rămân pe calculatorul tău, criptate. Plătești o singură dată, fără abonament.</p>
-  ${V ? `<p class="cab-row">${descarca} <a class="btn ghost" href="#pret">299 lei, o singură dată</a></p>
-  <p class="price-line">30 de zile gratuit, cu toate funcțiile · fără card, fără cont, fără email · ${MB}</p>` : `<p class="notice">${descarca}</p>`}
+  <p class="cab-row">${descarca}${v(' <a class="btn ghost" href="#pret">299 lei, o singură dată</a>')}</p>
+  ${v(`<p class="price-line">30 de zile gratuit, cu toate funcțiile · fără card, fără cont, fără email · ${MB}</p>`)}
   <p><a href="ghid/index.html">Cum se instalează și cum se folosește, pas cu pas</a></p>
   ${poza('plan', 'BOBO Nutriție: un plan alimentar, cu totalurile zilei față de ținta clientului', '', true)}
   <p class="muted small">Numele și datele din imagini sunt inventate.</p>
@@ -55,7 +54,7 @@ out('nutritie/index.html', {
   <div class="eyebrow">Confidențialitate</div>
   <h2>Dosarele clienților nu trec prin niciun server</h2>
   <div class="cab-g" style="margin-top:20px">
-    <div class="card"><h3>Totul stă la tine</h3><p>Datele se păstrează pe calculatorul tău, iar baza de alimente vine odată cu programul. Nu avem acces la nimic din ce scrii. Internetul îi trebuie la activare și cel puțin o dată la 30 de zile: atunci pleacă numai cheia, versiunea și un cod al calculatorului. Programul mai întreabă GitHub dacă există o versiune nouă (<a href="termeni/index.html">termeni</a>, pct. 15).</p></div>
+    <div class="card"><h3>Totul stă la tine</h3><p>Datele se păstrează pe calculatorul tău, iar baza de alimente vine odată cu programul. Nu avem acces la nimic din ce scrii. Internetul îi trebuie la activare și cel puțin o dată la 30 de zile. Când ai internet, licența se verifică o dată pe zi: atunci pleacă numai cheia, versiunea și un cod al calculatorului. Programul mai întreabă GitHub dacă există o versiune nouă (<a href="termeni/index.html">termeni</a>, pct. 15).</p></div>
     <div class="card"><h3>Criptat, cu parola ta</h3><p>Clienții, planurile, măsurătorile și fișierele atașate sunt criptate (AES-256). Încui programul cu Ctrl+L. Dacă uiți, se încuie singur după 10 minute fără activitate sau după cât alegi tu. Ai și un cod de recuperare, pe hârtie, dacă uiți parola.</p></div>
     <div class="card"><h3>Nu îți blocăm dosarele</h3><p>Dacă nu cumperi după probă, poți în continuare să deschizi, să cauți, să tipărești și să exporți tot ce ai scris. Se oprește doar adăugarea și modificarea.</p></div>
   </div>
@@ -64,17 +63,17 @@ out('nutritie/index.html', {
 <section class="sec" id="functii"><div class="wrap">
   <div class="eyebrow">Ce face</div>
   <h2>Tot drumul unui client</h2>
-  <div class="cab-duo"><div><h3>Alimente cu valori din surse oficiale</h3><p>Ai 759 de alimente cu nume românești, cu până la 36 de valori fiecare, și o bază extinsă cu 8.789 de alimente, în engleză. Valorile vin din tabelul USDA (Release 28) și din tabelul german BLS 4.0; cele din BLS, vreo 110 alimente, au energia, macronutrienții, sodiul și alcoolul, fără vitamine. Unde lipsește o valoare, programul îți spune, nu pune zero. Alimentele și rețetele tale le adaugi lângă ele.</p></div>${poza('alimente', 'Lista de alimente, cu energie, macronutrienți și alergeni')}</div>
+  <div class="cab-duo"><div><h3>Alimente cu valori din surse oficiale</h3><p>Ai 759 de alimente cu nume românești, cu până la 36 de valori fiecare, și o bază extinsă cu 8.789 de alimente, în engleză. Valorile vin din tabelul american USDA (Release 28, din 2015) și din tabelul german BLS 4.0. Pentru vreo 110 alimente avem numai caloriile, proteinele, grăsimile, carbohidrații, sodiul și alcoolul, fără vitamine. Unde lipsește o valoare, programul îți spune, nu pune zero. Alimentele și rețetele tale le adaugi lângă ele.</p></div>${poza('alimente', 'Lista de alimente, cu energie, macronutrienți și alergeni')}</div>
   <div class="cab-duo">${poza('necesar', 'Reevaluare: formula energiei de repaus, activitatea, ținta și macronutrienții')}<div><h3>Evaluarea și necesarul de energie</h3><p>Măsurători, circumferințe, pliuri, bioimpedanță, analize. Alegi formula (Mifflin–St Jeor, Henry, Schofield, Harris–Benedict, Katch–McArdle sau Cunningham), activitatea și împărțirea pe proteine, grăsimi și carbohidrați. Fiecare formulă are sursa scrisă lângă ea, iar ținta o poți schimba cu mâna.</p></div></div>
   <div class="cab-duo"><div><h3>Planul alimentar, cu totalurile la vedere</h3><p>Cauți alimentul, scrii grame, linguri sau felii și vezi pe loc energia și macronutrienții față de ținta clientului. Copiezi o masă sau o zi, pui variante „sau”, potrivești repede toată ziua la calorii. „Înlocuiește” îți arată alimente apropiate și cantitatea care păstrează aceeași energie sau aceleași proteine.</p></div>${poza('plan', 'Plan alimentar: mesele zilei, cu energie, proteine, grăsimi, carbohidrați și fibre față de țintă')}</div>
-  <div class="cab-duo">${poza('client', 'Dosarul clientului: pași, alergii, greutate, ședințe')}<div><h3>Alergii și ce nu mănâncă</h3><p>Notezi alergiile și alimentele evitate în dosar. Programul ți le arată în plan, inclusiv la planurile făcute înainte, și te întreabă înainte să tipărești. Este un ajutor, nu o garanție: eticheta produsului se citește de fiecare dată.</p></div></div>
+  <div class="cab-duo">${poza('client', 'Dosarul clientului: pași, alergii, greutate, ședințe')}<div><h3>Alergii și ce nu mănâncă</h3><p>Notezi alergiile și alimentele evitate în dosar. Programul ți le arată în plan, inclusiv la planurile făcute înainte, și te întreabă înainte să salvezi, să tipărești sau să trimiți planul și lista de cumpărături. Dacă alegi să continui, nu mai întreabă până nu se schimbă ceva. Este un ajutor, nu o garanție: eticheta produsului se citește de fiecare dată.</p></div></div>
   <div class="cab-duo"><div><h3>Vitamine și minerale lângă valorile EFSA</h3><p>Pentru fiecare zi sau pentru media planului vezi vitaminele și mineralele lângă valorile de referință EFSA pentru vârsta și sexul clientului, sarcină sau alăptare. Programul pune numerele alături și îți arată ce depășește limitele. Ce înseamnă hotărăști tu.</p></div>${poza('vitamine', 'Vitamine și minerale din plan, lângă valorile de referință EFSA')}</div>
-  <div class="cab-duo">${poza('telefon', 'Fișierul pentru telefon: planul și jurnalul zilei')}<div><h3>Planul ajunge pe telefonul clientului, fără cont și fără server</h3><p>Trimiți un fișier pe WhatsApp sau pe email. Se deschide în telefon, fără internet și fără aplicație: mesele, rețetele, lista de cumpărături cu bife și jurnalul zilei. Clientul îți trimite jurnalul înapoi ca mesaj, iar tu îl lipești în program.</p></div></div>
+  <div class="cab-duo">${poza('telefon', 'Fișierul pentru telefon: planul și jurnalul zilei')}<div><h3>Planul ajunge pe telefonul clientului, fără cont și fără server</h3><p>Trimiți un fișier pe WhatsApp sau pe email. Se deschide în telefon, fără internet și fără aplicație: mesele, rețetele, lista de cumpărături cu bife și jurnalul zilei. Clientul îți trimite jurnalul înapoi ca mesaj, iar tu îl lipești în program. Pe unele telefoane bifele și jurnalul nu merg; planul se vede oricum, iar clientul îți scrie ce a mâncat într-un mesaj obișnuit.</p></div></div>
   <div class="cab-duo"><div><h3>Foi tipărite cu antetul tău</h3><p>Planul, lista de cumpărături, rețetele, fișa de evaluare, raportul de evoluție și documentele ies cu numele, sigla și culoarea cabinetului.</p></div>${poza('plan-tiparit', 'Plan alimentar tipărit cu antetul cabinetului')}</div>
   <div class="cab-duo">${poza('evolutie', 'Evoluția clientului: grafice și tabel cu prima și ultima măsurare')}<div><h3>Evoluția, de la o măsurare la alta</h3><p>Greutatea din evaluări, ședințe și jurnal intră singură în grafic. Vezi prima și ultima valoare, diferența și obiectivele stabilite împreună, apoi tipărești raportul pentru client.</p></div></div>
-  <div class="cab-duo"><div><h3>Jurnal alimentar</h3><p>Scrii ce a mâncat clientul sau lipești mesajul lui. Programul face media zilelor și o compară cu ținta din plan.</p></div>${poza('jurnal', 'Jurnal alimentar: media zilelor scrise, comparată cu planul')}</div>
-  <div class="cab-duo">${poza('calendar', 'Calendarul pe săptămână, cu programările echipei')}<div><h3>Programări, ședințe, pachete</h3><p>Ziua, săptămâna sau luna, pe nutriționiști, săli și aparate. Sărbătorile legale sunt marcate, iar programul te avertizează la suprapuneri. Pachetele de ședințe se scad singure. Mesajul de reamintire este gata scris pentru WhatsApp, SMS sau email, iar tu îl trimiți.</p></div></div>
-  <div class="cab-duo"><div><h3>Acte, chitanțe, facturi</h3><p>19 șabloane pe care le adaptezi: contract, notă GDPR, consimțământ, acord informat, scrisoare către medic. Faci proforme, facturi, chitanțe și storno. Fișierul e-Factura (XML) se face în program, iar tu îl încarci în SPV.</p></div>${poza('factura', 'Factură tipărită cu antetul cabinetului')}</div>
+  <div class="cab-duo"><div><h3>Jurnal alimentar</h3><p>Scrii ce a mâncat clientul sau lipești mesajul lui și alegi alimentele și cantitățile. Programul face media zilelor și o compară cu ținta din plan.</p></div>${poza('jurnal', 'Jurnal alimentar: media zilelor scrise, comparată cu planul')}</div>
+  <div class="cab-duo">${poza('calendar', 'Calendarul pe săptămână, cu programările echipei')}<div><h3>Programări, ședințe, pachete</h3><p>Ziua, săptămâna sau luna, pe nutriționiști. Sărbătorile legale sunt marcate, iar programul te avertizează când se suprapun oameni, săli sau aparate. Pachetele de ședințe se scad singure. Mesajul de reamintire este gata scris: îl trimiți pe WhatsApp sau pe email ori îl copiezi într-un SMS.</p></div></div>
+  <div class="cab-duo"><div><h3>Acte, chitanțe, facturi</h3><p>19 șabloane pe care le adaptezi: contract, notă GDPR, consimțământ, acord informat, scrisoare către medic. Faci proforme, facturi, chitanțe și facturi de anulare (storno). Fișierul e-Factura (XML) se face în program, iar tu îl încarci în SPV.</p></div>${poza('factura', 'Factură tipărită cu antetul cabinetului')}</div>
   <div class="cab-duo">${poza('culori', 'Culorile programului: teme gata făcute și culori alese de tine')}<div><h3>Arată cum vrei tu</h3><p>Pornește în mov și auriu, culorile BOBO. Alegi din 8 teme sau îți pui singur culoarea fundalului, a scrisului și a butoanelor, mărimea literelor și fontul. Fiecare coleg își alege culorile lui.</p></div></div>
   <h3 style="margin-top:44px">Și încă</h3>
   <ul>
@@ -100,24 +99,24 @@ out('nutritie/index.html', {
   </div>
   <p>Filmele întregi, cu <a href="ghid/index.html#instalare">instalarea</a> și cu <a href="ghid/index.html#lucru">un client de la început la sfârșit</a>, sunt în ghid.</p>
 </div></section>
-${!V ? `<section class="sec" id="pret"><div class="wrap">
-  <div class="eyebrow">Preț</div>
-  <h2>O singură plată. Fără abonament.</h2>
-  <p class="notice">${descarca}</p>
-  <p class="muted small">Vânzător: Denciuț Grigore Bogdan I.I., str. Miron Costin nr. 2A, Baia Mare, Reg. Com. F24/262/2020, CUI 42531849, telefon +40 758 078 781, email grigore.bobo.d@gmail.com. <a href="termeni/index.html">Termenii</a>. <a href="retragere/index.html">Retrage-te din contract aici</a>.</p>
-</div></section>` : `<section class="sec" id="pret"><div class="wrap">
+${v(`<section class="sec" id="pret"><div class="wrap">
   <div class="eyebrow">Preț</div>
   <h2>O singură plată. Fără abonament.</h2>
   <p class="lead">Încerci 30 de zile gratuit, cu toate funcțiile. Dacă îți place, plătești o dată și folosești versiunea cumpărată fără limită de timp.</p>
   <div class="cab-pret">
     ${plan('1', 'Un nutriționist', 299, 59, 'licență pe viață, cel mult 3 calculatoare', ['Toate funcțiile', 'De exemplu cabinet, acasă și laptop', 'Toate actualizările versiunii 1'], true)}
-    ${plan('3', '3 nutriționiști', 699, 139, 'licență pe viață, cel mult 9 calculatoare', ['233 lei de nutriționist', 'O singură cheie pentru cabinet', 'Toate actualizările versiunii 1'])}
-    ${plan('5', '5 nutriționiști', 999, 199, 'licență pe viață, cel mult 15 calculatoare', ['Sub 200 lei de nutriționist', 'O singură cheie pentru cabinet', 'Toate actualizările versiunii 1'])}
+    ${plan('3', '3 nutriționiști', 699, 139, 'licență pe viață, cel mult 9 calculatoare', ['233 lei de nutriționist', 'O singură cheie pentru cabinet', 'Datele nu se văd de pe un calculator pe altul', 'Toate actualizările versiunii 1'])}
+    ${plan('5', '5 nutriționiști', 999, 199, 'licență pe viață, cel mult 15 calculatoare', ['Sub 200 lei de nutriționist', 'O singură cheie pentru cabinet', 'Datele nu se văd de pe un calculator pe altul', 'Toate actualizările versiunii 1'])}
     ${plan('duo', 'Nutriție + Transcriere', 399, 79, '1 nutriționist, cel mult 3 calculatoare, aceleași pentru ambele programe', ['BOBO Nutriție, pe viață', '<a href="../transcriere/index.html">BOBO Transcriere</a>, pe viață: scrie textul din înregistrări, pe calculatorul tău', 'Bun pentru cursuri, webinarii și interviuri înregistrate'])}
   </div>
   <p class="guarantee" style="margin-top:22px"><strong>Ai 14 zile în care te poți retrage și primești toți banii înapoi, fără să spui motivul.</strong> Prețurile sunt cu TVA inclus: în lei dacă plătești din România, în euro din alte țări. Plata se face prin Stripe; pe pagina de plată vezi prețul final înainte să plătești. Cheia apare imediat după plată și o trimitem și pe email. Actualizări gratuite, inclusiv de securitate, cel puțin până la 31 decembrie 2029.</p>
-  <p class="muted small">Fiecare calculator își ține propriile date; programul nu le sincronizează între calculatoare. Licența se verifică pe internet cel puțin o dată la 30 de zile; altfel programul trece pe „doar citire” până la următoarea conectare. Consumatorii au și garanția legală de conformitate (OUG 141/2021). Vânzător: Denciuț Grigore Bogdan I.I., str. Miron Costin nr. 2A, Baia Mare, Reg. Com. F24/262/2020, CUI 42531849, telefon +40 758 078 781, email grigore.bobo.d@gmail.com. Prin plată accepți <a href="termeni/index.html">termenii</a>. <a href="retragere/index.html">Retrage-te din contract aici</a>.</p>
-</div></section>`}
+  <p class="muted small">Fiecare calculator își ține propriile date; programul nu le sincronizează între calculatoare. Când ai internet, programul verifică licența o dată pe zi. Fără internet merge până la 30 de zile, apoi trece pe „doar citire” până la următoarea conectare. Consumatorii au și garanția legală de conformitate (OUG 141/2021). Vânzător: Denciuț Grigore Bogdan I.I., str. Miron Costin nr. 2A, Baia Mare, Reg. Com. F24/262/2020, CUI 42531849, telefon +40 758 078 781, email grigore.bobo.d@gmail.com. Prin plată accepți <a href="termeni/index.html">termenii</a>. <a href="retragere/index.html">Retrage-te din contract aici</a>.</p>
+</div></section>`, `<section class="sec" id="pret"><div class="wrap">
+  <div class="eyebrow">Preț</div>
+  <h2>O singură plată. Fără abonament.</h2>
+  <p class="notice"><strong>${CURAND}</strong></p>
+  <p class="muted small">Vânzător: Denciuț Grigore Bogdan I.I., str. Miron Costin nr. 2A, Baia Mare, Reg. Com. F24/262/2020, CUI 42531849, telefon +40 758 078 781, email grigore.bobo.d@gmail.com. <a href="termeni/index.html">Termenii</a>. <a href="retragere/index.html">Retrage-te din contract aici</a>.</p>
+</div></section>`)}
 
 <section class="sec"><div class="wrap">
   <div class="eyebrow">Sincer</div>
@@ -131,13 +130,13 @@ ${!V ? `<section class="sec" id="pret"><div class="wrap">
     <li>Nu merge pe Mac sau în browser.</li>
     <li>Nu trimite singur facturile la ANAF, nu se leagă la casa de marcat și nu calculează impozite.</li>
   </ul>
-  <p class="muted small">BOBO Nutriție este un produs independent al Denciuț Grigore Bogdan I.I. Nu este realizat, aprobat sau recomandat de Colegiul Dieteticienilor din România, de EFSA, de USDA sau de Max Rubner-Institut. Nu este dispozitiv medical. Șabloanele sunt modele de plecare: le verifici și le adaptezi situației tale. Unele activități din nutriție și dietetică cer autorizare (Legea 256/2015); programul nu îți dă un drept de practică.</p>
+  <p class="muted small">BOBO Nutriție este un produs independent al Denciuț Grigore Bogdan I.I. Nu este realizat, aprobat sau recomandat de Colegiul Dieteticienilor din România, de EFSA, de USDA sau de Max Rubner-Institut. Nu este destinat diagnosticării, tratării sau urmăririi unei boli. Șabloanele sunt modele de plecare: le verifici și le adaptezi situației tale. Unele activități din nutriție și dietetică cer autorizare (Legea 256/2015); programul nu îți dă un drept de practică.</p>
 </div></section>
 
 <section class="sec" id="surse"><div class="wrap">
   <h2>De unde vin valorile</h2>
   <ul>
-    <li>USDA National Nutrient Database for Standard Reference, Release 28 (domeniu public). Am modificat datele: am ales o parte din alimente, le-am dat nume românești, am scos fibrele din carbohidrați și adaosurile de vitamine și fier din produsele americane și am recalculat vitamina A și alcoolul.</li>
+    <li>USDA National Nutrient Database for Standard Reference, Release 28 (2015, domeniu public). Am modificat datele: am ales o parte din alimente, le-am dat nume românești, am scos fibrele din carbohidrați și adaosurile de vitamine și fier din produsele americane, am recalculat vitamina A și alcoolul și am luat din BLS unele fibre.</li>
     <li>Max Rubner-Institut (2025): Bundeslebensmittelschlüssel (BLS), versiunea 4.0, Karlsruhe, <a href="https://doi.org/10.25826/Data20251217-134202-0" rel="noopener">DOI 10.25826/Data20251217-134202-0</a>, licența <a href="https://creativecommons.org/licenses/by/4.0/deed.ro" rel="noopener">Creative Commons Atribuire 4.0</a>. Am modificat datele: am ales o parte din alimente, le-am dat nume românești și am luat numai energia, macronutrienții, sodiul și alcoolul.</li>
     <li>Valorile de referință: opiniile EFSA din 2010–2019 și limitele superioare publicate de EFSA.</li>
     <li>Formulele: publicațiile lor, scrise în program lângă fiecare.</li>
@@ -147,29 +146,25 @@ ${!V ? `<section class="sec" id="pret"><div class="wrap">
 <section class="sec" id="intrebari"><div class="wrap faq">
   <h2>Întrebări frecvente</h2>
   <details><summary>Ce se întâmplă după cele 30 de zile de probă?</summary><p>Programul trece pe „doar citire”. Deschizi, cauți, tipărești și exporți tot ce ai scris, dar nu mai poți adăuga sau modifica. Când introduci cheia de licență, continui de unde ai rămas.</p></details>
-  <details><summary>Clientul trebuie să instaleze ceva?</summary><p>Nu. Primește un fișier pe care îl deschide în telefon. Pe unele telefoane trebuie întâi salvat din WhatsApp și deschis din fișiere. Dacă preferă hârtia, tipărești planul.</p></details>
+  <details><summary>Clientul trebuie să instaleze ceva?</summary><p>Nu. Primește un fișier pe care îl deschide în telefon. Pe unele telefoane trebuie întâi salvat din WhatsApp și deschis din fișiere. Planul se vede pe orice telefon care deschide fișierul. Bifele și jurnalul nu merg pe unele telefoane; atunci clientul îți scrie ce a mâncat într-un mesaj obișnuit sau folosește foaia tipărită.</p></details>
   <details><summary>Fișierul pentru telefon este criptat?</summary><p>Nu. Cuprinde prenumele, planul și datele cabinetului, dar nu dosarul. Îl trimiți numai clientului, pe calea pe care o alegeți împreună.</p></details>
   <details><summary>Are mâncăruri românești?</summary><p>Are alimente obișnuite la noi și câteva mâncăruri gătite, cu valori medii: sarmale, ardei umpluți, musaca, mămăligă. Pentru zacuscă, ciorbă sau felul în care gătești tu faci o rețetă: pui ingredientele, iar programul calculează porția.</p></details>
   <details><summary>Dacă se strică laptopul, pierd datele?</summary><p>Nu, dacă ai o copie pe un stick sau pe un disc extern. În Setări, la Copii de siguranță, alegi folderul, iar programul pune acolo o copie completă și criptată la fiecare închidere. Pe calculatorul nou instalezi programul și deschizi copia cu parola ta.</p></details>
   <details><summary>Ce fac dacă uit parola?</summary><p>Folosești codul de recuperare pe care îl primești la început. Păstrează-l pe hârtie. Dacă le pierzi pe amândouă, nimeni nu mai poate deschide datele, nici noi.</p></details>
   <details><summary>Pot lucra pe două calculatoare?</summary><p>Licența pentru un nutriționist merge pe cel mult 3 calculatoare (9 și 15 la pachetele mai mari), dar fiecare își ține datele lui. Ca să treci pe altul, duci copia de siguranță. Nu lucra în paralel pe două calculatoare la aceiași clienți.</p></details>
-  <details><summary>Suntem mai mulți în cabinet. Merge?</summary><p>Da, pe același calculator. Fiecare coleg are contul lui: administrator, nutriționist sau recepție. Drepturile împart munca în program, dar nu sunt o criptare separată pentru fiecare. Pentru mai mulți nutriționiști alegi pachetul de 3 sau de 5.</p></details>
+  <details><summary>Suntem mai mulți în cabinet. Merge?</summary><p>Da, pe același calculator. Fiecare coleg are contul lui: administrator, nutriționist sau recepție. Drepturile împart munca în program, dar un coleg priceput la calculatoare ar putea ajunge la toate datele. Pentru mai mulți nutriționiști alegi pachetul de 3 sau de 5.</p></details>
   <details><summary>Pot aduce clienții din alt program?</summary><p>Da, din Excel salvat ca CSV: nume, contact, date de bază. Butonul este în „Clienți” → „Import din Excel (CSV)”. Planurile și măsurătorile din alte programe nu se importă.</p></details>
   <details><summary>De ce îmi arată Windows un avertisment la instalare?</summary><p>Programul este nou și nu are încă un certificat Windows plătit, așa că SmartScreen avertizează. Apeși „Mai multe informații”, apoi „Executare în orice caz”. Poți verifica fișierul descărcat după codul SHA-256 din <a href="ghid/index.html#instalare">ghid</a>.</p></details>
-  <details><summary>Primesc factură?</summary><p>Plata o încasează Stripe, care îți trimite pe email documentul de plată. Noi nu emitem separat o factură și nu îți putem garanta că pe document apare CUI-ul cabinetului. Dacă ai nevoie de el pentru contabilitate, scrie-ne înainte să cumperi.</p></details>
+  <details><summary>Primesc factură?</summary><p>Plata o încasează Stripe, care îți trimite pe email documentul de plată. Pe extrasul de cont apare Stripe sau Link, nu BOBO. Noi nu emitem separat o factură și nu îți putem garanta că pe document apare CUI-ul cabinetului. Dacă ai nevoie de el pentru contabilitate, scrie-ne înainte să cumperi.</p></details>
   <details><summary>Pot primi banii înapoi?</summary><p>Da, în 14 zile de la plată, fără motiv, și dacă ai cumpărat pe cabinet. Cel mai simplu este pe pagina <a href="retragere/index.html">Retrage-te din contract aici</a>. Primești toți banii în cel mult 14 zile.</p></details>
 </div></section>
 
-${!V ? `<section class="sec" id="descarca"><div class="wrap">
-  <h2>Descărcarea</h2>
-  <p class="notice">${descarca}</p>
-  <p class="cab-row"><a class="btn ghost" href="ghid/index.html">Ghidul pas cu pas</a></p>
-</div></section>` : `<section class="sec" id="descarca"><div class="wrap">
+${v(`<section class="sec" id="descarca"><div class="wrap">
   <h2>Încearcă-l cu un client inventat</h2>
   <p class="lead">Instalezi, scrii un client de probă, îi faci evaluarea și un plan pe o zi. Într-o jumătate de oră vezi dacă ți se potrivește.</p>
   <p class="cab-row">${descarca} <a class="btn ghost" href="ghid/index.html">Ghidul pas cu pas</a></p>
   <p class="muted small">Versiunea ${C.versiune} · ${MB} · Windows 10 sau 11, pe 64 de biți · SHA-256: <span class="cab-sha">${C.sha256}</span></p>
-</div></section>`}` });
+</div></section>`)}` });
 
 /* ------------------------------------------------ ghidul */
 out('nutritie/ghid/index.html', {
@@ -186,17 +181,17 @@ out('nutritie/ghid/index.html', {
   <h2>1. Instalarea</h2>
   ${video(C.video_instalare, 'Instalarea și prima pornire', '../img/azi.jpg')}
   <ol class="cab-pasi">
-    <li><b>Descarcă programul.</b> <p>${descarca}</p>${V ? `<p class="muted small">${C.fisier}, ${MB}. Windows 10 sau 11, pe 64 de biți.</p>` : ''}</li>
+    <li><b>Descarcă programul.</b> <p>${descarca}</p><p class="muted small">${v(`${C.fisier}, ${MB}. `)}Windows 10 sau 11, pe 64 de biți.</p></li>
     <li><b>Deschide fișierul descărcat.</b> Windows poate arăta o fereastră albastră: „Windows v-a protejat PC-ul”. Apare la programele noi, fără certificat plătit. Apasă <b>Mai multe informații</b>, apoi <b>Executare în orice caz</b>.</li>
     <li><b>Mergi înainte până la capăt.</b> Nu îți trebuie parolă de administrator. Dacă Windows nu are componenta WebView2, instalatorul o ia de la Microsoft, deci ai nevoie de internet.</li>
     <li><b>Pornește programul</b> din meniul Start: BOBO Nutriție.</li>
   </ol>
-  ${!V ? '' : `<details><summary>Vrei să verifici fișierul?</summary><p>Din meniul Start deschizi „PowerShell”, lipești rândul de mai jos și apeși Enter.</p><p><code style="overflow-wrap:anywhere">Get-FileHash "$env:USERPROFILE\\Downloads\\${C.fisier}"</code></p><p>Codul trebuie să fie acesta (literele mari sau mici nu contează):</p><p class="cab-sha">${C.sha256}</p><p>Dacă este altul, nu instala fișierul și scrie-ne.</p></details>`}
+  ${v(`<details><summary>Vrei să verifici fișierul?</summary><p>Din meniul Start deschizi „PowerShell”, lipești rândul de mai jos și apeși Enter.</p><p><code style="overflow-wrap:anywhere">Get-FileHash "$env:USERPROFILE\\Downloads\\${C.fisier}"</code></p><p>Codul trebuie să fie acesta (literele mari sau mici nu contează):</p><p class="cab-sha">${C.sha256}</p><p>Dacă este altul, nu instala fișierul și scrie-ne.</p></details>`)}
 </div></section>
 <section class="sec" id="pornire"><div class="wrap prose">
   <h2>2. Prima pornire</h2>
   <ol class="cab-pasi">
-    <li><b>Pornește proba.</b> Citești termenii, bifezi cele două acorduri și apeși „Pornește proba”. În timpul probei ai nevoie de internet doar acum. Cu licență, programul se conectează cel puțin o dată la 30 de zile. Nimic despre clienți nu se trimite.</li>
+    <li><b>Pornește proba.</b> Citești termenii, bifezi cele două acorduri și apeși „Pornește proba”. În timpul probei ai nevoie de internet doar acum. Cu licență, programul se verifică o dată pe zi când ai internet și merge până la 30 de zile fără. Nimic despre clienți nu se trimite.</li>
     <li><b>Creează cabinetul.</b> Scrii numele, alegi o parolă de cel puțin 10 caractere (o propoziție scurtă e foarte bună) și culorile.</li>
     <li><b>Tipărește codul de recuperare</b> și pune-l sub cheie, nu lângă calculator. Este singura cale de a intra dacă uiți parola.</li>
   </ol>
@@ -217,10 +212,10 @@ out('nutritie/ghid/index.html', {
   ${video(C.video_folosire, 'Un client în BOBO Nutriție', '../img/plan.jpg')}
   <ol class="cab-pasi">
     <li><b>Client nou.</b> Dacă ai deja o listă în Excel, o aduci din „Clienți” → „Import din Excel (CSV)”. Altfel scrii numele, data nașterii și sexul (formulele au nevoie de ele), apoi bifezi alergiile și scrii ce nu mănâncă.</li>
-    <li><b>Actele.</b> Din dosar, „Document nou”: nota GDPR, consimțământul și contractul se completează singure. Le tipărești, clientul le semnează, tu treci data semnării.</li>
+    <li><b>Actele.</b> Din dosar, „Document nou”: nota GDPR, consimțământul și contractul se completează cu datele cabinetului și ale clientului; restul rubricilor le completezi tu. Le tipărești, clientul le semnează, tu treci data semnării.</li>
     <li><b>Evaluarea.</b> Fila „Evaluări” → „Evaluare inițială”: măsurători, analize, apoi „Necesar de energie”. Alegi formula, activitatea și cât scazi sau adaugi. Ținta se socotește singură, dar o poți scrie și tu.</li>
     <li><b>Planul.</b> Fila „Plan alimentar” → „Plan nou”. Ținta vine din evaluare. La „Mese” cauți alimentele și scrii cantitățile. „Potrivește la calorii” schimbă cantitățile zilei în aceeași proporție. „Copiază ziua” te scutește de rescris.</li>
-    <li><b>Verifici.</b> Sus apar alergiile, alimentele evitate și ce depășește limitele. „Vitamine, minerale și valori de referință” îți arată restul.</li>
+    <li><b>Verifici.</b> Sus apar alergiile, alimentele evitate și ce depășește limitele. Dacă apeși „Continuă oricum”, programul nu mai întreabă până nu se schimbă ceva, așa că uită-te atent prima dată. „Vitamine, minerale și valori de referință” îți arată restul.</li>
     <li><b>Îl dai clientului.</b> „Tipărește” sau „Fișier pentru telefon”. „Listă de cumpărături” o poți trimite și separat.</li>
     <li><b>Ședințele.</b> „Ședință nouă”: greutatea, cum a respectat planul, ce schimbați. Greutatea ajunge singură în graficul din „Evaluări”.</li>
     <li><b>Raportul.</b> „Raport de evoluție” adună măsurătorile și obiectivele într-un document pe care îl completezi și îl tipărești.</li>
@@ -246,12 +241,13 @@ out('nutritie/ghid/index.html', {
     <li><b>Clientul</b> vede mesele, bifează cumpărăturile și scrie jurnalul. Ce scrie rămâne pe telefonul lui până apasă „Trimite nutriționistului”.</li>
     <li><b>Primești jurnalul</b> ca mesaj. În dosar, fila „Jurnal alimentar” → „Primit de pe telefon”, lipești textul și apeși „Deschide ziua”. Alimentele și cantitățile le alegi tu, ca să fie corecte.</li>
   </ol>
+  <p>Planul se vede pe orice telefon care deschide fișierul. Bifele și jurnalul nu merg pe unele telefoane; atunci clientul îți scrie ce a mâncat într-un mesaj obișnuit sau folosește foaia tipărită.</p>
   <p class="notice">Fișierul nu este criptat. Trimite-l numai clientului, apoi șterge copia de pe calculator. Dacă schimbi planul, trimite fișierul nou.</p>
   ${poza('telefon', 'Planul și jurnalul pe telefon', '../')}
 </div></section>
 <section class="sec" id="calendar"><div class="wrap prose">
   <h2>7. Programări și registru</h2>
-  <p>În „Calendar” apeși „Programare nouă” sau pe ora dorită. „Programează controalele”, lângă plan, le pune pe toate deodată. După ședință apeși „A avut loc”, iar ședința ia ora, serviciul și prețul din programare. „Export pentru telefon” scoate un fișier pentru calendarul telefonului tău, numai cu inițialele clienților.</p>
+  <p>În „Calendar” apeși „Programare nouă” sau pe ora dorită. „Programează controalele”, lângă plan, le pune pe toate deodată. După ședință apeși „A avut loc” (în „Azi”) sau „Ședința a avut loc” (în Calendar), iar ședința ia ora, serviciul și prețul din programare. „Export pentru telefon” scoate un fișier pentru calendarul telefonului tău, numai cu inițialele clienților.</p>
   <p>Registrul de consultații este opțional. Nu am găsit un model oficial pentru nutriționiști, așa că are coloanele alese de noi. „Trece-le în registru” adună ședințele încă nescrise.</p>
 </div></section>
 <section class="sec" id="bani"><div class="wrap prose">
@@ -270,7 +266,7 @@ out('nutritie/ghid/index.html', {
 <section class="sec" id="colegi"><div class="wrap prose">
   <h2>9. Colegii</h2>
   <p>În Setări → Echipa scrii nutriționiștii, cu programul lor și cu partea care li se cuvine. În Setări → Conturi le faci câte un cont, pe același calculator: administrator, nutriționist sau recepție. Recepția vede programările și plățile, nu evaluările și planurile. Fiecare intră cu parola lui și își alege culorile.</p>
-  <p class="notice">Drepturile împart munca în program, dar nu sunt o criptare separată pentru fiecare. Dă conturi numai celor obligați la confidențialitate.</p>
+  <p class="notice">Drepturile împart munca în program, dar un coleg priceput la calculatoare ar putea ajunge la toate datele. Dă conturi numai celor obligați la confidențialitate.</p>
 </div></section>
 <section class="sec" id="copii"><div class="wrap prose">
   <h2>10. Copiile de siguranță</h2>
@@ -283,15 +279,15 @@ out('nutritie/ghid/index.html', {
 </div></section>
 <section class="sec" id="licenta"><div class="wrap prose">
   <h2>11. Licența</h2>
-  <p>După plată, cheia apare pe loc pe pagina de confirmare. O copiezi și o pui în Setări → Licență → „Activează”. O trimitem și pe email. Descarcă și fișierul cu confirmarea comenzii.</p>
+  <p>După plată, cheia apare pe loc pe pagina de confirmare. O copiezi, o lipești în Setări → Licență și apeși „Activează”. O trimitem și pe email; poți lipi tot rândul din mesaj, programul găsește cheia în el. Descarcă și fișierul cu confirmarea comenzii.</p>
   <p>Schimbi calculatorul? Pe cel vechi apeși „Mută pe alt calculator” și locul se eliberează. Dacă s-a stricat, ne scrii și îl eliberăm noi.</p>
-  ${V ? '<p><a class="btn gold" href="../index.html#pret">Vezi prețurile</a></p>' : `<p class="notice">${descarca}</p>`}
+  ${v('<p><a class="btn gold" href="../index.html#pret">Vezi prețurile</a></p>')}
 </div></section>
 <section class="sec" id="probleme"><div class="wrap prose">
   <h2>12. Dacă nu merge</h2>
   <ul>
     <li><b>Antivirusul oprește instalarea.</b> Verifică întâi codul SHA-256 de la <a href="#instalare">Instalare</a>, apoi scrie-ne ce mesaj ai primit.</li>
-    <li><b>„Doar citire”.</b> Proba s-a terminat, licența nu s-a mai putut verifica de 30 de zile, licența a fost anulată, ceasul calculatorului a fost dat înapoi sau ai retras acordul. În Setări → Licență scrie care este cauza.</li>
+    <li><b>„Doar citire”.</b> Proba s-a terminat, licența nu s-a mai putut verifica de 30 de zile, licența a fost anulată, ceasul calculatorului este greșit sau ai retras acordul. În Setări → Licență scrie care este cauza.</li>
     <li><b>Programul s-a închis și a cerut parola în timpul tipăririi.</b> Fereastra de tipărire a rămas deschisă mai mult decât timpul ales la „Încuiere automată”. Ce începuseși este păstrat; deschizi cabinetul și tipărești din nou.</li>
     <li><b>O eroare care se repetă.</b> Ne poți trimite fișierul <code>jurnal-erori.txt</code>. Îl găsești dacă scrii <code>%LocalAppData%\\BoboSoft\\Nutritie</code> în bara de adrese din Explorer. Cuprinde ora, comanda și felul erorii, fără date despre clienți.</li>
     <li><b>Vrei PDF, nu hârtie.</b> La imprimantă alegi „Salvare ca PDF”.</li>

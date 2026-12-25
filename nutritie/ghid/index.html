@@ -99,17 +99,17 @@
   <h2>1. Instalarea</h2>
   <figure style="margin:26px 0"><video class="cab-video" controls preload="none" playsinline aria-label="Instalarea și prima pornire" poster="../img/azi.jpg"><source src="../video/instalare.mp4" type="video/mp4"></video><figcaption class="muted small">Instalarea și prima pornire</figcaption></figure>
   <ol class="cab-pasi">
-    <li><b>Descarcă programul.</b> <p><strong>În curând. Facem ultimele probe înainte de vânzare.</strong></p></li>
+    <li><b>Descarcă programul.</b> <p><a class="btn gold" href="https://github.com/Bobo-Soft/bobo-nutritie-releases/releases/download/v1.0.1/BOBO.Nutritie_1.0.1_x64-setup.exe" rel="noopener">Descarcă gratuit pentru Windows</a></p><p class="muted small">BOBO.Nutritie_1.0.1_x64-setup.exe, 4,7 MB. Windows 10 sau 11, pe 64 de biți.</p></li>
     <li><b>Deschide fișierul descărcat.</b> Windows poate arăta o fereastră albastră: „Windows v-a protejat PC-ul”. Apare la programele noi, fără certificat plătit. Apasă <b>Mai multe informații</b>, apoi <b>Executare în orice caz</b>.</li>
     <li><b>Mergi înainte până la capăt.</b> Nu îți trebuie parolă de administrator. Dacă Windows nu are componenta WebView2, instalatorul o ia de la Microsoft, deci ai nevoie de internet.</li>
     <li><b>Pornește programul</b> din meniul Start: BOBO Nutriție.</li>
   </ol>
-  
+  <details><summary>Vrei să verifici fișierul?</summary><p>Din meniul Start deschizi „PowerShell”, lipești rândul de mai jos și apeși Enter.</p><p><code style="overflow-wrap:anywhere">Get-FileHash "$env:USERPROFILE\Downloads\BOBO.Nutritie_1.0.1_x64-setup.exe"</code></p><p>Codul trebuie să fie acesta (literele mari sau mici nu contează):</p><p class="cab-sha">b4641140599c48febd5926499cda8f7798a8ba471224bc25a27c9881469901f1</p><p>Dacă este altul, nu instala fișierul și scrie-ne.</p></details>
 </div></section>
 <section class="sec" id="pornire"><div class="wrap prose">
   <h2>2. Prima pornire</h2>
   <ol class="cab-pasi">
-    <li><b>Pornește proba.</b> Citești termenii, bifezi cele două acorduri și apeși „Pornește proba”. În timpul probei ai nevoie de internet doar acum. Cu licență, programul se conectează cel puțin o dată la 30 de zile. Nimic despre clienți nu se trimite.</li>
+    <li><b>Pornește proba.</b> Citești termenii, bifezi cele două acorduri și apeși „Pornește proba”. În timpul probei ai nevoie de internet doar acum. Cu licență, programul se verifică o dată pe zi când ai internet și merge până la 30 de zile fără. Nimic despre clienți nu se trimite.</li>
     <li><b>Creează cabinetul.</b> Scrii numele, alegi o parolă de cel puțin 10 caractere (o propoziție scurtă e foarte bună) și culorile.</li>
     <li><b>Tipărește codul de recuperare</b> și pune-l sub cheie, nu lângă calculator. Este singura cale de a intra dacă uiți parola.</li>
   </ol>
@@ -130,10 +130,10 @@
   <figure style="margin:26px 0"><video class="cab-video" controls preload="none" playsinline aria-label="Un client în BOBO Nutriție" poster="../img/plan.jpg"><source src="../video/folosire.mp4" type="video/mp4"></video><figcaption class="muted small">Un client în BOBO Nutriție</figcaption></figure>
   <ol class="cab-pasi">
     <li><b>Client nou.</b> Dacă ai deja o listă în Excel, o aduci din „Clienți” → „Import din Excel (CSV)”. Altfel scrii numele, data nașterii și sexul (formulele au nevoie de ele), apoi bifezi alergiile și scrii ce nu mănâncă.</li>
-    <li><b>Actele.</b> Din dosar, „Document nou”: nota GDPR, consimțământul și contractul se completează singure. Le tipărești, clientul le semnează, tu treci data semnării.</li>
+    <li><b>Actele.</b> Din dosar, „Document nou”: nota GDPR, consimțământul și contractul se completează cu datele cabinetului și ale clientului; restul rubricilor le completezi tu. Le tipărești, clientul le semnează, tu treci data semnării.</li>
     <li><b>Evaluarea.</b> Fila „Evaluări” → „Evaluare inițială”: măsurători, analize, apoi „Necesar de energie”. Alegi formula, activitatea și cât scazi sau adaugi. Ținta se socotește singură, dar o poți scrie și tu.</li>
     <li><b>Planul.</b> Fila „Plan alimentar” → „Plan nou”. Ținta vine din evaluare. La „Mese” cauți alimentele și scrii cantitățile. „Potrivește la calorii” schimbă cantitățile zilei în aceeași proporție. „Copiază ziua” te scutește de rescris.</li>
-    <li><b>Verifici.</b> Sus apar alergiile, alimentele evitate și ce depășește limitele. „Vitamine, minerale și valori de referință” îți arată restul.</li>
+    <li><b>Verifici.</b> Sus apar alergiile, alimentele evitate și ce depășește limitele. Dacă apeși „Continuă oricum”, programul nu mai întreabă până nu se schimbă ceva, așa că uită-te atent prima dată. „Vitamine, minerale și valori de referință” îți arată restul.</li>
     <li><b>Îl dai clientului.</b> „Tipărește” sau „Fișier pentru telefon”. „Listă de cumpărături” o poți trimite și separat.</li>
     <li><b>Ședințele.</b> „Ședință nouă”: greutatea, cum a respectat planul, ce schimbați. Greutatea ajunge singură în graficul din „Evaluări”.</li>
     <li><b>Raportul.</b> „Raport de evoluție” adună măsurătorile și obiectivele într-un document pe care îl completezi și îl tipărești.</li>
@@ -159,12 +159,13 @@
     <li><b>Clientul</b> vede mesele, bifează cumpărăturile și scrie jurnalul. Ce scrie rămâne pe telefonul lui până apasă „Trimite nutriționistului”.</li>
     <li><b>Primești jurnalul</b> ca mesaj. În dosar, fila „Jurnal alimentar” → „Primit de pe telefon”, lipești textul și apeși „Deschide ziua”. Alimentele și cantitățile le alegi tu, ca să fie corecte.</li>
   </ol>
+  <p>Planul se vede pe orice telefon care deschide fișierul. Bifele și jurnalul nu merg pe unele telefoane; atunci clientul îți scrie ce a mâncat într-un mesaj obișnuit sau folosește foaia tipărită.</p>
   <p class="notice">Fișierul nu este criptat. Trimite-l numai clientului, apoi șterge copia de pe calculator. Dacă schimbi planul, trimite fișierul nou.</p>
   <a class="shot" href="../img/telefon.jpg"><img src="../img/telefon.jpg" width="1366" height="820" alt="Planul și jurnalul pe telefon" loading="lazy"></a>
 </div></section>
 <section class="sec" id="calendar"><div class="wrap prose">
   <h2>7. Programări și registru</h2>
-  <p>În „Calendar” apeși „Programare nouă” sau pe ora dorită. „Programează controalele”, lângă plan, le pune pe toate deodată. După ședință apeși „A avut loc”, iar ședința ia ora, serviciul și prețul din programare. „Export pentru telefon” scoate un fișier pentru calendarul telefonului tău, numai cu inițialele clienților.</p>
+  <p>În „Calendar” apeși „Programare nouă” sau pe ora dorită. „Programează controalele”, lângă plan, le pune pe toate deodată. După ședință apeși „A avut loc” (în „Azi”) sau „Ședința a avut loc” (în Calendar), iar ședința ia ora, serviciul și prețul din programare. „Export pentru telefon” scoate un fișier pentru calendarul telefonului tău, numai cu inițialele clienților.</p>
   <p>Registrul de consultații este opțional. Nu am găsit un model oficial pentru nutriționiști, așa că are coloanele alese de noi. „Trece-le în registru” adună ședințele încă nescrise.</p>
 </div></section>
 <section class="sec" id="bani"><div class="wrap prose">
@@ -183,7 +184,7 @@
 <section class="sec" id="colegi"><div class="wrap prose">
   <h2>9. Colegii</h2>
   <p>În Setări → Echipa scrii nutriționiștii, cu programul lor și cu partea care li se cuvine. În Setări → Conturi le faci câte un cont, pe același calculator: administrator, nutriționist sau recepție. Recepția vede programările și plățile, nu evaluările și planurile. Fiecare intră cu parola lui și își alege culorile.</p>
-  <p class="notice">Drepturile împart munca în program, dar nu sunt o criptare separată pentru fiecare. Dă conturi numai celor obligați la confidențialitate.</p>
+  <p class="notice">Drepturile împart munca în program, dar un coleg priceput la calculatoare ar putea ajunge la toate datele. Dă conturi numai celor obligați la confidențialitate.</p>
 </div></section>
 <section class="sec" id="copii"><div class="wrap prose">
   <h2>10. Copiile de siguranță</h2>
@@ -196,15 +197,15 @@
 </div></section>
 <section class="sec" id="licenta"><div class="wrap prose">
   <h2>11. Licența</h2>
-  <p>După plată, cheia apare pe loc pe pagina de confirmare. O copiezi și o pui în Setări → Licență → „Activează”. O trimitem și pe email. Descarcă și fișierul cu confirmarea comenzii.</p>
+  <p>După plată, cheia apare pe loc pe pagina de confirmare. O copiezi, o lipești în Setări → Licență și apeși „Activează”. O trimitem și pe email; poți lipi tot rândul din mesaj, programul găsește cheia în el. Descarcă și fișierul cu confirmarea comenzii.</p>
   <p>Schimbi calculatorul? Pe cel vechi apeși „Mută pe alt calculator” și locul se eliberează. Dacă s-a stricat, ne scrii și îl eliberăm noi.</p>
-  <p class="notice"><strong>În curând. Facem ultimele probe înainte de vânzare.</strong></p>
+  <p><a class="btn gold" href="../index.html#pret">Vezi prețurile</a></p>
 </div></section>
 <section class="sec" id="probleme"><div class="wrap prose">
   <h2>12. Dacă nu merge</h2>
   <ul>
     <li><b>Antivirusul oprește instalarea.</b> Verifică întâi codul SHA-256 de la <a href="#instalare">Instalare</a>, apoi scrie-ne ce mesaj ai primit.</li>
-    <li><b>„Doar citire”.</b> Proba s-a terminat, licența nu s-a mai putut verifica de 30 de zile, licența a fost anulată, ceasul calculatorului a fost dat înapoi sau ai retras acordul. În Setări → Licență scrie care este cauza.</li>
+    <li><b>„Doar citire”.</b> Proba s-a terminat, licența nu s-a mai putut verifica de 30 de zile, licența a fost anulată, ceasul calculatorului este greșit sau ai retras acordul. În Setări → Licență scrie care este cauza.</li>
     <li><b>Programul s-a închis și a cerut parola în timpul tipăririi.</b> Fereastra de tipărire a rămas deschisă mai mult decât timpul ales la „Încuiere automată”. Ce începuseși este păstrat; deschizi cabinetul și tipărești din nou.</li>
     <li><b>O eroare care se repetă.</b> Ne poți trimite fișierul <code>jurnal-erori.txt</code>. Îl găsești dacă scrii <code>%LocalAppData%\BoboSoft\Nutritie</code> în bara de adrese din Explorer. Cuprinde ora, comanda și felul erorii, fără date despre clienți.</li>
     <li><b>Vrei PDF, nu hârtie.</b> La imprimantă alegi „Salvare ca PDF”.</li>
