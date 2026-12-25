@@ -35,7 +35,7 @@ const descarca = `<a class="btn gold" href="${C.url}" rel="noopener">Descarcă g
 const plan = (id, titlu, lei, eur, cine, linii, ales) => `<div class="plan${ales ? ' featured' : ''}"><h3>${titlu}</h3><p class="price">${lei} lei <span class="muted small">/ ${eur} €</span></p><p class="per">${cine}</p><ul>${linii.map((x) => `<li>${x}</li>`).join('')}</ul><div class="actions"><a class="btn ${ales ? 'gold' : 'ghost'}" href="${COS}${id}" rel="nofollow">Cumpără: ${lei} lei</a></div></div>`;
 out('traducator/index.html', {
   title: 'BOBO Traducător: program pentru traducători autorizați',
-  description: 'Comenzi, termene, numărarea paginilor, formula de certificare, registre, tariful instanțelor, chitanțe și facturi pentru traducători și interpreți autorizați. Fără abonament: 299 lei o singură dată. 30 de zile gratuit.',
+  description: 'Program pentru traducători și interpreți autorizați: numără paginile, scrie formula de certificare, ține registrele. 299 lei o dată, 30 de zile gratuit.',
   body: `${STIL}
 <div class="page-head"><div class="wrap">
   <div class="eyebrow">BOBO Traducător · pentru traducători și interpreți autorizați · Windows 10 și 11</div>
@@ -133,6 +133,11 @@ out('traducator/index.html', {
   <details><summary>De ce îmi arată Windows un avertisment la instalare?</summary><p>Programul este nou și nu are încă un certificat Windows plătit, așa că SmartScreen avertizează. Apeși „Mai multe informații”, apoi „Executare în orice caz”. Poți verifica fișierul descărcat după codul SHA-256 din <a href="ghid/index.html#instalare">ghid</a>.</p></details>
   <details><summary>Primesc factură?</summary><p>Plata o încasează Stripe, care îți trimite pe email documentul de plată. Noi nu emitem separat o factură și nu îți putem garanta că pe document apare CUI-ul biroului. Dacă ai nevoie de el pentru contabilitate, scrie-ne înainte să cumperi.</p></details>
   <details><summary>Pot primi banii înapoi?</summary><p>Da, în 14 zile de la plată, fără motiv, și dacă ai cumpărat pe birou. Cel mai simplu este pe pagina <a href="retragere/index.html">Retrage-te din contract aici</a>. Primești toți banii în cel mult 14 zile.</p></details>
+</div></section>
+
+<section class="sec" id="ghiduri"><div class="wrap">
+  <h2>Ghiduri utile pentru traducători</h2>
+  <p><a href="ghiduri/formula-certificare-traducere/index.html">Formula de certificare a traducerii</a> · <a href="ghiduri/numarare-pagini-traducere/index.html">Cum se numără paginile unei traduceri</a> · <a href="ghiduri/tarif-traducator-autorizat-instante/index.html">Tariful pentru instanțe, parchete și poliție</a></p>
 </div></section>
 
 <section class="sec" id="descarca"><div class="wrap">

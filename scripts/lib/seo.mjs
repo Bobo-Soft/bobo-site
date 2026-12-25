@@ -5,13 +5,19 @@
 //   - twitter:card;
 //   - pe paginile cu întrebări <details><summary> (cel puțin 3): date structurate FAQPage, generate din text.
 //   - date structurate despre produs (PRODUSE), filme (FILME) și firul de navigare (BreadcrumbList), dacă pagina nu le are deja;
-//   - noindex pe arhivele termenilor (…/termeni/vX-Y/), ca să nu concureze cu versiunea curentă.
+//   - <link rel="alternate" hreflang> la paginile cu variantă în engleză (PERECHI) și lang="en" pe cele scrise în engleză;
+//   - width/height la imaginile locale (citite din fișier), ca pagina să nu sară la încărcare;
+//   - noindex pe arhivele termenilor (…/termeni/vX-Y/), ca să nu concureze cu versiunea curentă, și pe paginile de serviciu (NOINDEX).
 // Totul e idempotent: rularea de mai multe ori dă același rezultat.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { ROOT } from './sablon.mjs';
 
 const OG_IMG = '/img/og-bobo-soft-2026.png';
 
 const D = 'https://bobobrowser.eu';
-const ORG = { '@type': 'Organization', name: 'BOBO Soft', url: D + '/' };
+const ORG = { '@type': 'Organization', '@id': D + '/#org', name: 'BOBO Soft', url: D + '/' };
 const oferta = (price, priceCurrency, url, extra = {}) => ({ '@type': 'Offer', price: String(price), priceCurrency, availability: 'https://schema.org/InStock', url, ...extra });
 const cabinetLd = (id, nume, desc, sub, poza = 'dosar') => ({
   '@type': 'SoftwareApplication', name: nume, description: desc, url: `${D}/${id}/`, image: `${D}/${id}/img/azi.jpg`, screenshot: ['azi', 'calendar', poza].map((x) => `${D}/${id}/img/${x}.jpg`),
@@ -32,6 +38,41 @@ const PRODUSE = {
     offers: [oferta(99, 'RON', D + '/bac-istorie/#pret', { eligibleRegion: 'RO', description: 'Versiunea completă, o singură plată. Fișele sunt gratuite.' }), oferta('19.90', 'EUR', D + '/bac-istorie/#pret', { description: 'Prețul pentru cumpărătorii din afara României.' })],
   },
 };
+Object.assign(PRODUSE, {
+  'foto/index.html': {
+    '@type': 'SoftwareApplication', name: 'BOBO Foto', description: 'Program pentru Windows care repară poze vechi, șterge obiecte din poză, colorează poze alb-negru și mărește pozele pentru tablouri și postere până la 300×200 cm, pe calculatorul tău.', url: D + '/foto/', image: D + '/foto/img/poza-veche-inainte-dupa.jpg', screenshot: ['07-pas2-fa-un-tablou', '12-pas3-verifica-inainte-dupa', '18-mod-avansat'].map((x) => `${D}/foto/img/${x}.jpg`),
+    operatingSystem: 'Windows 10, Windows 11', applicationCategory: 'MultimediaApplication', applicationSubCategory: 'Repararea și mărirea pozelor', inLanguage: 'ro', downloadUrl: D + '/foto/descarcare/', publisher: ORG,
+    offers: [oferta('49.45', 'EUR', D + '/foto/preturi/', { description: 'Licență pe viață, o singură plată, fără abonament. 30 de zile de probă gratuită.' })],
+  },
+  'mypc/index.html': {
+    '@type': 'SoftwareApplication', name: 'My PC', description: 'Aplicație pentru telefon și program pentru calculator: vezi ecranul calculatorului pe telefon și îl controlezi, criptat, fără cont și fără reclame.', url: D + '/mypc/', image: D + '/mypc/img/prezentare.jpg', screenshot: ['lista', 'control', 'meniu'].map((x) => `${D}/mypc/img/telefon-${x}.jpg`),
+    operatingSystem: 'Android 7.0+, Windows 10, Windows 11', applicationCategory: 'UtilitiesApplication', inLanguage: 'ro', downloadUrl: D + '/mypc/descarcare/', publisher: ORG,
+    offers: [oferta(0, 'EUR', D + '/mypc/descarcare/', { description: 'Gratuit.' })],
+  },
+  'browser/index.html': {
+    '@type': 'SoftwareApplication', name: 'BOBO Browser', description: 'Browser privat pentru Windows și Android: fără istoric, fără cookies persistente, cu blocarea reclamelor. Gratuit și open-source.', url: D + '/browser/', image: D + '/browser/img/bobo-browser-logo.png', screenshot: ['desktop-start', 'android-start', 'android-setari'].map((x) => `${D}/browser/img/${x}.jpg`),
+    operatingSystem: 'Windows 10, Windows 11, Android 7.0+', applicationCategory: 'BrowserApplication', downloadUrl: D + '/browser/#descarcare', publisher: ORG,
+    offers: [oferta(0, 'EUR', D + '/browser/', { description: 'Gratuit.' })],
+  },
+  // Pro nu se poate cumpăra încă: doar varianta gratuită are ofertă
+  'scandoc/index.html': {
+    '@type': 'SoftwareApplication', name: 'ScanDoc', description: 'Scaner de documente pentru Android: PDF, PDF căutabil, Word și Excel din poze, unelte PDF, semnătură electronică și verificarea semnăturilor, fără cont, fără reclame și fără internet.', url: D + '/scandoc/', image: D + '/scandoc/img/prezentare.jpg', screenshot: ['acasa', 'ajustare', 'excel-optiuni'].map((x) => `${D}/scandoc/img/tut/tel-${x}.jpg`),
+    operatingSystem: 'Android 9+', applicationCategory: 'BusinessApplication', applicationSubCategory: 'Scaner de documente', downloadUrl: D + '/scandoc/descarcare/', publisher: ORG,
+    offers: [oferta(0, 'EUR', D + '/scandoc/descarcare/', { description: 'Varianta gratuită. Primele 30 de zile includ toate funcțiile.' })],
+  },
+});
+// Versiunea din datele structurate e cea scrisă în pagină („Versiunea 1.3.0”), ca să nu rămână în urmă la o lansare.
+const CU_VERSIUNE = new Set(['mypc/index.html', 'browser/index.html', 'scandoc/index.html']);
+
+// Aceeași pagină în română și în engleză: [ro, en] → hreflang în ambele sensuri.
+const PERECHI = [
+  ['browser/confidentialitate', 'browser/privacy'],
+  ...[['eula', 'eula'], ['confidentialitate', 'privacy'], ['confidentialitate-store', 'privacy-store'], ['termeni', 'terms'], ['prima-pornire', 'first-run']].map(([a, b]) => [`transcriere/legal/${a}`, `transcriere/en/legal/${b}`]),
+  ...[['eula', 'eula-en'], ['confidentialitate', 'privacy-en'], ['termeni', 'terms-en']].map(([a, b]) => [`foto/legal/${a}`, `foto/legal/${b}`]),
+].map((p) => p.map((x) => x + '/index.html'));
+// Pagini de serviciu, deschise din aplicație (nu se caută pe Google).
+const NOINDEX = new Set(['mypc/leaga/index.html', 'scandoc/ancorare.html']);
+
 const film = (id, f, name, description, duration, poster) => ({ '@type': 'VideoObject', name, description, duration, uploadDate: '2026-12-22T12:00:00+02:00', inLanguage: 'ro', thumbnailUrl: `${D}/${id}/img/${poster}.jpg`, contentUrl: `${D}/${id}/video/${f}.mp4`, publisher: ORG });
 const FILME = {
   'cabinet/ghid/index.html': [film('cabinet', 'instalare', 'Cum instalezi BOBO Cabinet', 'Instalarea programului pentru psihologi BOBO Cabinet și prima pornire, pas cu pas.', 'PT1M24S', 'azi'), film('cabinet', 'folosire', 'O zi de lucru în BOBO Cabinet', 'Programări, dosarul clientului, notițe și facturi în BOBO Cabinet.', 'PT1M27S', 'dosar')],
@@ -78,6 +119,44 @@ function blocLd(head, marcaj, obj) {
   return head.replace(/\n?<\/head>/i, () => `\n<script type="application/ld+json" data-seo="${marcaj}">${j}</script>\n</head>`);
 }
 
+/** mărimea unei imagini PNG, JPEG sau WebP, citită din antetul fișierului; [lățime, înălțime] sau null */
+const marimi = new Map();
+function marime(f) {
+  if (!marimi.has(f)) {
+    let m = null;
+    if (fs.existsSync(f) && fs.statSync(f).isFile()) {
+      const b = fs.readFileSync(f);
+      if (b.length > 30 && b.readUInt32BE(0) === 0x89504e47) m = [b.readUInt32BE(16), b.readUInt32BE(20)];
+      else if (b.length > 30 && b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 16) === 'WEBPVP8X') m = [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1];
+      else if (b[0] === 0xff && b[1] === 0xd8) {
+        for (let i = 2; i + 9 < b.length && b[i] === 0xff;) {
+          const t = b[i + 1];
+          if (t >= 0xc0 && t <= 0xcf && t !== 0xc4 && t !== 0xc8 && t !== 0xcc) { m = [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; break; }
+          i += 2 + b.readUInt16BE(i + 2);
+        }
+      }
+    }
+    marimi.set(f, m);
+  }
+  return marimi.get(f);
+}
+
+/** width/height la imaginile locale: le pune unde lipsesc amândouă; unde proporția nu e cea a fișierului, corectează înălțimea */
+function imagini(html, rel) {
+  const bucati = html.split(/(<script\b[\s\S]*?<\/script>|<!--[\s\S]*?-->)/i);
+  return bucati.map((s, i) => (i % 2 ? s : s.replace(/<img\b[^>]*>/gi, (tag) => {
+    const src = (tag.match(/\ssrc="([^"]+)"/i) || [])[1];
+    if (!src || /^([a-z]+:|\/\/)/i.test(src)) return tag;
+    const cale = decodeURIComponent(src.split(/[?#]/)[0]);
+    const m = marime(cale.startsWith('/') ? path.join(ROOT, cale) : path.join(ROOT, path.dirname(rel), cale));
+    if (!m) return tag;
+    const w = tag.match(/\swidth="(\d+)"/i), h = tag.match(/\sheight="(\d+)"/i);
+    if (!w && !h && !/\s(width|height)=/i.test(tag)) return tag.replace(/(\ssrc="[^"]+")/i, `$1 width="${m[0]}" height="${m[1]}"`);
+    if (w && h && Math.abs((w[1] * m[1]) / (h[1] * m[0]) - 1) > 0.03) return tag.replace(h[0], ` height="${Math.round((w[1] * m[1]) / m[0])}"`);
+    return tag;
+  }))).join('');
+}
+
 /** firul: BOBO Soft › secțiune › (folder părinte cu pagină) › pagina; numele vin din h1-ul fiecărei pagini, prin `nume(rel)` */
 function firLd(rel, url, domain, nume) {
   const parti = rel.replace(/(^|\/)index\.html$/, '').replace(/\.html$/, '').split('/').filter(Boolean);
@@ -94,6 +173,9 @@ function firLd(rel, url, domain, nume) {
 
 export function applySeo(html, rel, domain, nume = () => '') {
   if (rel === '404.html' || /http-equiv="refresh"/i.test(html)) return html;
+  html = imagini(html, rel);
+  const pereche = PERECHI.find((p) => p.includes(rel));
+  if (pereche && pereche[1] === rel) html = html.replace(/(<html[^>]*\slang=")[^"]*"/i, '$1en"');
   const hm = html.match(/<head>([\s\S]*?)<\/head>/i);
   if (!hm) return html;
   let head = hm[0];
@@ -109,6 +191,14 @@ export function applySeo(html, rel, domain, nume = () => '') {
     : head.replace(/(<meta name="description"[^>]*>)/i, `$1\n${canon}`);
   if (!head.includes(canon)) head = head.replace(/<\/head>/i, `${canon}\n</head>`);
 
+  // hreflang: numai între pagini cu adrese diferite (o adresă cu # e, pentru Google, aceeași pagină)
+  head = head.replace(/\n?<link rel="alternate" hreflang="[^"]*" href="[^"]*#[^"]*">/gi, '');
+  if (pereche) {
+    head = head.replace(/\n?<link rel="alternate" hreflang="[^"]*"[^>]*>/gi, '');
+    const alt = [['ro', pereche[0]], ['en', pereche[1]]].map(([l, r]) => `<link rel="alternate" hreflang="${l}" href="${pageUrl(domain, r)}">`).join('\n');
+    head = head.replace(canon, () => `${canon}\n${alt}`);
+  }
+
   // Open Graph
   head = upsertMeta(head, 'property', 'og:url', url);
   head = upsertMeta(head, 'property', 'og:locale', lang.startsWith('en') ? 'en_US' : 'ro_RO');
@@ -121,20 +211,26 @@ export function applySeo(html, rel, domain, nume = () => '') {
   head = upsertMeta(head, 'property', 'og:image', absImg);
   head = upsertMeta(head, 'name', 'twitter:card', 'summary_large_image', { overwrite: false });
 
+  if (eArhiva(rel) || NOINDEX.has(rel)) head = upsertMeta(head, 'name', 'robots', 'noindex,follow');
+
   // FAQPage din <details><summary>
   head = head.replace(/\n?<script type="application\/ld\+json" data-seo="faq">[\s\S]*?<\/script>/i, '');
   const faq = faqJsonLd(html);
   if (faq) head = head.replace(/<\/head>/i, `<script type="application/ld+json" data-seo="faq">${faq.replace(/</g, '\\u003c')}</script>\n</head>`);
 
   // produs, filme, fir
-  const p = PRODUSE[rel];
-  if (p) for (const o of p.offers) if (!html.includes(o.price.replace('.', ',') + (o.priceCurrency === 'RON' ? ' lei' : ' €'))) throw new Error(`${rel}: prețul ${o.price} ${o.priceCurrency} din datele structurate nu apare în pagină`);
+  let p = PRODUSE[rel];
+  if (p && CU_VERSIUNE.has(rel)) {
+    const v = (html.match(/Versiunea (\d+(?:\.\d+)+)/) || [])[1];
+    if (v) p = { ...p, softwareVersion: v };
+  }
+  // blocul scris de mână în pagină (fără data-seo) despre același produs e înlocuit de cel de aici
+  if (p) head = head.replace(/\n?<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi, (b, j) => (/"@type":\s*"SoftwareApplication"/.test(j) ? '' : b));
+  if (p) for (const o of p.offers) if (o.price === '0' ? !/gratuit/i.test(html) : !html.includes(o.price.replace('.', ',') + (o.priceCurrency === 'RON' ? ' lei' : ' €'))) throw new Error(`${rel}: prețul ${o.price} ${o.priceCurrency} din datele structurate nu apare în pagină`);
   head = blocLd(head, 'produs', p);
   head = blocLd(head, 'filme', FILME[rel] && { '@graph': FILME[rel] });
   head = blocLd(head, 'fir', null);
   if (!/"BreadcrumbList"/.test(head)) head = blocLd(head, 'fir', firLd(rel, url, domain, nume));
-
-  if (eArhiva(rel)) head = upsertMeta(head, 'name', 'robots', 'noindex,follow');
 
   return html.replace(hm[0], () => head);
 }

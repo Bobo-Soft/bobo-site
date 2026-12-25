@@ -23,6 +23,19 @@ function write(rel, html) {
   console.log('scris', rel);
 }
 
+// Fără sursele proiectului (altă mașină), pagina publicată rămâne cum e; se schimbă doar titlul și descrierea din <head>.
+function pastreaza(rel, title, description) {
+  const f = path.join(ROOT, rel);
+  const pune = (h, re, v) => h.replace(re, (_, a, b) => a + esc(v) + b);
+  let h = fs.readFileSync(f, 'utf8');
+  h = pune(h, /(<title>)[^<]*(<\/title>)/, title);
+  h = pune(h, /(<meta property="og:title" content=")[^"]*(")/, title);
+  h = pune(h, /(<meta name="description" content=")[^"]*(")/, description);
+  h = pune(h, /(<meta property="og:description" content=")[^"]*(")/, description);
+  fs.writeFileSync(f, h);
+  console.log('păstrat (sursa lipsește)', rel);
+}
+
 function fmtSize(b) {
   return (b / 1073741824).toFixed(2).replace('.', ',') + ' GB';
 }
@@ -115,15 +128,33 @@ function demoPozaVeche(R) {
 
 const GHIDURI = [
   ['poze-vechi-de-familie', 'Familii și arhive', 'Cum repari o poză veche, zgâriată, și o faci tablou',
-    'Poza bunicilor, scanată sau fotografiată: zgârieturile și praful dispar, fața se reface, poza se poate colora și mări pentru tablou.'],
+    'Poza bunicilor, scanată sau fotografiată: zgârieturile și praful dispar, fața se reface, poza se poate colora și mări pentru tablou.',
+    'Cum repari o poză veche zgâriată',
+    'Cum scanezi o poză veche, cum scoți zgârieturile și praful, cum refaci fețele și cum faci din ea un tablou. Pașii, cu un exemplu înainte și după.'],
   ['fotografi-de-nunta', 'Fotografi', 'Tablouri mari și tripticuri din pozele de nuntă sau de botez',
-    'Din fișierele tale, tablouri pe pânză până la 300×200 cm, cu fețe clare și fișierul gata de tipar. Pozele clienților nu ies din calculatorul tău.'],
+    'Din fișierele tale, tablouri pe pânză până la 300×200 cm, cu fețe clare și fișierul gata de tipar. Pozele clienților nu ies din calculatorul tău.',
+    'Tablou canvas și triptic din poze de nuntă',
+    'Pentru fotografi: cum pregătești tablouri și tripticuri din pozele de nuntă sau de botez, cu fețe clare și margine pentru ramă, fără să urci pozele online.'],
   ['biserici-si-parohii', 'Biserici și parohii', 'Portrete vechi și fotografii de arhivă pentru biserică, expoziții și monografii',
-    'Portretele preoților și ale ctitorilor, pozele de la sfințiri și hramuri: reparate, mărite, cu dovadă de dată în blockchain pentru arhivă.'],
+    'Portretele preoților și ale ctitorilor, pozele de la sfințiri și hramuri: reparate, mărite, cu dovadă de dată în blockchain pentru arhivă.',
+    'Restaurare fotografii vechi pentru parohii',
+    'Cum refaci portrete de preoți și ctitori, poze de la sfințiri și hramuri, pentru expoziții și monografii. Fotografiile rămân în calculatorul parohiei.'],
   ['tipografii-si-centre-foto', 'Tipografii și centre foto', 'Fișierul corect pentru tipar: DPI, margine pentru ramă, TIFF',
-    'Spui mărimea, iar aplicația face fișierul: DPI ales după mărime, margine pentru ramă din poză sau oglindită, panouri pentru triptic, JPG sau TIFF.'],
+    'Spui mărimea, iar aplicația face fișierul: DPI ales după mărime, margine pentru ramă din poză sau oglindită, panouri pentru triptic, JPG sau TIFF.',
+    'Fișier pentru tipar: DPI, margine, TIFF',
+    'Cum pregătești o poză pentru tipar: ce DPI se potrivește fiecărei mărimi, marginea pentru ramă, fișier TIFF sau JPG și panouri separate pentru triptic.'],
   ['poster-canva-din-poza-de-telefon', 'Canva și creatori', 'Poster pentru Canva dintr-o poză de pe telefon',
-    'Poza de pe telefon sau din story, mărită pentru poster, sub limita de 48 MB a Canva, cu benzile de story tăiate automat.'],
+    'Poza de pe telefon sau din story, mărită pentru poster, sub limita de 48 MB a Canva, cu benzile de story tăiate automat.',
+    'Poster în Canva din poză de telefon',
+    'Cum faci un poster în Canva dintr-o poză de telefon sau dintr-un story: tai benzile, mărești poza și o salvezi ca JPG sub limita de 48 MB.'],
+  ['rezolutie-poza-tablou-canvas', 'Înainte de comandă', 'Ce rezoluție trebuie să aibă poza pentru un tablou canvas',
+    'Câți pixeli îți trebuie pentru 40×60, 60×90 sau 100×150 cm, cum verifici poza în Windows și ce faci dacă e prea mică.',
+    'Rezoluție poză pentru tablou canvas, tabel',
+    'Câți pixeli trebuie pentru un tablou de 30×40, 60×90 sau 100×150 cm: tabel la 150, 200 și 300 DPI, formula de calcul și ce faci când poza e prea mică.'],
+  ['cum-colorezi-o-poza-alb-negru', 'Poze vechi', 'Cum colorezi o poză alb-negru veche',
+    'Ordinea bună a pașilor, de la scanare la varianta color, și de ce culorile nu sunt neapărat cele adevărate.',
+    'Cum colorezi o poză alb-negru veche',
+    'Cum faci color o poză alb-negru: o scanezi corect, repari zgârieturile, refaci fața, apoi colorezi. Ce culori ghicește AI și ce trebuie să verifici tu.'],
 ];
 
 function cap(eyebrow, titlu, lead) {
@@ -276,8 +307,7 @@ ${GHIDURI.map(([slug, , titlu]) => `      <li><a href="ghiduri/${slug}/index.htm
     </div>
   </div>
 </section>`;
-  pagina(rel, 'BOBO Foto — repară pozele vechi și fă din ele tablouri mari, fără abonament',
-    'Repară zgârieturile și fețele din pozele vechi, colorează și mărește pozele pentru tablouri până la 300×200 cm. Totul local, pozele nu pleacă din calculator. 49,45 € o singură dată, 30 de zile gratuit.',
+  pagina(rel, 'Repară poze vechi și fă tablouri mari | BOBO Foto', 'Repară zgârieturi și fețe, colorează și mărește poze pentru tablouri până la 300×200 cm, pe calculatorul tău. 30 de zile gratuit, apoi 49,45 € o singură dată.',
     body);
 }
 
@@ -342,7 +372,7 @@ function functii() {
     <div class="cta" style="justify-content:center;margin-top:18px"><a class="btn gold" href="../descarcare/index.html">Descarcă</a><a class="btn ghost" href="../preturi/index.html">Prețuri</a></div>
   </div>
 </section>`;
-  pagina(rel, 'Funcții — BOBO Foto', 'Mărire pentru tablouri până la 300×200 cm, zgârieturi și praf reparate, fețe refăcute, colorare, ștergere, comenzi în română, JPG pentru Canva și TIFF, certificat în blockchain.', body);
+  pagina(rel, 'Mărire poze, fețe refăcute, colorare: funcții | BOBO Foto', 'Ce face BOBO Foto pe Windows: mărește poze pentru tablou, repară zgârieturi și fețe, colorează, șterge obiecte și salvează JPG pentru Canva sau TIFF.', body);
 }
 
 // ---------------------------------------------------------------- prețuri
@@ -417,7 +447,7 @@ function preturi() {
     </div>
   </div>
 </section>`;
-  pagina(rel, 'Prețuri — BOBO Foto', `BOBO Foto: 30 de zile gratuit, apoi licență pe viață ${PRET}, o singură plată, fără abonament, pe 2 calculatoare.`, body);
+  pagina(rel, 'Preț program de reparat și mărit poze | BOBO Foto', 'Cât costă BOBO Foto: 30 de zile gratuit, cu toate funcțiile, apoi 49,45 € o singură dată. Fără abonament, fără poze numărate, pe 2 calculatoare.', body);
 }
 
 // ---------------------------------------------------------------- descărcare
@@ -464,7 +494,7 @@ function descarcare() {
     <p>Aplicația e doar pentru Windows. Pentru Mac, Android sau iPhone nu există o versiune.</p>
   </div>
 </section>`;
-  pagina(rel, 'Descarcă BOBO Foto pentru Windows', 'Descarcă BOBO Foto pentru Windows 10 și 11: 30 de zile gratuit, cu toate funcțiile. Cerințe de sistem și instalarea pe scurt.', body);
+  pagina(rel, 'Descarcă programul de reparat poze vechi | BOBO Foto', 'Descarcă BOBO Foto pentru Windows 10 și 11 (2,2 GB) și încearcă toate funcțiile 30 de zile, gratuit, fără card. Vezi cerințele și instalarea pe scurt.', body);
 }
 
 // ---------------------------------------------------------------- întrebări frecvente
@@ -499,14 +529,14 @@ function intrebari() {
     ${q('smartscreen', 'Windows spune „Windows a protejat computerul”. E periculos?', '<p>Nu. Apare pentru orice program nou, încă nesemnat digital. Apeși „Mai multe informații”, apoi „Rulează oricum”. Pașii, cu imagini, sunt în <a href="../instalare/index.html">tutorialul de instalare</a>.</p>')}
   </div>
 </section>`;
-  pagina(rel, 'Întrebări frecvente — BOBO Foto', 'Răspunsuri despre BOBO Foto: pozele și internetul, certificatul în blockchain, zgârieturi și poze vechi, tablouri și Canva, licența, calculatoarele.', body);
+  pagina(rel, 'Poze vechi, tablouri și tipar: întrebări | BOBO Foto', 'Ajung pozele pe internet? Cum scanez o poză veche? Cât de mare iese tabloul? Culorile sunt cele reale? Răspunsuri scurte despre BOBO Foto și licență.', body);
 }
 
 // ---------------------------------------------------------------- ghiduri dedicate fiecărui fel de client
 function ghiduri() {
   const lista = GHIDURI.map(([slug, cine, titlu, rezumat]) => `
       <div class="box"><div class="eyebrow">${esc(cine)}</div><h3><a href="${slug}/index.html">${esc(titlu)}</a></h3><p>${esc(rezumat)}</p></div>`).join('');
-  pagina('foto/ghiduri/index.html', 'Ghiduri — BOBO Foto', 'Ghiduri BOBO Foto pentru familii, fotografi, biserici, tipografii și creatori: poze vechi reparate, tablouri, fișiere pentru tipar și Canva.',
+  pagina('foto/ghiduri/index.html', 'Ghiduri: poze vechi, tablouri canvas, tipar | BOBO Foto', 'Ghiduri gratuite: cum repari și colorezi o poză veche, ce rezoluție trebuie pentru un tablou canvas, cum pregătești fișierul pentru tipografie sau Canva.',
     cap('Ghiduri', 'Ghiduri BOBO Foto', 'Pentru fiecare fel de lucrare, pașii potriviți.') + `
 <section class="sec"><div class="wrap"><div class="g3">${lista}
 </div></div></section>`);
@@ -582,10 +612,84 @@ function ghiduri() {
       </ol>
       <h2>Texte și emoji de pe story</h2>
       <p>Textele albe și etichetele le poate găsi singur: „Șterge ceva” → „🔎 Găsește automat texte și etichete”, verifici, apoi „Șterge acum”.</p>`,
+    'rezolutie-poza-tablou-canvas': `
+      <p>Răspunsul scurt: pentru un tablou de 60×90 cm la 150 DPI îți trebuie 3543×5315 pixeli, iar la 200 DPI, 4724×7087. Contează numărul de pixeli, nu câți MB are fișierul. Mai jos ai tabelul pe mărimi, formula și ce poți face când poza e prea mică.</p>
+      <h2>Câți pixeli îți trebuie, pe mărimi</h2>
+      <div class="table-wrap"><table class="cmp">
+        <thead><tr><th>Tabloul</th><th>150 DPI</th><th>200 DPI</th><th>300 DPI</th></tr></thead>
+        <tbody>
+          <tr><td>30×40 cm</td><td>1772×2362</td><td>2362×3150</td><td>3543×4724</td></tr>
+          <tr><td>40×60 cm</td><td>2362×3543</td><td>3150×4724</td><td>4724×7087</td></tr>
+          <tr><td>50×70 cm</td><td>2953×4134</td><td>3937×5512</td><td>5906×8268</td></tr>
+          <tr><td>60×90 cm</td><td>3543×5315</td><td>4724×7087</td><td>7087×10630</td></tr>
+          <tr><td>70×100 cm</td><td>4134×5906</td><td>5512×7874</td><td>8268×11811</td></tr>
+          <tr><td>80×120 cm</td><td>4724×7087</td><td>6299×9449</td><td>9449×14173</td></tr>
+          <tr><td>100×150 cm</td><td>5906×8858</td><td>7874×11811</td><td>11811×17717</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small muted">Valorile sunt calculate cu formula de mai jos și rotunjite, fără marginea care se îndoaie pe ramă.</p>
+      <h2>Formula, pentru orice mărime</h2>
+      <p><strong>Pixeli = centimetri ÷ 2,54 × DPI.</strong> DPI înseamnă câte puncte se tipăresc pe un inch, adică pe 2,54 cm. Pentru o latură de 90 cm la 150 DPI: 90 ÷ 2,54 × 150 = 5315 pixeli.</p>
+      <p>Merge și invers, ca să afli cât de mare poți tipări: pixeli ÷ DPI × 2,54. O poză de 4000×3000 pixeli dă cam 68×51 cm la 150 DPI sau 34×25 cm la 300 DPI.</p>
+      <h2>Ce DPI alegi</h2>
+      <p>Întâi întreabă tipografia: ea știe ce cere imprimanta și pânza ei. Ca reper, un tablou mare se privește de la distanță, deci are nevoie de mai puține puncte decât o poză ținută în mână. BOBO Foto alege singur așa: 300 DPI până la 45 cm, 240 până la 90 cm, 200 până la 150 cm și 150 peste. Poți pune și tu un DPI fix.</p>
+      <h2>Nu uita marginea pentru ramă</h2>
+      <p>La pânza întinsă pe ramă, o parte din imagine se îndoaie pe lateral. Cu 3 cm de fiecare parte, un tablou de 60×90 cm are nevoie de un fișier de 66×96 cm. La 150 DPI asta înseamnă 3898×5669 pixeli. Dacă ai un cap sau un text aproape de margine, cere marginea oglindită: lateralul se face din imaginea reflectată, iar poza rămâne întreagă pe față.</p>
+      <h2>Cum afli câți pixeli are poza</h2>
+      <ol class="vsteps">
+        <li><div>În Windows, clic dreapta pe fișier → Proprietăți → Detalii. Cauți „Dimensiuni”, „Lățime” și „Înălțime”.</div></li>
+        <li><div>Compari cu tabelul. Dacă tabloul are alte proporții decât poza, o parte se taie, așa că numeri doar pixelii care rămân.</div></li>
+        <li><div>Verifici și claritatea: mărești poza pe ecran și te uiți la ochi. O poză mișcată rămâne mișcată, oricâți pixeli ar avea.</div></li>
+      </ol>
+      <h2>Poza e prea mică. Ce faci?</h2>
+      <ul class="feat">
+        <li><strong>Caută originalul.</strong> Poza primită prin mesagerie sau salvată de pe o rețea socială poate fi mai mică decât cea făcută de telefon. Cere fișierul original de la cine a făcut-o.</li>
+        <li><strong>Scanează din nou,</strong> dacă e pe hârtie. O poză de 9×13 cm dă 1063×1535 pixeli la 300 DPI și 2126×3071 la 600 DPI.</li>
+        <li><strong>Alege un tablou mai mic</strong> sau tipărește cu DPI mai mic, dacă tipografia e de acord.</li>
+        <li><strong>Mărește poza cu un program care adaugă pixeli noi.</strong> Nu schimba doar numărul DPI din fișier: numărul de pixeli rămâne același.</li>
+      </ul>
+      <h2>Cum te ajută BOBO Foto</h2>
+      <p>Deschizi poza și vezi pe loc câți pixeli are și dacă e clară. La „Fă un tablou din poză”, fiecare mărime are o culoare: verde iese foarte bine, galben iese bine, roșu înseamnă că poza e prea mică. Aplicația desenează pixeli noi, adaugă marginea pentru ramă și salvează JPG sau TIFF.</p>
+      <figure class="figure"><img src="${R3}foto/img/07-pas2-fa-un-tablou.jpg" alt="Mărimile de tablou din BOBO Foto, cu butoane verzi și galbene după cât de bine iese poza" loading="lazy"><figcaption>Culoarea butonului îți spune dacă poza ajunge pentru mărimea aleasă.</figcaption></figure>
+      <p>Pixelii noi sunt desenați de AI. Pentru o poză foarte mică rezultatul poate fi doar aproximativ, de aceea apeși „Arată-mi de aproape cum va arăta tipărit” înainte să comanzi. Totul se face pe calculatorul tău, fără să urci poza undeva.</p>
+      <p>Mai departe: <a href="../tipografii-si-centre-foto/index.html">cum arată fișierul corect pentru tipar</a> și <a href="../poze-vechi-de-familie/index.html">cum repari o poză veche înainte de tablou</a>.</p>`,
+    'cum-colorezi-o-poza-alb-negru': `
+      <p>O poză alb-negru se poate colora automat, cu un program care ghicește culorile, sau manual, zonă cu zonă, într-un editor foto. Automat durează puțin și nu cere pricepere. Manual durează mult, dar alegi tu fiecare culoare. În ambele cazuri, rezultatul depinde de cât de curată e poza de la care pornești.</p>
+      <h2>1. Începe cu o copie bună</h2>
+      <ul class="feat">
+        <li>Scanează la 300–600 DPI, <strong>color</strong>, chiar dacă poza e alb-negru. Oprește „îmbunătățirile” automate ale scannerului.</li>
+        <li>Fără scanner, fotografiaz-o cu telefonul, drept de deasupra, la lumină naturală, fără bliț.</li>
+        <li>Păstrează fișierul scanat așa cum e. Lucrezi pe o copie, iar originalul rămâne în arhivă.</li>
+      </ul>
+      <h2>2. Repară înainte să colorezi</h2>
+      <p>O zgârietură albă sau o pată poate fi luată drept parte din haină ori din față. De aceea ordinea bună este: zgârieturi și praf, apoi fețe, apoi culoare.</p>
+      <p>În BOBO Foto alegi „Șterge ceva din poză”, apoi „Găsește zgârieturile și praful”. Aplicația le marchează cu roșu. Tu ștergi cu radiera marcajul de pe ce nu e zgârietură, pictezi ce a scăpat și apeși „Șterge acum”. Pentru chipuri alegi „Refă fețele” și cauți o putere la care omul arată ca el. La o poză de familie, asemănarea contează mai mult decât claritatea.</p>
+      <h2>3. Colorează</h2>
+      <ol class="vsteps">
+        <li><div>La pasul „Ce vrei să faci?” alegi „Colorează o poză alb-negru sau schimbă fundalul”.</div></li>
+        <li><div>Bifezi „Colorează poza alb-negru”. Fundalul îl lași pe „păstrează-l”.</div></li>
+        <li><div>Apeși „Mai departe” și compari înainte și după.</div></li>
+        <li><div>Salvezi varianta color. Salvează separat și varianta reparată, necolorată.</div></li>
+      </ol>
+      <p>Poți și să scrii direct ce vrei: „colorează poza veche și fă-o tablou 40x60”. Vezi planul, apoi apeși „Fă asta”.</p>
+      <figure class="figure"><img src="${R3}foto/img/poza-veche-detaliu.jpg" alt="Fața dintr-o poză veche: înainte, reparată alb-negru și colorată" loading="lazy"><figcaption>Aceeași față înainte, reparată și colorată. ${NOTA_DEMO}</figcaption></figure>
+      <h2>Sunt culorile adevărate?</h2>
+      <p>Nu neapărat. O poză alb-negru păstrează cât de luminos era un lucru, nu ce culoare avea. O rochie roșie și una verde pot ieși în același gri. Programul ghicește după ce vede în imagine: pielea, cerul și iarba ies de obicei firesc, dar hainele pot ieși în altă culoare decât erau.</p>
+      <h2>Ce verifici la final</h2>
+      <ul class="feat">
+        <li><strong>Pielea:</strong> fața, gâtul și mâinile aceluiași om ar trebui să aibă nuanțe apropiate.</li>
+        <li><strong>Marginile:</strong> culoarea hainei să nu treacă pe piele sau pe fundal.</li>
+        <li><strong>Obiectele cunoscute:</strong> uniforme, steaguri, costume populare. Dacă știi culoarea reală și a ieșit alta, nu prezenta poza ca document fidel.</li>
+        <li><strong>Amintirile familiei:</strong> întreabă-i pe cei mai în vârstă ce culoare avea rochia sau casa și notează răspunsul lângă poză.</li>
+      </ul>
+      <p>Dacă vrei neapărat o anumită culoare la o haină, o pictezi manual într-un editor foto cu straturi. Pentru o expoziție sau o monografie, scrie sub imagine „colorată digital” și arată, dacă poți, și originalul.</p>
+      <h2>Unde ajunge poza ta</h2>
+      <p>La un serviciu online, poza se trimite pe serverul lui, așa că citește întâi ce face cu fișierele. BOBO Foto colorează pe calculatorul tău, cu Windows 10 sau 11, iar poza nu pleacă nicăieri.</p>
+      <p>Vrei să o pui pe perete? Vezi <a href="../rezolutie-poza-tablou-canvas/index.html">ce rezoluție îți trebuie pentru tablou</a> și <a href="../poze-vechi-de-familie/index.html">toți pașii pentru o poză veche de familie</a>.</p>`,
   };
-  for (const [slug, cine, titlu, rezumat] of GHIDURI) {
+  for (const [slug, cine, titlu, , scurt, descriere] of GHIDURI) {
     const rel = `foto/ghiduri/${slug}/index.html`;
-    pagina(rel, `${titlu} — BOBO Foto`, rezumat, `
+    pagina(rel, `${scurt} | BOBO Foto`, descriere, `
 <div class="page-head"><div class="wrap">
   <div class="eyebrow"><a href="../../index.html">BOBO Foto</a> › <a href="../index.html">Ghiduri</a> › ${esc(cine)}</div>
   <h1>${esc(titlu)}</h1>
@@ -598,8 +702,9 @@ ${continut[slug]}
 }
 
 // ---------------------------------------------------------------- tutoriale
-function tutorial(fisier, rel, video, descriere) {
+function tutorial(fisier, rel, video, title, descriere) {
   const R = '../../';
+  if (!fs.existsSync(path.join(SRC, 'marketing', fisier))) return pastreaza(rel, title, descriere);
   const md = fs.readFileSync(path.join(SRC, 'marketing', fisier), 'utf8');
   const { titlu, corp } = fara_titlu(md);
   let html = markdown(imagini(corp, R), { headingOffset: 0 });
@@ -617,11 +722,12 @@ function tutorial(fisier, rel, video, descriere) {
     </aside>
   </div>
 </div></section>`;
-  write(rel, pageShell({ rel, title: `${titlu} — BOBO Foto`, description: descriere, body }));
+  write(rel, pageShell({ rel, title, description: descriere, body }));
 }
 
 // ---------------------------------------------------------------- legal
 function legal(fisier, rel, titlu, descriere) {
+  if (!fs.existsSync(path.join(SRC, 'docs', fisier))) return pastreaza(rel, `${titlu} — BOBO Foto`, descriere);
   let md = fs.readFileSync(path.join(SRC, 'docs', fisier), 'utf8');
   md = md.replace(/^#\s+.+$/m, '');
   const body = `<section class="sec"><div class="wrap"><article class="prose"><h1>${esc(titlu)}</h1>${markdown(md)}</article></div></section>`;
@@ -635,9 +741,11 @@ descarcare();
 intrebari();
 ghiduri();
 tutorial('tutorial-instalare.md', 'foto/instalare/index.html', 'reel-1-instalare',
-  'Cum instalezi BOBO Foto pe Windows, pas cu pas: descărcarea, avertismentul Windows, installerul, prima pornire, activarea.');
+  'Instalare pe Windows, pas cu pas, cu imagini | BOBO Foto',
+  'Cum instalezi BOBO Foto pe Windows 10 sau 11: descărcarea, avertismentul SmartScreen, prima pornire, activarea cu cheie și activarea fără internet.');
 tutorial('tutorial-folosire.md', 'foto/folosire/index.html', 'reel-2-folosire',
-  'Cum faci un tablou pe pânză cu BOBO Foto: alegi poza, mărimea, verifici și salvezi pentru Canva sau tipografie.');
+  'Cum faci un tablou pe pânză din poza ta | BOBO Foto',
+  'Tutorial cu capturi: alegi poza, vezi ce mărime de tablou iese bine, compari înainte și după, apoi salvezi fișierul pentru Canva sau pentru tipografie.');
 const DOC_LEGALE = [
   ['TERMENI.md', 'termeni', 'Termeni și condiții', 'Cumpărarea licenței BOBO Foto: prețul, plata prin Stripe, banii înapoi în 14 zile, garanția.'],
   ['EULA_ro.md', 'eula', 'Contractul de licență (EULA)', 'Contractul de licență pentru utilizatorul final BOBO Foto.'],

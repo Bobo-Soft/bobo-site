@@ -35,7 +35,7 @@ const descarca = `<a class="btn gold" href="${C.url}" rel="noopener">Descarcă g
 const plan = (id, titlu, lei, eur, cine, linii, ales) => `<div class="plan${ales ? ' featured' : ''}"><h3>${titlu}</h3><p class="price">${lei} lei <span class="muted small">/ ${eur} €</span></p><p class="per">${cine}</p><ul>${linii.map((x) => `<li>${x}</li>`).join('')}</ul><div class="actions"><a class="btn ${ales ? 'gold' : 'ghost'}" href="${COS}${id}" rel="nofollow">Cumpără: ${lei} lei</a></div></div>`;
 out('kineto/index.html', {
   title: 'BOBO Kineto: program pentru cabinetul de kinetoterapie',
-  description: 'Pacienți, programări, evaluări, planuri, exerciții cu desene, registru și facturi pentru fizioterapeuți, pe calculatorul tău cu Windows. Fără abonament: 299 lei o singură dată. 30 de zile gratuit.',
+  description: 'Program pentru fizioterapeuți, pe Windows: evaluări, planuri, exerciții, registru și facturi. 299 lei o singură dată, fără abonament. 30 de zile gratuit.',
   body: `${STIL}
 <div class="page-head"><div class="wrap">
   <div class="eyebrow">BOBO Kineto · pentru fizioterapeuți și kinetoterapeuți · Windows 10 și 11</div>
@@ -130,6 +130,9 @@ out('kineto/index.html', {
   <details><summary>Suntem mai mulți fizioterapeuți. Merge?</summary><p>Da, pe același calculator. Fiecare coleg are contul lui, cu parola și culorile lui. Administratorul alege rolul fiecăruia: administrator, fizioterapeut sau recepție. Fizioterapeuții pot deschide toate dosarele cabinetului. Recepția face programări și încasări, fără să vadă evaluările, planurile și prescripțiile. Pentru mai mulți fizioterapeuți alegi pachetul de 3 sau de 5.</p></details>
   <details><summary>Pot aduce pacienții din alt program sau din Excel?</summary><p>Da, din Excel salvat ca CSV: numele, telefonul, emailul și alte date de bază. Fișele din alte programe nu se importă automat; le poți atașa ca fișiere la dosar.</p></details>
   <details><summary>Registrul din program ține loc de cel pe hârtie?</summary><p>Are coloanele din modelul Colegiului și se tipărește. Dacă poți renunța la cel pe hârtie depinde de cerințele în vigoare ale Colegiului și ale direcției de sănătate publică din județul tău. Întreabă-i înainte.</p></details>
+  <details><summary>Pacienții pot semna acordul informat pe ecran?</summary><p>Da, dar aceasta este o semnătură electronică simplă, care poate fi contestată. Acordurile importante semnează-le pe hârtie: le tipărești din dosar, cu numele și datele completate.</p></details>
+  <details><summary>Pot vinde pachete de ședințe?</summary><p>Da. Scrii câte ședințe are pachetul și prețul, iar fiecare ședință făcută se scade singură. Dacă pacientul renunță, programul socotește ce s-a folosit și cât ai de dat înapoi.</p></details>
+  <details><summary>Chitanța din program ține loc de bon fiscal?</summary><p>Nu. O societate comercială (SRL, SA) trece încasările în numerar și cu cardul prin casa de marcat. Programul nu este legat la casa de marcat și nu trimite facturile la ANAF: face fișierul e-Factura (XML), iar tu îl încarci în SPV. Confirmă obligațiile tale cu contabilul.</p></details>
   <details><summary>De ce îmi arată Windows un avertisment la instalare?</summary><p>Programul este nou și nu are încă un certificat Windows plătit, așa că SmartScreen avertizează. Apeși „Mai multe informații”, apoi „Executare în orice caz”. Poți verifica fișierul descărcat după codul SHA-256 din <a href="ghid/index.html#instalare">ghid</a>.</p></details>
   <details><summary>Primesc factură?</summary><p>Plata o încasează Stripe, care îți trimite pe email documentul de plată. Noi nu emitem separat o factură și nu îți putem garanta că pe document apare CUI-ul cabinetului. Dacă ai nevoie de el pentru contabilitate, scrie-ne înainte să cumperi.</p></details>
   <details><summary>Pot primi banii înapoi?</summary><p>Da, în 14 zile de la plată, fără motiv, și dacă ai cumpărat pe cabinet. Cel mai simplu este pe pagina <a href="retragere/index.html">Retrage-te din contract aici</a>. Primești toți banii în cel mult 14 zile.</p></details>
@@ -137,7 +140,7 @@ out('kineto/index.html', {
 
 <section class="sec" id="ghiduri"><div class="wrap">
   <h2>Ghiduri utile pentru cabinet</h2>
-  <p><a href="ghiduri/registru-de-pacienti-fizioterapeut/index.html">Registrul de pacienți, coloană cu coloană</a> · <a href="ghiduri/fisa-de-evaluare-kinetoterapie/index.html">Fișa de evaluare în kinetoterapie</a></p>
+  <p><a href="ghiduri/registru-de-pacienti-fizioterapeut/index.html">Registrul de pacienți, coloană cu coloană</a> · <a href="ghiduri/fisa-de-evaluare-kinetoterapie/index.html">Fișa de evaluare în kinetoterapie</a> · <a href="ghiduri/acord-informat-kinetoterapie/index.html">Acordul informat</a> · <a href="ghiduri/plan-de-tratament-kinetoterapie/index.html">Planul de tratament</a> · <a href="ghiduri/goniometrie-durere-forta-cum-notezi/index.html">Goniometrie, durere și forță: cum le notezi</a></p>
 </div></section>
 
 <section class="sec" id="descarca"><div class="wrap">

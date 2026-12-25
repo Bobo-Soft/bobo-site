@@ -36,7 +36,7 @@ const descarca = `<a class="btn gold" href="${C.url}" rel="noopener">Descarcă g
 const plan = (id, titlu, lei, eur, cine, linii, ales) => `<div class="plan${ales ? ' featured' : ''}"><h3>${titlu}</h3><p class="price">${lei} lei <span class="muted small">/ ${eur} €</span></p><p class="per">${cine}</p><ul>${linii.map((x) => `<li>${x}</li>`).join('')}</ul><div class="actions"><a class="btn ${ales ? 'gold' : 'ghost'}" href="${COS}${id}" rel="nofollow">Cumpără: ${lei} lei</a></div></div>`;
 out('cabinet/index.html', {
   title: 'BOBO Cabinet: program pentru cabinetul de psihologie',
-  description: 'Clienți, programări, notițe, contracte, registre, chitanțe și facturi pentru psihologi, pe calculatorul tău cu Windows. Fără abonament: 299 lei o singură dată. 30 de zile gratuit.',
+  description: 'Program pentru psihologi, pe Windows: dosare criptate, programări, contracte, registre și facturi. 299 lei o singură dată, fără abonament. 30 de zile gratuit.',
   body: `${STIL}
 <div class="page-head"><div class="wrap">
   <div class="eyebrow">BOBO Cabinet · pentru psihologi · Windows 10 și 11</div>
@@ -124,6 +124,9 @@ out('cabinet/index.html', {
   <details><summary>Pot lucra pe două calculatoare?</summary><p>Licența merge pe cel mult 3 calculatoare, dar fiecare își ține datele lui. Ca să treci pe altul, duci copia de siguranță. Nu lucra în paralel pe două calculatoare la aceiași clienți.</p></details>
   <details><summary>Suntem mai mulți psihologi pe același calculator. Merge?</summary><p>Da. Fiecare are cabinetul lui în program, cu parola, datele și culorile lui, separate de ale celorlalți. Pentru mai mulți psihologi alegi pachetul de 3 sau de 5.</p></details>
   <details><summary>Pot aduce clienții din alt program sau din Excel?</summary><p>Da, din Excel salvat ca CSV: numele, telefonul, emailul și alte date de bază. Notițele din alte programe nu se importă automat; le poți atașa ca fișiere la dosar.</p></details>
+  <details><summary>Are registrele cerute de Colegiul Psihologilor?</summary><p>Are registrul actelor profesionale, al contractelor și al corespondenței, cu coloanele din anexele Hotărârii nr. 3/2013. Le tipărești din program. Semnătura beneficiarului și matca timbrului se pun pe hârtie, deci programul pregătește registrul, nu îl înlocuiește.</p></details>
+  <details><summary>Clienții pot semna contractul și acordurile pe ecran?</summary><p>Da, dar aceasta este o semnătură electronică simplă, care poate fi contestată. Contractele și acordurile importante semnează-le pe hârtie: le tipărești din dosar, cu numele și datele completate.</p></details>
+  <details><summary>Programul trimite facturile în SPV?</summary><p>Nu. Programul face fișierul e-Factura (XML), iar tu îl încarci în SPV. Nu trimite nimic la ANAF. Obligațiile tale confirmă-le cu contabilul.</p></details>
   <details><summary>De ce îmi arată Windows un avertisment la instalare?</summary><p>Programul este nou și nu are încă un certificat Windows plătit, așa că SmartScreen avertizează. Apeși „Mai multe informații”, apoi „Executare în orice caz”. Poți verifica fișierul descărcat după codul SHA-256 din <a href="ghid/index.html#instalare">ghid</a>.</p></details>
   <details><summary>Primesc factură?</summary><p>Plata o încasează Stripe, care îți trimite pe email documentul de plată. Noi nu emitem separat o factură și nu îți putem garanta că pe document apare CUI-ul cabinetului. Dacă ai nevoie de el pentru contabilitate, scrie-ne înainte să cumperi.</p></details>
   <details><summary>Pot primi banii înapoi?</summary><p>Da, în 14 zile de la plată, fără motiv, și dacă ai cumpărat pe cabinet. Cel mai simplu este pe pagina <a href="retragere/index.html">Retrage-te din contract aici</a>. Primești toți banii în cel mult 14 zile.</p></details>
@@ -131,7 +134,7 @@ out('cabinet/index.html', {
 
 <section class="sec" id="ghiduri"><div class="wrap">
   <h2>Ghiduri utile pentru cabinet</h2>
-  <p><a href="ghiduri/registre-profesionale-psiholog/index.html">Registrele profesionale ale psihologului</a> · <a href="ghiduri/pastrarea-dosarelor-psiholog/index.html">Cât timp se păstrează dosarele</a></p>
+  <p><a href="ghiduri/registre-profesionale-psiholog/index.html">Registrele profesionale ale psihologului</a> · <a href="ghiduri/pastrarea-dosarelor-psiholog/index.html">Cât timp se păstrează dosarele</a> · <a href="ghiduri/consimtamant-informat-psiholog/index.html">Consimțământul informat, inclusiv la minori</a> · <a href="ghiduri/contract-prestari-servicii-psihologice/index.html">Contractul de prestări servicii psihologice</a> · <a href="ghiduri/timbru-profesional-psiholog/index.html">Timbrul profesional</a></p>
 </div></section>
 
 <section class="sec" id="descarca"><div class="wrap">
