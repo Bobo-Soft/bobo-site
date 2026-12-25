@@ -63,8 +63,9 @@ function bakeDownloads(html) {
 function lansareBlock(tip, R) {
   if (!lansareActiva) return '';
   const pana = esc(L.pana_la);
-  const ro = `<strong>${esc(L.pret_ron)}</strong> în loc de <s>${esc(L.pret_normal_ron)}</s> · <strong>${esc(L.pret_eur)}</strong> în loc de <s>${esc(L.pret_normal_eur)}</s> · preț de lansare ${esc(L.text_ro)}`;
-  const en = `<strong>${esc(L.pret_eur)}</strong> instead of <s>${esc(L.pret_normal_eur)}</s> · <strong>${esc(L.pret_ron)}</strong> instead of <s>${esc(L.pret_normal_ron)}</s> · launch price ${esc(L.text_en)}`;
+  // fără preț tăiat / „în loc de”: regula Omnibus (prețul anterior = cel mai mic din ultimele 30 de zile)
+  const ro = `Preț de lansare: <strong>${esc(L.pret_ron)} / ${esc(L.pret_eur)}</strong> ${esc(L.text_ro)}. De la 1 ianuarie: ${esc(L.pret_normal_ron)} / ${esc(L.pret_normal_eur)}.`;
+  const en = `Launch price: <strong>${esc(L.pret_eur)}</strong> ${esc(L.text_en)}. From 1 January: ${esc(L.pret_normal_eur)}.`;
   if (tip === 'banda') {
     return `<div class="launch-bar" data-lansare-pana="${pana}" role="note"><div class="wrap"><span>${ro}</span> <a href="${R}transcriere/preturi/index.html">Vezi prețurile →</a></div></div>`;
   }
