@@ -1,0 +1,11 @@
+{
+  "_despre": "Descărcarea BOBO HACCP (GitHub Releases, Bobo-Soft/bobo-haccp-releases). Mărimea și SHA-256 se completează din instalatorul real. Citit de scripts/genereaza-haccp.mjs. Prețurile trebuie să fie aceleași cu cele din Stripe și din serverul de licențe (PACHETE_HACCP).",
+  "versiune": "1.0.0",
+  "data": "2026-12-25",
+  "fisier": "BOBO.HACCP_1.0.0_x64-setup.exe",
+  "url": "https://github.com/Bobo-Soft/bobo-haccp-releases/releases/download/v1.0.0/BOBO.HACCP_1.0.0_x64-setup.exe",
+  "marime_octeti": 4644132,
+  "sha256": "ee3db4de324e7a74a88309686851055971e44d0653422a9a8773f0c4ff57c4d8",
+  "video_instalare": "../video/instalare.mp4",
+  "video_folosire": "../video/folosire.mp4"
+}
