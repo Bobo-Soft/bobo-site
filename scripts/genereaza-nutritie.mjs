@@ -254,7 +254,7 @@ out('nutritie/ghid/index.html', {
   <h2>8. Pachete, chitanțe și facturi</h2>
   <ol class="cab-pasi">
     <li><b>Pachet.</b> În dosar, fila „Plăți” → „Vinde pachet sau abonament”. Ședințele se scad singure.</li>
-    <li><b>Factura.</b> În fila „Plăți” apeși „Factură”: programul propune ce nu ai facturat încă. La „Plata” alegi dacă s-a plătit acum și cum. La numerar iese și chitanța.</li>
+    <li><b>Factura.</b> În fila „Plăți” apeși „Factură”: programul propune ce nu ai facturat încă. La „Plata” alegi dacă s-a plătit acum și cum. La numerar iese și chitanța. Dacă ești plătitor de TVA, alege cota la fiecare serviciu, în Setări → Servicii; unde lipsește, programul o cere înainte să emită factura.</li>
     <li><b>Numai încasare.</b> Apeși „Încasare nouă”. La numerar poți bifa „Emite și chitanță”. Dacă faci factura mai târziu, programul te întreabă dacă banii sunt deja trecuți: apeși „Da, leag-o”.</li>
     <li><b>În rate sau cu reducere.</b> Pe factură scrii suma mai mică. Programul te întreabă ce este diferența: „Rămâne de plată” (factura următoare propune restul) sau „Este o reducere”.</li>
     <li><b>Proforma.</b> O faci cu butonul „Proformă”. Când clientul acceptă, apeși „Fă factură” în dreptul ei.</li>
@@ -280,7 +280,7 @@ out('nutritie/ghid/index.html', {
 <section class="sec" id="licenta"><div class="wrap prose">
   <h2>11. Licența</h2>
   <p>După plată, cheia apare pe loc pe pagina de confirmare. O copiezi, o lipești în Setări → Licență și apeși „Activează”. O trimitem și pe email; poți lipi tot rândul din mesaj, programul găsește cheia în el. Descarcă și fișierul cu confirmarea comenzii.</p>
-  <p>Schimbi calculatorul? Pe cel vechi apeși „Mută pe alt calculator” și locul se eliberează. Dacă s-a stricat, ne scrii și îl eliberăm noi.</p>
+  <p>Schimbi calculatorul? Pe cel vechi apeși „Mută pe alt calculator” și locul se eliberează. Înainte de eliberare programul îți arată cheia, iar după aceea o poți copia de pe ecran. Dacă vechiul calculator s-a stricat, ne scrii și îl eliberăm noi.</p>
   ${v('<p><a class="btn gold" href="../index.html#pret">Vezi prețurile</a></p>')}
 </div></section>
 <section class="sec" id="probleme"><div class="wrap prose">
