@@ -75,6 +75,18 @@ export const SUBNAV = {
       ['ssm/retragere/index.html', 'Retrage-te din contract'],
     ],
   },
+  haccp: {
+    titlu: 'BOBO HACCP',
+    linkuri: [
+      ['haccp/index.html', 'Prezentare'],
+      ['haccp/index.html#functii', 'Funcții'],
+      ['haccp/index.html#pret', 'Preț'],
+      ['haccp/ghid/index.html', 'Instalare și ghid'],
+      ['haccp/index.html#intrebari', 'Întrebări'],
+      ['haccp/termeni/index.html', 'Termeni și confidențialitate'],
+      ['haccp/retragere/index.html', 'Retrage-te din contract'],
+    ],
+  },
   'bac-istorie': {
     titlu: 'BAC Istorie',
     linkuri: [

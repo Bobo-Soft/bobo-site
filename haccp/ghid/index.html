@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ghid BOBO HACCP: instalare și folosire pas cu pas</title>
+<meta name="description" content="Cum instalezi BOBO HACCP, cum pregătești dosarul unității, cum lucrezi la planul HACCP, cum ții registrele zilnice, alergenii, loturile și instruirile și cum faci copia de siguranță.">
+<link rel="canonical" href="https://bobobrowser.eu/haccp/ghid/">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="stylesheet" href="/fonts/fonturi.css">
+<link rel="stylesheet" href="../../css/site.css">
+<meta property="og:url" content="https://bobobrowser.eu/haccp/ghid/">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BOBO Soft">
+<meta property="og:title" content="Ghid BOBO HACCP: instalare și folosire pas cu pas">
+<meta property="og:description" content="Cum instalezi BOBO HACCP, cum pregătești dosarul unității, cum lucrezi la planul HACCP, cum ții registrele zilnice, alergenii, loturile și instruirile și cum faci copia de siguranță.">
+<meta property="og:image" content="https://bobobrowser.eu/img/og-bobo-soft-2026.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" data-seo="filme">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","name":"Cum instalezi BOBO HACCP","description":"Instalarea programului BOBO HACCP și prima pornire, pas cu pas.","duration":"PT1M32S","uploadDate":"2026-12-25T12:00:00+02:00","inLanguage":"ro","thumbnailUrl":"https://bobobrowser.eu/haccp/img/azi.jpg","contentUrl":"https://bobobrowser.eu/haccp/video/instalare.mp4","publisher":{"@type":"Organization","@id":"https://bobobrowser.eu/#org","name":"BOBO Soft","url":"https://bobobrowser.eu/"}},{"@type":"VideoObject","name":"O zi în BOBO HACCP","description":"Planul HACCP, temperaturi, curățenie, recepție, alergeni, loturi și foaia zilei pe telefon în BOBO HACCP.","duration":"PT2M29S","uploadDate":"2026-12-25T12:00:00+02:00","inLanguage":"ro","thumbnailUrl":"https://bobobrowser.eu/haccp/img/luna.jpg","contentUrl":"https://bobobrowser.eu/haccp/video/folosire.mp4","publisher":{"@type":"Organization","@id":"https://bobobrowser.eu/#org","name":"BOBO Soft","url":"https://bobobrowser.eu/"}}]}</script>
+<script type="application/ld+json" data-seo="fir">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BOBO Soft","item":"https://bobobrowser.eu/"},{"@type":"ListItem","position":2,"name":"BOBO HACCP","item":"https://bobobrowser.eu/haccp/"},{"@type":"ListItem","position":3,"name":"De la instalare la registrele de azi","item":"https://bobobrowser.eu/haccp/ghid/"}]}</script>
+</head>
+<body data-root="../../">
+<!-- #antet -->
+<a class="skip" href="#continut">Sari la conținut</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../../index.html" aria-label="BOBO — prima pagină"><img src="../../img/bobo-wordmark-360.png" alt="BOBO" width="106" height="30"><span data-i18n="brandSub">Soft</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="main" id="nav" aria-label="Meniu principal">
+      <a href="../../index.html#produse" data-nav="produse" data-i18n="navProducts">Produse</a>
+      <a href="../../index.html#aplicatii" data-nav="atlase" data-i18n="navAtlases">Atlase</a>
+      <a href="../../transcriere/index.html" data-nav="transcriere">BOBO Transcriere</a>
+      <a href="../../cabinet/index.html" data-nav="cabinet">BOBO Cabinet</a>
+      <a href="../../kineto/index.html" data-nav="kineto">BOBO Kineto</a>
+      <a href="../../traducator/index.html" data-nav="traducator">BOBO Traducător</a>
+      <a href="../../nutritie/index.html" data-nav="nutritie">BOBO Nutriție</a>
+      <a href="../../ssm/index.html" data-nav="ssm">BOBO SSM</a>
+      <a href="../../haccp/index.html" data-nav="haccp" aria-current="page">BOBO HACCP</a>
+      <a href="../../bac-istorie/index.html" data-nav="bac-istorie">BAC Istorie</a>
+      <a href="../../browser/index.html" data-nav="browser">BOBO Browser</a>
+      <a href="../../foto/index.html" data-nav="foto">BOBO Foto</a>
+      <a href="../../mypc/index.html" data-nav="mypc">My PC</a>
+      <a href="../../scandoc/index.html" data-nav="scandoc">ScanDoc</a>
+      <a href="../../index.html#noutati" data-nav="noutati" data-i18n="navNews">Noutăți</a>
+      <a href="../../index.html#despre" data-nav="despre" data-i18n="navAbout">Despre noi</a>
+      <a href="../../index.html#contact" data-nav="contact" data-i18n="navContact">Contact</a>
+    </nav>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Stil">
+        <button type="button" id="stVintage" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l2.2 9L12 21l-2.2-9z" fill="currentColor"/></svg><span data-i18n="vintage">Vintage</span></button>
+        <button type="button" id="stModern" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15l3-3 2 2 3-4"/></svg><span data-i18n="modern">Modern</span></button>
+      </div>
+      <div class="seg" role="group" aria-label="Limba / Language" id="langSeg" hidden>
+        <button type="button" id="lnRo" aria-pressed="true">RO</button>
+        <button type="button" id="lnEn" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- /antet -->
+<!-- #subnav -->
+<nav class="subnav" aria-label="Pagini BOBO HACCP">
+  <div class="wrap">
+    <b>BOBO HACCP</b>
+    <a href="../../haccp/index.html">Prezentare</a>
+    <a href="../../haccp/index.html#functii">Funcții</a>
+    <a href="../../haccp/index.html#pret">Preț</a>
+    <a href="../../haccp/ghid/index.html" aria-current="page">Instalare și ghid</a>
+    <a href="../../haccp/index.html#intrebari">Întrebări</a>
+    <a href="../../haccp/termeni/index.html">Termeni și confidențialitate</a>
+    <a href="../../haccp/retragere/index.html">Retrage-te din contract</a>
+  </div>
+</nav>
+<!-- /subnav -->
+<main id="continut">
+<style>
+.cab-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.cab-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:26px;align-items:center;margin-top:34px}
+.shot{display:block;aspect-ratio:auto;background:none}.faq details>p{padding:0 18px 14px;margin:0}.shot img,.cab-video{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.cab-reel{display:flex;flex-wrap:wrap;gap:26px;margin:22px 0}.cab-reel figure{margin:0;width:min(100%,300px)}
+.cab-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 10px}
+.cab-pret{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:18px;margin-top:22px}
+.cab-pret .plan{display:flex;flex-direction:column}.cab-pret .actions{margin-top:auto}
+.cab-pasi{counter-reset:p;list-style:none;padding:0;display:grid;gap:20px}.cab-pasi>li{counter-increment:p;padding-left:52px;position:relative}
+.cab-pasi>li::before{content:counter(p);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#ecc874,#c08f3c);color:#24103a;font-weight:700}
+.cab-sha{word-break:break-all;font-family:Consolas,monospace;font-size:.85rem}
+.cab-form{display:grid;gap:6px;max-width:560px}.cab-form label{font-weight:600;margin-top:8px}
+.cab-form input,.cab-form textarea{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.2);color:var(--fg)}
+:root[data-style="vintage"] .cab-form input,:root[data-style="vintage"] .cab-form textarea{background:rgba(255,255,255,.6)}
+.cab-form .btn{justify-self:start;margin-top:10px}.cab-err,#rMsg.cab-err{color:#ffb4a8}:root[data-style="vintage"] .cab-err,:root[data-style="vintage"] #rMsg.cab-err{color:#a3261a}
+.cab-conf{white-space:pre-wrap;font-size:.92rem;border:1px solid var(--line);border-radius:10px;padding:14px;max-height:420px;overflow:auto}
+.cab-form[hidden],#rGata[hidden]{display:none}
+.sec[id]{scroll-margin-top:90px}
+</style>
+<div class="page-head"><div class="wrap">
+  <p class="crumbs"><a href="../index.html">BOBO HACCP</a> › Ghid</p>
+  <h1>De la instalare la registrele de azi</h1>
+  <p class="lead">Începi cu primele patru capitole. Restul îl citești când ai nevoie.</p>
+  <p><a href="#instalare">Instalare</a> · <a href="#pornire">Prima pornire</a> · <a href="#pregatire">Dosarul unității</a> · <a href="#zi">În fiecare zi</a> · <a href="#plan">Planul HACCP</a> · <a href="#telefon">Foaia pe telefon</a> · <a href="#alergeni">Rețete și alergeni</a> · <a href="#loturi">Loturi</a> · <a href="#oameni">Angajați și instruiri</a> · <a href="#control">Înainte de control</a> · <a href="#consultant">Consultanți</a> · <a href="#conturi">Conturi</a> · <a href="#copii">Copii de siguranță</a> · <a href="#licenta">Licența</a> · <a href="#probleme">Dacă nu merge</a></p>
+</div></div>
+<section class="sec" id="instalare"><div class="wrap prose">
+  <h2>1. Instalarea</h2>
+  <figure style="margin:26px 0"><video class="cab-video" controls preload="none" playsinline aria-label="Instalarea și prima pornire" poster="../img/azi.jpg"><source src="../video/instalare.mp4" type="video/mp4"></video><figcaption class="muted small">Instalarea și prima pornire</figcaption></figure>
+  <ol class="cab-pasi">
+    <li><b>Descarcă programul.</b> <p><a class="btn gold" href="https://github.com/Bobo-Soft/bobo-haccp-releases/releases/download/v1.0.0/BOBO.HACCP_1.0.0_x64-setup.exe" rel="noopener">Descarcă gratuit pentru Windows</a></p><p class="muted small">BOBO.HACCP_1.0.0_x64-setup.exe, 4,4 MB. Windows 10 sau 11, pe 64 de biți.</p></li>
+    <li><b>Deschide fișierul descărcat.</b> Windows poate arăta o fereastră albastră: „Windows v-a protejat PC-ul”. Apare la programele noi, fără certificat plătit. Apasă <b>Mai multe informații</b>, apoi <b>Executare în orice caz</b>.</li>
+    <li><b>Mergi înainte până la capăt.</b> Nu îți trebuie parolă de administrator. Dacă Windows nu are componenta WebView2, instalatorul o ia de la Microsoft, deci ai nevoie de internet.</li>
+    <li><b>Pornește programul</b> din meniul Start: BOBO HACCP.</li>
+  </ol>
+  <details><summary>Vrei să verifici fișierul?</summary><p>Din meniul Start deschizi „PowerShell”, lipești rândul de mai jos și apeși Enter.</p><p><code style="overflow-wrap:anywhere">Get-FileHash "$env:USERPROFILE\Downloads\BOBO.HACCP_1.0.0_x64-setup.exe"</code></p><p>Codul trebuie să fie acesta (literele mari sau mici nu contează):</p><p class="cab-sha">ca309c45c32754969c67c01d86ca6b5a4d975aa2d10b5ef0fccca57031e231ae</p><p>Dacă este altul, nu instala fișierul și scrie-ne.</p></details>
+</div></section>
+<section class="sec" id="pornire"><div class="wrap prose">
+  <h2>2. Prima pornire</h2>
+  <ol class="cab-pasi">
+    <li><b>Pornește proba.</b> Citești termenii, bifezi cele două acorduri și apeși „Pornește proba”. Proba are nevoie de internet la pornire. Nimic despre unitate sau angajați nu se trimite.</li>
+    <li><b>Alege „O singură unitate” sau „Mai multe unități”.</b> A doua variantă este pentru consultanți și pentru firme cu mai multe puncte de lucru. O schimbi mai târziu din Setări, la „Câte unități ții”.</li>
+    <li><b>Scrie numele, felul unității și parola.</b> Parola are cel puțin 10 caractere; o propoziție scurtă e foarte bună.</li>
+    <li><b>Tipărește codul de recuperare</b> și pune-l sub cheie, nu lângă calculator. Este singura cale de a intra dacă uiți parola.</li>
+  </ol>
+</div></section>
+<section class="sec" id="pregatire"><div class="wrap prose">
+  <h2>3. Pregătești dosarul unității</h2>
+  <p>Pe ecranul „Azi” stă lista „Primii pași”. Te duce pe rând la fiecare loc și se bifează singură.</p>
+  <ol class="cab-pasi">
+    <li><b>Datele unității.</b> Denumirea, CUI-ul, adresa, cine răspunde de planul HACCP și sigla. Apar pe actele tipărite.</li>
+    <li><b>„Pregătește dosarul”.</b> Alegi felul unității și primești zonele, aparatele, planul de curățenie și un plan HACCP în lucru. Este un punct de plecare.</li>
+    <li><b>Aparatele.</b> La „Aparate și zone” ștergi ce nu ai și potrivești numele, limitele și numărul de citiri pe zi. Două citiri sunt propunerea programului; legea cere înregistrarea temperaturii, dar nu spune de câte ori.</li>
+    <li><b>Curățenia.</b> La „Curățenie și dăunători” scrii produsele folosite, cu doza și timpul de pe etichetă. Tot aici treci dezinsecția și deratizarea.</li>
+    <li><b>Furnizorii, angajații, actele.</b> La „Acte și analize”, butonul „Ce acte trebuie” îți arată o listă de pornire. Nu cuprinde toate obligațiile.</li>
+  </ol>
+  <a class="shot" href="../img/curatenie.jpg"><img src="../img/curatenie.jpg" width="1366" height="820" alt="Planul de curățenie, pe zone" loading="lazy"></a>
+</div></section>
+<section class="sec" id="zi"><div class="wrap prose">
+  <h2>4. În fiecare zi</h2>
+  <figure style="margin:26px 0"><video class="cab-video" controls preload="none" playsinline aria-label="Planul HACCP și registrele unui restaurant" poster="../img/luna.jpg"><source src="../video/folosire.mp4" type="video/mp4"></video><figcaption class="muted small">Planul HACCP și registrele unui restaurant</figcaption></figure>
+  <ol class="cab-pasi">
+    <li><b>Deschide „Azi”.</b> Alegi cine completează și scrii ce ai măsurat, când ai măsurat.</li>
+    <li><b>Peste limită?</b> Alegi sau scrii ce ai făcut. Fără asta valoarea nu se salvează. Apoi programul îți amintește să măsori din nou.</li>
+    <li><b>Curățenia și recepția.</b> Bifezi lucrările terminate. La marfă treci furnizorul, produsul, lotul, termenul și temperatura, apoi apeși „Acceptat”, „Respins” sau „Pus deoparte, de lămurit”.</li>
+    <li><b>Ai uitat o zi?</b> Apeși „Completează târziu”. În registru se vede că ai scris mai târziu. Nu inventa valori: o zi lipsă, spusă cinstit, este mai bună decât una inventată.</li>
+    <li><b>Unitatea este închisă?</b> Apeși „Azi unitatea este închisă” și ziua nu mai apare ca lipsă.</li>
+    <li><b>La sfârșitul lunii.</b> În „Registre zilnice”, fila „Luna”, vezi zilele cu lipsuri și tipărești fișa temperaturilor și registrele.</li>
+  </ol>
+  <a class="shot" href="../img/luna.jpg"><img src="../img/luna.jpg" width="1366" height="820" alt="Fila Luna, cu zilele completate și cele cu lipsuri" loading="lazy"></a>
+</div></section>
+<section class="sec" id="plan"><div class="wrap prose">
+  <h2>5. Planul HACCP</h2>
+  <p>Apeși „Continuă planul” și mergi pe cei zece pași: echipa și domeniul, produsele, etapele de lucru, verificarea pe teren, pericolele, arborele de decizie, PCC și PRPO, programele preliminare, verificarea și revizuirea, încheierea.</p>
+  <ol class="cab-pasi">
+    <li><b>Mergi prin unitate cu lista în mână.</b> Etapele trebuie să fie cele de la tine, în ordinea în care se întâmplă.</li>
+    <li><b>Pericolele.</b> La fiecare dai probabilitatea și gravitatea. Cifrele din model sunt propuneri.</li>
+    <li><b>Arborele de decizie.</b> Răspunzi la întrebări. Dacă iese că nu ai niciun punct critic, scrii de ce.</li>
+    <li><b>Limitele.</b> La fiecare punct critic verifici limita, cine măsoară, cât de des și ce faci când este depășită.</li>
+    <li><b>Încheierea.</b> „Ce mai lipsește” arată ce ai de verificat. După încheiere, pentru orice schimbare apeși „Revizuiește” și faci o versiune nouă.</li>
+    <li><b>Tipărești</b> planul complet, fișele punctelor critice pentru perete și programele preliminare.</li>
+  </ol>
+  <p class="notice">Planul din program este un punct de plecare. Devine al tău după ce verifici la fața locului fiecare etapă, pericol și limită. Răspunderea pentru el este a unității.</p>
+  <a class="shot" href="../img/plan-pcc.jpg"><img src="../img/plan-pcc.jpg" width="1366" height="820" alt="Un punct critic: limita, cum se măsoară și sursa valorii" loading="lazy"></a>
+</div></section>
+<section class="sec" id="telefon"><div class="wrap prose">
+  <h2>6. Foaia zilei pe telefon</h2>
+  <ol class="cab-pasi">
+    <li><b>Salvezi fișierul.</b> „Registre zilnice” → „Telefon și înregistratoare” → „Salvează fișierul”. Îl trimiți pe telefonul din bucătărie și îl deschizi acolo cu browserul.</li>
+    <li><b>Se completează pe telefon.</b> Temperaturile se scriu, curățenia se bifează, fără internet. La sfârșit se apasă „Trimite codul”.</li>
+    <li><b>Lipești codul</b> la „Codul primit de pe telefon”, te uiți pe listă și apeși butonul de scris în registre. Până atunci, ce este pe telefon nu este în registru.</li>
+  </ol>
+  <p class="notice">Unele telefoane nu păstrează ce ai scris dacă închizi pagina; dacă este așa, pagina îți spune. Când schimbi aparatele sau angajații, faci fișierul din nou. Fișierul nu este criptat.</p>
+  <a class="shot" href="../img/telefon.jpg"><img src="../img/telefon.jpg" width="1366" height="820" alt="Foaia zilei pe telefon" loading="lazy"></a>
+</div></section>
+<section class="sec" id="alergeni"><div class="wrap prose">
+  <h2>7. Rețete, alergeni, etichete</h2>
+  <ol class="cab-pasi">
+    <li><b>Ingredientele.</b> Le treci cu alergenii de pe etichetă sau le aduci cu „Import CSV”. Cele fără alergeni verificați rămân „de confirmat”.</li>
+    <li><b>Rețetele.</b> Pui ingredientele cu cantitatea lor. Alergenii, valorile nutriționale și costul se calculează singure.</li>
+    <li><b>Tipărești.</b> „Alergeni” → tabelul pentru afișat. „Meniu” → meniul pentru clienți sau „Tipărește pentru raft”. „Etichete” → bucătărie sau produs preambalat.</li>
+    <li><b>S-a schimbat un ingredient?</b> Îi schimbi alergenii înainte de servire și tipărești din nou.</li>
+  </ol>
+  <p class="notice">Programul arată ce este declarat. Când un client are o alergie gravă, întrebi bucătarul înainte să servești.</p>
+  <a class="shot" href="../img/retete.jpg"><img src="../img/retete.jpg" width="1366" height="820" alt="O rețetă, cu ingrediente, alergeni și valori nutriționale" loading="lazy"></a>
+</div></section>
+<section class="sec" id="loturi"><div class="wrap prose">
+  <h2>8. Loturi și retrageri</h2>
+  <p>Lotul se scrie la recepție și la producție. La „Loturi și retrageri” cauți lotul sau produsul și vezi de la cine a venit, în ce s-a folosit și cui s-a livrat. „Retrage lotul” pornește retragerea și anunțurile de completat; programul nu le trimite singur. „Fă un exercițiu” îți arată cât durează, înainte să ai nevoie de el.</p>
+  <a class="shot" href="../img/lot.jpg"><img src="../img/lot.jpg" width="1366" height="820" alt="Drumul unui lot" loading="lazy"></a>
+</div></section>
+<section class="sec" id="oameni"><div class="wrap prose">
+  <h2>9. Angajați, instruiri și teste</h2>
+  <ol class="cab-pasi">
+    <li><b>Angajații.</b> „Angajat nou” sau „Import din Excel (CSV)”. La fiecare treci certificatul de igienă și, cu „Aviz nou”, ce a dat medicina muncii. Scrii numai avizul și data, niciodată boala.</li>
+    <li><b>Instruirile.</b> Fila „De făcut” arată cine nu a fost instruit și pe ce. Apeși „Fă instruirea”, scrii cine a instruit și cât a durat. Tematicile sunt liste cu subiecte, nu cursuri.</li>
+    <li><b>Semnăturile.</b> Pe ecran sau pe tabelul de prezență tipărit. Semnătura de pe ecran este un desen, nu o semnătură electronică calificată.</li>
+    <li><b>Testul.</b> Pe ecran, pe hârtie sau pe telefon, ca fișier. Răspunsurile de pe telefon vin ca mesaj și le lipești în program.</li>
+  </ol>
+  <a class="shot" href="../img/instruiri.jpg"><img src="../img/instruiri.jpg" width="1366" height="820" alt="Instruirile: ce este făcut și ce lipsește" loading="lazy"></a>
+</div></section>
+<section class="sec" id="control"><div class="wrap prose">
+  <h2>10. Înainte de un control</h2>
+  <ol class="cab-pasi">
+    <li><b>„Starea unității”.</b> Rezolvi întâi ce stă la obligațiile din lege, apoi abaterile deschise și actele care expiră.</li>
+    <li><b>„Dosar pentru control”.</b> Alegi perioada și capitolele, apoi „Tipărește dosarul”.</li>
+    <li><b>După control.</b> Ce a constatat inspectorul treci la controale, cu „Control nou”, iar măsurile primesc termen.</li>
+  </ol>
+  <p class="notice">Nimeni nu poate garanta rezultatul unui control. Contează ce se face în bucătărie, iar registrele arată asta.</p>
+  <a class="shot" href="../img/control.jpg"><img src="../img/control.jpg" width="1366" height="820" alt="Alegi ce intră în dosarul pentru control" loading="lazy"></a>
+</div></section>
+<section class="sec" id="consultant"><div class="wrap prose">
+  <h2>11. Dacă ești consultant</h2>
+  <ol class="cab-pasi">
+    <li><b>Unitățile.</b> „Unitate nouă” sau „Import din Excel (CSV)”. Fiecare are dosarul ei, cu aceleași file ca mai sus.</li>
+    <li><b>Vizitele.</b> În „Calendar” apeși „Programare nouă”. În dosar apeși „Vizită nouă”, alegi o listă de verificare și treci neregulile la abateri și măsuri. Raportul îl tipărești sau îl iei în Word.</li>
+    <li><b>Termenele.</b> „Termene” arată, din toate unitățile active, ce lipsește și ce expiră.</li>
+    <li><b>Actele dintre tine și client.</b> Contractul, oferta și acordul GDPR sunt la „Documente”. Le citești și le adaptezi; pentru efectele lor juridice întreabă un jurist.</li>
+    <li><b>Banii.</b> La „Financiar” faci proforme, facturi și chitanțe. Fișierul e-Factura (XML) îl încarci tu în SPV. O factură emisă nu se modifică, se stornează. Confirmă obligațiile fiscale cu contabilul tău.</li>
+  </ol>
+  <a class="shot" href="../img/calendar.jpg"><img src="../img/calendar.jpg" width="1366" height="820" alt="Calendarul cu vizitele la unități" loading="lazy"></a>
+</div></section>
+<section class="sec" id="conturi"><div class="wrap prose">
+  <h2>12. Conturile</h2>
+  <p>În Setări → Conturi apeși „Cont nou” pentru fiecare om care lucrează pe acest calculator. Un cont de angajat vede numai ce este de completat, registrele și alergenii. Un responsabil HACCP lucrează la plan, registre, rețete și documente, fără setări. Conturile angajaților care completează numai registrele nu se numără la licență.</p>
+  <p class="notice">Drepturile împart munca în program, dar nu sunt o criptare separată pentru fiecare cont. Dă conturi numai celor în care ai încredere.</p>
+  <a class="shot" href="../img/angajat.jpg"><img src="../img/angajat.jpg" width="1366" height="820" alt="Ce vede un angajat" loading="lazy"></a>
+</div></section>
+<section class="sec" id="copii"><div class="wrap prose">
+  <h2>13. Copiile de siguranță</h2>
+  <ol class="cab-pasi">
+    <li><b>Alege un loc în afara calculatorului.</b> Setări → Copii de siguranță → „Alege folderul”: un stick sau un disc extern. La fiecare închidere, programul pune acolo o copie completă și criptată. Rămân ultimele 10 și câte una pe lună, timp de un an.</li>
+    <li><b>Ai șters ceva din greșeală?</b> Uită-te întâi în „Coș” și apasă „Refă”. Numai dacă nu este acolo: încui programul (Ctrl+L), apoi „Alte opțiuni” → „Revino la o stare anterioară”. Atenție: toate datele revin la ziua aleasă, iar ce ai scris după aceea nu mai apare.</li>
+    <li><b>Calculator nou.</b> Instalezi programul. Pe primul ecran apeși „Am deja o cheie”, bifezi acordurile, scrii cheia și o activezi; dacă ești încă în probă, apeși „Pornește proba”. Pe ecranul „Bine ai venit!” apeși „Am deja o copie de siguranță”, alegi fișierul .bobohaccp de pe stick și scrii parola din ziua copiei.</li>
+  </ol>
+  <p class="notice"><b>O copie de pe același calculator nu te ajută dacă se strică discul sau se fură laptopul.</b> Pune una pe un stick chiar din prima zi.</p>
+</div></section>
+<section class="sec" id="licenta"><div class="wrap prose">
+  <h2>14. Licența</h2>
+  <p>După plată, cheia apare pe loc pe pagina de confirmare. O copiezi și o pui în Setări → Licență. O trimitem și pe email. Descarcă și fișierul cu confirmarea comenzii.</p>
+  <p>Cu licență, programul poate lucra fără internet cel mult 30 de zile la rând. Schimbi calculatorul? Pe cel vechi apeși „Mută pe alt calculator” și locul se eliberează. Dacă s-a stricat, ne scrii și îl eliberăm noi.</p>
+  <p><a class="btn gold" href="../index.html#pret">Vezi prețurile</a></p>
+</div></section>
+<section class="sec" id="probleme"><div class="wrap prose">
+  <h2>15. Dacă nu merge</h2>
+  <ul>
+    <li><b>Antivirusul oprește instalarea.</b> Verifică întâi codul SHA-256 de la <a href="#instalare">Instalare</a>, apoi scrie-ne ce mesaj ai primit.</li>
+    <li><b>„Doar citire”.</b> Proba s-a terminat, licența nu s-a mai putut verifica de 30 de zile, licența a fost anulată, ceasul calculatorului este greșit sau ai retras acordul. În Setări → Licență scrie care este cauza.</li>
+    <li><b>O eroare care se repetă.</b> Ne poți trimite fișierul <code>jurnal-erori.txt</code>. Îl găsești dacă scrii <code>%LocalAppData%\BoboSoft\HACCP</code> în bara de adrese din Explorer. Cuprinde ora, comanda și felul erorii, fără date despre unități sau angajați.</li>
+    <li><b>Vrei PDF, nu hârtie.</b> La imprimantă alegi „Salvare ca PDF”.</li>
+    <li><b>Dezinstalare.</b> Se face din Windows. Datele rămân pe calculator. Dacă dai sau vinzi calculatorul, scrie-ne: îți spunem ce folder se șterge.</li>
+  </ul>
+  <p>Scrie-ne la <a href="mailto:grigore.bobo.d@gmail.com">grigore.bobo.d@gmail.com</a> sau pe <a href="https://wa.me/40758078781" rel="noopener">WhatsApp</a>. Te rugăm să nu trimiți date despre unități sau angajați și nici capturi în care se văd nume.</p>
+</div></section>
+</main>
+<!-- #subsol -->
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <img src="../../img/bobo-wordmark-360.png" alt="BOBO" width="92" height="26" loading="lazy">
+        <p><strong>Denciuț Grigore Bogdan I.I.</strong></p>
+        <p>Baia Mare, România</p>
+        <p data-i18n="fNote">Software creat cu ajutorul AI, verificat de om.</p>
+      </div>
+      <div>
+        <h2 data-i18n="fProducts">Produse</h2>
+        <ul>
+          <li><a href="../../transcriere/index.html">BOBO Transcriere</a></li>
+          <li><a href="../../cabinet/index.html">BOBO Cabinet</a></li>
+          <li><a href="../../kineto/index.html">BOBO Kineto</a></li>
+          <li><a href="../../traducator/index.html">BOBO Traducător</a></li>
+          <li><a href="../../nutritie/index.html">BOBO Nutriție</a></li>
+          <li><a href="../../ssm/index.html">BOBO SSM</a></li>
+          <li><a href="../../haccp/index.html">BOBO HACCP</a></li>
+          <li><a href="../../bac-istorie/index.html">BAC Istorie cu BOBO</a></li>
+          <li><a href="../../browser/index.html">BOBO Browser</a></li>
+          <li><a href="../../foto/index.html">BOBO Foto</a></li>
+          <li><a href="../../mypc/index.html">My PC</a></li>
+          <li><a href="../../scandoc/index.html">ScanDoc</a></li>
+          <li><a href="https://atlasistoric.ro" rel="noopener">Atlas Istoric</a></li>
+          <li><a href="https://atlasbiblic.ro" rel="noopener">Atlas Biblic</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fContact">Contact</h2>
+        <ul>
+          <li><a href="mailto:grigore.bobo.d@gmail.com">grigore.bobo.d@gmail.com</a></li>
+          <li><a href="https://wa.me/40758078781" rel="noopener">WhatsApp +40 758 078 781</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61597302142231" rel="noopener">Facebook</a></li>
+          <li><a href="../../index.html#contact" data-i18n="fWrite">Scrie-ne</a></li>
+          <li><a href="../../transcriere/promotori/index.html" data-i18n="fPromo">Devino promotor BOBO Transcriere</a></li>
+          <li><a href="../../transcriere/organizatii/index.html" data-i18n="fOrg">Licențe pentru organizații</a></li>
+        </ul>
+        <h2 data-i18n="fGuides" style="margin-top:22px">Ghiduri</h2>
+        <ul>
+          <li><a href="../../transcriere/ghiduri/index.html">Transcriere audio în text</a></li>
+          <li><a href="../../cabinet/ghiduri/index.html">Cabinet de psihologie</a></li>
+          <li><a href="../../kineto/ghiduri/index.html">Kinetoterapie</a></li>
+          <li><a href="../../traducator/ghiduri/index.html">Traduceri autorizate</a></li>
+          <li><a href="../../nutritie/ghiduri/index.html">Nutriție și dietetică</a></li>
+          <li><a href="../../bac-istorie/teme/index.html">Fișe BAC istorie</a></li>
+          <li><a href="../../foto/ghiduri/index.html">Poze vechi și tablouri</a></li>
+          <li><a href="../../mypc/ghiduri/index.html">Calculatorul de pe telefon</a></li>
+          <li><a href="../../scandoc/ghiduri/index.html">Scanare de documente</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fLegal">Legal</h2>
+        <ul>
+          <li><a href="../../transcriere/legal/index.html" data-i18n="fLegalTr">Documente BOBO Transcriere</a></li>
+          <li><a href="../../bac-istorie/termeni/index.html">Termeni BAC Istorie</a></li>
+          <li><a href="../../bac-istorie/retragere/index.html">Retrage-te din contract aici (BAC Istorie)</a></li>
+          <li><a href="../../cabinet/termeni/index.html">Termeni BOBO Cabinet</a></li>
+          <li><a href="../../kineto/termeni/index.html">Termeni BOBO Kineto</a></li>
+          <li><a href="../../traducator/termeni/index.html">Termeni BOBO Traducător</a></li>
+          <li><a href="../../nutritie/termeni/index.html">Termeni BOBO Nutriție</a></li>
+          <li><a href="../../ssm/termeni/index.html">Termeni BOBO SSM</a></li>
+          <li><a href="../../haccp/termeni/index.html">Termeni BOBO HACCP</a></li>
+          <li><a href="../../cabinet/retragere/index.html">Retrage-te din contract aici (BOBO Cabinet)</a></li>
+          <li><a href="../../kineto/retragere/index.html">Retrage-te din contract aici (BOBO Kineto)</a></li>
+          <li><a href="../../traducator/retragere/index.html">Retrage-te din contract aici (BOBO Traducător)</a></li>
+          <li><a href="../../nutritie/retragere/index.html">Retrage-te din contract aici (BOBO Nutriție)</a></li>
+          <li><a href="../../ssm/retragere/index.html">Retrage-te din contract aici (BOBO SSM)</a></li>
+          <li><a href="../../haccp/retragere/index.html">Retrage-te din contract aici (BOBO HACCP)</a></li>
+          <li><a href="../../foto/index.html#confidentialitate">Confidențialitate BOBO Foto</a></li>
+          <li><a href="../../browser/confidentialitate/index.html" data-i18n="fLegalBr">Confidențialitate BOBO Browser</a></li>
+          <li><a href="../../mypc/confidentialitate/index.html">Confidențialitate My PC</a></li>
+          <li><a href="../../scandoc/confidentialitate/index.html">Confidențialitate ScanDoc</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbottom">
+      <a class="anpc-sal" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener nofollow" aria-label="ANPC: Soluționarea alternativă a litigiilor (SAL)"><img src="https://www.anpc.ro/download/sal/SAL-PICTOGRAMA.png" alt="ANPC SAL: Soluționarea alternativă a litigiilor" width="250" height="50" loading="lazy" style="width:250px;height:50px;object-fit:contain;background:#fff;border-radius:4px"></a>
+      <span>© 2026 BOBO · Denciuț Grigore Bogdan I.I., Baia Mare · CUI 42531849</span>
+      <span class="coords">47°39′N · 23°34′E</span>
+    </div>
+  </div>
+</footer>
+<!-- /subsol -->
+<script src="../../js/site.js"></script>
+</body>
+</html>
