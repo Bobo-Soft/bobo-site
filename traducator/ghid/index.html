@@ -88,6 +88,7 @@
 .cab-form input,.cab-form textarea{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.2);color:var(--fg)}
 :root[data-style="vintage"] .cab-form input,:root[data-style="vintage"] .cab-form textarea{background:rgba(255,255,255,.6)}
 .cab-form .btn{justify-self:start;margin-top:10px}.cab-err{color:#ffb4a8}:root[data-style="vintage"] .cab-err{color:#a3261a}
+.cab-form[hidden],.card[hidden]{display:none}
 .cab-conf{white-space:pre-wrap;font-size:.92rem;border:1px solid var(--line);border-radius:10px;padding:14px;max-height:420px;overflow:auto}
 </style>
 <div class="page-head"><div class="wrap">
@@ -100,12 +101,12 @@
   <h2>1. Instalarea</h2>
   <figure style="margin:26px 0"><video class="cab-video" controls preload="none" playsinline poster="../img/azi.jpg"><source src="../video/instalare.mp4" type="video/mp4"></video><figcaption class="muted small">Instalarea și prima pornire</figcaption></figure>
   <ol class="cab-pasi">
-    <li><b>Descarcă programul.</b> <p><a class="btn gold" href="https://github.com/Bobo-Soft/bobo-traducator-releases/releases/download/v1.0.0/BOBO.Traducator_1.0.0_x64-setup.exe" rel="noopener">Descarcă gratuit pentru Windows</a></p><p class="muted small">BOBO.Traducator_1.0.0_x64-setup.exe, 4,4 MB. Windows 10 sau 11, pe 64 de biți.</p></li>
+    <li><b>Descarcă programul.</b> <p><a class="btn gold" href="https://github.com/Bobo-Soft/bobo-traducator-releases/releases/download/v1.0.1/BOBO.Traducator_1.0.1_x64-setup.exe" rel="noopener">Descarcă gratuit pentru Windows</a></p><p class="muted small">BOBO.Traducator_1.0.1_x64-setup.exe, 4,5 MB. Windows 10 sau 11, pe 64 de biți.</p></li>
     <li><b>Deschide fișierul descărcat.</b> Windows poate arăta o fereastră albastră: „Windows v-a protejat PC-ul”. Apare la programele noi, fără certificat plătit. Apasă <b>Mai multe informații</b>, apoi <b>Executare în orice caz</b>.</li>
     <li><b>Mergi înainte până la capăt.</b> Nu îți trebuie parolă de administrator. Dacă Windows nu are componenta WebView2, instalatorul o ia de la Microsoft, deci ai nevoie de internet.</li>
     <li><b>Pornește programul</b> din meniul Start: BOBO Traducător.</li>
   </ol>
-  <details><summary>Vrei să verifici fișierul?</summary><p>Din meniul Start deschizi „PowerShell”, lipești rândul de mai jos și apeși Enter.</p><p><code>Get-FileHash "$env:USERPROFILE\Downloads\BOBO.Traducator_1.0.0_x64-setup.exe"</code></p><p>Codul trebuie să fie acesta (literele mari sau mici nu contează):</p><p class="cab-sha">6d6d8893c95e32e6e848a38b244f8be7146cf33f3c3588fe8c53e1e612f63c77</p><p>Dacă este altul, nu instala fișierul și scrie-ne.</p></details>
+  <details><summary>Vrei să verifici fișierul?</summary><p>Din meniul Start deschizi „PowerShell”, lipești rândul de mai jos și apeși Enter.</p><p><code>Get-FileHash "$env:USERPROFILE\Downloads\BOBO.Traducator_1.0.1_x64-setup.exe"</code></p><p>Codul trebuie să fie acesta (literele mari sau mici nu contează):</p><p class="cab-sha">912be5ae64b478e56c5e16c34661cfa5c472a96f379e867a133729a8b83341a0</p><p>Dacă este altul, nu instala fișierul și scrie-ne.</p></details>
 </div></section>
 <section class="sec" id="pornire"><div class="wrap prose">
   <h2>2. Prima pornire</h2>
