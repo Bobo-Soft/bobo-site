@@ -1,11 +1,11 @@
 {
   "_despre": "Descărcarea BOBO Kineto (GitHub Releases, Bobo-Soft/bobo-kineto-releases). Citit de scripts/genereaza-kineto.mjs. Prețurile trebuie să fie aceleași cu cele din Stripe și din serverul de licențe (PACHETE_KINETO).",
-  "versiune": "1.0.0",
-  "data": "2026-12-22",
-  "fisier": "BOBO.Kineto_1.0.0_x64-setup.exe",
-  "url": "https://github.com/Bobo-Soft/bobo-kineto-releases/releases/download/v1.0.0/BOBO.Kineto_1.0.0_x64-setup.exe",
-  "marime_octeti": 4159215,
-  "sha256": "773256474f1fcb542f61280e1f1a4a7ea0ad4b902718ea9ab1d4ee52ff117486",
+  "versiune": "1.0.1",
+  "data": "2026-12-25",
+  "fisier": "BOBO.Kineto_1.0.1_x64-setup.exe",
+  "url": "https://github.com/Bobo-Soft/bobo-kineto-releases/releases/download/v1.0.1/BOBO.Kineto_1.0.1_x64-setup.exe",
+  "marime_octeti": 4234395,
+  "sha256": "4ba7105104cdb3eeb75f270674f195ee8ba7eef5d72c17a6f3bb02f572f96bf1",
   "video_instalare": "../video/instalare.mp4",
   "video_folosire": "../video/folosire.mp4"
 }
