@@ -37,7 +37,7 @@ const descarca = v(`<a class="btn gold" href="${C.url}" rel="noopener">Descarcă
 const plan = (id, titlu, lei, eur, cine, linii, ales) => `<div class="plan${ales ? ' featured' : ''}"><h3>${titlu}</h3><p class="price">${lei} lei <span class="muted small">/ ${eur} €</span></p><p class="per">${cine}</p><ul>${linii.map((x) => `<li>${x}</li>`).join('')}</ul><div class="actions"><a class="btn ${ales ? 'gold' : 'ghost'}" href="${COS}${id}" rel="nofollow">Cumpără: ${lei} lei</a></div></div>`;
 out('nutritie/index.html', {
   title: 'BOBO Nutriție: program pentru nutriționiști și dieteticieni',
-  description: 'Planuri alimentare, calorii și nutrienți din surse oficiale, evaluări, evoluție, programări, acte și facturi pentru cabinete de nutriție. ' + v('Fără abonament: 299 lei o singură dată. 30 de zile gratuit.', 'În curând.'),
+  description: 'Program pentru nutriționiști și dieteticieni: necesar caloric, planuri alimentare, evoluție, programări, facturi. ' + v('299 lei o singură dată, 30 de zile gratuit.', 'În curând la vânzare.'),
   body: `${STIL}
 <div class="page-head"><div class="wrap">
   <div class="eyebrow">BOBO Nutriție · pentru nutriționiști și dieteticieni · Windows 10 și 11</div>
@@ -157,6 +157,11 @@ ${v(`<section class="sec" id="pret"><div class="wrap">
   <details><summary>De ce îmi arată Windows un avertisment la instalare?</summary><p>Programul este nou și nu are încă un certificat Windows plătit, așa că SmartScreen avertizează. Apeși „Mai multe informații”, apoi „Executare în orice caz”. Poți verifica fișierul descărcat după codul SHA-256 din <a href="ghid/index.html#instalare">ghid</a>.</p></details>
   <details><summary>Primesc factură?</summary><p>Plata o încasează Stripe, care îți trimite pe email documentul de plată. Pe extrasul de cont apare Stripe sau Link, nu BOBO. Noi nu emitem separat o factură și nu îți putem garanta că pe document apare CUI-ul cabinetului. Dacă ai nevoie de el pentru contabilitate, scrie-ne înainte să cumperi.</p></details>
   <details><summary>Pot primi banii înapoi?</summary><p>Da, în 14 zile de la plată, fără motiv, și dacă ai cumpărat pe cabinet. Cel mai simplu este pe pagina <a href="retragere/index.html">Retrage-te din contract aici</a>. Primești toți banii în cel mult 14 zile.</p></details>
+</div></section>
+
+<section class="sec" id="ghiduri"><div class="wrap">
+  <h2>Ghiduri utile pentru nutriționiști</h2>
+  <p><a href="ghiduri/anamneza-nutritionala-intrebari/index.html">Anamneza nutrițională: ce întrebi</a> · <a href="ghiduri/calcul-necesar-caloric-formule/index.html">Calculul necesarului caloric</a> · <a href="ghiduri/ce-contine-un-plan-alimentar/index.html">Ce conține un plan alimentar</a></p>
 </div></section>
 
 ${v(`<section class="sec" id="descarca"><div class="wrap">
