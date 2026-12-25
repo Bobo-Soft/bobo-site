@@ -84,7 +84,7 @@
 .cab-pret .plan{display:flex;flex-direction:column}.cab-pret .actions{margin-top:auto}
 .cab-pasi{counter-reset:p;list-style:none;padding:0;display:grid;gap:20px}.cab-pasi>li{counter-increment:p;padding-left:52px;position:relative}
 .cab-pasi>li::before{content:counter(p);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#ecc874,#c08f3c);color:#24103a;font-weight:700}
-.cab-sha{word-break:break-all;font-family:Consolas,monospace;font-size:.85rem}
+:not(.faq)>details>summary{padding:9px 0;min-height:44px;box-sizing:border-box}.cab-sha{word-break:break-all;font-family:Consolas,monospace;font-size:.85rem}
 .cab-form{display:grid;gap:6px;max-width:560px}.cab-form label{font-weight:600;margin-top:8px}
 .cab-form input,.cab-form textarea{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.2);color:var(--fg)}
 :root[data-style="vintage"] .cab-form input,:root[data-style="vintage"] .cab-form textarea{background:rgba(255,255,255,.6)}
@@ -103,12 +103,12 @@
   <h2>1. Instalarea</h2>
   <figure style="margin:26px 0"><video class="cab-video" controls preload="none" playsinline aria-label="Instalarea și prima pornire" poster="../img/azi.jpg"><source src="../video/instalare.mp4" type="video/mp4"></video><figcaption class="muted small">Instalarea și prima pornire</figcaption></figure>
   <ol class="cab-pasi">
-    <li><b>Descarcă programul.</b> <p><a class="btn gold" href="https://github.com/Bobo-Soft/bobo-ssm-releases/releases/download/v1.0.0/BOBO.SSM_1.0.0_x64-setup.exe" rel="noopener">Descarcă gratuit pentru Windows</a></p><p class="muted small">BOBO.SSM_1.0.0_x64-setup.exe, 4,1 MB. Windows 10 sau 11, pe 64 de biți.</p></li>
+    <li><b>Descarcă programul.</b> <p><a class="btn gold" href="https://github.com/Bobo-Soft/bobo-ssm-releases/releases/download/v1.0.1/BOBO.SSM_1.0.1_x64-setup.exe" rel="noopener">Descarcă gratuit pentru Windows</a></p><p class="muted small">BOBO.SSM_1.0.1_x64-setup.exe, 4,1 MB. Windows 10 sau 11, pe 64 de biți.</p></li>
     <li><b>Deschide fișierul descărcat.</b> Windows poate arăta o fereastră albastră: „Windows v-a protejat PC-ul”. Apare la programele noi, fără certificat plătit. Apasă <b>Mai multe informații</b>, apoi <b>Executare în orice caz</b>.</li>
     <li><b>Mergi înainte până la capăt.</b> Nu îți trebuie parolă de administrator. Dacă Windows nu are componenta WebView2, instalatorul o ia de la Microsoft, deci ai nevoie de internet.</li>
     <li><b>Pornește programul</b> din meniul Start: BOBO SSM.</li>
   </ol>
-  <details><summary>Vrei să verifici fișierul?</summary><p>Din meniul Start deschizi „PowerShell”, lipești rândul de mai jos și apeși Enter.</p><p><code style="overflow-wrap:anywhere">Get-FileHash "$env:USERPROFILE\Downloads\BOBO.SSM_1.0.0_x64-setup.exe"</code></p><p>Codul trebuie să fie acesta (literele mari sau mici nu contează):</p><p class="cab-sha">aea1fba2073f0895bb008b0220be5d2d9ce68d7b20d002b3a2216d8d778184e2</p><p>Dacă este altul, nu instala fișierul și scrie-ne.</p></details>
+  <details><summary>Vrei să verifici fișierul?</summary><p>Din meniul Start deschizi „PowerShell”, lipești rândul de mai jos și apeși Enter.</p><p><code style="overflow-wrap:anywhere">Get-FileHash "$env:USERPROFILE\Downloads\BOBO.SSM_1.0.1_x64-setup.exe"</code></p><p>Codul trebuie să fie acesta (literele mari sau mici nu contează):</p><p class="cab-sha">dd31d52531c298399048de199fd3f4af4c84f643723e61d8fc322569465fe649</p><p>Dacă este altul, nu instala fișierul și scrie-ne.</p></details>
 </div></section>
 <section class="sec" id="pornire"><div class="wrap prose">
   <h2>2. Prima pornire</h2>

@@ -22,7 +22,7 @@ const STIL = `<style>
 .cab-pret .plan{display:flex;flex-direction:column}.cab-pret .actions{margin-top:auto}
 .cab-pasi{counter-reset:p;list-style:none;padding:0;display:grid;gap:20px}.cab-pasi>li{counter-increment:p;padding-left:52px;position:relative}
 .cab-pasi>li::before{content:counter(p);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#ecc874,#c08f3c);color:#24103a;font-weight:700}
-.cab-sha{word-break:break-all;font-family:Consolas,monospace;font-size:.85rem}
+:not(.faq)>details>summary{padding:9px 0;min-height:44px;box-sizing:border-box}.cab-sha{word-break:break-all;font-family:Consolas,monospace;font-size:.85rem}
 .cab-form{display:grid;gap:6px;max-width:560px}.cab-form label{font-weight:600;margin-top:8px}
 .cab-form input,.cab-form textarea{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.2);color:var(--fg)}
 :root[data-style="vintage"] .cab-form input,:root[data-style="vintage"] .cab-form textarea{background:rgba(255,255,255,.6)}
@@ -103,6 +103,7 @@ out('ssm/index.html', {
   <div class="eyebrow">Preț</div>
   <h2>O singură plată. Fără abonament.</h2>
   <p class="lead">Încerci 30 de zile gratuit, cu toate funcțiile. Dacă îți place, plătești o dată și folosești versiunea cumpărată fără limită de timp. Numărul de firme și de lucrători nu este limitat de licență.</p>
+  <p class="note"><strong>BOBO SSM merge numai pe calculator, cu Windows 10 sau 11.</strong> Nu se instalează pe telefon, pe tabletă sau pe Mac. Poți plăti și de pe telefon: primești cheia pe email și o folosești la calculator.</p>
   <div class="cab-pret">
     ${plan('1', 'Un specialist', 299, 59, 'licență pe viață, cel mult 3 calculatoare', ['Toate funcțiile', 'De exemplu birou, acasă și laptop, fiecare cu datele lui', 'Toate actualizările versiunii 1'], true)}
     ${plan('3', '3 specialiști', 699, 139, 'licență pe viață, cel mult 9 calculatoare', ['Colegii lucrează pe rând, pe același calculator. Pe calculatoare diferite, fiecare are datele lui: programul nu le unește.', '233 lei de specialist', 'O singură cheie pentru birou', 'Toate actualizările versiunii 1'])}
