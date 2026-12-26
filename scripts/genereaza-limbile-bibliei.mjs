@@ -63,6 +63,16 @@ out('limbile-bibliei/index.html', {
   <div class="eg2">${poza('lectie', 'Limbile Bibliei cu BOBO: o lecție de greacă, cu tabel și un verset din Ioan')}${poza('citire', 'Limbile Bibliei cu BOBO: Psalmul 23 în ebraică, cu sensul sub fiecare cuvânt')}</div>
 </div></section>
 
+<section class="sec" id="video"><div class="wrap">
+  <div class="eyebrow">Tutorial</div>
+  <h2>Vezi cum se folosește</h2>
+  <figure class="eme-film"><video controls preload="none" playsinline aria-label="Tutorial: cursul Limbile Bibliei, pas cu pas" poster="video/tutorial.jpg" width="1920" height="1080"><source src="video/tutorial.mp4" type="video/mp4"></video><figcaption class="muted small">Cursul, pas cu pas: lecții, test, cuvinte, texte și cheia. 1 minut și 41 de secunde, cu explicații scrise, fără voce.</figcaption></figure>
+  <div class="eme-filme">
+    <figure class="eme-film"><video controls preload="none" playsinline aria-label="Ioan 3:16 în greacă, cuvânt cu cuvânt" poster="video/reel-1.jpg" width="1080" height="1920"><source src="video/reel-1.mp4" type="video/mp4"></video><figcaption class="muted small">Ioan 3:16 în greacă, cuvânt cu cuvânt</figcaption></figure>
+    <figure class="eme-film"><video controls preload="none" playsinline aria-label="Binecuvântarea din Numeri 6, în ebraică" poster="video/reel-2.jpg" width="1080" height="1920"><source src="video/reel-2.mp4" type="video/mp4"></video><figcaption class="muted small">Binecuvântarea din Numeri 6, în ebraică</figcaption></figure>
+  </div>
+</div></section>
+
 <section class="sec" id="cuprins"><div class="wrap">
   <div class="eyebrow">Cuprins</div>
   <h2>Ce conține cursul</h2>
