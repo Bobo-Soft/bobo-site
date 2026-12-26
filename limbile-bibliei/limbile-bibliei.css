@@ -102,3 +102,8 @@ span.eb{unicode-bidi:isolate}
 :root[data-style="vintage"] main{--gold:#7a5418}
 .eme-surse a{overflow-wrap:anywhere}
 .eme-q:focus{outline:none}
+
+/* filmele de pe pagina de prezentare */
+.eme-film{margin:18px 0}
+.eme-film video{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#1b0b2c}
+.eme-filme{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:20px}
