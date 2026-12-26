@@ -120,8 +120,15 @@
   }
   const bun = (c) => !!(c && c.produs === 'limbile-bibliei' && c.curs && ['gr', 'eb'].every((k) => c.curs[k] && Array.isArray(c.curs[k].lectii) && c.curs[k].lectii.length && Array.isArray(c.curs[k].lecturi)));
   const PIERDUTA = ['invalid_key', 'license_revoked', 'not_entitled'];
+  // Unele antivirusuri care verifică traficul taie câte o cerere din două: cererea căzută se repetă, răspunsurile serverului nu.
+  async function adu(url, opt) {
+    for (let i = 0; ; i++) {
+      try { return await fetch(url, opt); }
+      catch (e) { if (i >= 3 || navigator.onLine === false) throw e; await new Promise((ok) => setTimeout(ok, 150 * (i + 1))); }
+    }
+  }
   async function cere(cale, corp) {
-    const r = await fetch(API + cale, { method: 'POST', headers: { 'Content-Type': 'application/json' }, cache: 'no-store', body: JSON.stringify(corp) });
+    const r = await adu(API + cale, { method: 'POST', headers: { 'Content-Type': 'application/json' }, cache: 'no-store', body: JSON.stringify(corp) });
     let j = {};
     try { j = await r.json(); } catch (e) { /* răspuns fără JSON */ }
     return { ok: r.ok, j };
@@ -502,7 +509,7 @@
 
   // ---------------------------------------------------------------- pornire
   async function porneste() {
-    try { const r = await fetch('../date/gratuit.json', { cache: 'no-cache' }); if (!r.ok) throw new Error(String(r.status)); FREE = await r.json(); }
+    try { const r = await adu('../date/gratuit.json', { cache: 'no-cache' }); if (!r.ok) throw new Error(String(r.status)); FREE = await r.json(); }
     catch (e) { root.replaceChildren(el('p', { text: 'Nu am putut încărca lecțiile. Verifică legătura la internet.' }), btn('Încearcă din nou', () => location.reload(), 'btn gold')); return; }
     const c = LS.get('continut');
     if (LS.get('cheie') && c && bun(c.c)) PREM = c.c;
@@ -531,7 +538,7 @@
     window.addEventListener('hashchange', () => { if (!cheiaDinLink()) ruta(); });
     // în Chrome, vocile apar abia după pornire: redesenăm o dată paginile care au buton de ascultare
     if ('speechSynthesis' in window && !speechSynthesis.getVoices().length) speechSynthesis.addEventListener('voiceschanged', () => { if (/^(lectie|cuvinte)\b/.test(ultima) && scrollY < 50 && !view.contains(document.activeElement)) ruta(); }, { once: true });
-    if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') navigator.serviceWorker.register('sw.js').catch(() => { /* merge și fără */ });
+    if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') (function sw(n) { navigator.serviceWorker.register('sw.js').catch(() => { if (n) setTimeout(() => sw(n - 1), 700); }); })(4); // merge și fără
     if (LS.get('cheie') || LS.get('progres')) pastreaza();
   }
   porneste();

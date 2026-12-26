@@ -111,7 +111,7 @@ out('limbile-bibliei/aplicatie/index.html', {
   body: `<div class="wrap eme-app"><h1 class="eme-titlu">Limbile Bibliei cu BOBO</h1>
 <div id="eme"><p>Se încarcă lecțiile…</p><noscript><p>Aplicația are nevoie de JavaScript. Pornește-l în setările browserului și reîncarcă pagina.</p></noscript></div></div>` });
 { const f = path.join(ROOT, 'limbile-bibliei/aplicatie/index.html');
-  fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('</head>', '<meta name="referrer" content="no-referrer">\n<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#2E1248">\n</head>').replace('</body>', '<script src="app.js"></script>\n</body>')); }
+  fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('</head>', '<meta name="referrer" content="no-referrer">\n<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#2E1248">\n</head>').replace('</body>', '<script>(function f(n){var s=document.createElement(\'script\');s.src=\'app.js\';s.onerror=function(){if(n)setTimeout(function(){f(n-1)},200)};document.body.appendChild(s)})(3)</script>\n</body>')); }
 fs.writeFileSync(path.join(ROOT, 'limbile-bibliei/aplicatie/manifest.webmanifest'), JSON.stringify({ name: 'Limbile Bibliei cu BOBO: greacă și ebraică biblică', short_name: 'Limbile Bibliei', lang: 'ro', start_url: './', scope: './', display: 'standalone', background_color: '#2E1248', theme_color: '#2E1248', icons: [192, 512].map((n) => ({ src: `../img/icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png' })) }, null, 1) + '\n');
 
 /* ------------------------------------------------ termenii: versiunea curentă și arhiva ei */
