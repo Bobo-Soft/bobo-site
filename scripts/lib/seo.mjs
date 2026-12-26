@@ -37,6 +37,11 @@ const PRODUSE = {
     operatingSystem: 'Orice sistem, în browser', applicationCategory: 'EducationalApplication', inLanguage: 'ro', publisher: ORG,
     offers: [oferta(99, 'RON', D + '/bac-istorie/#pret', { eligibleRegion: 'RO', description: 'Versiunea completă, o singură plată. Fișele sunt gratuite.' }), oferta('19.90', 'EUR', D + '/bac-istorie/#pret', { description: 'Prețul pentru cumpărătorii din afara României.' })],
   },
+  'limbile-bibliei/index.html': {
+    '@type': 'WebApplication', name: 'Limbile Bibliei cu BOBO', description: 'Curs web în română de greacă și ebraică biblică: 44 de lecții, cartonașe, exerciții și texte biblice cu fiecare cuvânt analizat.', url: D + '/limbile-bibliei/', image: D + OG_IMG,
+    operatingSystem: 'Orice sistem, în browser', applicationCategory: 'EducationalApplication', inLanguage: 'ro', publisher: ORG,
+    offers: [oferta(149, 'RON', D + '/limbile-bibliei/#pret', { eligibleRegion: 'RO', description: 'Cursul complet, o singură plată. Primele lecții sunt gratuite.' }), oferta(29, 'EUR', D + '/limbile-bibliei/#pret', { description: 'Prețul pentru cumpărătorii din afara României.' })],
+  },
 };
 Object.assign(PRODUSE, {
   'foto/index.html': {

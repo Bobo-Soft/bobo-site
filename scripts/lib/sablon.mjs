@@ -101,6 +101,18 @@ export const SUBNAV = {
       ['bac-istorie/retragere/index.html', 'Retrage-te din contract'],
     ],
   },
+  'limbile-bibliei': {
+    titlu: 'Limbile Bibliei cu BOBO',
+    linkuri: [
+      ['limbile-bibliei/index.html', 'Prezentare'],
+      ['limbile-bibliei/aplicatie/index.html', 'Aplicația'],
+      ['limbile-bibliei/index.html#cuprins', 'Cuprins'],
+      ['limbile-bibliei/index.html#pret', 'Preț'],
+      ['limbile-bibliei/index.html#intrebari', 'Întrebări'],
+      ['limbile-bibliei/termeni/index.html', 'Termeni și confidențialitate'],
+      ['limbile-bibliei/retragere/index.html', 'Retrage-te din contract'],
+    ],
+  },
   transcriere: {
     titlu: 'BOBO Transcriere',
     linkuri: [
