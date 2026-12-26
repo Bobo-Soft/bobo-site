@@ -61,7 +61,8 @@
   // ---------- <details> din ancoră ----------
   function openFromHash() {
     if (!location.hash) return;
-    var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    var el = null;
+    try { el = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { /* ancoră scrisă greșit */ }
     if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
   }
   openFromHash();
