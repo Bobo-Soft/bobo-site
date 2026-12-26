@@ -1,0 +1,17 @@
+{
+  "_despre": "Descărcarea BOBO Service (GitHub Releases, Bobo-Soft/bobo-service-releases). Mărimea și SHA-256 se completează din instalatorul real. Citit de scripts/genereaza-service.mjs. Prețurile trebuie să fie aceleași cu cele din Stripe și din serverul de licențe (produsul „reparatii”). Filmele: gol cât timp nu există; cheia este id-ul din pagina de tutoriale, valoarea este calea față de service/ (de ex. \"video/primire.mp4\").",
+  "versiune": "1.0.0",
+  "data": "2026-12-26",
+  "fisier": "BOBO.Service_1.0.0_x64-setup.exe",
+  "url": "https://github.com/Bobo-Soft/bobo-service-releases/releases/download/v1.0.0/BOBO.Service_1.0.0_x64-setup.exe",
+  "marime_octeti": 4848692,
+  "sha256": "d57a39404a288db58d9c38ea463da5b410ccf00ebf0d7b629aa0671978d7c663",
+  "filme": {
+    "zi": "video/zi.mp4",
+    "instalare": "video/instalare.mp4",
+    "primire": "video/primire.mp4",
+    "deviz": "video/deviz.mp4",
+    "atelier": "video/atelier.mp4",
+    "predare": "video/predare.mp4"
+  }
+}
