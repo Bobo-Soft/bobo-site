@@ -2,6 +2,29 @@
 <html lang="ro">
 <head>
 <meta charset="utf-8">
+<script data-retea>/* Unele antivirusuri care verifică traficul taie câte o cerere din două. Ce a căzut (poze, stiluri, scripturi, fonturi, cereri fetch) se cere din nou, pe rând. */
+(function(){var N=10,q=[],lucru=0,acum=null,stop=null,W=window,D=document,K='__incercari';
+function dupa(n){return n<4?15:150*n}
+function rand(){if(lucru||!q.length)return;lucru=1;var e=q.shift(),gata=0,t=0,x=e;
+function liber(){if(gata)return;gata=1;clearTimeout(t);lucru=0;acum=null;rand()}
+setTimeout(function(){
+if(e.tagName==='LINK'||e.tagName==='SCRIPT'){x=D.createElement(e.tagName);for(var i=0;i<e.attributes.length;i++)x.setAttribute(e.attributes[i].name,e.attributes[i].value);x.async=false}
+x[K]=(e[K]||0)+1;acum=x;stop=liber;if(!e.isConnected){x.addEventListener('load',liber);x.addEventListener('error',liber)}t=setTimeout(liber,8000);
+if(x!==e){if(e.parentNode)e.parentNode.replaceChild(x,e);else D.head.appendChild(x)}
+else if(e.tagName==='VIDEO'){e.load();liber()}
+else{e.loading='eager';e.src=e.src}},dupa(e[K]||0))}
+function reia(e){if((e[K]||0)>=N||navigator.onLine===false)return false;if(q.indexOf(e)<0)q.push(e);setTimeout(rand,0);return true}
+function incheiat(e){if(e&&e===acum)setTimeout(stop,0)}
+D.addEventListener('load',function(v){incheiat(v.target)},true);
+W.boboReia=reia;
+W.addEventListener('error',function(v){var e=v.target;if(!e||!e.tagName)return;incheiat(e);if(e.tagName==='SOURCE')e=e.parentNode;
+if(!/^(IMG|LINK|SCRIPT|VIDEO)$/.test(e.tagName))return;var u=e.currentSrc||e.src||e.href||'';if(e.tagName!=='VIDEO'&&u.indexOf(location.origin+'/')!==0)return;
+if(reia(e)&&e.tagName==='IMG'){/* înlocuitorul „captură în curând” apare numai dacă nu merge deloc */v.stopPropagation()}},true);
+if(D.fonts&&D.fonts.addEventListener){var f=0;D.fonts.addEventListener('loadingerror',function(){if(f++<N)setTimeout(function(){var l=D.querySelector('link[href*="fonturi.css"]');if(l){l[K]=0;reia(l)}},300)})}
+if(W.fetch){var F=W.fetch.bind(W);W.fetch=function(u,o){var s=typeof u==='string'?new URL(u,D.baseURI).origin:'';if(s!==location.origin)return F(u,o);
+var n=0;function g(){return F(u,o).catch(function(e){if(n>=5||navigator.onLine===false||(e&&e.name==='AbortError'))throw e;return new Promise(function(k){setTimeout(k,dupa(n++))}).then(g)})}return g()}}
+if('serviceWorker'in navigator&&location.protocol==='https:')W.addEventListener('load',function(){(function s(n){navigator.serviceWorker.register('/sw.js').catch(function(){if(n)setTimeout(function(){s(n-1)},900)})})(5)});
+})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cum scanezi buletinul și actele acasă | ScanDoc</title>
 <meta name="description" content="Faci copia buletinului la mărimea reală, unești actele cerute de o instituție într-un PDF și găsești ușor facturile și garanțiile scanate cu telefonul.">
@@ -16,7 +39,7 @@
 <meta property="og:title" content="Cum scanezi buletinul și actele acasă | ScanDoc">
 <meta property="og:description" content="Faci copia buletinului la mărimea reală, unești actele cerute de o instituție într-un PDF și găsești ușor facturile și garanțiile scanate cu telefonul.">
 <meta property="og:image" content="https://bobobrowser.eu/img/og-bobo-soft-2026.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" data-seo="fir">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BOBO Soft","item":"https://bobobrowser.eu/"},{"@type":"ListItem","position":2,"name":"ScanDoc","item":"https://bobobrowser.eu/scandoc/"},{"@type":"ListItem","position":3,"name":"ScanDoc pentru meseria ta","item":"https://bobobrowser.eu/scandoc/ghiduri/"},{"@type":"ListItem","position":4,"name":"ScanDoc acasă: actele familiei, la un loc și în siguranță","item":"https://bobobrowser.eu/scandoc/ghiduri/persoane-fizice/"}]}</script>
 </head>
 <body data-root="../../../">

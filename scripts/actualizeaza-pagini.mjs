@@ -144,6 +144,9 @@ const amprentaDin = (h, faraMarimi) => {
 };
 const inainte = new Map(); // amprentele paginii dinainte de rulare
 
+// partials/retea.html, chiar după <meta charset>: ce cade pe drum (Bitdefender + HTTP/2) se cere din nou
+const RETEA = fs.readFileSync(path.join(ROOT, 'partials/retea.html'), 'utf8').replace(/\r\n/g, '\n').trim();
+const puneRetea = (html) => html.replace(/\r?\n?<script data-retea>[\s\S]*?<\/script>/g, '').replace(/<meta charset="utf-8"\s*\/?>/i, (m) => m + '\n' + RETEA);
 const pages = allPages();
 let changed = 0;
 for (const rel of pages) {
@@ -158,6 +161,7 @@ for (const rel of pages) {
   html = bakeOferta(html, rel);
   if (rel === 'index.html') html = bakeGhiduri(html);
   html = applySeo(html, rel, DOMAIN, nume);
+  html = puneRetea(html);
   if (html !== before) { fs.writeFileSync(f, html); changed++; }
 }
 

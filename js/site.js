@@ -209,7 +209,7 @@
     var main = $('img.main', g), th = $('[data-thumbs]', g), list = EXTRA[g.dataset.gallery];
     if (!main || !th || !list) return;
     list.forEach(function (f, i) {
-      var im = new Image(); im.src = ROOT + 'img/' + f; im.alt = '';
+      var im = new Image(); im.onerror = function () { if (window.boboReia) window.boboReia(im); }; im.src = ROOT + 'img/' + f; im.alt = '';
       im.onload = function () {
         var b = document.createElement('button'); b.type = 'button';
         b.setAttribute('aria-label', 'Captura ' + (i + 1)); if (i === 0) b.setAttribute('aria-current', 'true');
