@@ -98,9 +98,10 @@
   ref = fromUrl && REF_OK.test(fromUrl) ? fromUrl : refTinut;
   // Codul se ține în browser numai cu acordul vizitatorului (Legea 506/2004, art. 4 alin. (5)–(5^6)); fără el, merge mai departe doar prin linkurile paginii.
   function refUita() { try { localStorage.removeItem(REF_KEY); } catch (e) { /* stocare indisponibilă */ } }
+  // și linkurile de plată (/api/licente/checkout/start) primesc codul, ca să ajungă în sesiunea Stripe
   function refPrinLinkuri() {
     $$('a[href]').forEach(function (a) {
-      if (a.origin !== location.origin || a.pathname.indexOf('/api/') === 0 || /[?&]ref=/.test(a.search) || a.hasAttribute('download') || (a.pathname === location.pathname && a.hash)) return;
+      if (a.origin !== location.origin || (a.pathname.indexOf('/api/') === 0 && a.pathname.indexOf('/api/licente/checkout/start') !== 0) || /[?&]ref=/.test(a.search) || a.hasAttribute('download') || (a.pathname === location.pathname && a.hash)) return;
       a.search += (a.search ? '&' : '?') + 'ref=' + encodeURIComponent(ref);
     });
   }
