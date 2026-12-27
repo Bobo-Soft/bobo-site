@@ -49,6 +49,13 @@
   function varById(id) { return PREM ? PREM.variante.filter(function (v) { return v.id === id; })[0] : null; }
   function prog() { return LS.get('progres') || { grile: {}, eseuri: {}, variante: {} }; }
   function saveProg(p) { LS.set('progres', p); }
+  // cel mai bun rezultat se ține separat pentru testul gratuit și pentru cel complet: nu se compară 4 întrebări cu 10
+  function bestFor(p, id, n) { var a = p.grile[id + '|' + n], b = p.grile[id]; return a || (b && b.n === n ? b : null); }
+  function bestAny(p, id) {
+    var b = bestFor(p, id, grileFor(id).length); if (b) return b;
+    for (var k in p.grile) if (k === id || k.indexOf(id + '|') === 0) if (!b || p.grile[k].n > b.n) b = p.grile[k];
+    return b;
+  }
 
   // ------------------------------------------------------------------ cheia și conținutul plătit
   var statusBox, msgBox, keyInput;
@@ -201,7 +208,7 @@
     view.appendChild(el('p', { cls: 'muted', text: PREM ? '10 întrebări pe fiecare temă, cu explicații.' : 'În versiunea gratuită ai primele 4 întrebări din fiecare temă. Versiunea completă are 10 pe temă.' }));
     var p = prog();
     view.appendChild(el('div', { cls: 'bac-cards' }, FREE.teme.map(function (t) {
-      var best = p.grile[t.id];
+      var best = bestAny(p, t.id);
       return el('button', { type: 'button', cls: 'bac-card', on: { click: function () { go('test/' + t.id); } } },
         el('b', { text: t.scurt }),
         el('span', { text: grileFor(t.id).length + ' întrebări' + (best ? ' · cel mai bun rezultat: ' + best.c + '/' + best.n : '') }));
@@ -217,8 +224,8 @@
     function show() {
       clear(box);
       if (i >= qs.length) {
-        var p = prog(); var prev = p.grile[id];
-        if (!prev || prev.n !== qs.length || correct / qs.length >= prev.c / prev.n) p.grile[id] = { c: correct, n: qs.length, t: Date.now() };
+        var p = prog(); var prev = bestFor(p, id, qs.length);
+        if (!prev || correct >= prev.c) p.grile[id + '|' + qs.length] = { c: correct, n: qs.length, t: Date.now() };
         saveProg(p);
         box.appendChild(el('h3', { text: 'Rezultat: ' + correct + ' din ' + qs.length }));
         box.appendChild(el('p', { text: correct === qs.length ? 'Excelent! Ai răspuns corect la tot.' : 'Recitește fișa temei pentru întrebările greșite, apoi reia testul.' }));
@@ -253,14 +260,14 @@
   }
 
   // ------------------------------------------------------------------ autoevaluare pe barem (comună pentru eseuri și variante)
-  function baremBox(items, store, onChange) {
+  function baremBox(items, store, onChange, noteKey) { // punctele date se păstrează în browser, ca ciornele
     var wrap = el('div', { cls: 'bac-barem' });
     items.forEach(function (b, idx) {
       var choices = [0]; if (b.partial) choices.push(b.partial); choices.push(b.p);
       var pts = el('div', { cls: 'bac-pts', role: 'group', 'aria-label': 'Punctajul acordat pentru: ' + b.t });
       choices.forEach(function (v) {
         var btn = el('button', { type: 'button', 'aria-label': v + (v === 1 ? ' punct' : ' puncte'), 'aria-pressed': store[idx] === v ? 'true' : 'false', on: { click: function () {
-          store[idx] = v;
+          store[idx] = v; LS.set(noteKey, store);
           Array.prototype.forEach.call(pts.children, function (x) { x.setAttribute('aria-pressed', 'false'); });
           btn.setAttribute('aria-pressed', 'true');
           onChange(Object.keys(store).length === items.length);
@@ -273,6 +280,15 @@
         b.ex ? el('p', { cls: 'ex', text: 'Exemple acceptate: ' + b.ex }) : null));
     });
     return wrap;
+  }
+  function gata(store, items) { return Object.keys(store).length === items.length; }
+  function noteSalvate(k, items) { // doar puncte care există în barem (baremul se poate schimba între versiuni)
+    var s = LS.get(k), o = {};
+    if (s && typeof s === 'object') items.forEach(function (b, i) { if (s[i] === 0 || s[i] === b.p || (b.partial && s[i] === b.partial)) o[i] = s[i]; });
+    return o;
+  }
+  function reia(keys) { // șterge punctele date, nu și textele scrise
+    return el('button', { type: 'button', cls: 'btn ghost', on: { click: function () { keys.forEach(function (k) { LS.del('note.' + k); }); route(); } } }, 'Șterge punctele și notează din nou');
   }
   function shuffled(n) {
     var a = []; for (var i = 0; i < n; i++) a.push(i);
@@ -301,6 +317,7 @@
     if (!e) { view.appendChild(locked('Acest eseu')); return; }
     view.appendChild(el('h2', { text: e.titlu }));
     view.appendChild(essayBlock(e, 'eseu.' + e.id, function (s, complet) { if (!complet) return; var p = prog(); p.eseuri[e.id] = { s: s, t: Date.now() }; saveProg(p); }));
+    view.appendChild(el('div', { cls: 'bac-row' }, reia(['eseu.' + e.id])));
   }
   function essayBlock(e, draftKey, onScore) {
     var box = el('div', { cls: 'bac-essay' });
@@ -314,8 +331,9 @@
     ta.addEventListener('input', function () { LS.set('ciorna.' + draftKey, ta.value); count(); });
     count();
     box.appendChild(ta); box.appendChild(wc);
-    var store = {}; var scoreEl = el('b');
-    var barem = baremBox(e.barem, store, function (complet) { scoreEl.textContent = sum(store) + ' / 30 puncte' + (complet ? '' : ' (notează toate cerințele ca să se salveze)'); onScore(sum(store), complet); });
+    var noteKey = 'note.' + draftKey, store = noteSalvate(noteKey, e.barem); var scoreEl = el('b');
+    function scor(complet) { scoreEl.textContent = sum(store) + ' / 30 puncte' + (complet ? '' : ' (notează toate cerințele ca să apară la progres)'); }
+    var barem = baremBox(e.barem, store, function (complet) { scor(complet); onScore(sum(store), complet); }, noteKey);
     var plan = el('div', { cls: 'bac-model', hidden: 'hidden' }, el('b', { text: 'Plan model' }), el('ol', { cls: 'bac-list' }, e.plan.map(function (x) { return el('li', { text: x }); })));
     var shown = false;
     var checkBtn = el('button', { type: 'button', cls: 'btn gold', on: { click: function () {
@@ -326,9 +344,10 @@
       box.appendChild(el('div', { cls: 'bac-row' }, el('button', { type: 'button', cls: 'btn ghost', on: { click: function () { plan.hidden = !plan.hidden; } } }, 'Arată / ascunde planul model')));
       box.appendChild(plan);
       box.appendChild(el('div', { cls: 'bac-score', role: 'status' }, el('span', { text: 'Punctajul tău pe Subiectul al III-lea:' }), scoreEl));
-      scoreEl.textContent = '0 / 30 puncte';
+      scor(gata(store, e.barem));
     } } }, 'Am terminat: verifică-mă pe barem');
     box.appendChild(el('div', { cls: 'bac-row' }, checkBtn));
+    if (Object.keys(store).length) checkBtn.click();
     return box;
   }
 
@@ -354,13 +373,13 @@
     view.appendChild(el('p', { cls: 'muted', text: 'Toate subiectele sunt obligatorii. Se acordă zece puncte din oficiu. Timpul de lucru efectiv este de trei ore.' }));
     var scores = { s1: {}, s2: {}, s3: 0 };
     var done = {}, needed = v.s1.cerinte.length + v.s2.cerinte.length + 1; // nota se salvează doar când toate cerințele sunt notate
-    var total = el('b');
+    var total = el('b'), noteKeys = [];
     function upd(save) {
       var pts = sum(scores.s1) + sum(scores.s2) + scores.s3 + 10;
       var nota = (pts / 10).toFixed(2).replace('.', ',');
       total.textContent = pts + ' puncte · nota ' + nota;
       var complet = Object.keys(done).length === needed;
-      total.textContent += complet ? '' : ' (provizoriu: notează toate cerințele ca să se salveze)';
+      total.textContent += complet ? '' : ' (provizoriu: notează toate cerințele ca să apară la progres)';
       if (save !== false && complet) { var p = prog(); p.variante[v.id] = { pts: pts, nota: nota, t: Date.now() }; saveProg(p); }
     }
     [['s1', 'SUBIECTUL I (30 de puncte)', 'Citiți, cu atenție, sursele de mai jos:'], ['s2', 'SUBIECTUL al II-lea (30 de puncte)', 'Citiți, cu atenție, sursa de mai jos:']].forEach(function (S) {
@@ -376,23 +395,29 @@
         var ta = el('textarea', { 'aria-label': 'Răspunsul la cerința ' + c.n });
         ta.value = LS.get('ciorna.' + key) || '';
         ta.addEventListener('input', function () { LS.set('ciorna.' + key, ta.value); });
-        var store = {}; var shown = false;
+        var noteKey = 'note.' + key, store = noteSalvate(noteKey, c.barem); var shown = false; noteKeys.push(key);
+        // regula din baremul oficial: fără punctul de vedere sau fără nicio informație, cerința nu se punctează
+        function noteaza() { scores[S[0]][c.n] = S[0] === 's2' && c.n === 5 && !(store[0] && (store[1] || store[2])) ? 0 : sum(store); if (gata(store, c.barem)) done[S[0] + c.n] = 1; }
+        noteaza();
         var area = el('div');
         var btn = el('button', { type: 'button', cls: 'btn ghost', on: { click: function () {
           if (shown) return; shown = true; btn.hidden = true;
-          area.appendChild(baremBox(c.barem, store, function (complet) { scores[S[0]][c.n] = sum(store); if (complet) done[S[0] + c.n] = 1; upd(); }));
+          area.appendChild(baremBox(c.barem, store, function () { noteaza(); upd(); }, noteKey));
           if (c.nota_barem) area.appendChild(el('p', { cls: 'muted small', text: c.nota_barem }));
           area.appendChild(el('div', { cls: 'bac-model' }, el('b', { text: 'Răspuns model: ' }), c.raspuns));
         } } }, 'Verifică-mă pe barem');
         view.appendChild(el('div', { cls: 'bac-req' },
           el('p', null, el('b', { text: c.n + '. ' }), c.text, ' ', el('span', { cls: 'pts', text: c.p + ' puncte' })),
           ta, el('div', { cls: 'bac-row' }, btn), area));
+        if (Object.keys(store).length) btn.click();
       });
     });
     view.appendChild(el('h3', { text: 'SUBIECTUL al III-lea (30 de puncte)' }));
     var e = eseuById(v.s3);
+    if (e) { var s3 = noteSalvate('note.var.' + v.id + '.s3', e.barem); scores.s3 = sum(s3); if (gata(s3, e.barem)) done.s3 = 1; noteKeys.push('var.' + v.id + '.s3'); }
     if (e) view.appendChild(essayBlock(e, 'var.' + v.id + '.s3', function (s, complet) { scores.s3 = s; if (complet) done.s3 = 1; upd(); }));
     view.appendChild(el('div', { cls: 'bac-score', role: 'status' }, el('span', { text: 'Total (cu 10 puncte din oficiu):' }), total));
+    view.appendChild(el('div', { cls: 'bac-row' }, reia(noteKeys)));
     upd(false);
   }
 
@@ -402,7 +427,7 @@
     view.appendChild(el('h2', { text: 'Progresul meu' }));
     view.appendChild(el('p', { cls: 'muted', text: 'Progresul și ciornele se păstrează doar în acest browser; nu le trimitem nicăieri.' }));
     var rows = FREE.teme.map(function (t) {
-      var g = p.grile[t.id];
+      var g = bestAny(p, t.id);
       return el('tr', null, el('td', { text: t.scurt }), el('td', { text: g ? g.c + ' / ' + g.n : '-' }));
     });
     view.appendChild(el('h3', { text: 'Teste grilă (cel mai bun rezultat)' }));
@@ -465,6 +490,8 @@
     }
     route();
   }
+  // pagina se deschide și fără internet
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) (function sw(n) { navigator.serviceWorker.register('sw.js').catch(function () { if (n) setTimeout(function () { sw(n - 1); }, 700); }); })(4);
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { /* opțional */ }
   fetch('../date/gratuit.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (j) { FREE = j; LS.set('gratuit', j); start(); })
