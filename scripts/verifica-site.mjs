@@ -99,7 +99,9 @@ if (browser) {
   const VIEWS = [{ name: 'telefon', width: 375, height: 812, mobile: true }, { name: 'desktop', width: 1366, height: 768, mobile: false }];
   // --latimi: verifică în plus 360, 414, 1024 și 1920 px (fără capturi)
   if (ARGS.has('--latimi')) VIEWS.push({ name: 'w360', width: 360, height: 740, mobile: true, noShot: true }, { name: 'w414', width: 414, height: 896, mobile: true, noShot: true }, { name: 'w1024', width: 1024, height: 768, mobile: false, noShot: true }, { name: 'w1920', width: 1920, height: 1080, mobile: false, noShot: true });
-  const htmlPages = pages.filter((p) => !/http-equiv="refresh"/i.test(fs.readFileSync(path.join(ROOT, p), 'utf8')));
+  // --parte=1/3: doar a treia parte din pagini, ca verificarea să se poată rula în paralel
+  const parte = (process.argv.find((a) => a.startsWith('--parte=')) || '--parte=1/1').slice(8).split('/').map(Number);
+  const htmlPages = pages.filter((p) => !/http-equiv="refresh"/i.test(fs.readFileSync(path.join(ROOT, p), 'utf8'))).filter((_, i) => i % parte[1] === parte[0] - 1);
   for (const v of VIEWS) {
     const ctx = await browser.newContext({ viewport: { width: v.width, height: v.height }, isMobile: v.mobile, hasTouch: v.mobile, deviceScaleFactor: 1 });
     // fără internet în test: fonturile Google și API-ul de contoare sunt blocate (pagina trebuie să arate bine și așa)

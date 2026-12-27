@@ -22,7 +22,7 @@ ${tabel(['Partea', 'Ce primești', 'Puncte'], [
 <p>Toate subiectele sunt obligatorii. Timpul de lucru efectiv este de trei ore. Nota este totalul împărțit la 10: cu 84 de puncte ai nota 8,40.</p>
 
 <h2>Subiectul I: două surse</h2>
-<p>Citești două texte scurte, notate de obicei cu A și B. Cerințele sunt precise: numești, precizezi, menționezi, scrii litera sursei potrivite, stabilești o relație cauză-efect. La final prezinți pe scurt fapte istorice (în modelul din 2026 erau două) și menționezi o asemănare. Aici îți trebuie și ce ai învățat.</p>
+<p>Citești două texte scurte, notate de obicei cu A și B. Cerințele sunt precise: numești, precizezi, menționezi, scrii litera sursei potrivite, stabilești o relație cauză-efect. La final prezinți pe scurt fapte istorice (în modelul din 2027 sunt două) și menționezi o asemănare. Aici îți trebuie și ce ai învățat.</p>
 
 <h2>Subiectul al II-lea: o sursă și părerea ta</h2>
 <p>Pe lângă răspunsurile luate din text, formulezi un punct de vedere și îl susții cu două informații din sursă. Apoi scrii un argument cu un fapt istoric. Pentru amândouă ai exemple rezolvate în ghidul despre <a href="../intrebari-pe-surse/index.html">cerințele pe surse</a>.</p>
@@ -159,7 +159,7 @@ ${tabel(['Cerința', 'Puncte'], [
 <div class="bac-source">La 21 august 1968, Nicolae Ceaușescu a condamnat public invadarea Cehoslovaciei de către trupele Tratatului de la Varșovia. România nu a participat la intervenție. Gestul i-a adus popularitate în țară și simpatie în Occident. În 1969, Richard Nixon a venit în România, primul președinte american care a vizitat oficial un stat din Tratatul de la Varșovia.<small>Text creat de noi pentru exercițiu. Nu este un document istoric.</small></div>
 <p><strong>Punctul de vedere, susținut cu două informații din sursă:</strong></p>
 <p>„Consider că, la sfârșitul anilor 1960, România a dus o politică externă diferită de cea a URSS. O primă informație din sursă este că România nu a participat la invadarea Cehoslovaciei. A doua este că, în 1969, a fost vizitată de președintele american Richard Nixon.”</p>
-<p>Întâi vine părerea, apoi dovezile. Amândouă dovezile sunt din text. În baremele din anii trecuți, părerea singură, fără informații din sursă, nu primește puncte.</p>
+<p>Întâi vine părerea, apoi dovezile. Amândouă dovezile sunt din text. În baremul modelului 2027, părerea cu două informații din sursă primește 10 puncte, iar cu o singură informație 7. Doar părerea sau doar informațiile nu primesc niciun punct.</p>
 <p><strong>Argumentul cu un fapt istoric.</strong> Pentru afirmația „România s-a distanțat de URSS și în plan economic”:</p>
 <p>„Deoarece planul Valev, publicat la Moscova în 1964, era văzut la București ca o încercare de a-i da României un rol mai ales agricol în CAER, conducerea de la București l-a respins. Așadar, România s-a distanțat de URSS și în plan economic.”</p>
 <p>Observă cele patru părți: un fapt relevant, două informații, „deoarece” și „așadar”. Faptul este luat din ${tema('razboiul-rece', 'fișa despre războiul rece')}, nu din sursă.</p>

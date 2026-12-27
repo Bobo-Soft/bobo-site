@@ -169,7 +169,7 @@ out('cabinet/ghid/index.html', {
 <section class="sec" id="pornire"><div class="wrap prose">
   <h2>2. Prima pornire</h2>
   <ol class="cab-pasi">
-    <li><b>Pornește proba.</b> Citești termenii, bifezi cele două acorduri și apeși „Pornește proba”. Ai nevoie de internet doar în acest moment. Nimic despre clienți nu se trimite.</li>
+    <li><b>Pornește proba.</b> Citești termenii, bifezi cele două acorduri și apeși „Pornește proba”. În timpul probei ai nevoie de internet doar acum. Cu licență, programul se conectează cel puțin o dată la 30 de zile. Nimic despre clienți nu se trimite.</li>
     <li><b>Creează cabinetul.</b> Scrii numele, alegi o parolă de cel puțin 10 caractere (o propoziție scurtă e foarte bună) și culorile.</li>
     <li><b>Tipărește codul de recuperare</b> și pune-l sub cheie, nu lângă calculator. Este singura cale de a intra dacă uiți parola.</li>
   </ol>
@@ -243,7 +243,7 @@ out('cabinet/ghid/index.html', {
 /* ------------------------------------------------ termenii: versiunea curentă și arhiva ei */
 const md = fs.readFileSync(path.join(ROOT, 'cabinet/TERMENI.md'), 'utf8');
 const ver = md.match(/^Versiunea (\d+)\.(\d+)/m), arh = `v${ver[1]}-${ver[2]}`;
-const corp = (nota) => `<div class="page-head"><div class="wrap"><p class="crumbs"><a href="/cabinet/">BOBO Cabinet</a> › Termeni</p></div></div><section class="sec" style="padding-top:20px"><div class="wrap prose">${nota}${markdown(md)}</div></section>`;
+const corp = (nota) => `<div class="page-head"><div class="wrap"><p class="crumbs"><a href="/cabinet/">BOBO Cabinet</a> › Termeni</p></div></div><section class="sec" style="padding-top:20px"><div class="wrap prose">${nota}${markdown(md).replace(/<h1([^>]*)>(Partea[^<]*)<\/h1>/g, "<h2$1>$2</h2>")}</div></section>`;
 const T = { title: 'Termeni și confidențialitate: BOBO Cabinet', description: 'Contractul de licență, termenii de vânzare, retragerea în 14 zile și confidențialitatea pentru BOBO Cabinet.' };
 out('cabinet/termeni/index.html', { ...T, body: corp(`<p class="muted small"><a href="${arh}/index.html">Versiunea ${ver[1]}.${ver[2]}, pagină care nu se mai schimbă</a></p>`) });
 if (!fs.existsSync(path.join(ROOT, `cabinet/termeni/${arh}/index.html`)) || process.argv.includes('--rescrie-arhiva')) out(`cabinet/termeni/${arh}/index.html`, { ...T, title: `Termeni BOBO Cabinet, versiunea ${ver[1]}.${ver[2]}`, body: corp('') });

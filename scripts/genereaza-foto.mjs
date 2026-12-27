@@ -403,7 +403,7 @@ function preturi() {
           <li>Poze nelimitate, pentru totdeauna</li>
           <li>2 calculatoare deodată; o poți muta pe alt calculator</li>
           <li>Actualizările versiunii 1.x incluse</li>
-          <li>Internet doar la activare; există și activare fără internet</li>
+          <li>Internet la activare și cel puțin o dată la 12 luni, pentru verificarea licenței; există și activare fără internet, cu coduri</li>
           <li>Cheia apare imediat după plată, fără reinstalare</li>
         </ul>
         <div class="actions" id="cumpara">${butonCumpara()}</div>
@@ -471,7 +471,7 @@ function descarcare() {
           <li><strong>Aproximativ 4 GB</strong> liberi pe disc pentru aplicație; la tablourile mari, spațiu cât de două ori fișierul final (aplicația îți spune dinainte).</li>
           <li><strong>Orice placă video</strong> pe Windows (NVIDIA, AMD, Intel). Fără placă video lucrează pe procesor, doar mai încet.</li>
           <li><strong>Merge și pe calculatoare modeste:</strong> lucrează pe bucăți. Un tablou de 300×200 cm a folosit sub 1 GB de memorie în teste.</li>
-          <li><strong>Internet</strong> doar o dată, la pornirea probei sau la activare.</li>
+          <li><strong>Internet</strong> la pornirea probei sau la activare, apoi rar, pentru verificarea licenței: proba merge fără internet până la 7 zile, iar licența până la 12 luni.</li>
         </ul>
       </div>
       <div>

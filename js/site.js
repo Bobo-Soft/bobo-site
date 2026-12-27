@@ -88,15 +88,47 @@
       var raw = localStorage.getItem(REF_KEY); if (!raw) return null;
       var v = JSON.parse(raw);
       if (!v || !REF_OK.test(v.code)) return null;
+      if (!v.acord) { localStorage.removeItem(REF_KEY); return null; } // păstrat înainte de întrebarea despre acord
       if (Date.now() - v.t > REF_DAYS * 864e5) { localStorage.removeItem(REF_KEY); return null; }
       return v.code;
     } catch (e) { return null; }
   }
-  var ref = null;
+  var ref = null, refTinut = refLoad();
   try { var fromUrl = new URLSearchParams(location.search).get('ref'); } catch (e) { fromUrl = null; }
-  if (fromUrl && REF_OK.test(fromUrl)) { ref = fromUrl; store.set(REF_KEY, JSON.stringify({ code: ref, t: Date.now() })); }
-  else ref = refLoad();
+  ref = fromUrl && REF_OK.test(fromUrl) ? fromUrl : refTinut;
+  // Codul se ține în browser numai cu acordul vizitatorului (Legea 506/2004, art. 4 alin. (5)–(5^6)); fără el, merge mai departe doar prin linkurile paginii.
+  function refUita() { try { localStorage.removeItem(REF_KEY); } catch (e) { /* stocare indisponibilă */ } }
+  function refPrinLinkuri() {
+    $$('a[href]').forEach(function (a) {
+      if (a.origin !== location.origin || a.pathname.indexOf('/api/') === 0 || /[?&]ref=/.test(a.search) || a.hasAttribute('download') || (a.pathname === location.pathname && a.hash)) return;
+      a.search += (a.search ? '&' : '?') + 'ref=' + encodeURIComponent(ref);
+    });
+  }
+  function refIntreaba() {
+    var ro = document.documentElement.lang !== 'en', d = document.createElement('section'), p = document.createElement('p'), r = document.createElement('div');
+    d.className = 'ref-acord'; d.setAttribute('aria-label', ro ? 'Codul de recomandare' : 'Referral code');
+    p.textContent = ro ? 'Ai venit cu un cod de recomandare. Îl păstrăm 60 de zile în acest browser, ca să fie folosit dacă vei cumpăra? Poți renunța oricând, pe pagina de prețuri.'
+      : 'You came with a referral code. May we keep it in this browser for 60 days, so it is used if you buy? You can withdraw at any time on the pricing page.';
+    [[ro ? 'Da, păstrează-l' : 'Yes, keep it', true], [ro ? 'Nu, nu îl păstra' : 'No, do not keep it', false]].forEach(function (x) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost'; b.textContent = x[0];
+      b.onclick = function () { if (x[1]) { store.set(REF_KEY, JSON.stringify({ code: ref, t: Date.now(), acord: new Date().toISOString() })); refButon(); } else { refUita(); try { sessionStorage.setItem(REF_KEY + '_nu', '1'); } catch (e) { /* stocare indisponibilă */ } } d.remove(); };
+      r.appendChild(b);
+    });
+    r.className = 'row'; d.appendChild(p); d.appendChild(r); document.body.appendChild(d);
+  }
+  function refButon() {
+    $$('[data-ref-note]').forEach(function (e) {
+      if ($('button', e)) return;
+      var b = document.createElement('button'), ro = document.documentElement.lang !== 'en'; b.type = 'button'; b.className = 'leg-ref'; b.textContent = ro ? 'Șterge codul din browser' : 'Delete the code from this browser';
+      b.onclick = function () { refUita(); b.textContent = ro ? 'Codul a fost șters' : 'Code deleted'; b.disabled = true; };
+      e.appendChild(document.createTextNode(' ')); e.appendChild(b);
+    });
+  }
   if (ref) {
+    refPrinLinkuri();
+    if (refTinut) refButon();
+    var refNu = null; try { refNu = sessionStorage.getItem(REF_KEY + '_nu'); } catch (e) { /* stocare indisponibilă */ }
+    if (ref !== refTinut && !refNu) refIntreaba();
     $$('[data-ref-code]').forEach(function (e) { e.textContent = ref; });
     $$('[data-ref-note]').forEach(function (e) { e.hidden = false; });
   }

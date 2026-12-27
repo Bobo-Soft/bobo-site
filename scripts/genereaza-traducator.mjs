@@ -266,7 +266,7 @@ out('traducator/ghid/index.html', {
 /* ------------------------------------------------ termenii: versiunea curentă și arhiva ei */
 const md = fs.readFileSync(path.join(ROOT, 'traducator/TERMENI.md'), 'utf8');
 const ver = md.match(/^Versiunea (\d+)\.(\d+)/m), arh = `v${ver[1]}-${ver[2]}`;
-const corp = (nota) => `<div class="page-head"><div class="wrap"><p class="crumbs"><a href="/traducator/">BOBO Traducător</a> › Termeni</p></div></div><section class="sec" style="padding-top:20px"><div class="wrap prose">${nota}${markdown(md)}</div></section>`;
+const corp = (nota) => `<div class="page-head"><div class="wrap"><p class="crumbs"><a href="/traducator/">BOBO Traducător</a> › Termeni</p></div></div><section class="sec" style="padding-top:20px"><div class="wrap prose">${nota}${markdown(md).replace(/<h1([^>]*)>(Partea[^<]*)<\/h1>/g, "<h2$1>$2</h2>")}</div></section>`;
 const T = { title: 'Termeni și confidențialitate: BOBO Traducător', description: 'Contractul de licență, termenii de vânzare, retragerea în 14 zile și confidențialitatea pentru BOBO Traducător.' };
 out('traducator/termeni/index.html', { ...T, body: corp(`<p class="muted small"><a href="${arh}/index.html">Versiunea ${ver[1]}.${ver[2]}, pagină care nu se mai schimbă</a></p>`) });
 if (!fs.existsSync(path.join(ROOT, `traducator/termeni/${arh}/index.html`)) || process.argv.includes('--rescrie-arhiva')) out(`traducator/termeni/${arh}/index.html`, { ...T, title: `Termeni BOBO Traducător, versiunea ${ver[1]}.${ver[2]}`, body: corp('') });
