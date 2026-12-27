@@ -209,4 +209,126 @@ ${tabel(['Metoda', 'Când e potrivită'], [
 <p>Primele 30 de zile sunt gratuite, cu toate funcțiile. Apoi, notele de până la 5 minute rămân gratuite, oricâte. Pentru înregistrări mai lungi există <a href="../../preturi/index.html">licența pe viață</a>.</p>
 <p>Ai primit un mesaj vocal, nu o înregistrare? Vezi <a href="../mesaj-vocal-whatsapp-in-text/index.html">mesaj vocal WhatsApp în text</a>. Pentru o întâlnire de lucru, citește <a href="../proces-verbal-sedinta-din-inregistrare/index.html">cum faci procesul-verbal din înregistrare</a>.</p>`,
   },
+  {
+    id: 'text-si-subtitrare-conferinta', data: '2026-12-27', img: 'transcriere/exemple/exemplu-2-interviu-vorbitori-redenumiti.jpg',
+    titlu: 'Extragere text și subtitrare pentru o conferință înregistrată', scurt: 'Extragere text și subtitrare conferință',
+    desc: 'Cum scoți textul și subtitrarea SRT din înregistrarea unei conferințe: vorbitori cu nume, corectură pe sesiuni, câte un fișier pentru fiecare clip publicat.',
+    lead: 'Ai câteva ore de înregistrare, mai mulți vorbitori și două lucruri de livrat: textul prezentărilor și subtitrarea pentru video. Le scoți pe amândouă din aceeași transcriere, dacă lucrezi în ordinea bună.',
+    corp: `<h2>Pe scurt</h2>
+<ol>
+<li>Alegi înregistrarea cu sunetul cel mai curat și montezi întâi clipurile.</li>
+<li>Pregătești lista cu numele vorbitorilor și termenii din program.</li>
+<li>Transcrii fiecare clip, cu vorbitorii separați.</li>
+<li>Pui numele oamenilor și corectezi textul o singură dată.</li>
+<li>Exporți de două ori: Word sau PDF pentru text, SRT pentru subtitrare.</li>
+</ol>
+<h2>1. Întâi montajul, apoi subtitrarea</h2>
+<p>O subtitrare ține minte secunda la care apare fiecare replică. Dacă tai începutul clipului după ce ai făcut fișierul SRT, toate replicile rămân decalate. De aceea, ordinea contează:</p>
+<ul>
+<li>taie pauzele, probele de microfon și discuțiile dinainte de început;</li>
+<li>fă câte un clip pentru fiecare prezentare, dacă așa le publici;</li>
+<li>abia apoi transcrie clipurile finale.</li>
+</ul>
+<p>Vrei doar textul, fără video? Atunci poți transcrie direct înregistrarea întreagă.</p>
+<h2>2. Alege sunetul bun</h2>
+<p>La o conferință există adesea mai multe înregistrări: camera din spatele sălii, mixerul de sunet, telefonul cuiva. Cea de la mixer este de obicei cea mai clară, fiindcă vine direct din microfoane. Camera din spate prinde și ecoul sălii. Întreabă echipa tehnică înainte de eveniment dacă îți poate da fișierul audio.</p>
+<p>Un punct slab sunt întrebările din public. Dacă omul nu are microfon, se aude greu. Roagă moderatorul să repete întrebarea la microfon: o aude sala și ajunge și în text.</p>
+<h2>3. Fă lista de nume înainte</h2>
+<p>Programul conferinței are deja aproape tot ce îți trebuie: numele vorbitorilor, instituțiile, titlurile prezentărilor, prescurtările. Ține lista lângă tine la corectură. Numele proprii și termenii rari sunt locurile unde transcrierea automată greșește cel mai des.</p>
+<h2>4. Text sau subtitrare: ce diferă</h2>
+${tabel(['', 'Textul conferinței', 'Subtitrarea'], [
+      ['<strong>Pentru cine</strong>', 'cine vrea să citească sau să citeze', 'cine se uită la video'],
+      ['<strong>Format</strong>', 'DOCX, PDF sau TXT', 'SRT pentru platforme video, VTT pentru playere din pagini web'],
+      ['<strong>Vorbitori</strong>', 'numele la fiecare intervenție', 'de obicei nu e nevoie, omul se vede pe ecran'],
+      ['<strong>Cât corectezi</strong>', 'poți scoate repetiții și reveniri', 'rămâi aproape de ce se aude'],
+      ['<strong>Câte fișiere</strong>', 'unul pentru toată ziua sau pe sesiuni', 'câte unul pentru fiecare clip'],
+    ])}
+<h2>5. Pașii în BOBO Transcriere</h2>
+<p><a href="../../index.html">BOBO Transcriere</a> este un program pentru Windows. Fișierele se transcriu pe calculatorul tău, nu pe un server.</p>
+<ol>
+<li>Treci numele și termenii din program în dicționarul personal. Ajută și la recunoaștere, nu doar la corectură.</li>
+<li>Adaugi clipurile sau folderul întreg în coadă și alegi șablonul <strong>Conferință</strong>. Are deja vorbitorii separați.</li>
+<li>Scrii câți vorbitori sunt în fiecare clip, dacă știi. Este mai precis decât numărarea automată.</li>
+<li>Lași coada să lucreze, la nevoie peste noapte. O înregistrare de câteva ore este împărțită singură în bucăți.</li>
+<li>Redenumești „Vorbitor 1” în „Moderator” sau cu numele omului. Se schimbă în tot documentul.</li>
+<li>Corectezi în editor: dai clic pe un cuvânt și îl auzi. Sincronizarea cu sunetul se păstrează.</li>
+<li>Exporți DOCX sau PDF pentru text și SRT sau VTT pentru subtitrare.</li>
+</ol>
+<p>Programul scrie în limba vorbită și nu traduce. Dacă un invitat vorbește în engleză, transcrie prezentarea lui separat și alege limba engleză.</p>
+<h2>Și textul de pe diapozitive?</h2>
+<p>Dacă înregistrarea este deja online, poți lipi linkul. La linkuri, programul poate citi și textul afișat pe ecran. La clipurile mai lungi de 10 minute bifezi tu opțiunea „Citește și textul de pe ecran”. Rezultatul apare în Word, PDF și TXT, nu în subtitrare. Pentru un fișier de pe calculator, mai simplu este să ceri vorbitorului prezentarea.</p>
+<h2>Verifică înainte să publici</h2>
+<ul>
+<li>Pornește clipul cu subtitrarea și uită-te la început, la mijloc și la sfârșit. Dacă e decalată de la început sau de la un punct încolo, probabil clipul a fost tăiat după transcriere.</li>
+<li>Verifică fiecare nume, cifră și citat. La o conferință, ele ajung ușor în presă.</li>
+<li>Ascultă locurile unde s-a vorbit simultan, mai ales la mesele rotunde.</li>
+<li>Întreabă vorbitorii dacă sunt de acord cu publicarea textului și a înregistrării.</li>
+</ul>
+<h2>Cât costă</h2>
+<p>În primele 30 de zile ai toate funcțiile gratuit, pentru înregistrări de orice lungime. Poți transcrie și o conferință întreagă. După aceea, fără licență transcrii înregistrări de cel mult 5 minute. Vezi <a href="../../preturi/index.html">prețul licenței</a>.</p>
+<p>Unde încarci fișierul SRT găsești în ghidul <a href="../subtitrari-srt-automate/index.html">subtitrări SRT automate</a>. Conferința a fost online? Vezi <a href="../transcriere-inregistrare-zoom-teams-meet/index.html">cum transcrii o înregistrare Zoom, Teams sau Meet</a>.</p>`,
+  },
+  {
+    id: 'transcriere-inregistrare-zoom-teams-meet', data: '2026-12-27', img: 'transcriere/img/coada.jpg',
+    titlu: 'Transcriere Zoom, Teams sau Google Meet: din înregistrare în text', scurt: 'Transcriere Zoom, Teams, Meet în text',
+    desc: 'Unde găsești înregistrarea unei întâlniri Zoom, Teams sau Google Meet, ce fișier alegi și cum o transformi în text în română, cu vorbitorii separați.',
+    lead: 'Întâlnirea online s-a terminat și ai înregistrarea, sau cel puțin știi că există. Iată unde o cauți, ce fișier iei și cum ajungi la un text pe care îl poți folosi.',
+    corp: `<h2>Pe scurt</h2>
+<ol>
+<li>Verifici dacă platforma a făcut deja o transcriere în română.</li>
+<li>Dacă nu, găsești înregistrarea și o descarci pe calculator.</li>
+<li>O transcrii ca pe orice fișier audio sau video.</li>
+<li>Pui numele oamenilor și verifici ce contează.</li>
+</ol>
+<h2>Ai poate deja o transcriere</h2>
+<p>Unele conturi au transcriere inclusă. Depinde de abonament, de setările alese de administrator și de limbă. De obicei trebuie pornită înainte sau în timpul întâlnirii, nu după. Uită-te întâi în pagina sau în chatul întâlnirii. Dacă textul există și este bun, nu mai ai nevoie de altceva.</p>
+<h2>Unde găsești înregistrarea</h2>
+${tabel(['Platforma', 'Unde o cauți'], [
+      ['<strong>Zoom</strong>, salvată pe calculator', 'folderul Zoom din Documente, pe calculatorul celui care a înregistrat'],
+      ['<strong>Zoom</strong>, salvată în cloud', 'contul gazdei, pe site-ul Zoom, la „Recordings &amp; Transcripts”'],
+      ['<strong>Teams</strong>, întâlnire obișnuită', 'de obicei OneDrive-ul organizatorului, uneori al celui care a pornit înregistrarea; o găsești și din chatul întâlnirii'],
+      ['<strong>Teams</strong>, întâlnire într-un canal', 'site-ul SharePoint al echipei, în folderul Recordings'],
+      ['<strong>Google Meet</strong>', 'Google Drive-ul organizatorului, în folderul „Google Meet”; cele dinainte de vara lui 2026 pot fi în subfolderul „Legacy Meet Recordings” (fostul „Meet Recordings”)'],
+    ])}
+<p>Locurile acestea se pot schimba, iar administratorul contului poate avea alte reguli. Nu găsești fișierul? Întreabă organizatorul: de cele mai multe ori înregistrarea stă în contul lui, nu în al tău.</p>
+<p><strong>Nu amâna descărcarea.</strong> La Teams, înregistrările au implicit un termen de expirare de 120 de zile, pe care administratorul îl poate schimba (la unele conturi de școală este mai scurt). Salvează o copie cât încă există.</p>
+<h2>Ce fișier alegi</h2>
+<p>Înregistrarea făcută de Zoom pe calculator are de obicei un fișier video MP4 și unul audio M4A. Pentru text ajunge cel audio: este mai mic și se copiază mai repede. Dacă vrei să pui subtitrare pe video, transcrie chiar clipul pe care îl publici, ca timpii să se potrivească.</p>
+<p>La înregistrarea pe calculator, Zoom are și o opțiune care salvează un fișier audio separat pentru fiecare participant. Trebuie pornită din setări înainte de întâlnire. Este utilă când oamenii vorbesc des unul peste altul, dar ai mai multe texte de pus cap la cap.</p>
+<h2>Transcrierea, pas cu pas</h2>
+<p>Pentru înregistrări pe care nu vrei să le urci pe încă un site, <a href="../../index.html">BOBO Transcriere</a> lucrează pe calculatorul tău, cu Windows. Nu intră în întâlnire și nu o înregistrează: pornește de la fișierul descărcat.</p>
+<ol>
+<li>Tragi fișierul MP4 sau M4A în fereastră. Nu trebuie convertit.</li>
+<li>Alegi șablonul <strong>General</strong> pentru o ședință, <strong>Interviu</strong> pentru o discuție în doi sau <strong>Curs</strong> pentru un webinar.</li>
+<li>Pornești separarea vorbitorilor și scrii câți au vorbit. Cine a stat cu microfonul închis nu se numără.</li>
+<li>Pui numele în locul etichetelor „Vorbitor 1”, „Vorbitor 2”. Programul nu preia numele din platformă, așa că asculți câte o replică a fiecăruia.</li>
+<li>Exporți în Word, PDF sau TXT, cu marcaje de timp dacă vrei să te întorci la înregistrare.</li>
+</ol>
+<h2>De ce se aude prost o întâlnire online</h2>
+<ul>
+<li><strong>Conexiunea slabă</strong> taie silabe. Ce nu a ajuns în înregistrare nu poate fi recuperat de niciun program.</li>
+<li><strong>Mai mulți oameni la un singur laptop</strong> se aud diferit, după cât de departe stau.</li>
+<li><strong>Difuzorul pornit</strong> aduce ecou. Căștile rezolvă problema.</li>
+</ul>
+<p>Data viitoare, roagă participanții să folosească căști și să închidă microfonul când ascultă. La început, cere fiecăruia să-și spună numele. Vei recunoaște vocile mult mai ușor.</p>
+<h2>Spune că înregistrezi</h2>
+<p>Anunță participanții înainte și explică la ce folosești înregistrarea și textul. Verifică și regulile organizației tale. Mesajul automat al platformei nu le spune oamenilor cine va citi transcrierea sau cât o păstrezi. Textul de aici este informativ, nu consultanță juridică.</p>
+<h2>Ce faci cu textul</h2>
+<ul>
+<li>Ai nevoie de un document oficial? Vezi <a href="../proces-verbal-sedinta-din-inregistrare/index.html">cum faci procesul-verbal din înregistrare</a>.</li>
+<li>A fost un interviu de cercetare? Citește <a href="../transcriere-interviuri-licenta-cercetare/index.html">pașii pentru licență și cercetare</a>.</li>
+<li>Publici înregistrarea unei conferințe? Vezi <a href="../text-si-subtitrare-conferinta/index.html">cum scoți textul și subtitrarea</a>.</li>
+</ul>
+<h2>Cât costă</h2>
+<p>Primele 30 de zile sunt gratuite, cu toate funcțiile. Apoi, fără licență, transcrii înregistrări de cel mult 5 minute. Pentru o ședință întreagă ai nevoie de <a href="../../preturi/index.html">licență</a>, o singură plată, fără abonament.</p>`,
+    surse: [
+      ['Zoom: înregistrările de pe calculator și folderul lor', 'https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0063423'],
+      ['Zoom: înregistrările din cloud', 'https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0067567'],
+      ['Zoom: formatele fișierelor de înregistrare', 'https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0064394'],
+      ['Microsoft: expirarea înregistrărilor din Teams', 'https://learn.microsoft.com/en-us/microsoftteams/manage-teams-recording-expiration-policy'],
+      ['Microsoft: găsirea înregistrărilor din Teams', 'https://support.microsoft.com/en-us/teams/meetings/start-stop-and-find-meeting-recordings-in-microsoft-teams'],
+      ['Google Meet: înregistrarea unei întâlniri', 'https://support.google.com/meet/answer/9308681?hl=en'],
+    ],
+    citit: 'Locul și formatul înregistrărilor sunt luate din fragmentele paginilor de ajutor afișate în rezultatele căutării, la 27 decembrie 2026. Platformele le pot schimba: deschide pagina de ajutor înainte să te bazezi pe ele.',
+  },
 ];

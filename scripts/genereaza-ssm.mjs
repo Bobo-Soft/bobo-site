@@ -5,13 +5,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, pageShell } from './lib/sablon.mjs';
 import { markdown } from './lib/md.mjs';
+import { srcset } from './imagini-mici.mjs';
 
 const C = JSON.parse(fs.readFileSync(path.join(ROOT, 'config/ssm.json'), 'utf8'));
 if (!process.argv.includes('--proba') && (!(C.marime_octeti > 1e6) || !/^[0-9a-f]{64}$/i.test(C.sha256) || /^0+$/.test(C.sha256))) throw new Error('config/ssm.json: completează mărimea și codul SHA-256 ale instalatorului real');
 const MB = (C.marime_octeti / 1048576).toFixed(1).replace('.', ',') + ' MB';
 const COS = 'https://bobobrowser.eu/api/licente/checkout/start?produs=ssm&amp;pachet=';
 const out = (rel, o) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, pageShell({ rel, ...o })); };
-const poza = (n, alt, R = '', eager = false) => `<a class="shot" href="${R}img/${n}.jpg"><img src="${R}img/${n}.jpg" width="1366" height="820" alt="${alt}"${eager ? '' : ' loading="lazy"'}></a>`;
+const poza = (n, alt, R = '', eager = false) => `<a class="shot" href="${R}img/${n}.jpg"><img src="${R}img/${n}.jpg"${srcset(`ssm/img/${n}.jpg`, `${R}img/${n}.jpg`, 1366, eager ? 'mare' : R ? 'ghid' : 'jumatate')} width="1366" height="820" alt="${alt}"${eager ? '' : ' loading="lazy"'}></a>`;
 const STIL = `<style>
 .cab-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
 .cab-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:26px;align-items:center;margin-top:34px}
@@ -38,7 +39,7 @@ const descarca = `<a class="btn gold" href="${C.url}" rel="noopener">Descarcă g
 const plan = (id, titlu, lei, eur, cine, linii, ales) => `<div class="plan${ales ? ' featured' : ''}"><h3>${titlu}</h3><p class="price">${lei} lei <span class="muted small">/ ${eur} €</span></p><p class="per">${cine}</p><ul>${linii.map((x) => `<li>${x}</li>`).join('')}</ul><div class="actions"><a class="btn ${ales ? 'gold' : 'ghost'}" href="${COS}${id}" rel="nofollow">Cumpără: ${lei} lei</a></div></div>`;
 out('ssm/index.html', {
   title: 'BOBO SSM: program pentru specialiști în securitatea muncii',
-  description: 'Evaluarea riscurilor, planul de prevenire, fișe de instruire, EIP, avize medicale, registre și termene pentru toate firmele tale. Fără abonament: 299 lei o singură dată. 30 de zile gratuit.',
+  description: 'Evaluarea riscurilor, planul de prevenire, fișe de instruire, EIP, registre și termene pentru firmele tale. 299 lei o singură dată, 30 de zile gratuit.',
   body: `${STIL}
 <div class="page-head"><div class="wrap">
   <div class="eyebrow">BOBO SSM · pentru specialiști și servicii externe de prevenire · Windows 10 și 11</div>
@@ -165,12 +166,13 @@ out('ssm/index.html', {
   <p class="lead">Instalezi, treci o firmă de probă cu doi lucrători, alegi un model de post, îi faci evaluarea și planul. Așa vezi dacă ți se potrivește.</p>
   <p class="cab-row">${descarca} <a class="btn ghost" href="ghid/index.html">Ghidul pas cu pas</a></p>
   <p class="muted small">Versiunea ${C.versiune} · ${MB} · Windows 10 sau 11, pe 64 de biți · SHA-256: <span class="cab-sha">${C.sha256}</span></p>
+  <p class="muted small">Ghiduri gratuite: <a href="ghiduri/fisa-de-instruire-individuala-ssm/index.html">fișa de instruire</a> · <a href="ghiduri/evaluarea-riscurilor-plan-de-prevenire/index.html">evaluarea riscurilor și planul</a> · <a href="ghiduri/documente-ssm-firma-mica/index.html">documentele unei firme mici</a> · <a href="ghiduri/cine-se-ocupa-de-ssm-in-firma/index.html">cine se ocupă de SSM</a></p>
 </div></section>` });
 
 /* ------------------------------------------------ ghidul */
 out('ssm/ghid/index.html', {
   title: 'Ghid BOBO SSM: instalare și folosire pas cu pas',
-  description: 'Cum instalezi BOBO SSM, cum adaugi firma și lucrătorii, cum faci evaluarea riscurilor, planul de prevenire, instruirile, EIP și registrele și cum faci copia de siguranță.',
+  description: 'Cum instalezi BOBO SSM, cum adaugi firma și lucrătorii, cum faci evaluarea riscurilor, planul de prevenire, instruirile și copia de siguranță.',
   body: `${STIL}
 <div class="page-head"><div class="wrap">
   <p class="crumbs"><a href="../index.html">BOBO SSM</a> › Ghid</p>

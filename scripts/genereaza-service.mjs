@@ -5,13 +5,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, pageShell } from './lib/sablon.mjs';
 import { markdown } from './lib/md.mjs';
+import { srcset } from './imagini-mici.mjs';
 
 const C = JSON.parse(fs.readFileSync(path.join(ROOT, 'config/service.json'), 'utf8'));
 if (!process.argv.includes('--proba') && (!(C.marime_octeti > 1e6) || !/^[0-9a-f]{64}$/i.test(C.sha256) || /^0+$/.test(C.sha256))) throw new Error('config/service.json: completează mărimea și codul SHA-256 ale instalatorului real');
 const MB = C.marime_octeti ? (C.marime_octeti / 1048576).toFixed(1).replace('.', ',') + ' MB' : 'mărimea se completează la lansare';
 const COS = 'https://bobobrowser.eu/api/licente/checkout/start?produs=reparatii&amp;pachet=';
 const out = (rel, o) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, pageShell({ rel, ...o })); };
-const poza = (n, alt, R = '', eager = false) => { if (!fs.existsSync(path.join(ROOT, `service/img/${n}.jpg`))) throw new Error(`lipsește service/img/${n}.jpg (node capturi.mjs)`); return `<a class="shot" href="${R}img/${n}.jpg"><img src="${R}img/${n}.jpg" width="1366" height="820" alt="${alt}"${eager ? '' : ' loading="lazy"'}></a>`; };
+const poza = (n, alt, R = '', eager = false) => { if (!fs.existsSync(path.join(ROOT, `service/img/${n}.jpg`))) throw new Error(`lipsește service/img/${n}.jpg (node capturi.mjs)`); return `<a class="shot" href="${R}img/${n}.jpg"><img src="${R}img/${n}.jpg"${srcset(`service/img/${n}.jpg`, `${R}img/${n}.jpg`, 1366, eager ? 'mare' : R ? 'ghid' : 'jumatate')} width="1366" height="820" alt="${alt}"${eager ? '' : ' loading="lazy"'}></a>`; };
 const STIL = `<style>
 .cab-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
 @media(max-width:940px){.cab-duo>div{order:-1}}.cab-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:26px;align-items:center;margin-top:34px}
@@ -184,6 +185,7 @@ ${[
   <details><summary>De ce îmi arată Windows un avertisment la instalare?</summary><p>Programul este nou și nu are încă un certificat Windows plătit, așa că SmartScreen avertizează. Apeși „Mai multe informații”, apoi „Executare în orice caz”. Poți verifica fișierul descărcat după codul SHA-256 din <a href="ghid/index.html#instalare">ghid</a>.</p></details>
   <details><summary>Primesc factură pentru program?</summary><p>Nu de la noi. Plata o încasează Stripe, prin Link, și tot de acolo primești pe email documentul de plată. CUI-ul firmei tale poate să nu apară pe el. Dacă îți trebuie neapărat factură cu CUI, întreabă-ți contabilul înainte să cumperi dacă îi ajunge un astfel de document.</p></details>
   <details><summary>Pot primi banii înapoi?</summary><p>Da, în 14 zile de la plată, fără motiv, și dacă ai cumpărat pe firmă. Cel mai simplu este pe pagina <a href="retragere/index.html">Retrage-te din contract aici</a>. Primești toți banii în cel mult 14 zile.</p></details>
+  <p class="muted small">Ghiduri gratuite, cu modele de text: <a href="ghiduri/fisa-de-service-model/index.html">fișa de service</a>, <a href="ghiduri/deviz-reparatie-acord-client/index.html">devizul</a>, <a href="ghiduri/garantie-reparatie-service/index.html">garanția la reparații</a>, <a href="ghiduri/aparate-neridicate-service/index.html">aparatele neridicate</a>. <a href="ghiduri/index.html">Toate ghidurile</a>.</p>
 </div></section>
 
 <section class="sec" id="descarca"><div class="wrap">

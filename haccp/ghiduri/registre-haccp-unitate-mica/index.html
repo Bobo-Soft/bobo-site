@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<script data-retea>/* Unele antivirusuri care verifică traficul taie câte o cerere din două. Ce a căzut (poze, stiluri, scripturi, fonturi, cereri fetch) se cere din nou, pe rând. */
+(function(){var N=10,q=[],lucru=0,acum=null,stop=null,W=window,D=document,K='__incercari';
+function dupa(n){return n<4?15:150*n}
+function rand(){if(lucru||!q.length)return;lucru=1;var e=q.shift(),gata=0,t=0,x=e;
+function liber(){if(gata)return;gata=1;clearTimeout(t);lucru=0;acum=null;rand()}
+setTimeout(function(){
+if(e.tagName==='LINK'||e.tagName==='SCRIPT'){x=D.createElement(e.tagName);for(var i=0;i<e.attributes.length;i++)x.setAttribute(e.attributes[i].name,e.attributes[i].value);x.async=false}
+x[K]=(e[K]||0)+1;acum=x;stop=liber;if(!e.isConnected){x.addEventListener('load',liber);x.addEventListener('error',liber)}t=setTimeout(liber,8000);
+if(x!==e){if(e.parentNode)e.parentNode.replaceChild(x,e);else D.head.appendChild(x)}
+else if(e.tagName==='VIDEO'){e.load();liber()}
+else{e.loading='eager';e.src=e.src}},dupa(e[K]||0))}
+function reia(e){if((e[K]||0)>=N||navigator.onLine===false)return false;if(q.indexOf(e)<0)q.push(e);setTimeout(rand,0);return true}
+function incheiat(e){if(e&&e===acum)setTimeout(stop,0)}
+D.addEventListener('load',function(v){incheiat(v.target)},true);
+W.boboReia=reia;
+W.addEventListener('error',function(v){var e=v.target;if(!e||!e.tagName)return;incheiat(e);if(e.tagName==='SOURCE')e=e.parentNode;
+if(!/^(IMG|LINK|SCRIPT|VIDEO)$/.test(e.tagName))return;var u=e.currentSrc||e.src||e.href||'';if(e.tagName!=='VIDEO'&&u.indexOf(location.origin+'/')!==0)return;
+if(reia(e)&&e.tagName==='IMG'){/* înlocuitorul „captură în curând” apare numai dacă nu merge deloc */v.stopPropagation()}},true);
+if(D.fonts&&D.fonts.addEventListener){var f=0;D.fonts.addEventListener('loadingerror',function(){if(f++<N)setTimeout(function(){var l=D.querySelector('link[href*="fonturi.css"]');if(l){l[K]=0;reia(l)}},300)})}
+if(W.fetch){var F=W.fetch.bind(W);W.fetch=function(u,o){var s=typeof u==='string'?new URL(u,D.baseURI).origin:'';if(s!==location.origin)return F(u,o);
+var n=0;function g(){return F(u,o).catch(function(e){if(n>=5||navigator.onLine===false||(e&&e.name==='AbortError'))throw e;return new Promise(function(k){setTimeout(k,dupa(n++))}).then(g)})}return g()}}
+if('serviceWorker'in navigator&&location.protocol==='https:')W.addEventListener('load',function(){(function s(n){navigator.serviceWorker.register('/sw.js').catch(function(){if(n)setTimeout(function(){s(n-1)},900)})})(5)});
+})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Registre și fișe HACCP pentru o unitate mică | BOBO HACCP</title>
+<meta name="description" content="Ce registre și fișe HACCP ține un restaurant sau o cofetărie mică: ce cere legea să fie scris, ce este doar bună practică și cât timp le păstrezi.">
+<link rel="canonical" href="https://bobobrowser.eu/haccp/ghiduri/registre-haccp-unitate-mica/">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="stylesheet" href="/fonts/fonturi.css">
+<link rel="stylesheet" href="../../../css/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Registrele și fișele HACCP ale unei unități mici: ce îți trebuie cu adevărat">
+<meta property="og:image" content="https://bobobrowser.eu/haccp/img/luna.jpg">
+<script type="application/ld+json" data-seo="pagina">{"@context":"https://schema.org","@type":"Article","headline":"Registrele și fișele HACCP ale unei unități mici: ce îți trebuie cu adevărat","description":"Ce registre și fișe HACCP ține un restaurant sau o cofetărie mică: ce cere legea să fie scris, ce este doar bună practică și cât timp le păstrezi.","inLanguage":"ro","datePublished":"2026-12-27","dateModified":"2026-12-27","image":"https://bobobrowser.eu/haccp/img/luna.jpg","mainEntityOfPage":"https://bobobrowser.eu/haccp/ghiduri/registre-haccp-unitate-mica/","author":{"@type":"Organization","name":"BOBO Soft","url":"https://bobobrowser.eu/","logo":{"@type":"ImageObject","url":"https://bobobrowser.eu/icon-512.png"}},"publisher":{"@type":"Organization","name":"BOBO Soft","url":"https://bobobrowser.eu/","logo":{"@type":"ImageObject","url":"https://bobobrowser.eu/icon-512.png"}}}</script>
+<meta property="og:url" content="https://bobobrowser.eu/haccp/ghiduri/registre-haccp-unitate-mica/">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:site_name" content="BOBO Soft">
+<meta property="og:description" content="Ce registre și fișe HACCP ține un restaurant sau o cofetărie mică: ce cere legea să fie scris, ce este doar bună practică și cât timp le păstrezi.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" data-seo="fir">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BOBO Soft","item":"https://bobobrowser.eu/"},{"@type":"ListItem","position":2,"name":"BOBO HACCP","item":"https://bobobrowser.eu/haccp/"},{"@type":"ListItem","position":3,"name":"Ghiduri pentru siguranța alimentelor","item":"https://bobobrowser.eu/haccp/ghiduri/"},{"@type":"ListItem","position":4,"name":"Registrele și fișele HACCP ale unei unități mici: ce îți trebuie cu adevărat","item":"https://bobobrowser.eu/haccp/ghiduri/registre-haccp-unitate-mica/"}]}</script>
+</head>
+<body data-root="../../../">
+<!-- #antet -->
+<a class="skip" href="#continut">Sari la conținut</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../../../index.html" aria-label="BOBO — prima pagină"><img src="../../../img/bobo-wordmark-360.png" alt="BOBO" width="106" height="30"><span data-i18n="brandSub">Soft</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="main" id="nav" aria-label="Meniu principal">
+      <a href="../../../index.html#produse" data-nav="produse" data-i18n="navProducts">Produse</a>
+      <a href="../../../index.html#aplicatii" data-nav="atlase" data-i18n="navAtlases">Atlase</a>
+      <a href="../../../transcriere/index.html" data-nav="transcriere">BOBO Transcriere</a>
+      <a href="../../../cabinet/index.html" data-nav="cabinet">BOBO Cabinet</a>
+      <a href="../../../kineto/index.html" data-nav="kineto">BOBO Kineto</a>
+      <a href="../../../traducator/index.html" data-nav="traducator">BOBO Traducător</a>
+      <a href="../../../nutritie/index.html" data-nav="nutritie">BOBO Nutriție</a>
+      <a href="../../../ssm/index.html" data-nav="ssm">BOBO SSM</a>
+      <a href="../../../haccp/index.html" data-nav="haccp" aria-current="page">BOBO HACCP</a>
+      <a href="../../../service/index.html" data-nav="service">BOBO Service</a>
+      <a href="../../../bac-istorie/index.html" data-nav="bac-istorie">BAC Istorie</a>
+      <a href="../../../limbile-bibliei/index.html" data-nav="limbile-bibliei">Limbile Bibliei</a>
+      <a href="../../../browser/index.html" data-nav="browser">BOBO Browser</a>
+      <a href="../../../foto/index.html" data-nav="foto">BOBO Foto</a>
+      <a href="../../../mypc/index.html" data-nav="mypc">My PC</a>
+      <a href="../../../scandoc/index.html" data-nav="scandoc">ScanDoc</a>
+      <a href="../../../index.html#noutati" data-nav="noutati" data-i18n="navNews">Noutăți</a>
+      <a href="../../../index.html#despre" data-nav="despre" data-i18n="navAbout">Despre noi</a>
+      <a href="../../../index.html#contact" data-nav="contact" data-i18n="navContact">Contact</a>
+    </nav>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Stil">
+        <button type="button" id="stVintage" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l2.2 9L12 21l-2.2-9z" fill="currentColor"/></svg><span data-i18n="vintage">Vintage</span></button>
+        <button type="button" id="stModern" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15l3-3 2 2 3-4"/></svg><span data-i18n="modern">Modern</span></button>
+      </div>
+      <div class="seg" role="group" aria-label="Limba / Language" id="langSeg" hidden>
+        <button type="button" id="lnRo" aria-pressed="true">RO</button>
+        <button type="button" id="lnEn" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- /antet -->
+<!-- #subnav -->
+<nav class="subnav" aria-label="Pagini BOBO HACCP">
+  <div class="wrap">
+    <b>BOBO HACCP</b>
+    <a href="../../../haccp/index.html">Prezentare</a>
+    <a href="../../../haccp/index.html#functii">Funcții</a>
+    <a href="../../../haccp/index.html#pret">Preț</a>
+    <a href="../../../haccp/ghid/index.html">Instalare și ghid</a>
+    <a href="../../../haccp/ghiduri/index.html" aria-current="page">Ghiduri</a>
+    <a href="../../../haccp/index.html#intrebari">Întrebări</a>
+    <a href="../../../haccp/termeni/index.html">Termeni și confidențialitate</a>
+    <a href="../../../haccp/retragere/index.html">Retrage-te din contract</a>
+  </div>
+</nav>
+<!-- /subnav -->
+<main id="continut">
+<div class="page-head"><div class="wrap"><p class="crumbs"><a href="../../index.html">BOBO HACCP</a> › <a href="../index.html">Ghiduri</a></p><div class="eyebrow">Ghid</div><h1>Registrele și fișele HACCP ale unei unități mici: ce îți trebuie cu adevărat</h1><p class="lead">Un dosar cu treizeci de formulare goale nu ajută pe nimeni. Mai bine câteva foi pe care le completează cineva în fiecare zi.</p></div></div>
+<section class="sec"><div class="wrap"><article class="prose">
+<h2>Pe scurt</h2>
+<ul>
+<li>Nu am găsit în actele citite o listă unică de „registre HACCP obligatorii”. Obligațiile sunt împrăștiate în mai multe acte.</li>
+<li>În orice bucătărie se scriu <strong>temperatura frigiderelor</strong> și <strong>verificarea zilnică a personalului</strong>.</li>
+<li>Dacă ai puncte critice, scrii și măsurătorile de la ele.</li>
+<li>Restul depinde de ce faci: grupuri, livrări, prăjeală, răcire.</li>
+</ul>
+<h2>Ce cere legea</h2>
+<div class="table-wrap"><table><thead><tr><th>Ce ții</th><th>Ce scrie în lege</th><th>Actul</th></tr></thead><tbody><tr><td>Temperatura frigiderelor și congelatoarelor</td><td>se înregistrează; nu spune de câte ori pe zi</td><td>Ordinul MS 976/1998, art. 11; HG 857/2011, art. 42 lit. i)</td></tr><tr><td>Igiena și starea de sănătate a angajaților</td><td>se verifică zilnic, iar verificarea se consemnează</td><td>Ordinul 976, art. 86; HG 857, art. 42 lit. b)</td></tr><tr><td>Controlul medical</td><td>există o evidență pentru tot personalul</td><td>Ordinul 976, art. 89</td></tr><tr><td>Certificatul de igienă</td><td>este valabil 3 ani</td><td>Ordinul 2209/4469/2022, art. 20</td></tr><tr><td>Procedurile HACCP și documentele lor</td><td>se țin la zi</td><td>Regulamentul 852/2004, art. 5</td></tr><tr><td>De unde vine marfa</td><td>știi de la cine ai cumpărat și ce firme au primit de la tine</td><td>Regulamentul 178/2002, art. 18</td></tr><tr><td>Dezinsecția și deratizarea</td><td>la cel mult 3 luni, respectiv 6 luni</td><td>Ordinul MS 119/2014, art. 50 lit. b)</td></tr><tr><td>Probele de mâncare, 48 de ore la 4 °C</td><td>la grupuri organizate și alimentație colectivă</td><td>Ordinul 976, art. 37 lit. e)</td></tr></tbody></table></div>
+<p>Dacă un angajat are febră, diaree sau o infecție acută a nasului, gâtului ori pielii, nu este primit în unitate fără aviz medical. În registru scrii „nu a fost primit la lucru, trimis la medic”. <strong>Nu scrii boala.</strong></p>
+<h2>Ce este bună practică</h2>
+<p>Legea cere rezultatul: curat, trasabil, fără risc. Foile de mai jos sunt un mod simplu de a dovedi că ai făcut treaba. Atenție: instruirea personalului și verificarea periodică a aparatelor de măsură nu sunt la alegere. La alegere este numai forma fișei.</p>
+<div class="table-wrap"><table><thead><tr><th>Fișa</th><th>Ce scrii</th><th>Când</th></tr></thead><tbody><tr><td>Recepția mărfii</td><td>furnizor, produs, lot, termen, temperatură, acceptat sau respins</td><td>la fiecare livrare</td></tr><tr><td>Curățenia</td><td>ce s-a spălat, cu ce produs, cine</td><td>după planul tău de curățenie</td></tr><tr><td>Gătire și menținere la cald</td><td>felul, ora, temperatura</td><td>la tranșele stabilite în plan</td></tr><tr><td>Răcire</td><td>ora și temperatura la început și la sfârșit</td><td>numai dacă răcești mâncare gătită</td></tr><tr><td>Uleiul de prăjit</td><td>când l-ai filtrat și când l-ai schimbat</td><td>numai dacă prăjești în baie de ulei</td></tr><tr><td>Verificarea termometrelor</td><td>ce termometru, cu ce l-ai comparat, diferența</td><td>la intervalul ales de tine</td></tr><tr><td>Instruiri</td><td>tema, data, cine a participat</td><td>la angajare și când se schimbă ceva</td></tr><tr><td>Abateri</td><td>ce s-a întâmplat, ce ai făcut, cine a verificat</td><td>când apar</td></tr></tbody></table></div>
+<p>Dacă în planul tău gătirea sau răcirea este punct critic, fișa ei nu mai este opțională: măsurătorile dovedesc că planul se aplică.</p>
+<h2>Trei lucruri spuse greșit des</h2>
+<ul>
+<li><strong>„Uleiul se schimbă la 25% compuși polari, conform legii.”</strong> Nu am găsit această cifră în actele românești citite. Este sancționată însă „folosirea îndelungată a uleiurilor” (HG 984/2005, art. 7). Pune-ți o regulă și notează schimbarea.</li>
+<li><strong>„Conform Ordinului 975/1998.”</strong> Pe Portalul Legislativ, ordinul apare abrogat de Ordinul 176/2009. Dacă îl vezi citat într-un model, modelul este vechi. Nu îl confunda cu Ordinul 976/1998.</li>
+<li><strong>„Orice restaurant ține probe 48 de ore.”</strong> Textul vorbește despre grupuri organizate și alimentație colectivă. Pentru clienții obișnuiți nu am găsit această obligație. Dacă livrezi mâncare la școli sau grădinițe, probele de 48 de ore sunt cerute și acolo (Ordinul MS 1456/2020, art. 34).</li>
+</ul>
+<h2>Cât timp le păstrezi</h2>
+<p>Regulamentul 852/2004 spune „o perioadă de timp rezonabilă”. <strong>Nu dă un număr de luni sau de ani.</strong> Ghidul Comisiei Europene leagă termenul de data până la care se consumă produsul. Alege un termen, scrie-l în plan și ține-te de el.</p>
+<p>Alte evidențe au termene ale lor. La alimentele congelate rapid, înregistrările temperaturii din depozitare și transport se păstrează cel puțin un an (Regulamentul 37/2005, art. 2). Evidența deșeurilor se păstrează 3 ani (OUG 92/2021, art. 48). Actele contabile urmează regulile contabile.</p>
+<h2>O rutină de zece minute</h2>
+<ol>
+<li><strong>Dimineața:</strong> temperaturile și verificarea personalului.</li>
+<li><strong>La livrare:</strong> recepția, pe loc, cu marfa în față.</li>
+<li><strong>În serviciu:</strong> măsurătorile din plan.</li>
+<li><strong>Seara:</strong> curățenia și a doua citire la frigidere, dacă ai ales două.</li>
+<li><strong>O dată pe săptămână:</strong> cine răspunde de plan citește foile și semnează.</li>
+</ol>
+<p>Ce ai uitat rămâne uitat. Scrie „completat târziu” sau lasă gol, dar nu inventa cifre. Vezi și <a href="../grafic-temperatura-frigider/index.html">modelul de grafic pentru frigider</a>, <a href="../plan-haccp-restaurant-mic/index.html">planul HACCP pe pași</a> și <a href="../lista-14-alergeni-meniu/index.html">alergenii în meniu</a>.</p>
+<h2>Cum te ajută BOBO HACCP</h2>
+<p><a href="../../index.html">BOBO HACCP</a> are 17 registre și le folosești numai pe cele de care ai nevoie. „Azi” îți arată ce a rămas de completat, iar „Luna” zilele cu lipsuri. Ce scrii târziu apare ca scris târziu. Înainte de un control aduni planul și registrele într-un singur dosar. Niciun program nu poate garanta rezultatul controlului.</p>
+<h2>Surse</h2><ul><li><a href="https://eur-lex.europa.eu/legal-content/RO/TXT/?uri=CELEX:02004R0852-20210324" rel="noopener">Regulamentul (CE) nr. 852/2004, art. 5 și Anexa II</a></li><li><a href="https://legislatie.just.ro/Public/DetaliiDocument/116283" rel="noopener">Normele de igienă aprobate prin Ordinul MS nr. 976/1998, art. 11, 37, 86 și 89</a></li><li><a href="https://legislatie.just.ro/Public/DetaliiDocument/269024" rel="noopener">HG nr. 857/2011, art. 42</a></li><li><a href="https://eur-lex.europa.eu/legal-content/RO/TXT/?uri=CELEX:02002R0178-20260101" rel="noopener">Regulamentul (CE) nr. 178/2002, art. 18</a></li><li><a href="https://legislatie.just.ro/Public/DetaliiDocument/303225" rel="noopener">Normele aprobate prin Ordinul MS nr. 1456/2020, art. 34</a></li><li><a href="https://legislatie.just.ro/Public/DetaliiDocument/309310" rel="noopener">Norma aprobată prin Ordinul MS nr. 119/2014, art. 46 și 50</a></li><li><a href="https://legislatie.just.ro/Public/DetaliiDocument/258871" rel="noopener">Ordinul nr. 2209/4469/2022 privind cursul de igienă, art. 20</a></li><li><a href="https://legislatie.just.ro/Public/DetaliiDocument/64844" rel="noopener">HG nr. 984/2005, art. 4 și 7</a></li><li><a href="https://eur-lex.europa.eu/legal-content/RO/TXT/?uri=CELEX:32005R0037" rel="noopener">Regulamentul (CE) nr. 37/2005, art. 2</a></li><li><a href="https://legislatie.just.ro/Public/DetaliiDocument/245846" rel="noopener">OUG nr. 92/2021, art. 48</a></li><li><a href="https://legislatie.just.ro/Public/DetaliiDocument/84191" rel="noopener">Ordinul MS nr. 975/1998, fișa actului (abrogat)</a></li><li><a href="https://eur-lex.europa.eu/legal-content/RO/TXT/?uri=CELEX:52022XC0916(01)" rel="noopener">Comunicarea Comisiei 2022/C 355/01 despre sistemele de siguranță a alimentelor (ghid, nu lege)</a></li></ul><p class="muted small">Actele au fost citite de noi la 24 și 25 decembrie 2026, pe EUR-Lex și pe Portalul Legislativ, la articolele numite aici. HG 857/2011 am citit-o în forma din 7 noiembrie 2023; există o formă din 21 martie 2025, pe care nu am citit-o. Lista nu cuprinde toate obligațiile unei unități. Legea se schimbă: verifică textul în vigoare. Ghidul este informativ, nu consultanță juridică.</p><p class="muted small">BOBO HACCP este un produs independent al Denciuț Grigore Bogdan I.I. Nu este realizat, aprobat sau recomandat de ANSVSA, de direcțiile sanitare veterinare (DSVSA), de direcțiile de sănătate publică (DSP), de ANPC sau de Comisia Europeană.</p>
+</article></div></section>
+<section class="sec"><div class="wrap center"><div class="eyebrow">Program pentru firme alimentare și consultanți, pe Windows</div><h2>Încearcă BOBO HACCP 30 de zile, gratuit</h2><p class="lead">Planul HACCP, registrele, alergenii și etichetele, criptate pe calculatorul tău. Fără card, fără cont. Apoi 299 lei, o singură dată.</p><p><a class="btn gold" href="../../index.html">Vezi programul</a> <a class="btn ghost" href="../../ghid/index.html">Cum se instalează</a></p></div></section>
+</main>
+<!-- #subsol -->
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <img src="../../../img/bobo-wordmark-360.png" alt="BOBO" width="92" height="26" loading="lazy">
+        <p><strong>Denciuț Grigore Bogdan I.I.</strong></p>
+        <p>Baia Mare, România</p>
+        <p data-i18n="fNote">Software creat cu ajutorul AI, verificat de om.</p>
+      </div>
+      <div>
+        <h2 data-i18n="fProducts">Produse</h2>
+        <ul>
+          <li><a href="../../../transcriere/index.html">BOBO Transcriere</a></li>
+          <li><a href="../../../cabinet/index.html">BOBO Cabinet</a></li>
+          <li><a href="../../../kineto/index.html">BOBO Kineto</a></li>
+          <li><a href="../../../traducator/index.html">BOBO Traducător</a></li>
+          <li><a href="../../../nutritie/index.html">BOBO Nutriție</a></li>
+          <li><a href="../../../ssm/index.html">BOBO SSM</a></li>
+          <li><a href="../../../haccp/index.html">BOBO HACCP</a></li>
+          <li><a href="../../../service/index.html">BOBO Service</a></li>
+          <li><a href="../../../bac-istorie/index.html">BAC Istorie cu BOBO</a></li>
+          <li><a href="../../../limbile-bibliei/index.html">Limbile Bibliei cu BOBO</a></li>
+          <li><a href="../../../browser/index.html">BOBO Browser</a></li>
+          <li><a href="../../../foto/index.html">BOBO Foto</a></li>
+          <li><a href="../../../mypc/index.html">My PC</a></li>
+          <li><a href="../../../scandoc/index.html">ScanDoc</a></li>
+          <li><a href="https://atlasistoric.ro" rel="noopener">Atlas Istoric</a></li>
+          <li><a href="https://atlasbiblic.ro" rel="noopener">Atlas Biblic</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fContact">Contact</h2>
+        <ul>
+          <li><a href="mailto:grigore.bobo.d@gmail.com">grigore.bobo.d@gmail.com</a></li>
+          <li><a href="https://wa.me/40758078781" rel="noopener">WhatsApp +40 758 078 781</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61597302142231" rel="noopener">Facebook</a></li>
+          <li><a href="../../../index.html#contact" data-i18n="fWrite">Scrie-ne</a></li>
+          <li><a href="../../../transcriere/promotori/index.html" data-i18n="fPromo">Devino promotor BOBO Transcriere</a></li>
+          <li><a href="../../../transcriere/organizatii/index.html" data-i18n="fOrg">Licențe pentru organizații</a></li>
+        </ul>
+        <h2 data-i18n="fGuides" style="margin-top:22px">Ghiduri</h2>
+        <ul>
+          <li><a href="../../../transcriere/ghiduri/index.html">Transcriere audio în text</a></li>
+          <li><a href="../../../cabinet/ghiduri/index.html">Cabinet de psihologie</a></li>
+          <li><a href="../../../kineto/ghiduri/index.html">Kinetoterapie</a></li>
+          <li><a href="../../../traducator/ghiduri/index.html">Traduceri autorizate</a></li>
+          <li><a href="../../../nutritie/ghiduri/index.html">Nutriție și dietetică</a></li>
+          <li><a href="../../../ssm/ghiduri/index.html">Securitatea muncii</a></li>
+          <li><a href="../../../haccp/ghiduri/index.html">Siguranța alimentelor</a></li>
+          <li><a href="../../../service/ghiduri/index.html">Service de reparații</a></li>
+          <li><a href="../../../bac-istorie/teme/index.html">Fișe BAC istorie</a></li>
+          <li><a href="../../../limbile-bibliei/ghiduri/index.html">Greacă și ebraică biblică</a></li>
+          <li><a href="../../../foto/ghiduri/index.html">Poze vechi și tablouri</a></li>
+          <li><a href="../../../mypc/ghiduri/index.html">Calculatorul de pe telefon</a></li>
+          <li><a href="../../../scandoc/ghiduri/index.html">Scanare de documente</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fLegal">Legal</h2>
+        <ul>
+          <li><a href="../../../transcriere/legal/index.html" data-i18n="fLegalTr">Documente BOBO Transcriere</a></li>
+          <li><a href="../../../bac-istorie/termeni/index.html">Termeni BAC Istorie</a></li>
+          <li><a href="../../../limbile-bibliei/termeni/index.html">Termeni Limbile Bibliei cu BOBO</a></li>
+          <li><a href="../../../bac-istorie/retragere/index.html">Retrage-te din contract aici (BAC Istorie)</a></li>
+          <li><a href="../../../limbile-bibliei/retragere/index.html">Retrage-te din contract aici (Limbile Bibliei cu BOBO)</a></li>
+          <li><a href="../../../cabinet/termeni/index.html">Termeni BOBO Cabinet</a></li>
+          <li><a href="../../../kineto/termeni/index.html">Termeni BOBO Kineto</a></li>
+          <li><a href="../../../traducator/termeni/index.html">Termeni BOBO Traducător</a></li>
+          <li><a href="../../../nutritie/termeni/index.html">Termeni BOBO Nutriție</a></li>
+          <li><a href="../../../ssm/termeni/index.html">Termeni BOBO SSM</a></li>
+          <li><a href="../../../haccp/termeni/index.html">Termeni BOBO HACCP</a></li>
+          <li><a href="../../../service/termeni/index.html">Termeni BOBO Service</a></li>
+          <li><a href="../../../transcriere/retragere/index.html">Retrage-te din contract aici (BOBO Transcriere)</a></li>
+          <li><a href="../../../foto/legal/termeni/index.html">Termeni BOBO Foto</a></li>
+          <li><a href="../../../foto/retragere/index.html">Retrage-te din contract aici (BOBO Foto)</a></li>
+          <li><a href="../../../cabinet/retragere/index.html">Retrage-te din contract aici (BOBO Cabinet)</a></li>
+          <li><a href="../../../kineto/retragere/index.html">Retrage-te din contract aici (BOBO Kineto)</a></li>
+          <li><a href="../../../traducator/retragere/index.html">Retrage-te din contract aici (BOBO Traducător)</a></li>
+          <li><a href="../../../nutritie/retragere/index.html">Retrage-te din contract aici (BOBO Nutriție)</a></li>
+          <li><a href="../../../ssm/retragere/index.html">Retrage-te din contract aici (BOBO SSM)</a></li>
+          <li><a href="../../../haccp/retragere/index.html">Retrage-te din contract aici (BOBO HACCP)</a></li>
+          <li><a href="../../../service/retragere/index.html">Retrage-te din contract aici (BOBO Service)</a></li>
+          <li><a href="../../../foto/index.html#confidentialitate">Confidențialitate BOBO Foto</a></li>
+          <li><a href="../../../browser/confidentialitate/index.html" data-i18n="fLegalBr">Confidențialitate BOBO Browser</a></li>
+          <li><a href="../../../mypc/confidentialitate/index.html">Confidențialitate My PC</a></li>
+          <li><a href="../../../scandoc/confidentialitate/index.html">Confidențialitate ScanDoc</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbottom">
+      <a class="anpc-sal" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener nofollow" aria-label="ANPC: Soluționarea alternativă a litigiilor (SAL)"><img src="https://www.anpc.ro/download/sal/SAL-PICTOGRAMA.png" alt="ANPC SAL: Soluționarea alternativă a litigiilor" width="250" height="50" loading="lazy" style="width:250px;height:50px;object-fit:contain;background:#fff;border-radius:4px"></a>
+      <span>© 2026 BOBO · Denciuț Grigore Bogdan I.I., Baia Mare · CUI 42531849</span>
+      <span class="coords">47°39′N · 23°34′E</span>
+    </div>
+  </div>
+</footer>
+<!-- /subsol -->
+<script src="../../../js/site.js"></script>
+</body>
+</html>

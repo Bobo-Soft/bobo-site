@@ -120,7 +120,7 @@ function nume(rel) {
 const GHIDURI_MAX = 4;
 const GHIDURI = [
   ['transcriere/ghiduri', 'Transcriere audio'], ['cabinet/ghiduri', 'Psihologi'], ['kineto/ghiduri', 'Fizioterapeuți'], ['traducator/ghiduri', 'Traducători autorizați'],
-  ['nutritie/ghiduri', 'Nutriționiști și dieteticieni'], ['bac-istorie/teme', 'Elevi · BAC istorie', ['guiAllT', 'Toate fișele →']], ['foto/ghiduri', 'Poze și tablouri'], ['mypc/ghiduri', 'Calculatorul de pe telefon'], ['scandoc/ghiduri', 'Documente pe telefon'],
+  ['nutritie/ghiduri', 'Nutriționiști și dieteticieni'], ['ssm/ghiduri', 'Securitatea muncii'], ['haccp/ghiduri', 'Firme alimentare'], ['service/ghiduri', 'Service-uri de reparații'], ['bac-istorie/teme', 'Elevi · BAC istorie', ['guiAllT', 'Toate fișele →']], ['limbile-bibliei/ghiduri', 'Greacă și ebraică biblică'], ['foto/ghiduri', 'Poze și tablouri'], ['mypc/ghiduri', 'Calculatorul de pe telefon'], ['scandoc/ghiduri', 'Documente pe telefon'],
 ];
 function bakeGhiduri(html) {
   return html.replace(/<!-- ghiduri:acasa -->[\s\S]*?<!-- \/ghiduri:acasa -->/, () => {

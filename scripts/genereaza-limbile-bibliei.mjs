@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, esc, pageShell } from './lib/sablon.mjs';
 import { markdown } from './lib/md.mjs';
+import { srcset } from './imagini-mici.mjs';
 
 const LEI = '149', EUR = '29'; // aceleași cu PACHETE_LIMBI din serverul de licențe și cu Stripe
 const COS = 'https://bobobrowser.eu/api/licente/checkout/start?produs=limbile-bibliei';
@@ -30,11 +31,11 @@ const STIL = `<style>
 /** Titlul unei lecții, cu literele grecești și ebraice în fontul lor. */
 const tit = (s) => esc(s).replace(/[\u0370-\u03ff\u1f00-\u1fff]+/g, '<span class="gr" lang="el">$&</span>').replace(/[\u0590-\u05ff]+/g, '<span class="eb" lang="he" dir="rtl">$&</span>');
 const cuprins = (c) => `<ol class="ecuprins">${c.lectii.map((l) => `<li>${tit(l.titlu)}${l.gratuit ? ' <b class="muted small">gratuit</b>' : ''}</li>`).join('')}</ol><p class="muted">Texte de citit: ${c.lecturi.map((l) => esc(l.ref)).join('; ')}.</p>`;
-const poza = (n, alt) => (fs.existsSync(path.join(ROOT, `limbile-bibliei/img/${n}.jpg`)) ? `<a class="shot" href="img/${n}.jpg"><img src="img/${n}.jpg" width="1280" height="860" alt="${alt}" loading="lazy"></a>` : '');
+const poza = (n, alt) => (fs.existsSync(path.join(ROOT, `limbile-bibliei/img/${n}.jpg`)) ? `<a class="shot" href="img/${n}.jpg"><img src="img/${n}.jpg"${srcset(`limbile-bibliei/img/${n}.jpg`, `img/${n}.jpg`, 1280, 'jumatate')} width="1280" height="860" alt="${alt}" loading="lazy"></a>` : '');
 
 /* ------------------------------------------------ prezentarea */
 out('limbile-bibliei/index.html', {
-  title: 'Limbile Bibliei cu BOBO: greacă și ebraică biblică, curs în română',
+  title: 'Limbile Bibliei cu BOBO: curs de greacă și ebraică biblică',
   description: `Înveți să citești Noul Testament în greacă și Biblia ebraică: 44 de lecții în română, ${cuvinte} de cuvinte, teste și texte cu fiecare cuvânt analizat. Începi gratuit.`,
   body: `${STIL}
 <div class="page-head"><div class="wrap">
@@ -81,6 +82,7 @@ out('limbile-bibliei/index.html', {
     <div class="card"><h3>Ebraica biblică</h3>${cuprins(eb)}</div>
   </div>
   <p class="muted">După curs vei recunoaște literele, cuvintele frecvente și formele de bază și vei putea urmări un text cu un dicționar alături. Nu vei citi liber orice pagină: pentru asta e nevoie de mai mult timp și de mai mult text.</p>
+  <p class="muted">Ghiduri: <a href="ghiduri/alfabetul-grecesc-litere-pronuntie/index.html">alfabetul grecesc</a> · <a href="ghiduri/alfabetul-ebraic-litere-forme-finale/index.html">alfabetul ebraic</a> · <a href="ghiduri/cum-inveti-singur-greaca-biblica/index.html">cum înveți singur greaca biblică</a> · <a href="ghiduri/in-ce-limbi-a-fost-scrisa-biblia/index.html">în ce limbi a fost scrisă Biblia</a></p>
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -117,7 +119,7 @@ out('limbile-bibliei/index.html', {
 /* ------------------------------------------------ aplicația */
 out('limbile-bibliei/aplicatie/index.html', {
   title: 'Aplicația Limbile Bibliei cu BOBO: greacă și ebraică biblică',
-  description: 'Deschide cursul Limbile Bibliei cu BOBO: lecții, cartonașe, exerciții și texte biblice în greacă și ebraică, cu fiecare cuvânt analizat. Primele lecții sunt gratuite, fără cont.',
+  description: 'Deschide cursul Limbile Bibliei cu BOBO: lecții, cartonașe, exerciții și texte biblice în greacă și ebraică. Primele lecții sunt gratuite, fără cont.',
   body: `<div class="wrap eme-app"><h1 class="eme-titlu">Limbile Bibliei cu BOBO</h1>
 <div id="eme"><p>Se încarcă lecțiile…</p><noscript><p>Aplicația are nevoie de JavaScript. Pornește-l în setările browserului și reîncarcă pagina.</p></noscript></div></div>` });
 { const f = path.join(ROOT, 'limbile-bibliei/aplicatie/index.html');

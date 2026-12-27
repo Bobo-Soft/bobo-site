@@ -247,12 +247,15 @@
     var main = $('img.main', g), th = $('[data-thumbs]', g), list = EXTRA[g.dataset.gallery];
     if (!main || !th || !list) return;
     list.forEach(function (f, i) {
-      var im = new Image(); im.onerror = function () { if (window.boboReia) window.boboReia(im); }; im.src = ROOT + 'img/' + f; im.alt = '';
+      var im = new Image(); im.onerror = function () { if (window.boboReia) window.boboReia(im); }; im.alt = '';
+      // miniatura de 240 px; captura mare (720 px sau originalul, după ecran) se încarcă abia la clic
+      var mare = ROOT + 'img/' + f, mic = function (lat) { return ROOT + 'img/m/' + f.replace(/\.\w+$/, '-' + lat + '.webp'); };
+      im.src = window.BOBO_GALERII_MICI ? mic(240) : mare;
       im.onload = function () {
         var b = document.createElement('button'); b.type = 'button';
         b.setAttribute('aria-label', 'Captura ' + (i + 1)); if (i === 0) b.setAttribute('aria-current', 'true');
         b.appendChild(im);
-        b.onclick = function () { var m = $('img.main', g); if (m) m.src = im.src; $$('button', th).forEach(function (x) { x.removeAttribute('aria-current'); }); b.setAttribute('aria-current', 'true'); };
+        b.onclick = function () { var m = $('img.main', g); if (m) { if (window.BOBO_GALERII_MICI) m.srcset = mic(720) + ' 720w, ' + mare + ' 1440w'; m.src = mare; } $$('button', th).forEach(function (x) { x.removeAttribute('aria-current'); }); b.setAttribute('aria-current', 'true'); };
         th.appendChild(b);
       };
     });

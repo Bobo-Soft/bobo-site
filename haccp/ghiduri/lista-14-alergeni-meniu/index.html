@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<script data-retea>/* Unele antivirusuri care verifică traficul taie câte o cerere din două. Ce a căzut (poze, stiluri, scripturi, fonturi, cereri fetch) se cere din nou, pe rând. */
+(function(){var N=10,q=[],lucru=0,acum=null,stop=null,W=window,D=document,K='__incercari';
+function dupa(n){return n<4?15:150*n}
+function rand(){if(lucru||!q.length)return;lucru=1;var e=q.shift(),gata=0,t=0,x=e;
+function liber(){if(gata)return;gata=1;clearTimeout(t);lucru=0;acum=null;rand()}
+setTimeout(function(){
+if(e.tagName==='LINK'||e.tagName==='SCRIPT'){x=D.createElement(e.tagName);for(var i=0;i<e.attributes.length;i++)x.setAttribute(e.attributes[i].name,e.attributes[i].value);x.async=false}
+x[K]=(e[K]||0)+1;acum=x;stop=liber;if(!e.isConnected){x.addEventListener('load',liber);x.addEventListener('error',liber)}t=setTimeout(liber,8000);
+if(x!==e){if(e.parentNode)e.parentNode.replaceChild(x,e);else D.head.appendChild(x)}
+else if(e.tagName==='VIDEO'){e.load();liber()}
+else{e.loading='eager';e.src=e.src}},dupa(e[K]||0))}
+function reia(e){if((e[K]||0)>=N||navigator.onLine===false)return false;if(q.indexOf(e)<0)q.push(e);setTimeout(rand,0);return true}
+function incheiat(e){if(e&&e===acum)setTimeout(stop,0)}
+D.addEventListener('load',function(v){incheiat(v.target)},true);
+W.boboReia=reia;
+W.addEventListener('error',function(v){var e=v.target;if(!e||!e.tagName)return;incheiat(e);if(e.tagName==='SOURCE')e=e.parentNode;
+if(!/^(IMG|LINK|SCRIPT|VIDEO)$/.test(e.tagName))return;var u=e.currentSrc||e.src||e.href||'';if(e.tagName!=='VIDEO'&&u.indexOf(location.origin+'/')!==0)return;
+if(reia(e)&&e.tagName==='IMG'){/* înlocuitorul „captură în curând” apare numai dacă nu merge deloc */v.stopPropagation()}},true);
+if(D.fonts&&D.fonts.addEventListener){var f=0;D.fonts.addEventListener('loadingerror',function(){if(f++<N)setTimeout(function(){var l=D.querySelector('link[href*="fonturi.css"]');if(l){l[K]=0;reia(l)}},300)})}
+if(W.fetch){var F=W.fetch.bind(W);W.fetch=function(u,o){var s=typeof u==='string'?new URL(u,D.baseURI).origin:'';if(s!==location.origin)return F(u,o);
+var n=0;function g(){return F(u,o).catch(function(e){if(n>=5||navigator.onLine===false||(e&&e.name==='AbortError'))throw e;return new Promise(function(k){setTimeout(k,dupa(n++))}).then(g)})}return g()}}
+if('serviceWorker'in navigator&&location.protocol==='https:')W.addEventListener('load',function(){(function s(n){navigator.serviceWorker.register('/sw.js').catch(function(){if(n)setTimeout(function(){s(n-1)},900)})})(5)});
+})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cei 14 alergeni: lista și afișarea în meniu | BOBO HACCP</title>
+<meta name="description" content="Lista celor 14 alergeni din Regulamentul 1169/2011, unde se ascund în bucătărie și cum se scriu în meniu, la raft și online, după Ordinul ANPC 163/2021.">
+<link rel="canonical" href="https://bobobrowser.eu/haccp/ghiduri/lista-14-alergeni-meniu/">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="stylesheet" href="/fonts/fonturi.css">
+<link rel="stylesheet" href="../../../css/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lista celor 14 alergeni și cum îi scrii în meniu">
+<meta property="og:image" content="https://bobobrowser.eu/haccp/img/alergeni.jpg">
+<script type="application/ld+json" data-seo="pagina">{"@context":"https://schema.org","@type":"Article","headline":"Lista celor 14 alergeni și cum îi scrii în meniu","description":"Lista celor 14 alergeni din Regulamentul 1169/2011, unde se ascund în bucătărie și cum se scriu în meniu, la raft și online, după Ordinul ANPC 163/2021.","inLanguage":"ro","datePublished":"2026-12-27","dateModified":"2026-12-27","image":"https://bobobrowser.eu/haccp/img/alergeni.jpg","mainEntityOfPage":"https://bobobrowser.eu/haccp/ghiduri/lista-14-alergeni-meniu/","author":{"@type":"Organization","name":"BOBO Soft","url":"https://bobobrowser.eu/","logo":{"@type":"ImageObject","url":"https://bobobrowser.eu/icon-512.png"}},"publisher":{"@type":"Organization","name":"BOBO Soft","url":"https://bobobrowser.eu/","logo":{"@type":"ImageObject","url":"https://bobobrowser.eu/icon-512.png"}}}</script>
+<meta property="og:url" content="https://bobobrowser.eu/haccp/ghiduri/lista-14-alergeni-meniu/">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:site_name" content="BOBO Soft">
+<meta property="og:description" content="Lista celor 14 alergeni din Regulamentul 1169/2011, unde se ascund în bucătărie și cum se scriu în meniu, la raft și online, după Ordinul ANPC 163/2021.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" data-seo="fir">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BOBO Soft","item":"https://bobobrowser.eu/"},{"@type":"ListItem","position":2,"name":"BOBO HACCP","item":"https://bobobrowser.eu/haccp/"},{"@type":"ListItem","position":3,"name":"Ghiduri pentru siguranța alimentelor","item":"https://bobobrowser.eu/haccp/ghiduri/"},{"@type":"ListItem","position":4,"name":"Lista celor 14 alergeni și cum îi scrii în meniu","item":"https://bobobrowser.eu/haccp/ghiduri/lista-14-alergeni-meniu/"}]}</script>
+</head>
+<body data-root="../../../">
+<!-- #antet -->
+<a class="skip" href="#continut">Sari la conținut</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../../../index.html" aria-label="BOBO — prima pagină"><img src="../../../img/bobo-wordmark-360.png" alt="BOBO" width="106" height="30"><span data-i18n="brandSub">Soft</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="main" id="nav" aria-label="Meniu principal">
+      <a href="../../../index.html#produse" data-nav="produse" data-i18n="navProducts">Produse</a>
+      <a href="../../../index.html#aplicatii" data-nav="atlase" data-i18n="navAtlases">Atlase</a>
+      <a href="../../../transcriere/index.html" data-nav="transcriere">BOBO Transcriere</a>
+      <a href="../../../cabinet/index.html" data-nav="cabinet">BOBO Cabinet</a>
+      <a href="../../../kineto/index.html" data-nav="kineto">BOBO Kineto</a>
+      <a href="../../../traducator/index.html" data-nav="traducator">BOBO Traducător</a>
+      <a href="../../../nutritie/index.html" data-nav="nutritie">BOBO Nutriție</a>
+      <a href="../../../ssm/index.html" data-nav="ssm">BOBO SSM</a>
+      <a href="../../../haccp/index.html" data-nav="haccp" aria-current="page">BOBO HACCP</a>
+      <a href="../../../service/index.html" data-nav="service">BOBO Service</a>
+      <a href="../../../bac-istorie/index.html" data-nav="bac-istorie">BAC Istorie</a>
+      <a href="../../../limbile-bibliei/index.html" data-nav="limbile-bibliei">Limbile Bibliei</a>
+      <a href="../../../browser/index.html" data-nav="browser">BOBO Browser</a>
+      <a href="../../../foto/index.html" data-nav="foto">BOBO Foto</a>
+      <a href="../../../mypc/index.html" data-nav="mypc">My PC</a>
+      <a href="../../../scandoc/index.html" data-nav="scandoc">ScanDoc</a>
+      <a href="../../../index.html#noutati" data-nav="noutati" data-i18n="navNews">Noutăți</a>
+      <a href="../../../index.html#despre" data-nav="despre" data-i18n="navAbout">Despre noi</a>
+      <a href="../../../index.html#contact" data-nav="contact" data-i18n="navContact">Contact</a>
+    </nav>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Stil">
+        <button type="button" id="stVintage" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l2.2 9L12 21l-2.2-9z" fill="currentColor"/></svg><span data-i18n="vintage">Vintage</span></button>
+        <button type="button" id="stModern" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15l3-3 2 2 3-4"/></svg><span data-i18n="modern">Modern</span></button>
+      </div>
+      <div class="seg" role="group" aria-label="Limba / Language" id="langSeg" hidden>
+        <button type="button" id="lnRo" aria-pressed="true">RO</button>
+        <button type="button" id="lnEn" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- /antet -->
+<!-- #subnav -->
+<nav class="subnav" aria-label="Pagini BOBO HACCP">
+  <div class="wrap">
+    <b>BOBO HACCP</b>
+    <a href="../../../haccp/index.html">Prezentare</a>
+    <a href="../../../haccp/index.html#functii">Funcții</a>
+    <a href="../../../haccp/index.html#pret">Preț</a>
+    <a href="../../../haccp/ghid/index.html">Instalare și ghid</a>
+    <a href="../../../haccp/ghiduri/index.html" aria-current="page">Ghiduri</a>
+    <a href="../../../haccp/index.html#intrebari">Întrebări</a>
+    <a href="../../../haccp/termeni/index.html">Termeni și confidențialitate</a>
+    <a href="../../../haccp/retragere/index.html">Retrage-te din contract</a>
+  </div>
+</nav>
+<!-- /subnav -->
+<main id="continut">
+<div class="page-head"><div class="wrap"><p class="crumbs"><a href="../../index.html">BOBO HACCP</a> › <a href="../index.html">Ghiduri</a></p><div class="eyebrow">Ghid</div><h1>Lista celor 14 alergeni și cum îi scrii în meniu</h1><p class="lead">Pentru un client alergic, rândul cu alergeni este partea cea mai importantă din meniu. Iată lista și felul în care o cere legea scrisă.</p></div></div>
+<section class="sec"><div class="wrap"><article class="prose">
+<h2>Pe scurt</h2>
+<ul>
+<li>Alergenii se anunță și la mâncarea neambalată, deci și la restaurant (Regulamentul 1169/2011, art. 44).</li>
+<li>În România, felul în care îi scrii este în Ordinul ANPC 163/2021.</li>
+<li>În meniu apar <strong>după ingredient, între paranteze: „conține: …”</strong>.</li>
+<li>O listă generală la sfârșitul meniului, fără legătură cu fiecare fel, nu face același lucru.</li>
+</ul>
+<h2>Cei 14 alergeni</h2>
+<p>Numele sunt din Anexa II. Exemplele din dreapta sunt ale noastre și nu sunt complete.</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>Alergenul</th><th>Unde îl poți găsi</th></tr></thead><tbody><tr><td>1</td><td>Cereale care conțin gluten: grâu (și spelt, khorasan), secară, orz, ovăz sau hibrizi ai lor</td><td>pâine, paste, pesmet, sosuri îngroșate, bere</td></tr><tr><td>2</td><td>Crustacee</td><td>creveți, crab, supă concentrată de fructe de mare</td></tr><tr><td>3</td><td>Ouă</td><td>maioneză, aluaturi, paste cu ou, creme</td></tr><tr><td>4</td><td>Pește</td><td>icre, pastă de anșoa, unele sosuri pentru salată</td></tr><tr><td>5</td><td>Arahide</td><td>unt de arahide, gustări, deserturi</td></tr><tr><td>6</td><td>Soia</td><td>sos de soia, tofu, unele mezeluri și margarine</td></tr><tr><td>7</td><td>Lapte, inclusiv lactoză</td><td>unt, smântână, brânză, piureu, ciocolată</td></tr><tr><td>8</td><td>Fructe cu coajă lemnoasă: migdale, alune de pădure, nuci, caju, pecan, nuci de Brazilia, fistic, macadamia și nuci de Queensland</td><td>prăjituri, pesto, înghețată</td></tr><tr><td>9</td><td>Țelină</td><td>ciorbe, supă concentrată, amestecuri de condimente</td></tr><tr><td>10</td><td>Muștar</td><td>marinade, maioneză, dressinguri</td></tr><tr><td>11</td><td>Semințe de susan</td><td>chifle, covrigi, tahini, humus</td></tr><tr><td>12</td><td>Dioxid de sulf și sulfiți, peste 10 mg/kg sau 10 mg/litru</td><td>vin, fructe uscate, unele murături</td></tr><tr><td>13</td><td>Lupin</td><td>unele făinuri și produse fără gluten</td></tr><tr><td>14</td><td>Moluște</td><td>midii, calamar, caracatiță, melci</td></tr></tbody></table></div>
+<p>Intră și produsele derivate din ele, cu câteva excepții scrise în anexă.</p>
+<h2>Cum scrii în meniu</h2>
+<p>Un exemplu făcut de noi:</p>
+<blockquote><p>Papanași: brânză de vaci (<strong>conține: lapte</strong>), făină (<strong>conține: gluten din grâu</strong>), ouă (<strong>conține: ouă</strong>), smântână (<strong>conține: lapte</strong>), dulceață de afine.</p></blockquote>
+<div class="table-wrap"><table><thead><tr><th>Unde vinzi</th><th>Cum apar alergenii</th></tr></thead><tbody><tr><td>Meniu</td><td>după ingredient, între paranteze, „conține: …” și numele alergenului</td></tr><tr><td>Raft, vitrină, etichetă de preț</td><td>după denumirea produsului, „conține: …” și numele alergenului</td></tr><tr><td>Comandă online sau la telefon</td><td>clientul află înainte să cumpere</td></tr></tbody></table></div>
+<p>Literele trebuie să se deosebească de restul textului, de exemplu îngroșate. Numai cifre, precum „1, 3, 7”, cu legenda pe altă pagină, îl pun pe client să caute. După cum citim noi ordinul, nu ajung: textul cere „conține” și numele alergenului.</p>
+<h2>Cum afli ce conține fiecare fel</h2>
+<ol>
+<li>Scrii rețeta așa cum se gătește, cu ulei, sos, pesmet și decor.</li>
+<li>Citești <strong>eticheta fiecărui ingredient</strong>. Supa concentrată, mezelurile și sosurile cumpărate ascund cel mai mult.</li>
+<li>Faci un tabel: felurile pe rânduri, cei 14 alergeni pe coloane.</li>
+<li>Treci rezultatul în meniu, pe site și în aplicațiile de livrare.</li>
+<li>Când se schimbă furnizorul sau rețeta, refaci rândul <strong>înainte</strong> să servești.</li>
+</ol>
+<p>Tabelul nu l-am găsit cerut ca atare. Este însă cel mai simplu fel de a ține la un loc informația cerută.</p>
+<h2>Atenție la bucătărie</h2>
+<p>Meniul poate fi corect, iar farfuria nu. Regulamentul 852/2004 nu te lasă să folosești ustensila atinsă de un alergen la un produs fără acel alergen, decât după ce ai curățat-o și ai verificat că nu au rămas resturi vizibile.</p>
+<ul>
+<li>Uleiul în care ai prăjit șnițele poate duce gluten și ou în cartofi.</li>
+<li>Lingura mutată dintr-un vas în altul strică tot vasul.</li>
+<li>„Fără gluten” este o promisiune pentru client. Nu o scrie doar pentru că rețeta nu are făină.</li>
+<li>La o alergie anunțată, ospătarul întreabă bucătarul. Nu răspunde din memorie. Dacă nu știți sigur, spuneți asta clientului.</li>
+</ul>
+<h2>Alergenii nu sunt tot</h2>
+<p>Ordinul ANPC 201/2022 cere și alte informații la mâncarea servită: ingredientele compuse de peste 20 g, declarația nutrițională și aditivii. Le pui în meniu sau pe un panou.</p>
+<p>Trece alergenii și în <a href="../plan-haccp-restaurant-mic/index.html">planul HACCP</a>, la pericole. Vezi și <a href="../registre-haccp-unitate-mica/index.html">registrele unei unități mici</a>.</p>
+<h2>Cum te ajută BOBO HACCP</h2>
+<p>În <a href="../../index.html">BOBO HACCP</a> treci ingredientele cu alergenii de pe etichetă, apoi faci rețetele din ele. Alergenii se adună singuri. Tipărești tabelul cu cei 14 alergeni, meniul sau foaia pentru raft. Programul arată ce ai declarat tu: nu știe ce a schimbat furnizorul și nu promite că un fel nu conține un alergen.</p>
+<h2>Surse</h2><ul><li><a href="https://eur-lex.europa.eu/legal-content/RO/TXT/?uri=CELEX:02011R1169-20250401" rel="noopener">Regulamentul (UE) nr. 1169/2011, art. 44 și Anexa II</a></li><li><a href="https://legislatie.just.ro/Public/DetaliiDocument/243233" rel="noopener">Ordinul ANPC nr. 163/2021, art. 3</a></li><li><a href="https://legislatie.just.ro/Public/DetaliiDocument/259513" rel="noopener">Ordinul ANPC nr. 201/2022, art. 3</a></li><li><a href="https://eur-lex.europa.eu/legal-content/RO/TXT/?uri=CELEX:02004R0852-20210324" rel="noopener">Regulamentul (CE) nr. 852/2004, Anexa II, cap. IX pct. 9</a></li></ul><p class="muted small">Actele au fost citite de noi la 24 și 25 decembrie 2026, pe EUR-Lex și pe Portalul Legislativ, la articolele numite aici. Legea se schimbă: verifică textul în vigoare. Ghidul este informativ, nu consultanță juridică. Nu este sfat medical.</p><p class="muted small">BOBO HACCP este un produs independent al Denciuț Grigore Bogdan I.I. Nu este realizat, aprobat sau recomandat de ANSVSA, de direcțiile sanitare veterinare (DSVSA), de direcțiile de sănătate publică (DSP), de ANPC sau de Comisia Europeană.</p>
+</article></div></section>
+<section class="sec"><div class="wrap center"><div class="eyebrow">Program pentru firme alimentare și consultanți, pe Windows</div><h2>Încearcă BOBO HACCP 30 de zile, gratuit</h2><p class="lead">Planul HACCP, registrele, alergenii și etichetele, criptate pe calculatorul tău. Fără card, fără cont. Apoi 299 lei, o singură dată.</p><p><a class="btn gold" href="../../index.html">Vezi programul</a> <a class="btn ghost" href="../../ghid/index.html">Cum se instalează</a></p></div></section>
+</main>
+<!-- #subsol -->
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <img src="../../../img/bobo-wordmark-360.png" alt="BOBO" width="92" height="26" loading="lazy">
+        <p><strong>Denciuț Grigore Bogdan I.I.</strong></p>
+        <p>Baia Mare, România</p>
+        <p data-i18n="fNote">Software creat cu ajutorul AI, verificat de om.</p>
+      </div>
+      <div>
+        <h2 data-i18n="fProducts">Produse</h2>
+        <ul>
+          <li><a href="../../../transcriere/index.html">BOBO Transcriere</a></li>
+          <li><a href="../../../cabinet/index.html">BOBO Cabinet</a></li>
+          <li><a href="../../../kineto/index.html">BOBO Kineto</a></li>
+          <li><a href="../../../traducator/index.html">BOBO Traducător</a></li>
+          <li><a href="../../../nutritie/index.html">BOBO Nutriție</a></li>
+          <li><a href="../../../ssm/index.html">BOBO SSM</a></li>
+          <li><a href="../../../haccp/index.html">BOBO HACCP</a></li>
+          <li><a href="../../../service/index.html">BOBO Service</a></li>
+          <li><a href="../../../bac-istorie/index.html">BAC Istorie cu BOBO</a></li>
+          <li><a href="../../../limbile-bibliei/index.html">Limbile Bibliei cu BOBO</a></li>
+          <li><a href="../../../browser/index.html">BOBO Browser</a></li>
+          <li><a href="../../../foto/index.html">BOBO Foto</a></li>
+          <li><a href="../../../mypc/index.html">My PC</a></li>
+          <li><a href="../../../scandoc/index.html">ScanDoc</a></li>
+          <li><a href="https://atlasistoric.ro" rel="noopener">Atlas Istoric</a></li>
+          <li><a href="https://atlasbiblic.ro" rel="noopener">Atlas Biblic</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fContact">Contact</h2>
+        <ul>
+          <li><a href="mailto:grigore.bobo.d@gmail.com">grigore.bobo.d@gmail.com</a></li>
+          <li><a href="https://wa.me/40758078781" rel="noopener">WhatsApp +40 758 078 781</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61597302142231" rel="noopener">Facebook</a></li>
+          <li><a href="../../../index.html#contact" data-i18n="fWrite">Scrie-ne</a></li>
+          <li><a href="../../../transcriere/promotori/index.html" data-i18n="fPromo">Devino promotor BOBO Transcriere</a></li>
+          <li><a href="../../../transcriere/organizatii/index.html" data-i18n="fOrg">Licențe pentru organizații</a></li>
+        </ul>
+        <h2 data-i18n="fGuides" style="margin-top:22px">Ghiduri</h2>
+        <ul>
+          <li><a href="../../../transcriere/ghiduri/index.html">Transcriere audio în text</a></li>
+          <li><a href="../../../cabinet/ghiduri/index.html">Cabinet de psihologie</a></li>
+          <li><a href="../../../kineto/ghiduri/index.html">Kinetoterapie</a></li>
+          <li><a href="../../../traducator/ghiduri/index.html">Traduceri autorizate</a></li>
+          <li><a href="../../../nutritie/ghiduri/index.html">Nutriție și dietetică</a></li>
+          <li><a href="../../../ssm/ghiduri/index.html">Securitatea muncii</a></li>
+          <li><a href="../../../haccp/ghiduri/index.html">Siguranța alimentelor</a></li>
+          <li><a href="../../../service/ghiduri/index.html">Service de reparații</a></li>
+          <li><a href="../../../bac-istorie/teme/index.html">Fișe BAC istorie</a></li>
+          <li><a href="../../../limbile-bibliei/ghiduri/index.html">Greacă și ebraică biblică</a></li>
+          <li><a href="../../../foto/ghiduri/index.html">Poze vechi și tablouri</a></li>
+          <li><a href="../../../mypc/ghiduri/index.html">Calculatorul de pe telefon</a></li>
+          <li><a href="../../../scandoc/ghiduri/index.html">Scanare de documente</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fLegal">Legal</h2>
+        <ul>
+          <li><a href="../../../transcriere/legal/index.html" data-i18n="fLegalTr">Documente BOBO Transcriere</a></li>
+          <li><a href="../../../bac-istorie/termeni/index.html">Termeni BAC Istorie</a></li>
+          <li><a href="../../../limbile-bibliei/termeni/index.html">Termeni Limbile Bibliei cu BOBO</a></li>
+          <li><a href="../../../bac-istorie/retragere/index.html">Retrage-te din contract aici (BAC Istorie)</a></li>
+          <li><a href="../../../limbile-bibliei/retragere/index.html">Retrage-te din contract aici (Limbile Bibliei cu BOBO)</a></li>
+          <li><a href="../../../cabinet/termeni/index.html">Termeni BOBO Cabinet</a></li>
+          <li><a href="../../../kineto/termeni/index.html">Termeni BOBO Kineto</a></li>
+          <li><a href="../../../traducator/termeni/index.html">Termeni BOBO Traducător</a></li>
+          <li><a href="../../../nutritie/termeni/index.html">Termeni BOBO Nutriție</a></li>
+          <li><a href="../../../ssm/termeni/index.html">Termeni BOBO SSM</a></li>
+          <li><a href="../../../haccp/termeni/index.html">Termeni BOBO HACCP</a></li>
+          <li><a href="../../../service/termeni/index.html">Termeni BOBO Service</a></li>
+          <li><a href="../../../transcriere/retragere/index.html">Retrage-te din contract aici (BOBO Transcriere)</a></li>
+          <li><a href="../../../foto/legal/termeni/index.html">Termeni BOBO Foto</a></li>
+          <li><a href="../../../foto/retragere/index.html">Retrage-te din contract aici (BOBO Foto)</a></li>
+          <li><a href="../../../cabinet/retragere/index.html">Retrage-te din contract aici (BOBO Cabinet)</a></li>
+          <li><a href="../../../kineto/retragere/index.html">Retrage-te din contract aici (BOBO Kineto)</a></li>
+          <li><a href="../../../traducator/retragere/index.html">Retrage-te din contract aici (BOBO Traducător)</a></li>
+          <li><a href="../../../nutritie/retragere/index.html">Retrage-te din contract aici (BOBO Nutriție)</a></li>
+          <li><a href="../../../ssm/retragere/index.html">Retrage-te din contract aici (BOBO SSM)</a></li>
+          <li><a href="../../../haccp/retragere/index.html">Retrage-te din contract aici (BOBO HACCP)</a></li>
+          <li><a href="../../../service/retragere/index.html">Retrage-te din contract aici (BOBO Service)</a></li>
+          <li><a href="../../../foto/index.html#confidentialitate">Confidențialitate BOBO Foto</a></li>
+          <li><a href="../../../browser/confidentialitate/index.html" data-i18n="fLegalBr">Confidențialitate BOBO Browser</a></li>
+          <li><a href="../../../mypc/confidentialitate/index.html">Confidențialitate My PC</a></li>
+          <li><a href="../../../scandoc/confidentialitate/index.html">Confidențialitate ScanDoc</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbottom">
+      <a class="anpc-sal" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener nofollow" aria-label="ANPC: Soluționarea alternativă a litigiilor (SAL)"><img src="https://www.anpc.ro/download/sal/SAL-PICTOGRAMA.png" alt="ANPC SAL: Soluționarea alternativă a litigiilor" width="250" height="50" loading="lazy" style="width:250px;height:50px;object-fit:contain;background:#fff;border-radius:4px"></a>
+      <span>© 2026 BOBO · Denciuț Grigore Bogdan I.I., Baia Mare · CUI 42531849</span>
+      <span class="coords">47°39′N · 23°34′E</span>
+    </div>
+  </div>
+</footer>
+<!-- /subsol -->
+<script src="../../../js/site.js"></script>
+</body>
+</html>

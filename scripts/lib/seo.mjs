@@ -29,7 +29,7 @@ const PRODUSE = {
   'cabinet/index.html': cabinetLd('cabinet', 'BOBO Cabinet', 'Program pentru cabinetul de psihologie: programări, dosare, notițe, contracte, registre profesionale, chitanțe și facturi, criptate pe calculatorul psihologului.', 'Program pentru psihologi'),
   'kineto/index.html': cabinetLd('kineto', 'BOBO Kineto', 'Program pentru cabinetul de kinetoterapie: programări, evaluări, planuri, exerciții cu desene, registru de pacienți, chitanțe și facturi, criptate pe calculatorul fizioterapeutului.', 'Program pentru fizioterapeuți'),
   'ssm/index.html': cabinetLd('ssm', 'BOBO SSM', 'Program pentru specialiști în securitatea și sănătatea în muncă: evaluarea riscurilor, plan de prevenire, instruiri, echipament de protecție, registre și termene, criptate pe calculatorul specialistului.', 'Program pentru securitatea și sănătatea în muncă'),
-  'haccp/index.html': cabinetLd('haccp', 'BOBO HACCP', 'Program pentru unități alimentare și consultanți: plan HACCP, registre zilnice, rețete și alergeni, loturi, curățenie și instruiri, criptate pe calculatorul utilizatorului.', 'Program pentru siguranța alimentelor'),
+  'haccp/index.html': cabinetLd('haccp', 'BOBO HACCP', 'Program pentru unități alimentare și consultanți: plan HACCP, registre zilnice, rețete și alergeni, loturi, curățenie și instruiri, criptate pe calculatorul utilizatorului.', 'Program pentru siguranța alimentelor', 'plan-pcc'),
   'service/index.html': cabinetLd('service', 'BOBO Service', 'Program pentru service-uri de reparații: fișe de service pentru telefoane, laptopuri, electrocasnice, scule și biciclete, devize, piese, garanții și mesaje pentru client, criptate pe calculatorul utilizatorului.', 'Program pentru service de reparații', 'fisa'),
   'traducator/index.html': cabinetLd('traducator', 'BOBO Traducător', 'Program pentru traducători și interpreți autorizați: comenzi, termene, numărarea paginilor, formula de certificare, registre, chitanțe și facturi, criptate pe calculatorul traducătorului.', 'Program pentru traducători autorizați', 'lucrare'),
   'nutritie/index.html': cabinetLd('nutritie', 'BOBO Nutriție', 'Program pentru cabinetul de nutriție și dietetică: programări, evaluări, necesarul de energie, planuri alimentare, rețete, registru, chitanțe și facturi, criptate pe calculatorul nutriționistului.', 'Program pentru nutriționiști și dieteticieni', 'client'),
@@ -56,7 +56,7 @@ Object.assign(PRODUSE, {
     offers: [oferta(0, 'EUR', D + '/mypc/descarcare/', { description: 'Gratuit.' })],
   },
   'browser/index.html': {
-    '@type': 'SoftwareApplication', name: 'BOBO Browser', description: 'Browser privat pentru Windows și Android: fără istoric, fără cookies persistente, cu blocarea reclamelor. Gratuit.', url: D + '/browser/', image: D + '/browser/img/bobo-browser-logo.png', screenshot: ['desktop-start', 'android-start', 'android-setari'].map((x) => `${D}/browser/img/${x}.jpg`),
+    '@type': 'SoftwareApplication', name: 'BOBO Browser', alternateName: ['BoboBrowser', 'Bobo Browser'], description: 'Browser privat pentru Windows și Android: fără istoric, fără cookies persistente, cu blocarea reclamelor. Gratuit.', url: D + '/browser/', image: D + '/browser/img/bobo-browser-logo.png', screenshot: ['desktop-start', 'android-start', 'android-setari'].map((x) => `${D}/browser/img/${x}.jpg`),
     operatingSystem: 'Windows 10, Windows 11, Android 7.0+', applicationCategory: 'BrowserApplication', downloadUrl: D + '/browser/#descarcare', publisher: ORG,
     offers: [oferta(0, 'EUR', D + '/browser/', { description: 'Gratuit.' })],
   },
@@ -113,7 +113,7 @@ function faqJsonLd(html) {
   const items = [];
   for (const m of html.matchAll(/<details\b[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/gi)) {
     const q = text(m[1]);
-    const a = text(m[2]);
+    const a = text(m[2]).replace(/ ([.,;:!?])(?=\s|$)/g, '$1');
     if (q && a) items.push({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } });
   }
   if (items.length < 3) return '';

@@ -5,12 +5,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, pageShell } from './lib/sablon.mjs';
 import { markdown } from './lib/md.mjs';
+import { srcset } from './imagini-mici.mjs';
 
 const C = JSON.parse(fs.readFileSync(path.join(ROOT, 'config/kineto.json'), 'utf8'));
 const MB = (C.marime_octeti / 1048576).toFixed(1).replace('.', ',') + ' MB';
 const COS = 'https://bobobrowser.eu/api/licente/checkout/start?produs=kineto&amp;pachet=';
 const out = (rel, o) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, pageShell({ rel, ...o })); };
-const poza = (n, alt, R = '', eager = false) => `<a class="shot" href="${R}img/${n}.jpg"><img src="${R}img/${n}.jpg" width="1366" height="820" alt="${alt}"${eager ? '' : ' loading="lazy"'}></a>`;
+const poza = (n, alt, R = '', eager = false) => `<a class="shot" href="${R}img/${n}.jpg"><img src="${R}img/${n}.jpg"${srcset(`kineto/img/${n}.jpg`, `${R}img/${n}.jpg`, 1366, eager ? 'mare' : R ? 'ghid' : 'jumatate')} width="1366" height="820" alt="${alt}"${eager ? '' : ' loading="lazy"'}></a>`;
 const STIL = `<style>
 .cab-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
 .cab-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:26px;align-items:center;margin-top:34px}
@@ -154,7 +155,7 @@ out('kineto/index.html', {
 /* ------------------------------------------------ ghidul */
 out('kineto/ghid/index.html', {
   title: 'Ghid BOBO Kineto: instalare și folosire pas cu pas',
-  description: 'Cum instalezi BOBO Kineto, cum îți pui antetul și sigla, cum lucrezi cu pacienți, evaluări, planuri, exerciții, registru și facturi și cum faci copia de siguranță.',
+  description: 'Cum instalezi BOBO Kineto, cum îți pui antetul, cum lucrezi cu pacienți, evaluări, planuri, exerciții, registru și facturi și cum faci copia de siguranță.',
   body: `${STIL}
 <div class="page-head"><div class="wrap">
   <p class="crumbs"><a href="../index.html">BOBO Kineto</a> › Ghid</p>

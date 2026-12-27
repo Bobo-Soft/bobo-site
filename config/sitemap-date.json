@@ -89,7 +89,7 @@
  },
  "browser/index.html": {
   "data": "2026-12-27",
-  "amprenta": "99b766c4969cab44"
+  "amprenta": "ca8f5ebaf067e46d"
  },
  "browser/privacy/index.html": {
   "data": "2026-12-27",
@@ -229,11 +229,31 @@
  },
  "haccp/ghid/index.html": {
   "data": "2026-12-27",
-  "amprenta": "e5c037ae1cc8f26d"
+  "amprenta": "9e0edff6f314192d"
+ },
+ "haccp/ghiduri/grafic-temperatura-frigider/index.html": {
+  "data": "2026-12-27",
+  "amprenta": "8780bcbb112ddde3"
+ },
+ "haccp/ghiduri/index.html": {
+  "data": "2026-12-27",
+  "amprenta": "a8c0e337bb34da7f"
+ },
+ "haccp/ghiduri/lista-14-alergeni-meniu/index.html": {
+  "data": "2026-12-27",
+  "amprenta": "bc68094805fd3599"
+ },
+ "haccp/ghiduri/plan-haccp-restaurant-mic/index.html": {
+  "data": "2026-12-27",
+  "amprenta": "c637fce425694b99"
+ },
+ "haccp/ghiduri/registre-haccp-unitate-mica/index.html": {
+  "data": "2026-12-27",
+  "amprenta": "003cd281773b2852"
  },
  "haccp/index.html": {
   "data": "2026-12-27",
-  "amprenta": "de448d4719156bb0"
+  "amprenta": "fd3c5aef28a006bc"
  },
  "haccp/retragere/index.html": {
   "data": "2026-12-25",
@@ -245,11 +265,11 @@
  },
  "index.html": {
   "data": "2026-12-27",
-  "amprenta": "50ecb9348e546388"
+  "amprenta": "88124e6bbd5ae226"
  },
  "kineto/ghid/index.html": {
   "data": "2026-12-27",
-  "amprenta": "59c85c49b149afb0"
+  "amprenta": "f6c552453bc35ad5"
  },
  "kineto/ghiduri/acord-informat-kinetoterapie/index.html": {
   "data": "2026-12-24",
@@ -264,8 +284,8 @@
   "amprenta": "64437ecd26c62147"
  },
  "kineto/ghiduri/index.html": {
-  "data": "2026-12-24",
-  "amprenta": "60e97d6eef11b563"
+  "data": "2026-12-27",
+  "amprenta": "ae855d39e3e4a2ef"
  },
  "kineto/ghiduri/plan-de-tratament-kinetoterapie/index.html": {
   "data": "2026-12-24",
@@ -277,7 +297,7 @@
  },
  "kineto/index.html": {
   "data": "2026-12-27",
-  "amprenta": "921a30da4f8e0596"
+  "amprenta": "4238b078864a4da8"
  },
  "kineto/retragere/index.html": {
   "data": "2026-12-25",
@@ -291,9 +311,29 @@
   "data": "2026-12-26",
   "amprenta": "2e4670df41083cbf"
  },
+ "limbile-bibliei/ghiduri/alfabetul-ebraic-litere-forme-finale/index.html": {
+  "data": "2026-12-27",
+  "amprenta": "ab5fd06979bc86be"
+ },
+ "limbile-bibliei/ghiduri/alfabetul-grecesc-litere-pronuntie/index.html": {
+  "data": "2026-12-27",
+  "amprenta": "b5b9a0fba547b9f4"
+ },
+ "limbile-bibliei/ghiduri/cum-inveti-singur-greaca-biblica/index.html": {
+  "data": "2026-12-27",
+  "amprenta": "8ab94f9040be8371"
+ },
+ "limbile-bibliei/ghiduri/in-ce-limbi-a-fost-scrisa-biblia/index.html": {
+  "data": "2026-12-27",
+  "amprenta": "9f2364485e961739"
+ },
+ "limbile-bibliei/ghiduri/index.html": {
+  "data": "2026-12-27",
+  "amprenta": "5b31ccf65bb76327"
+ },
  "limbile-bibliei/index.html": {
   "data": "2026-12-27",
-  "amprenta": "060897695e1b54fd"
+  "amprenta": "8b3fc8a458210a50"
  },
  "limbile-bibliei/retragere/index.html": {
   "data": "2026-12-26",
@@ -361,7 +401,7 @@
  },
  "nutritie/ghid/index.html": {
   "data": "2026-12-27",
-  "amprenta": "fb1593ad8f702cb2"
+  "amprenta": "155ffade0e238439"
  },
  "nutritie/ghiduri/anamneza-nutritionala-intrebari/index.html": {
   "data": "2026-12-27",
@@ -381,7 +421,7 @@
  },
  "nutritie/index.html": {
   "data": "2026-12-27",
-  "amprenta": "3b0ff2d76c622342"
+  "amprenta": "87d0d60073b18600"
  },
  "nutritie/retragere/index.html": {
   "data": "2026-12-24",
@@ -493,11 +533,31 @@
  },
  "service/ghid/index.html": {
   "data": "2026-12-27",
-  "amprenta": "099d1b9182af5e7b"
+  "amprenta": "929f7e8594f50a5a"
+ },
+ "service/ghiduri/aparate-neridicate-service/index.html": {
+  "data": "2026-12-27",
+  "amprenta": "3659bfe67a2c5e5a"
+ },
+ "service/ghiduri/deviz-reparatie-acord-client/index.html": {
+  "data": "2026-12-27",
+  "amprenta": "6ded37ec6ef9bc2f"
+ },
+ "service/ghiduri/fisa-de-service-model/index.html": {
+  "data": "2026-12-27",
+  "amprenta": "b85cb4babb16c239"
+ },
+ "service/ghiduri/garantie-reparatie-service/index.html": {
+  "data": "2026-12-27",
+  "amprenta": "d5b4b8da912d4045"
+ },
+ "service/ghiduri/index.html": {
+  "data": "2026-12-27",
+  "amprenta": "2e940a1761ac97e7"
  },
  "service/index.html": {
   "data": "2026-12-27",
-  "amprenta": "b1476b61cb0c897a"
+  "amprenta": "29b9cb3dadace595"
  },
  "service/retragere/index.html": {
   "data": "2026-12-26",
@@ -509,15 +569,35 @@
  },
  "service/tutoriale/index.html": {
   "data": "2026-12-27",
-  "amprenta": "64c0af7ee4bc65ee"
+  "amprenta": "d70843fbd45ac905"
  },
  "ssm/ghid/index.html": {
   "data": "2026-12-27",
-  "amprenta": "db9605ab273c82b9"
+  "amprenta": "4653dd668dc74a41"
+ },
+ "ssm/ghiduri/cine-se-ocupa-de-ssm-in-firma/index.html": {
+  "data": "2026-12-27",
+  "amprenta": "ed181c36a8fbbd7d"
+ },
+ "ssm/ghiduri/documente-ssm-firma-mica/index.html": {
+  "data": "2026-12-27",
+  "amprenta": "cb3000a0e4604ef9"
+ },
+ "ssm/ghiduri/evaluarea-riscurilor-plan-de-prevenire/index.html": {
+  "data": "2026-12-27",
+  "amprenta": "cb042d258172da2b"
+ },
+ "ssm/ghiduri/fisa-de-instruire-individuala-ssm/index.html": {
+  "data": "2026-12-27",
+  "amprenta": "9ae2307a7d6f6391"
+ },
+ "ssm/ghiduri/index.html": {
+  "data": "2026-12-27",
+  "amprenta": "abace706028e4923"
  },
  "ssm/index.html": {
   "data": "2026-12-27",
-  "amprenta": "d256def2bac7eab8"
+  "amprenta": "40dc28129a461b90"
  },
  "ssm/retragere/index.html": {
   "data": "2026-12-25",
@@ -529,7 +609,7 @@
  },
  "traducator/ghid/index.html": {
   "data": "2026-12-27",
-  "amprenta": "82a95feb49e85512"
+  "amprenta": "aab73a2a87a0e133"
  },
  "traducator/ghiduri/formula-certificare-traducere/index.html": {
   "data": "2026-12-27",
@@ -549,7 +629,7 @@
  },
  "traducator/index.html": {
   "data": "2026-12-27",
-  "amprenta": "9d52d3558a89aad7"
+  "amprenta": "7ca1480c7077817b"
  },
  "traducator/retragere/index.html": {
   "data": "2026-12-25",
@@ -592,8 +672,8 @@
   "amprenta": "781e806091d35120"
  },
  "transcriere/ghiduri/index.html": {
-  "data": "2026-12-24",
-  "amprenta": "752b01759864f586"
+  "data": "2026-12-27",
+  "amprenta": "5f2843d8659dab79"
  },
  "transcriere/ghiduri/inregistrare-telefon-reportofon-in-text/index.html": {
   "data": "2026-12-24",
@@ -614,6 +694,14 @@
  "transcriere/ghiduri/text-din-video-youtube-facebook/index.html": {
   "data": "2026-12-17",
   "amprenta": "94c8faede36b407f"
+ },
+ "transcriere/ghiduri/text-si-subtitrare-conferinta/index.html": {
+  "data": "2026-12-27",
+  "amprenta": "7ecf0be7a082143a"
+ },
+ "transcriere/ghiduri/transcriere-inregistrare-zoom-teams-meet/index.html": {
+  "data": "2026-12-27",
+  "amprenta": "d5983062fae10ce8"
  },
  "transcriere/ghiduri/transcriere-interviu-predica-curs/index.html": {
   "data": "2026-12-17",

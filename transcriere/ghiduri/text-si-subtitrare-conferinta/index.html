@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<script data-retea>/* Unele antivirusuri care verifică traficul taie câte o cerere din două. Ce a căzut (poze, stiluri, scripturi, fonturi, cereri fetch) se cere din nou, pe rând. */
+(function(){var N=10,q=[],lucru=0,acum=null,stop=null,W=window,D=document,K='__incercari';
+function dupa(n){return n<4?15:150*n}
+function rand(){if(lucru||!q.length)return;lucru=1;var e=q.shift(),gata=0,t=0,x=e;
+function liber(){if(gata)return;gata=1;clearTimeout(t);lucru=0;acum=null;rand()}
+setTimeout(function(){
+if(e.tagName==='LINK'||e.tagName==='SCRIPT'){x=D.createElement(e.tagName);for(var i=0;i<e.attributes.length;i++)x.setAttribute(e.attributes[i].name,e.attributes[i].value);x.async=false}
+x[K]=(e[K]||0)+1;acum=x;stop=liber;if(!e.isConnected){x.addEventListener('load',liber);x.addEventListener('error',liber)}t=setTimeout(liber,8000);
+if(x!==e){if(e.parentNode)e.parentNode.replaceChild(x,e);else D.head.appendChild(x)}
+else if(e.tagName==='VIDEO'){e.load();liber()}
+else{e.loading='eager';e.src=e.src}},dupa(e[K]||0))}
+function reia(e){if((e[K]||0)>=N||navigator.onLine===false)return false;if(q.indexOf(e)<0)q.push(e);setTimeout(rand,0);return true}
+function incheiat(e){if(e&&e===acum)setTimeout(stop,0)}
+D.addEventListener('load',function(v){incheiat(v.target)},true);
+W.boboReia=reia;
+W.addEventListener('error',function(v){var e=v.target;if(!e||!e.tagName)return;incheiat(e);if(e.tagName==='SOURCE')e=e.parentNode;
+if(!/^(IMG|LINK|SCRIPT|VIDEO)$/.test(e.tagName))return;var u=e.currentSrc||e.src||e.href||'';if(e.tagName!=='VIDEO'&&u.indexOf(location.origin+'/')!==0)return;
+if(reia(e)&&e.tagName==='IMG'){/* înlocuitorul „captură în curând” apare numai dacă nu merge deloc */v.stopPropagation()}},true);
+if(D.fonts&&D.fonts.addEventListener){var f=0;D.fonts.addEventListener('loadingerror',function(){if(f++<N)setTimeout(function(){var l=D.querySelector('link[href*="fonturi.css"]');if(l){l[K]=0;reia(l)}},300)})}
+if(W.fetch){var F=W.fetch.bind(W);W.fetch=function(u,o){var s=typeof u==='string'?new URL(u,D.baseURI).origin:'';if(s!==location.origin)return F(u,o);
+var n=0;function g(){return F(u,o).catch(function(e){if(n>=5||navigator.onLine===false||(e&&e.name==='AbortError'))throw e;return new Promise(function(k){setTimeout(k,dupa(n++))}).then(g)})}return g()}}
+if('serviceWorker'in navigator&&location.protocol==='https:')W.addEventListener('load',function(){(function s(n){navigator.serviceWorker.register('/sw.js').catch(function(){if(n)setTimeout(function(){s(n-1)},900)})})(5)});
+})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Extragere text și subtitrare conferință | BOBO Transcriere</title>
+<meta name="description" content="Cum scoți textul și subtitrarea SRT din înregistrarea unei conferințe: vorbitori cu nume, corectură pe sesiuni, câte un fișier pentru fiecare clip publicat.">
+<link rel="canonical" href="https://bobobrowser.eu/transcriere/ghiduri/text-si-subtitrare-conferinta/">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="stylesheet" href="/fonts/fonturi.css">
+<link rel="stylesheet" href="../../../css/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Extragere text și subtitrare pentru o conferință înregistrată">
+<meta property="og:image" content="https://bobobrowser.eu/transcriere/exemple/exemplu-2-interviu-vorbitori-redenumiti.jpg">
+<script type="application/ld+json" data-seo="pagina">{"@context":"https://schema.org","@type":"Article","headline":"Extragere text și subtitrare pentru o conferință înregistrată","description":"Cum scoți textul și subtitrarea SRT din înregistrarea unei conferințe: vorbitori cu nume, corectură pe sesiuni, câte un fișier pentru fiecare clip publicat.","inLanguage":"ro","datePublished":"2026-12-27","dateModified":"2026-12-27","image":"https://bobobrowser.eu/transcriere/exemple/exemplu-2-interviu-vorbitori-redenumiti.jpg","mainEntityOfPage":"https://bobobrowser.eu/transcriere/ghiduri/text-si-subtitrare-conferinta/","author":{"@type":"Organization","name":"BOBO Soft","url":"https://bobobrowser.eu/","logo":{"@type":"ImageObject","url":"https://bobobrowser.eu/icon-512.png"}},"publisher":{"@type":"Organization","name":"BOBO Soft","url":"https://bobobrowser.eu/","logo":{"@type":"ImageObject","url":"https://bobobrowser.eu/icon-512.png"}}}</script>
+<meta property="og:url" content="https://bobobrowser.eu/transcriere/ghiduri/text-si-subtitrare-conferinta/">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:site_name" content="BOBO Soft">
+<meta property="og:description" content="Cum scoți textul și subtitrarea SRT din înregistrarea unei conferințe: vorbitori cu nume, corectură pe sesiuni, câte un fișier pentru fiecare clip publicat.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" data-seo="fir">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BOBO Soft","item":"https://bobobrowser.eu/"},{"@type":"ListItem","position":2,"name":"BOBO Transcriere","item":"https://bobobrowser.eu/transcriere/"},{"@type":"ListItem","position":3,"name":"Ghiduri de transcriere","item":"https://bobobrowser.eu/transcriere/ghiduri/"},{"@type":"ListItem","position":4,"name":"Extragere text și subtitrare pentru o conferință înregistrată","item":"https://bobobrowser.eu/transcriere/ghiduri/text-si-subtitrare-conferinta/"}]}</script>
+</head>
+<body data-root="../../../">
+<!-- #antet -->
+<a class="skip" href="#continut">Sari la conținut</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../../../index.html" aria-label="BOBO — prima pagină"><img src="../../../img/bobo-wordmark-360.png" alt="BOBO" width="106" height="30"><span data-i18n="brandSub">Soft</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="main" id="nav" aria-label="Meniu principal">
+      <a href="../../../index.html#produse" data-nav="produse" data-i18n="navProducts">Produse</a>
+      <a href="../../../index.html#aplicatii" data-nav="atlase" data-i18n="navAtlases">Atlase</a>
+      <a href="../../../transcriere/index.html" data-nav="transcriere" aria-current="page">BOBO Transcriere</a>
+      <a href="../../../cabinet/index.html" data-nav="cabinet">BOBO Cabinet</a>
+      <a href="../../../kineto/index.html" data-nav="kineto">BOBO Kineto</a>
+      <a href="../../../traducator/index.html" data-nav="traducator">BOBO Traducător</a>
+      <a href="../../../nutritie/index.html" data-nav="nutritie">BOBO Nutriție</a>
+      <a href="../../../ssm/index.html" data-nav="ssm">BOBO SSM</a>
+      <a href="../../../haccp/index.html" data-nav="haccp">BOBO HACCP</a>
+      <a href="../../../service/index.html" data-nav="service">BOBO Service</a>
+      <a href="../../../bac-istorie/index.html" data-nav="bac-istorie">BAC Istorie</a>
+      <a href="../../../limbile-bibliei/index.html" data-nav="limbile-bibliei">Limbile Bibliei</a>
+      <a href="../../../browser/index.html" data-nav="browser">BOBO Browser</a>
+      <a href="../../../foto/index.html" data-nav="foto">BOBO Foto</a>
+      <a href="../../../mypc/index.html" data-nav="mypc">My PC</a>
+      <a href="../../../scandoc/index.html" data-nav="scandoc">ScanDoc</a>
+      <a href="../../../index.html#noutati" data-nav="noutati" data-i18n="navNews">Noutăți</a>
+      <a href="../../../index.html#despre" data-nav="despre" data-i18n="navAbout">Despre noi</a>
+      <a href="../../../index.html#contact" data-nav="contact" data-i18n="navContact">Contact</a>
+    </nav>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Stil">
+        <button type="button" id="stVintage" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l2.2 9L12 21l-2.2-9z" fill="currentColor"/></svg><span data-i18n="vintage">Vintage</span></button>
+        <button type="button" id="stModern" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15l3-3 2 2 3-4"/></svg><span data-i18n="modern">Modern</span></button>
+      </div>
+      <div class="seg" role="group" aria-label="Limba / Language" id="langSeg" hidden>
+        <button type="button" id="lnRo" aria-pressed="true">RO</button>
+        <button type="button" id="lnEn" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- /antet -->
+<!-- #subnav -->
+<!-- lansare:banda --><div class="launch-bar" data-lansare-pana="2027-01-01T00:00:00+02:00" role="note"><div class="wrap"><span>Preț de lansare: <strong>149 lei / 29,90 €</strong> până pe 31 decembrie. De la 1 ianuarie: 248 lei / 49,45 €.</span> <a href="../../../transcriere/preturi/index.html">Vezi prețurile →</a></div></div><!-- /lansare:banda -->
+<nav class="subnav" aria-label="Pagini BOBO Transcriere">
+  <div class="wrap">
+    <b>BOBO Transcriere</b>
+    <a href="../../../transcriere/index.html">Prezentare</a>
+    <a href="../../../transcriere/functii/index.html">Funcții</a>
+    <a href="../../../transcriere/preturi/index.html">Prețuri</a>
+    <a href="../../../transcriere/descarcare/index.html">Descărcare</a>
+    <a href="../../../transcriere/organizatii/index.html">Pentru organizații</a>
+    <a href="../../../transcriere/manual/index.html">Manual</a>
+    <a href="../../../transcriere/ghiduri/index.html" aria-current="page">Ghiduri</a>
+    <a href="../../../transcriere/intrebari-frecvente/index.html">Întrebări frecvente</a>
+    <a href="../../../transcriere/legal/index.html">Legal</a>
+    <a href="../../../transcriere/retragere/index.html">Retrage-te din contract</a>
+  </div>
+</nav>
+<!-- /subnav -->
+<main id="continut">
+<div class="page-head"><div class="wrap"><p class="crumbs"><a href="../../index.html">BOBO Transcriere</a> › <a href="../index.html">Ghiduri</a></p><div class="eyebrow">Ghid</div><h1>Extragere text și subtitrare pentru o conferință înregistrată</h1><p class="lead">Ai câteva ore de înregistrare, mai mulți vorbitori și două lucruri de livrat: textul prezentărilor și subtitrarea pentru video. Le scoți pe amândouă din aceeași transcriere, dacă lucrezi în ordinea bună.</p></div></div>
+<section class="sec"><div class="wrap"><article class="prose">
+<h2>Pe scurt</h2>
+<ol>
+<li>Alegi înregistrarea cu sunetul cel mai curat și montezi întâi clipurile.</li>
+<li>Pregătești lista cu numele vorbitorilor și termenii din program.</li>
+<li>Transcrii fiecare clip, cu vorbitorii separați.</li>
+<li>Pui numele oamenilor și corectezi textul o singură dată.</li>
+<li>Exporți de două ori: Word sau PDF pentru text, SRT pentru subtitrare.</li>
+</ol>
+<h2>1. Întâi montajul, apoi subtitrarea</h2>
+<p>O subtitrare ține minte secunda la care apare fiecare replică. Dacă tai începutul clipului după ce ai făcut fișierul SRT, toate replicile rămân decalate. De aceea, ordinea contează:</p>
+<ul>
+<li>taie pauzele, probele de microfon și discuțiile dinainte de început;</li>
+<li>fă câte un clip pentru fiecare prezentare, dacă așa le publici;</li>
+<li>abia apoi transcrie clipurile finale.</li>
+</ul>
+<p>Vrei doar textul, fără video? Atunci poți transcrie direct înregistrarea întreagă.</p>
+<h2>2. Alege sunetul bun</h2>
+<p>La o conferință există adesea mai multe înregistrări: camera din spatele sălii, mixerul de sunet, telefonul cuiva. Cea de la mixer este de obicei cea mai clară, fiindcă vine direct din microfoane. Camera din spate prinde și ecoul sălii. Întreabă echipa tehnică înainte de eveniment dacă îți poate da fișierul audio.</p>
+<p>Un punct slab sunt întrebările din public. Dacă omul nu are microfon, se aude greu. Roagă moderatorul să repete întrebarea la microfon: o aude sala și ajunge și în text.</p>
+<h2>3. Fă lista de nume înainte</h2>
+<p>Programul conferinței are deja aproape tot ce îți trebuie: numele vorbitorilor, instituțiile, titlurile prezentărilor, prescurtările. Ține lista lângă tine la corectură. Numele proprii și termenii rari sunt locurile unde transcrierea automată greșește cel mai des.</p>
+<h2>4. Text sau subtitrare: ce diferă</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Textul conferinței</th><th>Subtitrarea</th></tr></thead><tbody><tr><td><strong>Pentru cine</strong></td><td>cine vrea să citească sau să citeze</td><td>cine se uită la video</td></tr><tr><td><strong>Format</strong></td><td>DOCX, PDF sau TXT</td><td>SRT pentru platforme video, VTT pentru playere din pagini web</td></tr><tr><td><strong>Vorbitori</strong></td><td>numele la fiecare intervenție</td><td>de obicei nu e nevoie, omul se vede pe ecran</td></tr><tr><td><strong>Cât corectezi</strong></td><td>poți scoate repetiții și reveniri</td><td>rămâi aproape de ce se aude</td></tr><tr><td><strong>Câte fișiere</strong></td><td>unul pentru toată ziua sau pe sesiuni</td><td>câte unul pentru fiecare clip</td></tr></tbody></table></div>
+<h2>5. Pașii în BOBO Transcriere</h2>
+<p><a href="../../index.html">BOBO Transcriere</a> este un program pentru Windows. Fișierele se transcriu pe calculatorul tău, nu pe un server.</p>
+<ol>
+<li>Treci numele și termenii din program în dicționarul personal. Ajută și la recunoaștere, nu doar la corectură.</li>
+<li>Adaugi clipurile sau folderul întreg în coadă și alegi șablonul <strong>Conferință</strong>. Are deja vorbitorii separați.</li>
+<li>Scrii câți vorbitori sunt în fiecare clip, dacă știi. Este mai precis decât numărarea automată.</li>
+<li>Lași coada să lucreze, la nevoie peste noapte. O înregistrare de câteva ore este împărțită singură în bucăți.</li>
+<li>Redenumești „Vorbitor 1” în „Moderator” sau cu numele omului. Se schimbă în tot documentul.</li>
+<li>Corectezi în editor: dai clic pe un cuvânt și îl auzi. Sincronizarea cu sunetul se păstrează.</li>
+<li>Exporți DOCX sau PDF pentru text și SRT sau VTT pentru subtitrare.</li>
+</ol>
+<p>Programul scrie în limba vorbită și nu traduce. Dacă un invitat vorbește în engleză, transcrie prezentarea lui separat și alege limba engleză.</p>
+<h2>Și textul de pe diapozitive?</h2>
+<p>Dacă înregistrarea este deja online, poți lipi linkul. La linkuri, programul poate citi și textul afișat pe ecran. La clipurile mai lungi de 10 minute bifezi tu opțiunea „Citește și textul de pe ecran”. Rezultatul apare în Word, PDF și TXT, nu în subtitrare. Pentru un fișier de pe calculator, mai simplu este să ceri vorbitorului prezentarea.</p>
+<h2>Verifică înainte să publici</h2>
+<ul>
+<li>Pornește clipul cu subtitrarea și uită-te la început, la mijloc și la sfârșit. Dacă e decalată de la început sau de la un punct încolo, probabil clipul a fost tăiat după transcriere.</li>
+<li>Verifică fiecare nume, cifră și citat. La o conferință, ele ajung ușor în presă.</li>
+<li>Ascultă locurile unde s-a vorbit simultan, mai ales la mesele rotunde.</li>
+<li>Întreabă vorbitorii dacă sunt de acord cu publicarea textului și a înregistrării.</li>
+</ul>
+<h2>Cât costă</h2>
+<p>În primele 30 de zile ai toate funcțiile gratuit, pentru înregistrări de orice lungime. Poți transcrie și o conferință întreagă. După aceea, fără licență transcrii înregistrări de cel mult 5 minute. Vezi <a href="../../preturi/index.html">prețul licenței</a>.</p>
+<p>Unde încarci fișierul SRT găsești în ghidul <a href="../subtitrari-srt-automate/index.html">subtitrări SRT automate</a>. Conferința a fost online? Vezi <a href="../transcriere-inregistrare-zoom-teams-meet/index.html">cum transcrii o înregistrare Zoom, Teams sau Meet</a>.</p>
+
+</article></div></section>
+<section class="sec"><div class="wrap center"><div class="eyebrow">30 de zile complet gratuit</div><h2>Încearcă pe înregistrările tale</h2><p class="lead">Toate funcțiile, fără card și fără email. Apoi, dacă vrei, licență pe viață <span data-pret>29,90 € / 149 lei</span>, o singură plată. Fără licență, transcrii în continuare gratuit înregistrări de până la 5 minute.</p><p><a class="btn gold" href="../../descarcare/index.html">Descarcă BOBO Transcriere</a> <a class="btn ghost" href="../../functii/index.html">Vezi toate funcțiile</a></p></div></section>
+</main>
+<!-- #subsol -->
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <img src="../../../img/bobo-wordmark-360.png" alt="BOBO" width="92" height="26" loading="lazy">
+        <p><strong>Denciuț Grigore Bogdan I.I.</strong></p>
+        <p>Baia Mare, România</p>
+        <p data-i18n="fNote">Software creat cu ajutorul AI, verificat de om.</p>
+      </div>
+      <div>
+        <h2 data-i18n="fProducts">Produse</h2>
+        <ul>
+          <li><a href="../../../transcriere/index.html">BOBO Transcriere</a></li>
+          <li><a href="../../../cabinet/index.html">BOBO Cabinet</a></li>
+          <li><a href="../../../kineto/index.html">BOBO Kineto</a></li>
+          <li><a href="../../../traducator/index.html">BOBO Traducător</a></li>
+          <li><a href="../../../nutritie/index.html">BOBO Nutriție</a></li>
+          <li><a href="../../../ssm/index.html">BOBO SSM</a></li>
+          <li><a href="../../../haccp/index.html">BOBO HACCP</a></li>
+          <li><a href="../../../service/index.html">BOBO Service</a></li>
+          <li><a href="../../../bac-istorie/index.html">BAC Istorie cu BOBO</a></li>
+          <li><a href="../../../limbile-bibliei/index.html">Limbile Bibliei cu BOBO</a></li>
+          <li><a href="../../../browser/index.html">BOBO Browser</a></li>
+          <li><a href="../../../foto/index.html">BOBO Foto</a></li>
+          <li><a href="../../../mypc/index.html">My PC</a></li>
+          <li><a href="../../../scandoc/index.html">ScanDoc</a></li>
+          <li><a href="https://atlasistoric.ro" rel="noopener">Atlas Istoric</a></li>
+          <li><a href="https://atlasbiblic.ro" rel="noopener">Atlas Biblic</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fContact">Contact</h2>
+        <ul>
+          <li><a href="mailto:grigore.bobo.d@gmail.com">grigore.bobo.d@gmail.com</a></li>
+          <li><a href="https://wa.me/40758078781" rel="noopener">WhatsApp +40 758 078 781</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61597302142231" rel="noopener">Facebook</a></li>
+          <li><a href="../../../index.html#contact" data-i18n="fWrite">Scrie-ne</a></li>
+          <li><a href="../../../transcriere/promotori/index.html" data-i18n="fPromo">Devino promotor BOBO Transcriere</a></li>
+          <li><a href="../../../transcriere/organizatii/index.html" data-i18n="fOrg">Licențe pentru organizații</a></li>
+        </ul>
+        <h2 data-i18n="fGuides" style="margin-top:22px">Ghiduri</h2>
+        <ul>
+          <li><a href="../../../transcriere/ghiduri/index.html">Transcriere audio în text</a></li>
+          <li><a href="../../../cabinet/ghiduri/index.html">Cabinet de psihologie</a></li>
+          <li><a href="../../../kineto/ghiduri/index.html">Kinetoterapie</a></li>
+          <li><a href="../../../traducator/ghiduri/index.html">Traduceri autorizate</a></li>
+          <li><a href="../../../nutritie/ghiduri/index.html">Nutriție și dietetică</a></li>
+          <li><a href="../../../ssm/ghiduri/index.html">Securitatea muncii</a></li>
+          <li><a href="../../../haccp/ghiduri/index.html">Siguranța alimentelor</a></li>
+          <li><a href="../../../service/ghiduri/index.html">Service de reparații</a></li>
+          <li><a href="../../../bac-istorie/teme/index.html">Fișe BAC istorie</a></li>
+          <li><a href="../../../limbile-bibliei/ghiduri/index.html">Greacă și ebraică biblică</a></li>
+          <li><a href="../../../foto/ghiduri/index.html">Poze vechi și tablouri</a></li>
+          <li><a href="../../../mypc/ghiduri/index.html">Calculatorul de pe telefon</a></li>
+          <li><a href="../../../scandoc/ghiduri/index.html">Scanare de documente</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fLegal">Legal</h2>
+        <ul>
+          <li><a href="../../../transcriere/legal/index.html" data-i18n="fLegalTr">Documente BOBO Transcriere</a></li>
+          <li><a href="../../../bac-istorie/termeni/index.html">Termeni BAC Istorie</a></li>
+          <li><a href="../../../limbile-bibliei/termeni/index.html">Termeni Limbile Bibliei cu BOBO</a></li>
+          <li><a href="../../../bac-istorie/retragere/index.html">Retrage-te din contract aici (BAC Istorie)</a></li>
+          <li><a href="../../../limbile-bibliei/retragere/index.html">Retrage-te din contract aici (Limbile Bibliei cu BOBO)</a></li>
+          <li><a href="../../../cabinet/termeni/index.html">Termeni BOBO Cabinet</a></li>
+          <li><a href="../../../kineto/termeni/index.html">Termeni BOBO Kineto</a></li>
+          <li><a href="../../../traducator/termeni/index.html">Termeni BOBO Traducător</a></li>
+          <li><a href="../../../nutritie/termeni/index.html">Termeni BOBO Nutriție</a></li>
+          <li><a href="../../../ssm/termeni/index.html">Termeni BOBO SSM</a></li>
+          <li><a href="../../../haccp/termeni/index.html">Termeni BOBO HACCP</a></li>
+          <li><a href="../../../service/termeni/index.html">Termeni BOBO Service</a></li>
+          <li><a href="../../../transcriere/retragere/index.html">Retrage-te din contract aici (BOBO Transcriere)</a></li>
+          <li><a href="../../../foto/legal/termeni/index.html">Termeni BOBO Foto</a></li>
+          <li><a href="../../../foto/retragere/index.html">Retrage-te din contract aici (BOBO Foto)</a></li>
+          <li><a href="../../../cabinet/retragere/index.html">Retrage-te din contract aici (BOBO Cabinet)</a></li>
+          <li><a href="../../../kineto/retragere/index.html">Retrage-te din contract aici (BOBO Kineto)</a></li>
+          <li><a href="../../../traducator/retragere/index.html">Retrage-te din contract aici (BOBO Traducător)</a></li>
+          <li><a href="../../../nutritie/retragere/index.html">Retrage-te din contract aici (BOBO Nutriție)</a></li>
+          <li><a href="../../../ssm/retragere/index.html">Retrage-te din contract aici (BOBO SSM)</a></li>
+          <li><a href="../../../haccp/retragere/index.html">Retrage-te din contract aici (BOBO HACCP)</a></li>
+          <li><a href="../../../service/retragere/index.html">Retrage-te din contract aici (BOBO Service)</a></li>
+          <li><a href="../../../foto/index.html#confidentialitate">Confidențialitate BOBO Foto</a></li>
+          <li><a href="../../../browser/confidentialitate/index.html" data-i18n="fLegalBr">Confidențialitate BOBO Browser</a></li>
+          <li><a href="../../../mypc/confidentialitate/index.html">Confidențialitate My PC</a></li>
+          <li><a href="../../../scandoc/confidentialitate/index.html">Confidențialitate ScanDoc</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbottom">
+      <a class="anpc-sal" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener nofollow" aria-label="ANPC: Soluționarea alternativă a litigiilor (SAL)"><img src="https://www.anpc.ro/download/sal/SAL-PICTOGRAMA.png" alt="ANPC SAL: Soluționarea alternativă a litigiilor" width="250" height="50" loading="lazy" style="width:250px;height:50px;object-fit:contain;background:#fff;border-radius:4px"></a>
+      <span>© 2026 BOBO · Denciuț Grigore Bogdan I.I., Baia Mare · CUI 42531849</span>
+      <span class="coords">47°39′N · 23°34′E</span>
+    </div>
+  </div>
+</footer>
+<!-- /subsol -->
+<script src="../../../js/site.js"></script>
+</body>
+</html>

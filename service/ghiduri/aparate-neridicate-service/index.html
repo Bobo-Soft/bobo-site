@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<script data-retea>/* Unele antivirusuri care verifică traficul taie câte o cerere din două. Ce a căzut (poze, stiluri, scripturi, fonturi, cereri fetch) se cere din nou, pe rând. */
+(function(){var N=10,q=[],lucru=0,acum=null,stop=null,W=window,D=document,K='__incercari';
+function dupa(n){return n<4?15:150*n}
+function rand(){if(lucru||!q.length)return;lucru=1;var e=q.shift(),gata=0,t=0,x=e;
+function liber(){if(gata)return;gata=1;clearTimeout(t);lucru=0;acum=null;rand()}
+setTimeout(function(){
+if(e.tagName==='LINK'||e.tagName==='SCRIPT'){x=D.createElement(e.tagName);for(var i=0;i<e.attributes.length;i++)x.setAttribute(e.attributes[i].name,e.attributes[i].value);x.async=false}
+x[K]=(e[K]||0)+1;acum=x;stop=liber;if(!e.isConnected){x.addEventListener('load',liber);x.addEventListener('error',liber)}t=setTimeout(liber,8000);
+if(x!==e){if(e.parentNode)e.parentNode.replaceChild(x,e);else D.head.appendChild(x)}
+else if(e.tagName==='VIDEO'){e.load();liber()}
+else{e.loading='eager';e.src=e.src}},dupa(e[K]||0))}
+function reia(e){if((e[K]||0)>=N||navigator.onLine===false)return false;if(q.indexOf(e)<0)q.push(e);setTimeout(rand,0);return true}
+function incheiat(e){if(e&&e===acum)setTimeout(stop,0)}
+D.addEventListener('load',function(v){incheiat(v.target)},true);
+W.boboReia=reia;
+W.addEventListener('error',function(v){var e=v.target;if(!e||!e.tagName)return;incheiat(e);if(e.tagName==='SOURCE')e=e.parentNode;
+if(!/^(IMG|LINK|SCRIPT|VIDEO)$/.test(e.tagName))return;var u=e.currentSrc||e.src||e.href||'';if(e.tagName!=='VIDEO'&&u.indexOf(location.origin+'/')!==0)return;
+if(reia(e)&&e.tagName==='IMG'){/* înlocuitorul „captură în curând” apare numai dacă nu merge deloc */v.stopPropagation()}},true);
+if(D.fonts&&D.fonts.addEventListener){var f=0;D.fonts.addEventListener('loadingerror',function(){if(f++<N)setTimeout(function(){var l=D.querySelector('link[href*="fonturi.css"]');if(l){l[K]=0;reia(l)}},300)})}
+if(W.fetch){var F=W.fetch.bind(W);W.fetch=function(u,o){var s=typeof u==='string'?new URL(u,D.baseURI).origin:'';if(s!==location.origin)return F(u,o);
+var n=0;function g(){return F(u,o).catch(function(e){if(n>=5||navigator.onLine===false||(e&&e.name==='AbortError'))throw e;return new Promise(function(k){setTimeout(k,dupa(n++))}).then(g)})}return g()}}
+if('serviceWorker'in navigator&&location.protocol==='https:')W.addEventListener('load',function(){(function s(n){navigator.serviceWorker.register('/sw.js').catch(function(){if(n)setTimeout(function(){s(n-1)},900)})})(5)});
+})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aparate neridicate din service: ce poți face | BOBO Service</title>
+<meta name="description" content="Clientul nu își mai ridică aparatul din service? Ce spune art. 1868 din Codul civil: 6 luni, înștiințare scrisă, vânzare și banii rămași ai clientului.">
+<link rel="canonical" href="https://bobobrowser.eu/service/ghiduri/aparate-neridicate-service/">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="stylesheet" href="/fonts/fonturi.css">
+<link rel="stylesheet" href="../../../css/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Aparate neridicate din service: ce ai voie să faci și ce nu">
+<meta property="og:image" content="https://bobobrowser.eu/service/img/fise.jpg">
+<script type="application/ld+json" data-seo="pagina">{"@context":"https://schema.org","@type":"Article","headline":"Aparate neridicate din service: ce ai voie să faci și ce nu","description":"Clientul nu își mai ridică aparatul din service? Ce spune art. 1868 din Codul civil: 6 luni, înștiințare scrisă, vânzare și banii rămași ai clientului.","inLanguage":"ro","datePublished":"2026-12-27","dateModified":"2026-12-27","image":"https://bobobrowser.eu/service/img/fise.jpg","mainEntityOfPage":"https://bobobrowser.eu/service/ghiduri/aparate-neridicate-service/","author":{"@type":"Organization","name":"BOBO Soft","url":"https://bobobrowser.eu/","logo":{"@type":"ImageObject","url":"https://bobobrowser.eu/icon-512.png"}},"publisher":{"@type":"Organization","name":"BOBO Soft","url":"https://bobobrowser.eu/","logo":{"@type":"ImageObject","url":"https://bobobrowser.eu/icon-512.png"}}}</script>
+<meta property="og:url" content="https://bobobrowser.eu/service/ghiduri/aparate-neridicate-service/">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:site_name" content="BOBO Soft">
+<meta property="og:description" content="Clientul nu își mai ridică aparatul din service? Ce spune art. 1868 din Codul civil: 6 luni, înștiințare scrisă, vânzare și banii rămași ai clientului.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" data-seo="fir">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BOBO Soft","item":"https://bobobrowser.eu/"},{"@type":"ListItem","position":2,"name":"BOBO Service","item":"https://bobobrowser.eu/service/"},{"@type":"ListItem","position":3,"name":"Ghiduri pentru service-ul de reparații","item":"https://bobobrowser.eu/service/ghiduri/"},{"@type":"ListItem","position":4,"name":"Aparate neridicate din service: ce ai voie să faci și ce nu","item":"https://bobobrowser.eu/service/ghiduri/aparate-neridicate-service/"}]}</script>
+</head>
+<body data-root="../../../">
+<!-- #antet -->
+<a class="skip" href="#continut">Sari la conținut</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../../../index.html" aria-label="BOBO — prima pagină"><img src="../../../img/bobo-wordmark-360.png" alt="BOBO" width="106" height="30"><span data-i18n="brandSub">Soft</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="main" id="nav" aria-label="Meniu principal">
+      <a href="../../../index.html#produse" data-nav="produse" data-i18n="navProducts">Produse</a>
+      <a href="../../../index.html#aplicatii" data-nav="atlase" data-i18n="navAtlases">Atlase</a>
+      <a href="../../../transcriere/index.html" data-nav="transcriere">BOBO Transcriere</a>
+      <a href="../../../cabinet/index.html" data-nav="cabinet">BOBO Cabinet</a>
+      <a href="../../../kineto/index.html" data-nav="kineto">BOBO Kineto</a>
+      <a href="../../../traducator/index.html" data-nav="traducator">BOBO Traducător</a>
+      <a href="../../../nutritie/index.html" data-nav="nutritie">BOBO Nutriție</a>
+      <a href="../../../ssm/index.html" data-nav="ssm">BOBO SSM</a>
+      <a href="../../../haccp/index.html" data-nav="haccp">BOBO HACCP</a>
+      <a href="../../../service/index.html" data-nav="service" aria-current="page">BOBO Service</a>
+      <a href="../../../bac-istorie/index.html" data-nav="bac-istorie">BAC Istorie</a>
+      <a href="../../../limbile-bibliei/index.html" data-nav="limbile-bibliei">Limbile Bibliei</a>
+      <a href="../../../browser/index.html" data-nav="browser">BOBO Browser</a>
+      <a href="../../../foto/index.html" data-nav="foto">BOBO Foto</a>
+      <a href="../../../mypc/index.html" data-nav="mypc">My PC</a>
+      <a href="../../../scandoc/index.html" data-nav="scandoc">ScanDoc</a>
+      <a href="../../../index.html#noutati" data-nav="noutati" data-i18n="navNews">Noutăți</a>
+      <a href="../../../index.html#despre" data-nav="despre" data-i18n="navAbout">Despre noi</a>
+      <a href="../../../index.html#contact" data-nav="contact" data-i18n="navContact">Contact</a>
+    </nav>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Stil">
+        <button type="button" id="stVintage" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l2.2 9L12 21l-2.2-9z" fill="currentColor"/></svg><span data-i18n="vintage">Vintage</span></button>
+        <button type="button" id="stModern" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15l3-3 2 2 3-4"/></svg><span data-i18n="modern">Modern</span></button>
+      </div>
+      <div class="seg" role="group" aria-label="Limba / Language" id="langSeg" hidden>
+        <button type="button" id="lnRo" aria-pressed="true">RO</button>
+        <button type="button" id="lnEn" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- /antet -->
+<!-- #subnav -->
+<nav class="subnav" aria-label="Pagini BOBO Service">
+  <div class="wrap">
+    <b>BOBO Service</b>
+    <a href="../../../service/index.html">Prezentare</a>
+    <a href="../../../service/index.html#functii">Funcții</a>
+    <a href="../../../service/index.html#pret">Preț</a>
+    <a href="../../../service/ghid/index.html">Instalare și ghid</a>
+    <a href="../../../service/tutoriale/index.html">Tutoriale</a>
+    <a href="../../../service/ghiduri/index.html" aria-current="page">Ghiduri</a>
+    <a href="../../../service/index.html#intrebari">Întrebări</a>
+    <a href="../../../service/termeni/index.html">Termeni și confidențialitate</a>
+    <a href="../../../service/retragere/index.html">Retrage-te din contract</a>
+  </div>
+</nav>
+<!-- /subnav -->
+<main id="continut">
+<div class="page-head"><div class="wrap"><p class="crumbs"><a href="../../index.html">BOBO Service</a> › <a href="../index.html">Ghiduri</a></p><div class="eyebrow">Ghid</div><h1>Aparate neridicate din service: ce ai voie să faci și ce nu</h1><p class="lead">Raftul cu telefoane uitate crește, iar cineva îți spune că după 30 de zile aparatul este al tău. Codul civil spune altceva.</p></div></div>
+<section class="sec"><div class="wrap"><article class="prose">
+<h2>Pe scurt</h2>
+<ul>
+<li>Un aparat neridicat <strong>rămâne al clientului</strong>. Nu devine al tău după 30, 60 sau 90 de zile și nici după 6 luni.</li>
+<li>După 6 luni și după o înștiințare scrisă, Codul civil îți dă dreptul să îl <strong>vinzi</strong> (art. 1868).</li>
+<li>Din preț oprești reparația și cheltuielile de vânzare. Diferența este a clientului.</li>
+<li>Nu îl arunci, nu îl dezmembrezi pentru piese, nu îl dai mai departe.</li>
+</ul>
+<h2>De când se numără cele 6 luni</h2>
+<p>Din ziua stabilită pentru ridicare. Dacă ai terminat mai târziu, de la data terminării.</p>
+<p>Un exemplu: ați stabilit ridicarea pe 15 martie și ai terminat la timp. Cele 6 luni se împlinesc pe 15 septembrie. Dacă ai terminat abia pe 2 aprilie, se împlinesc pe 2 octombrie. De aceea, pe <a href="../fisa-de-service-model/index.html">fișa de service</a> trebuie să fie o zi de ridicare, iar data la care ai terminat trebuie notată.</p>
+<h2>Pașii, pe rând</h2>
+<div class="table-wrap"><table><thead><tr><th>Când</th><th>Ce faci</th></tr></thead><tbody><tr><td>În ziua în care este gata</td><td>anunți clientul în scris și spui cât are de plată</td></tr><tr><td>În primele luni</td><td>mai trimiți câteva reamintiri și încerci alt număr sau emailul</td></tr><tr><td>După 6 luni</td><td>trimiți înștiințarea scrisă că urmează vânzarea și păstrezi dovada</td></tr><tr><td>După termenul dat în înștiințare</td><td>întrebi un avocat, apoi vinzi aparatul la un preț corect, cu acte</td></tr><tr><td>După vânzare</td><td>scazi reparația și cheltuielile de vânzare și consemnezi restul, adică depui banii pe numele clientului; întreabă avocatul cum se face</td></tr></tbody></table></div>
+<p>Legea cere înștiințarea scrisă, dar nu spune câte zile mai aștepți după ea. Noi propunem 30 de zile. Este o alegere prudentă, nu o regulă din lege.</p>
+<p>Trebuie să vinzi cu grija cuiva care vinde în numele clientului, nu ca pentru tine. Păstrează anunțul, prețul obținut și actul de vânzare.</p>
+<h2>Model de înștiințare</h2>
+<blockquote>
+<p>Către: ____ (numele și adresa sau emailul clientului)</p>
+<p>La data de ____ ați lăsat la service-ul nostru aparatul ____, serie / IMEI ____, cu fișa nr. ____. Lucrarea a fost terminată la ____, iar ridicarea era stabilită pentru ____. V-am anunțat la: ____.</p>
+<p>Au trecut 6 luni, iar aparatul nu a fost ridicat. Vă rugăm să îl ridicați până la ____. Aveți de plată ____ lei.</p>
+<p>Dacă nu îl ridicați până atunci, îl vom vinde, potrivit art. 1868 din Codul civil. Din preț vom reține prețul lucrării și cheltuielile de vânzare, iar diferența o vom consemna la dispoziția dumneavoastră. Înainte de vânzare, datele din aparat vor fi șterse definitiv. Dacă aveți nevoie de ele, luați legătura cu noi până la data de mai sus.</p>
+<p>Data, numele și semnătura: ____</p>
+</blockquote>
+<p>Trimite-o pe o cale care lasă dovadă, de exemplu scrisoare recomandată cu confirmare de primire. Dacă ai numai un număr de telefon, întreabă avocatul dacă ajunge un mesaj.</p>
+<h2>Când nu poți vinde</h2>
+<p>Art. 1868 nu se aplică dacă clientul te-a dat în judecată pentru că lucrarea nu a fost făcută sau a fost făcută prost. Dacă a refuzat devizul și aparatul a rămas nereparat, nu este limpede că articolul acoperă cazul. Întreabă un avocat înainte.</p>
+<h2>Poți să îl ții până plătește?</h2>
+<p>Da, pentru banii datorați <strong>pentru aparatul acela</strong> (Codul civil, art. 2495). Nu îl ții pentru o datorie de pe altă fișă și nici pentru o sumă pe care clientul nu o datorează, de exemplu o creștere de preț neacceptată în scris. Dreptul nu există dacă deținerea este abuzivă sau nelegală (art. 2496). Cât este la tine, ai grijă de el ca un administrator al bunului altuia (art. 2497), deci nu îl folosești și nu îl împrumuți. Dreptul încetează dacă se consemnează suma sau primești o garanție suficientă (art. 2499).</p>
+<h2>Taxa de depozitare</h2>
+<p>O ceri unui consumator numai dacă era scrisă de la început, cu suma pe zi și ziua de la care curge. Taxele nestipulate inițial nu se datorează (OG 21/1992, art. 10 lit. c). Ține-o rezonabilă față de valoarea aparatului. Art. 1868 vorbește numai despre prețul lucrării și cheltuielile de vânzare: nu opri și depozitarea din prețul obținut fără să întrebi un avocat.</p>
+<h2>Datele din aparat</h2>
+<p>Telefonul poate avea poze, conturi și mesaje. Nu te uita prin ele. Înainte de vânzare le ștergi. Spune în înștiințare că se vor pierde și întreabă avocatul cum procedezi. Un aparat blocat cu contul clientului nu îl poți vinde ca funcțional.</p>
+<h2>Cum strângi mai puține</h2>
+<ul>
+<li>Cere un avans la reparațiile cu piese scumpe.</li>
+<li>Ia și un al doilea contact: alt telefon sau un email.</li>
+<li>Anunță în aceeași zi, cu suma și programul tău.</li>
+</ul>
+<h2>Cum te ajută BOBO Service</h2>
+<p><a href="../../index.html">BOBO Service</a> numără zilele de când aparatul este gata, îți pregătește trei reamintiri și înștiințarea scrisă și îți arată pașii din art. 1868. Mesajele le trimiți tu. După vânzare tipărești decontul: prețul, ce ai oprit și ce ai de consemnat.</p>
+<p>Vezi și <a href="../deviz-reparatie-acord-client/index.html">devizul și acordul clientului</a>: un preț acceptat în scris înseamnă mai puține aparate lăsate la tine.</p>
+<h2>Surse</h2><ul><li><a href="https://legeaz.net/noul-cod-civil/art-1868-vanzarea-bunurilor-neridicate-in-termen-reguli-comune-privind-contractul-de-antrepriza-contractul-de-antrepriza" rel="noopener">Codul civil, art. 1868 (vânzarea bunurilor neridicate în termen)</a></li><li><a href="https://legeaz.net/noul-cod-civil/art-2495-notiune-dreptul-de-retentie" rel="noopener">Codul civil, art. 2495 (dreptul de retenție)</a></li><li><a href="https://legeaz.net/noul-cod-civil/art-2496-exceptii-dreptul-de-retentie" rel="noopener">Codul civil, art. 2496 (excepții)</a></li><li><a href="https://legeaz.net/noul-cod-civil/art-2497-indatoririle-celui-care-exercita-dreptul-de-retentie-dreptul-de-retentie" rel="noopener">Codul civil, art. 2497 (îndatoririle celui care reține bunul)</a></li><li><a href="https://legeaz.net/noul-cod-civil/art-2499-stingerea-dreptului-de-retentie-dreptul-de-retentie" rel="noopener">Codul civil, art. 2499 (stingerea dreptului de retenție)</a></li><li><a href="https://legislatie.just.ro/Public/DetaliiDocument/269119" rel="noopener">OG nr. 21/1992 privind protecția consumatorilor, art. 10, pe Portalul Legislativ</a></li></ul><p class="muted small">Articolele din Codul civil au fost citite la 27 decembrie 2026, pe legeaz.net, care nu este sursa oficială. Ordonanța a fost citită la 25 decembrie 2026, pe Portalul Legislativ. Legea se schimbă: verifică textul în vigoare. Ghidul este informativ, nu consultanță juridică.</p><p class="muted small">BOBO Service este un produs independent al Denciuț Grigore Bogdan I.I. Nu este realizat, aprobat sau recomandat de ANPC, de ANAF, de Comisia Europeană sau de producătorii aparatelor.</p>
+</article></div></section>
+<section class="sec"><div class="wrap center"><div class="eyebrow">Program pentru service-uri de reparații, pe Windows</div><h2>Încearcă BOBO Service 30 de zile, gratuit</h2><p class="lead">Fișe de reparație, devize, piese, garanții și facturi, criptate pe calculatorul tău. Fără card, fără cont. Apoi 299 lei, o singură dată.</p><p><a class="btn gold" href="../../index.html">Vezi programul</a> <a class="btn ghost" href="../../ghid/index.html">Cum se instalează</a></p></div></section>
+</main>
+<!-- #subsol -->
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <img src="../../../img/bobo-wordmark-360.png" alt="BOBO" width="92" height="26" loading="lazy">
+        <p><strong>Denciuț Grigore Bogdan I.I.</strong></p>
+        <p>Baia Mare, România</p>
+        <p data-i18n="fNote">Software creat cu ajutorul AI, verificat de om.</p>
+      </div>
+      <div>
+        <h2 data-i18n="fProducts">Produse</h2>
+        <ul>
+          <li><a href="../../../transcriere/index.html">BOBO Transcriere</a></li>
+          <li><a href="../../../cabinet/index.html">BOBO Cabinet</a></li>
+          <li><a href="../../../kineto/index.html">BOBO Kineto</a></li>
+          <li><a href="../../../traducator/index.html">BOBO Traducător</a></li>
+          <li><a href="../../../nutritie/index.html">BOBO Nutriție</a></li>
+          <li><a href="../../../ssm/index.html">BOBO SSM</a></li>
+          <li><a href="../../../haccp/index.html">BOBO HACCP</a></li>
+          <li><a href="../../../service/index.html">BOBO Service</a></li>
+          <li><a href="../../../bac-istorie/index.html">BAC Istorie cu BOBO</a></li>
+          <li><a href="../../../limbile-bibliei/index.html">Limbile Bibliei cu BOBO</a></li>
+          <li><a href="../../../browser/index.html">BOBO Browser</a></li>
+          <li><a href="../../../foto/index.html">BOBO Foto</a></li>
+          <li><a href="../../../mypc/index.html">My PC</a></li>
+          <li><a href="../../../scandoc/index.html">ScanDoc</a></li>
+          <li><a href="https://atlasistoric.ro" rel="noopener">Atlas Istoric</a></li>
+          <li><a href="https://atlasbiblic.ro" rel="noopener">Atlas Biblic</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fContact">Contact</h2>
+        <ul>
+          <li><a href="mailto:grigore.bobo.d@gmail.com">grigore.bobo.d@gmail.com</a></li>
+          <li><a href="https://wa.me/40758078781" rel="noopener">WhatsApp +40 758 078 781</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61597302142231" rel="noopener">Facebook</a></li>
+          <li><a href="../../../index.html#contact" data-i18n="fWrite">Scrie-ne</a></li>
+          <li><a href="../../../transcriere/promotori/index.html" data-i18n="fPromo">Devino promotor BOBO Transcriere</a></li>
+          <li><a href="../../../transcriere/organizatii/index.html" data-i18n="fOrg">Licențe pentru organizații</a></li>
+        </ul>
+        <h2 data-i18n="fGuides" style="margin-top:22px">Ghiduri</h2>
+        <ul>
+          <li><a href="../../../transcriere/ghiduri/index.html">Transcriere audio în text</a></li>
+          <li><a href="../../../cabinet/ghiduri/index.html">Cabinet de psihologie</a></li>
+          <li><a href="../../../kineto/ghiduri/index.html">Kinetoterapie</a></li>
+          <li><a href="../../../traducator/ghiduri/index.html">Traduceri autorizate</a></li>
+          <li><a href="../../../nutritie/ghiduri/index.html">Nutriție și dietetică</a></li>
+          <li><a href="../../../ssm/ghiduri/index.html">Securitatea muncii</a></li>
+          <li><a href="../../../haccp/ghiduri/index.html">Siguranța alimentelor</a></li>
+          <li><a href="../../../service/ghiduri/index.html">Service de reparații</a></li>
+          <li><a href="../../../bac-istorie/teme/index.html">Fișe BAC istorie</a></li>
+          <li><a href="../../../limbile-bibliei/ghiduri/index.html">Greacă și ebraică biblică</a></li>
+          <li><a href="../../../foto/ghiduri/index.html">Poze vechi și tablouri</a></li>
+          <li><a href="../../../mypc/ghiduri/index.html">Calculatorul de pe telefon</a></li>
+          <li><a href="../../../scandoc/ghiduri/index.html">Scanare de documente</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fLegal">Legal</h2>
+        <ul>
+          <li><a href="../../../transcriere/legal/index.html" data-i18n="fLegalTr">Documente BOBO Transcriere</a></li>
+          <li><a href="../../../bac-istorie/termeni/index.html">Termeni BAC Istorie</a></li>
+          <li><a href="../../../limbile-bibliei/termeni/index.html">Termeni Limbile Bibliei cu BOBO</a></li>
+          <li><a href="../../../bac-istorie/retragere/index.html">Retrage-te din contract aici (BAC Istorie)</a></li>
+          <li><a href="../../../limbile-bibliei/retragere/index.html">Retrage-te din contract aici (Limbile Bibliei cu BOBO)</a></li>
+          <li><a href="../../../cabinet/termeni/index.html">Termeni BOBO Cabinet</a></li>
+          <li><a href="../../../kineto/termeni/index.html">Termeni BOBO Kineto</a></li>
+          <li><a href="../../../traducator/termeni/index.html">Termeni BOBO Traducător</a></li>
+          <li><a href="../../../nutritie/termeni/index.html">Termeni BOBO Nutriție</a></li>
+          <li><a href="../../../ssm/termeni/index.html">Termeni BOBO SSM</a></li>
+          <li><a href="../../../haccp/termeni/index.html">Termeni BOBO HACCP</a></li>
+          <li><a href="../../../service/termeni/index.html">Termeni BOBO Service</a></li>
+          <li><a href="../../../transcriere/retragere/index.html">Retrage-te din contract aici (BOBO Transcriere)</a></li>
+          <li><a href="../../../foto/legal/termeni/index.html">Termeni BOBO Foto</a></li>
+          <li><a href="../../../foto/retragere/index.html">Retrage-te din contract aici (BOBO Foto)</a></li>
+          <li><a href="../../../cabinet/retragere/index.html">Retrage-te din contract aici (BOBO Cabinet)</a></li>
+          <li><a href="../../../kineto/retragere/index.html">Retrage-te din contract aici (BOBO Kineto)</a></li>
+          <li><a href="../../../traducator/retragere/index.html">Retrage-te din contract aici (BOBO Traducător)</a></li>
+          <li><a href="../../../nutritie/retragere/index.html">Retrage-te din contract aici (BOBO Nutriție)</a></li>
+          <li><a href="../../../ssm/retragere/index.html">Retrage-te din contract aici (BOBO SSM)</a></li>
+          <li><a href="../../../haccp/retragere/index.html">Retrage-te din contract aici (BOBO HACCP)</a></li>
+          <li><a href="../../../service/retragere/index.html">Retrage-te din contract aici (BOBO Service)</a></li>
+          <li><a href="../../../foto/index.html#confidentialitate">Confidențialitate BOBO Foto</a></li>
+          <li><a href="../../../browser/confidentialitate/index.html" data-i18n="fLegalBr">Confidențialitate BOBO Browser</a></li>
+          <li><a href="../../../mypc/confidentialitate/index.html">Confidențialitate My PC</a></li>
+          <li><a href="../../../scandoc/confidentialitate/index.html">Confidențialitate ScanDoc</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbottom">
+      <a class="anpc-sal" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener nofollow" aria-label="ANPC: Soluționarea alternativă a litigiilor (SAL)"><img src="https://www.anpc.ro/download/sal/SAL-PICTOGRAMA.png" alt="ANPC SAL: Soluționarea alternativă a litigiilor" width="250" height="50" loading="lazy" style="width:250px;height:50px;object-fit:contain;background:#fff;border-radius:4px"></a>
+      <span>© 2026 BOBO · Denciuț Grigore Bogdan I.I., Baia Mare · CUI 42531849</span>
+      <span class="coords">47°39′N · 23°34′E</span>
+    </div>
+  </div>
+</footer>
+<!-- /subsol -->
+<script src="../../../js/site.js"></script>
+</body>
+</html>

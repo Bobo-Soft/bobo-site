@@ -5,13 +5,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, pageShell } from './lib/sablon.mjs';
 import { markdown } from './lib/md.mjs';
+import { srcset } from './imagini-mici.mjs';
 
 const C = JSON.parse(fs.readFileSync(path.join(ROOT, 'config/haccp.json'), 'utf8'));
 if (!process.argv.includes('--proba') && (!(C.marime_octeti > 1e6) || !/^[0-9a-f]{64}$/i.test(C.sha256) || /^0+$/.test(C.sha256))) throw new Error('config/haccp.json: completează mărimea și codul SHA-256 ale instalatorului real');
 const MB = (C.marime_octeti / 1048576).toFixed(1).replace('.', ',') + ' MB';
 const COS = 'https://bobobrowser.eu/api/licente/checkout/start?produs=haccp&amp;pachet=';
 const out = (rel, o) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, pageShell({ rel, ...o })); };
-const poza = (n, alt, R = '', eager = false) => `<a class="shot" href="${R}img/${n}.jpg"><img src="${R}img/${n}.jpg" width="1366" height="820" alt="${alt}"${eager ? '' : ' loading="lazy"'}></a>`;
+const poza = (n, alt, R = '', eager = false) => `<a class="shot" href="${R}img/${n}.jpg"><img src="${R}img/${n}.jpg"${srcset(`haccp/img/${n}.jpg`, `${R}img/${n}.jpg`, 1366, eager ? 'mare' : R ? 'ghid' : 'jumatate')} width="1366" height="820" alt="${alt}"${eager ? '' : ' loading="lazy"'}></a>`;
 const STIL = `<style>
 .cab-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
 .cab-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:26px;align-items:center;margin-top:34px}
@@ -39,7 +40,7 @@ const plan = (id, titlu, lei, eur, cine, linii, ales) => `<div class="plan${ales
 const RAND = 'Colegii lucrează pe rând, pe același calculator. Pe calculatoare diferite, fiecare are datele lui: programul nu le unește.';
 out('haccp/index.html', {
   title: 'BOBO HACCP: planul, registrele și alergenii unității tale',
-  description: 'Program pentru restaurante, cofetării, măcelării, magazine și consultanți: plan HACCP, registre zilnice, alergeni, etichete și loturi. 299 lei o singură dată. 30 de zile gratuit.',
+  description: 'Program HACCP pentru restaurante, cofetării, magazine și consultanți: plan, registre zilnice, alergeni și loturi. 299 lei o singură dată, 30 de zile gratuit.',
   body: `${STIL}
 <div class="page-head"><div class="wrap">
   <div class="eyebrow">BOBO HACCP · pentru unități alimentare și consultanți · Windows 10 și 11</div>
@@ -183,13 +184,14 @@ out('haccp/index.html', {
   <h2>Încearcă-l o săptămână, cu registrele tale</h2>
   <p class="lead">Instalezi, alegi felul unității, apeși „Pregătește dosarul” și scrii temperaturile de azi. Așa vezi dacă ți se potrivește.</p>
   <p class="cab-row">${descarca} <a class="btn ghost" href="ghid/index.html">Ghidul pas cu pas</a></p>
+  <p class="muted small">Ghiduri gratuite: <a href="ghiduri/plan-haccp-restaurant-mic/index.html">planul HACCP pe pași</a> · <a href="ghiduri/grafic-temperatura-frigider/index.html">graficul de temperatură</a> · <a href="ghiduri/lista-14-alergeni-meniu/index.html">cei 14 alergeni</a> · <a href="ghiduri/registre-haccp-unitate-mica/index.html">registrele</a></p>
   <p class="muted small">Versiunea ${C.versiune} · ${MB} · Windows 10 sau 11, pe 64 de biți · SHA-256: <span class="cab-sha">${C.sha256}</span></p>
 </div></section>` });
 
 /* ------------------------------------------------ ghidul */
 out('haccp/ghid/index.html', {
   title: 'Ghid BOBO HACCP: instalare și folosire pas cu pas',
-  description: 'Cum instalezi BOBO HACCP, cum pregătești dosarul unității, cum lucrezi la planul HACCP, cum ții registrele zilnice, alergenii, loturile și instruirile și cum faci copia de siguranță.',
+  description: 'Cum instalezi BOBO HACCP, cum lucrezi la planul HACCP, cum ții registrele zilnice, alergenii, loturile și instruirile și cum faci copia de siguranță.',
   body: `${STIL}
 <div class="page-head"><div class="wrap">
   <p class="crumbs"><a href="../index.html">BOBO HACCP</a> › Ghid</p>
