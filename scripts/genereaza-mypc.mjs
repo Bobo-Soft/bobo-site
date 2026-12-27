@@ -153,7 +153,7 @@ function acasa() {
       <div class="box">${ico('lacat')}<h3>Criptat cap‑la‑cap</h3><p>Imaginea, mouse-ul și tastele circulă criptat, cu chei noi la fiecare conectare. Codul de împerechere nu trece niciodată prin rețea.</p></div>
       <div class="box">${ico('putere')}<h3>Se blochează când pleci</h3><p>Cu un comutator, calculatorul trece singur la ecranul de blocare Windows în clipa în care te deconectezi de pe telefon.</p></div>
       <div class="box">${ico('cursor')}<h3>Touchpad și tastatură</h3><p>Clic, dublu clic, clic dreapta, tragere, derulare, tastatura telefonului și tastele speciale: Ctrl, Alt, Win, F1–F12.</p></div>
-      <div class="box">${ico('lista')}<h3>Task Manager și procese</h3><p>Vezi programele pornite și îl închizi pe cel blocat. Repornești sau oprești calculatorul, cu 20 de secunde în care te poți răzgândi.</p></div>
+      <div class="box">${ico('lista')}<h3>Task Manager și procese</h3><p>Vezi programele pornite și îl închizi pe cel blocat. Repornești sau oprești calculatorul, cu 20 de secunde în care te poți răzgândi. Salvează întâi ce ai deschis.</p></div>
       <div class="box">${ico('sigiliu')}<h3>Fișiere verificabile</h3><p>Fiecare fișier publicat are amprentă SHA-256 și dovadă de dată în blockchain (OpenTimestamps). Știi sigur că ai exact ce am publicat noi.</p></div>
     </div>
     <p class="center" style="margin-top:26px"><a class="btn ghost" href="functii/index.html">Toate funcțiile</a></p>
@@ -167,9 +167,9 @@ function acasa() {
         <div class="eyebrow">Cum funcționează</div>
         <h2>Trei pași, 5 minute</h2>
         <ol class="vsteps">
-          <li><div><strong>Pe calculator</strong> instalezi programul mic My PC Host (sub 200 KB). Îți arată adresa și codul de împerechere.</div></li>
-          <li><div><strong>Pe telefon</strong> instalezi aplicația și adaugi calculatorul: adresa, portul, codul.</div></li>
-          <li><div>Apeși <strong>„Conectează”</strong>. Ecranul calculatorului e pe telefon.</div></li>
+          <li><div><strong>Pe calculator</strong> instalezi programul mic My PC Host (sub 200 KB). Lângă ceas apare iconița mov.</div></li>
+          <li><div><strong>Pe telefon</strong> instalezi aplicația, apoi scanezi codul QR de pe calculator (clic dreapta pe iconița mov → „Date de conectare”). Totul se completează singur.</div></li>
+          <li><div>Apeși <strong>„Salvează”</strong>, apoi <strong>„Conectează”</strong>. Ecranul calculatorului e pe telefon.</div></li>
         </ol>
         <div class="cta" style="margin-top:18px"><a class="btn" href="instalare/index.html">Tutorialul de instalare →</a><a class="btn ghost" href="folosire/index.html">Cum se folosește →</a></div>
       </div>
@@ -318,9 +318,9 @@ function descarcare() {
       <div>
         <h2>Instalarea, pe scurt</h2>
         <ol class="vsteps">
-          <li><div><strong>Pe calculator:</strong> dezarhivezi ${cfg.windows.fisier} („Extragere totală”), dublu-clic pe <strong>Instaleaza.cmd</strong>, „Da”. Fereastra îți arată adresa, portul și codul.</div></li>
+          <li><div><strong>Pe calculator:</strong> dezarhivezi ${cfg.windows.fisier} („Extragere totală”), dublu-clic pe <strong>Instaleaza.cmd</strong>, „Da”. Lângă ceas apare o iconiță mov: clic dreapta pe ea → „Date de conectare” și vezi un cod QR.</div></li>
           <li><div><strong>Pe telefon:</strong> deschizi ${cfg.android.fisier} și apeși „Instalați”.</div></li>
-          <li><div>În My PC: „Adaugă calculator”, scrii adresa, portul și codul, apoi „Conectează”.</div></li>
+          <li><div>Scanezi codul QR cu camera telefonului și atingi legătura care apare. În My PC apeși „Salvează”, apoi „Conectează”.</div></li>
         </ol>
         <div class="cta" style="margin-top:18px"><a class="btn" href="../instalare/index.html">Tutorialul de instalare →</a></div>
       </div>
@@ -330,7 +330,8 @@ function descarcare() {
           <li>Un calculator cu Windows 10 sau 11, pornit.</li>
           <li>Un telefon cu Android 7.0 sau mai nou. iPhone: în pregătire.</li>
           <li>La prima legare: telefonul lângă calculator, ca să scanezi codul QR de pe ecran.</li>
-          <li>Calculatorul pornit și conectat la internet. Atât: fără setări în router.</li>
+          <li>Calculatorul pornit și conectat la internet, fără setări în router. Cât rulează, My PC Host nu îl lasă să intre singur în repaus.</li>
+          <li>Contul Windows pe care îl folosești zi de zi să fie de administrator. Dacă la instalare tastezi parola altui cont, programul se leagă de acel cont.</li>
         </ul>
         <p><a href="${R}mypc/ghid/My-PC-Ghid-de-la-zero.pdf">Ghidul complet (PDF)</a> · <a href="${R}mypc/ghid/My-PC-Tutorial-instalare.pdf">Instalarea (PDF)</a> · <a href="${R}mypc/ghid/My-PC-Tutorial-utilizare.pdf">Folosirea (PDF)</a></p>
       </div>
@@ -412,7 +413,7 @@ ${GHIDURI.map(([slug, cine, titlu, rez]) => `  <div class="box"><div class="eyeb
       <ul class="feat">
         <li>Pornești filmul sau clipul: o atingere scurtă e un clic, două atingeri rapide un dublu clic.</li>
         <li>Scrii în căutarea YouTube cu tastatura telefonului.</li>
-        <li>Pui pe tot ecranul: din „Taste”, tasta F (în YouTube) sau F11 (în browser). Pauză: tasta Spațiu de pe tastatura telefonului.</li>
+        <li>Pui pe tot ecranul: tasta F de pe tastatura telefonului (în YouTube) sau F11 din „Taste” (în browser). Pauză: tasta Spațiu de pe tastatura telefonului.</li>
         <li>Închizi o fereastră: ☰ Comenzi → Scurtături → Alt+F4.</li>
         <li>La final, „Deconectare”. Dacă ai pornit blocarea automată, calculatorul se încuie singur.</li>
       </ul>
@@ -427,7 +428,7 @@ ${GHIDURI.map(([slug, cine, titlu, rez]) => `  <div class="box"><div class="eyeb
       <h2>Înainte de prezentare</h2>
       <ol class="vsteps">
         <li><div>Instalează My PC pe laptop și pe telefon (o singură dată, <a href="${R3}mypc/instalare/index.html">tutorialul de instalare</a>).</div></li>
-        <li><div>În sală, telefonul și laptopul trebuie să fie în aceeași rețea Wi‑Fi. Adresa laptopului din rețeaua sălii o vezi pe laptop: clic dreapta pe iconița My PC de lângă ceas → „Date de conectare”. În aplicație, la „Modifică”, o pui la „Adresă acasă”.</div></li>
+        <li><div>În sală, laptopul și telefonul au nevoie de internet, dar nu neapărat de aceeași rețea: laptopul poate fi pe Wi‑Fi-ul sălii, iar telefonul pe date mobile. Dacă în sală nu există internet, le pui pe amândouă în aceeași rețea Wi‑Fi (de exemplu hotspotul altui telefon) și scanezi din nou codul QR de pe laptop, ca să afle adresa nouă.</div></li>
         <li><div>Fă o probă cu 10 minute înainte: „Conectează”, dai un slide înainte și înapoi.</div></li>
       </ol>
       <h2>În timpul prezentării</h2>
@@ -444,20 +445,20 @@ ${GHIDURI.map(([slug, cine, titlu, rez]) => `  <div class="box"><div class="eyeb
       <ul class="feat">
         <li>„Conectează” și vezi direct fereastra programului: progresul, timpul rămas, mesajele.</li>
         <li>Un program s-a blocat? ☰ Comenzi → „Procese (închide aplicații)”: îl găsești în listă și apeși „Închide”.</li>
-        <li>Calculatorul s-a „îngreunat”? „Repornește PC-ul”, cu 20 de secunde în care poți anula.</li>
+        <li>Calculatorul s-a „îngreunat”? „Repornește PC-ul”, cu 20 de secunde în care poți anula. Programele se închid cu forța: salvează întâi ce ai deschis.</li>
         <li>Ai terminat? „Oprește PC-ul”. Atenție: după oprire, doar cineva de la buton îl mai poate porni.</li>
       </ul>
       <h2>Din oraș</h2>
       <p>Merge și pe date mobile sau pe alt Wi‑Fi, criptat cap‑la‑cap, fără setări în router. <a href="${R3}mypc/instalare/index.html#partea-6">De oriunde</a>.</p>
       <h2>Ca să nu adoarmă calculatorul</h2>
-      <p>Setări Windows → Sistem → Alimentare → Repaus: „Niciodată”. Monitorul poate fi stins; calculatorul trebuie doar să rămână pornit.</p>`,
+      <p>Cât rulează, My PC Host nu lasă calculatorul să intre singur în repaus. Un laptop poate adormi totuși când închizi capacul sau când merge pe baterie: ține-l la priză, cu capacul deschis. Monitorul poate fi stins.</p>`,
     'siguranta-datelor': `
       <p>Cele mai multe programe de control de la distanță îți cer un cont și trec prin serverele firmei care le face. My PC nu are cont. Acasă, telefonul vorbește direct cu calculatorul. Plecat, cele două se leagă tot direct, prin internet, criptat. Ca să se găsească, își lasă adresa, criptată, în agenda publică a programelor BitTorrent (DHT); doar telefonul tău, care are codul, o poate citi. My PC nu descarcă și nu distribuie fișiere.</p>
       <figure class="figure"><img src="${R3}mypc/img/tut/schema-punct.jpg" alt="Acasă, telefonul vorbește direct cu calculatorul; plecat, tot direct, prin internet, criptat cap-la-cap" loading="lazy"></figure>
       <h2>Ce înseamnă „criptat cap‑la‑cap”</h2>
       <p>La fiecare conectare, telefonul și calculatorul își fac împreună chei noi, pe care le au doar ele. Imaginea, mouse-ul și tastele circulă criptate cu aceste chei. Furnizorul de internet, rețeaua Wi‑Fi din cafenea sau oricine ar asculta pe drum vede doar zgomot. Codul de împerechere nu trece niciodată prin rețea: calculatorul verifică doar că telefonul îl cunoaște.</p>
       <h2>Ce date strângem</h2>
-      <p>Niciuna. Nu avem cont, statistici sau reclame. Nu avem nici server prin care să treacă legătura. Lista calculatoarelor și codul stau pe telefonul tău (codul, în spațiul protejat al sistemului). Jurnalul conectărilor stă pe calculatorul tău. Detalii: <a href="${R3}mypc/confidentialitate/index.html">politica de confidențialitate</a>.</p>
+      <p>Prin aplicație, niciuna. Nu avem cont, statistici sau reclame. Nu avem nici server prin care să treacă legătura. Lista calculatoarelor și codul stau pe telefonul tău (codul, în spațiul protejat al sistemului). Jurnalul conectărilor stă pe calculatorul tău. Detalii: <a href="${R3}mypc/confidentialitate/index.html">politica de confidențialitate</a>.</p>
       <h2>Ce mai te apără</h2>
       <ul class="feat">
         <li>5 coduri greșite blochează adresa respectivă 15 minute.</li>
@@ -521,7 +522,7 @@ ${GHIDURI.map(([slug, cine, titlu, rez]) => `  <div class="box"><div class="eyeb
       <p>My PC e gratuit și merge cu Windows 10 sau 11 și cu un telefon Android. Trebuie <a href="${R3}mypc/instalare/index.html">instalat și legat o dată</a>, cât ești lângă calculator. Apoi:</p>
       <ol class="vsteps">
         <li><div>Deschizi My PC și apeși „Conectează”. Vezi ecranul calculatorului.</div></li>
-        <li><div>Salvezi documentele deschise și te uiți dacă mai lucrează ceva: o copiere, o actualizare, o descărcare.</div></li>
+        <li><div>Salvezi documentele deschise (la oprire, programele se închid cu forța și ce nu e salvat se pierde) și te uiți dacă mai lucrează ceva: o copiere, o actualizare, o descărcare.</div></li>
         <li><div>Apeși ☰ Comenzi → „Oprește PC-ul” sau „Repornește PC-ul”.</div></li>
         <li><div>Ai 20 de secunde să te răzgândești: „Anulează repornirea/oprirea”.</div></li>
       </ol>
@@ -550,7 +551,7 @@ ${GHIDURI.map(([slug, cine, titlu, rez]) => `  <div class="box"><div class="eyeb
       <p><strong>Atenție:</strong> când pui un timp mai mare decât 0, Windows închide forțat programele deschise la final, fără să te întrebe. Salvează tot înainte. Pentru orice alt interval, înmulțești minutele cu 60: două ore înseamnă 7200.</p>
       <p class="small muted">Sursa comenzilor: <a href="https://github.com/MicrosoftDocs/windowsserverdocs/blob/main/WindowsServerDocs/administration/windows-commands/shutdown.md" rel="noopener">documentația Microsoft pentru shutdown</a>, versiunea din 1 mai 2025, citită la 25 decembrie 2026.</p>
       <h2>Îl poți și porni de pe telefon?</h2>
-      <p>Cu My PC, nu. După oprire, programul de pe calculator nu mai rulează și nu are cine să primească comanda. Nici din repaus nu răspunde. Dacă știi că mai ai nevoie de calculator în ziua aceea, lasă-l pornit și stinge doar monitorul. În Setări Windows → Sistem → Alimentare → Repaus alegi „Niciodată”.</p>
+      <p>Cu My PC, nu. După oprire, programul de pe calculator nu mai rulează și nu are cine să primească comanda. Nici din repaus nu răspunde. Dacă știi că mai ai nevoie de calculator în ziua aceea, lasă-l pornit și stinge doar monitorul. My PC Host nu îl lasă să intre singur în repaus.</p>
       <h2>Înainte să apeși „Oprește”</h2>
       <ul class="feat">
         <li>Mai folosește cineva calculatorul? Oprirea îl prinde în mijlocul lucrului.</li>
@@ -585,7 +586,7 @@ function intrebari() {
     ${q('telefoane', 'Câte telefoane se pot conecta?', '<p>Unul odată. Un telefon nou îl deconectează pe cel vechi. Poți avea oricâte calculatoare în listă.</p>')}
     ${q('sunet', 'Aud sunetul calculatorului pe telefon?', '<p>Nu. My PC trimite imaginea, nu sunetul. Sunetul rămâne la calculator.</p>')}
     <h2>Siguranța</h2>
-    ${q('date', 'Unde ajung datele mele?', '<p>Nicăieri. Nu există cont. Acasă, telefonul vorbește direct cu calculatorul; plecat, vorbește tot direct cu el, prin internet, criptat. <a href="../confidentialitate/index.html">Politica de confidențialitate</a>.</p>')}
+    ${q('date', 'Unde ajung datele mele?', '<p>La noi, nicăieri. Nu există cont. Acasă, telefonul vorbește direct cu calculatorul; plecat, vorbește tot direct cu el, prin internet, criptat. <a href="../confidentialitate/index.html">Politica de confidențialitate</a>.</p>')}
     ${q('criptare', 'Este criptată legătura?', '<p>Da, cap‑la‑cap: chei noi la fiecare conectare (ECDH P‑256), conținut criptat cu ChaCha20 și verificat cu HMAC‑SHA256. Codul de împerechere nu circulă niciodată prin rețea. În colțul ecranului, lacătul arată că legătura e criptată; „⚠ necriptat” înseamnă că programul de pe calculator e vechi și trebuie actualizat.</p>')}
     ${q('cod-dat', 'Am dat codul cuiva din greșeală. Ce fac?', '<p>Pe calculator: clic dreapta pe iconița My PC de lângă ceas → „Cod nou de împerechere”. Telefoanele care știau codul vechi nu mai pot intra.</p>')}
     ${q('vede-cineva', 'Vede cineva din cameră ce fac?', '<p>Da. Lucrezi pe ecranul real: cursorul și ferestrele se mișcă pe monitor. De aceea My PC e pentru calculatoarele tale, nu pentru ale altora fără acordul lor.</p>')}
@@ -594,7 +595,8 @@ function intrebari() {
     ${q('nu-raspunde', 'Scrie „Calculatorul nu răspunde”. Ce fac?', '<p>Verifică: calculatorul e pornit, nu doarme și are internet. Cineva trebuie să fie intrat în contul Windows, iar în meniul iconiței mov „Acces de oriunde” trebuie să fie bifat. Pentru legătura de oriunde, și telefonul, și calculatorul au nevoie de versiunea 1.3.0 sau mai nouă.</p>')}
     ${q('afara', 'Merge din afara casei?', '<p>Da, de oriunde: pe date mobile (orice cartelă, și eSIM) sau pe alt Wi‑Fi, fără setări în router. Legi telefonul o dată cu codul QR de pe calculator și gata. <a href="../instalare/index.html#partea-6">Cum merge</a>.</p>')}
     ${q('cgnat', 'Furnizorul meu folosește CGNAT. Merge din afară?', '<p>De obicei, da. Telefonul și calculatorul își trimit pachete unul altuia în același timp, iar routerele lasă legătura să treacă. Dacă ambele rețele sunt foarte închise, legătura directă poate să nu reușească; aplicația îți spune și încerci din altă rețea.</p>')}
-    ${q('monitor', 'Pot stinge monitorul?', '<p>Da. Calculatorul trebuie doar să rămână pornit și să nu intre în repaus (Setări Windows → Sistem → Alimentare → Repaus: Niciodată).</p>')}
+    ${q('monitor', 'Pot stinge monitorul?', '<p>Da. Calculatorul trebuie doar să rămână pornit. Cât rulează, My PC Host nu îl lasă să intre singur în repaus; un laptop cu capacul închis sau pe baterie poate intra totuși.</p>')}
+    ${q('treaz', 'De ce nu mai intră calculatorul în repaus?', '<p>My PC Host îl ține treaz cât timp rulează, altfel nu l-ai mai găsi de pe telefon. Consumă deci curent și când nu lucrezi la el. Dacă nu vrei asta, închide programul din iconița mov → „Ieșire”; pornește din nou la următoarea intrare în Windows.</p>')}
     ${q('blocat', 'Calculatorul s-a blocat singur și nu-l mai văd. De ce?', '<p>Ai pornit blocarea automată: la deconectare, Windows trece la ecranul de blocare, iar ecranul de parolă nu se transmite. Cineva trebuie să-l deblocheze de la tastatură. Blocarea automată o oprești din „Modifică”.</p>')}
     ${q('parola', 'Calculatorul blocat îmi cere o parolă pe care n-o știu. Ce fac?', '<p>Repornește calculatorul: dacă Windows intră singur în cont la pornire, intră din nou fără parolă. Apoi instalează ultima versiune a programului de PC (1.1.1 sau mai nouă): pe un asemenea calculator nu mai blochează niciodată. Uneori parola contului e goală și ajunge să apeși Enter.</p>')}
     <h2>Instalarea</h2>
@@ -626,11 +628,13 @@ function leaga() {
   <p id="lg-stare" class="muted">Se deschide aplicația My PC…</p>
   <div class="actions" style="justify-content:center"><a class="btn green" id="lg-deschide" href="#">Deschide în My PC</a></div>
   <p class="small muted">Nu ai încă aplicația? <a href="${R}mypc/descarcare/index.html">Descarc-o de aici</a> (gratuit), instaleaz-o, apoi scanează din nou codul QR de pe calculator.</p>
-  <p class="small muted">Datele de legare rămân pe telefonul tău: partea de după „#” din adresă nu este trimisă niciodată site-ului.</p>
+  <p class="small muted">Datele de legare rămân pe telefonul tău: partea de după „#” din adresă nu este trimisă niciodată site-ului, iar pagina o scoate imediat din bara de adrese.</p>
 </div></section>
 <script>
 (function () {
   var d = location.hash.replace(/^#/, '');
+  // codul nu ramane in adresa si nici in istoricul browserului
+  try { if (d) history.replaceState(null, '', location.pathname); } catch (e) {}
   var a = document.getElementById('lg-deschide'), st = document.getElementById('lg-stare');
   if (!/^v1\\.[a-z2-7-]+\\.[A-Za-z0-9-]+\\.[0-9.-]+\\.\\d+\\./.test(d)) { st.textContent = 'Legătura nu e completă. Pe calculator: iconița My PC de lângă ceas → „Date de conectare”, apoi scanează codul QR.'; a.style.display = 'none'; return; }
   var url = 'mypc://leaga?d=' + encodeURIComponent(d);

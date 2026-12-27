@@ -105,11 +105,13 @@ if('serviceWorker'in navigator&&location.protocol==='https:')W.addEventListener(
   <p id="lg-stare" class="muted">Se deschide aplicația My PC…</p>
   <div class="actions" style="justify-content:center"><a class="btn green" id="lg-deschide" href="#">Deschide în My PC</a></div>
   <p class="small muted">Nu ai încă aplicația? <a href="../../mypc/descarcare/index.html">Descarc-o de aici</a> (gratuit), instaleaz-o, apoi scanează din nou codul QR de pe calculator.</p>
-  <p class="small muted">Datele de legare rămân pe telefonul tău: partea de după „#” din adresă nu este trimisă niciodată site-ului.</p>
+  <p class="small muted">Datele de legare rămân pe telefonul tău: partea de după „#” din adresă nu este trimisă niciodată site-ului, iar pagina o scoate imediat din bara de adrese.</p>
 </div></section>
 <script>
 (function () {
   var d = location.hash.replace(/^#/, '');
+  // codul nu ramane in adresa si nici in istoricul browserului
+  try { if (d) history.replaceState(null, '', location.pathname); } catch (e) {}
   var a = document.getElementById('lg-deschide'), st = document.getElementById('lg-stare');
   if (!/^v1\.[a-z2-7-]+\.[A-Za-z0-9-]+\.[0-9.-]+\.\d+\./.test(d)) { st.textContent = 'Legătura nu e completă. Pe calculator: iconița My PC de lângă ceas → „Date de conectare”, apoi scanează codul QR.'; a.style.display = 'none'; return; }
   var url = 'mypc://leaga?d=' + encodeURIComponent(d);

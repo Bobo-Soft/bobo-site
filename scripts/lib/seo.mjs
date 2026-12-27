@@ -56,7 +56,7 @@ Object.assign(PRODUSE, {
     offers: [oferta(0, 'EUR', D + '/mypc/descarcare/', { description: 'Gratuit.' })],
   },
   'browser/index.html': {
-    '@type': 'SoftwareApplication', name: 'BOBO Browser', description: 'Browser privat pentru Windows și Android: fără istoric, fără cookies persistente, cu blocarea reclamelor. Gratuit și open-source.', url: D + '/browser/', image: D + '/browser/img/bobo-browser-logo.png', screenshot: ['desktop-start', 'android-start', 'android-setari'].map((x) => `${D}/browser/img/${x}.jpg`),
+    '@type': 'SoftwareApplication', name: 'BOBO Browser', description: 'Browser privat pentru Windows și Android: fără istoric, fără cookies persistente, cu blocarea reclamelor. Gratuit.', url: D + '/browser/', image: D + '/browser/img/bobo-browser-logo.png', screenshot: ['desktop-start', 'android-start', 'android-setari'].map((x) => `${D}/browser/img/${x}.jpg`),
     operatingSystem: 'Windows 10, Windows 11, Android 7.0+', applicationCategory: 'BrowserApplication', downloadUrl: D + '/browser/#descarcare', publisher: ORG,
     offers: [oferta(0, 'EUR', D + '/browser/', { description: 'Gratuit.' })],
   },
