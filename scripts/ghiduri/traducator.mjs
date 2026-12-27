@@ -1,7 +1,6 @@
 // Ghidurile BOBO Traducător. Se publică prin scripts/genereaza-ghiduri.mjs.
 // Sursele legale: bobo-traducator/docs/surse/LEGISLATIE.md (texte citite la 23.12.2026, din surse secundare).
 const tabel = (cap, randuri) => `<div class="table-wrap"><table><thead><tr>${cap.map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${randuri.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-const REG = 'https://notari.pro/regulament-aplicare-legea-36-1995/';
 
 export default [
   {
@@ -13,7 +12,7 @@ export default [
 <ul>
 <li>Textul formulei este în art. 320 din Regulamentul de aplicare a Legii notarilor publici nr. 36/1995.</li>
 <li>Formula <strong>nu se modifică</strong> și se completează toată.</li>
-<li>Când traduci din română într-o limbă străină sau dintr-o limbă străină în alta, formula se scrie și în limba în care traduci (Legea 36/1995, art. 152 alin. 2).</li>
+<li>Când traduci din română într-o limbă străină sau dintr-o limbă străină în alta, formula se scrie și în limba în care traduci (Legea 36/1995, art. 153 alin. 2).</li>
 <li>Înainte de formulă ai nevoie de două acte: cererea scrisă a clientului și documentul de plată.</li>
 </ul>
 <h2>Ce date îți trebuie</h2>
@@ -30,7 +29,7 @@ ${tabel(['Ce completezi', 'De unde iei'], [
 <h2>Un exemplu completat</h2>
 <p>Numele și numerele sunt inventate. Așa arată formula scoasă din programul nostru pentru o diplomă de două pagini, tradusă în engleză:</p>
 <blockquote>
-<p>Subsemnatul Andrei Popescu, interpret și traducător autorizat pentru limbile străine engleză, franceză, în temeiul Autorizației nr. 10001 din data de 20.03.2015, eliberată de Ministerul Justiției din România, certific exactitatea traducerii efectuate din limba română în limba engleză, că textul prezentat a fost tradus complet, fără omisiuni, și că, prin traducere, înscrisului nu i-au fost denaturate conținutul și sensul.</p>
+<p>Subsemnatul, Andrei Popescu, interpret și traducător autorizat pentru limbile străine engleză, franceză, în temeiul Autorizației nr. 10001 din data de 20.03.2015, eliberată de Ministerul Justiției din România, certific exactitatea traducerii efectuate din limba română în limba engleză, că textul prezentat a fost tradus complet, fără omisiuni, și că, prin traducere, înscrisului nu i-au fost denaturate conținutul și sensul.</p>
 <p>Înscrisul a cărui traducere se solicită în întregime are, în integralitatea sa, un număr de 2 pagini, poartă titlul/denumirea de Diplomă de licență, a fost emis de Universitatea din Exemplu și mi-a fost prezentat mie în întregime.</p>
 <p>Traducerea înscrisului prezentat are un număr de 2 pagini și a fost efectuată potrivit cererii scrise înregistrate cu nr. 1/22.12.2026, păstrate în arhiva subsemnatului.</p>
 <p>S-a încasat onorariul de 76 lei, cu chitanță nr. CH-0002/23.12.2026.</p>
@@ -51,8 +50,8 @@ ${tabel(['Ce completezi', 'De unde iei'], [
 <h2>Cum te ajută BOBO Traducător</h2>
 <p><a href="../../index.html">BOBO Traducător</a> ia datele din lucrare, din cerere și din încasare și le pune în formulă. Dacă lipsește ceva, îți spune ce și nu te lasă să tipărești formula cu goluri. La sfârșit trece traducerea în registru. Are texte de lucru pentru formulă în engleză, franceză, germană, italiană și spaniolă, pe care le verifici tu.</p>
 <p>Vezi și <a href="../numarare-pagini-traducere/index.html">cum se numără paginile unei traduceri</a>.</p>`,
-    surse: [['Regulamentul de aplicare a Legii nr. 36/1995 (Ordinul ministrului justiției nr. 2333/C/2013), art. 320', REG + 'art-320'], ['Același Regulament, art. 319', REG + 'art-319'], ['Legea notarilor publici nr. 36/1995, art. 152', 'https://notari.pro/legea-36-1995/art-152']],
-    citit: 'Textele au fost citite la 23 decembrie 2026 pe notari.pro, o sursă neoficială, fiindcă portalul legislativ oficial nu răspundea. La 24 decembrie 2026 am putut reciti numai extrase din rezultatele căutării. În unele ediții ale Legii 36/1995, articolul despre traduceri are numărul 153. Ghidul este informativ, nu consultanță juridică.',
+    surse: [['Regulamentul de aplicare a Legii nr. 36/1995 (Ordinul ministrului justiției nr. 2333/C/2013), art. 320, pe Portalul Legislativ', 'https://legislatie.just.ro/Public/DetaliiDocument/150367'], ['Același Regulament, art. 319', 'https://legislatie.just.ro/Public/DetaliiDocument/150367'], ['Legea notarilor publici nr. 36/1995, art. 153, pe Portalul Legislativ', 'https://legislatie.just.ro/Public/DetaliiDocument/5944']],
+    citit: 'Textele au fost citite la 27 decembrie 2026 pe Portalul Legislativ, sursa oficială. Ghidul este informativ, nu consultanță juridică.',
   },
   {
     id: 'numarare-pagini-traducere', data: '2026-12-25', img: 'traducator/img/numara.jpg',
