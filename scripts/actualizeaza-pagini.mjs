@@ -150,6 +150,18 @@ const RETEA = fs.readFileSync(path.join(ROOT, 'partials/retea.html'), 'utf8').re
 const puneRetea = (html) => html.replace(/\r?\n?<script data-retea>[\s\S]*?<\/script>/g, '').replace(/<meta charset="utf-8"\s*\/?>/i, (m) => m + '\n' + RETEA);
 const pages = allPages();
 let changed = 0;
+// Cititoarele de ecran cer titlurile în ordine: între h1 și primul h3 al cardurilor stă un h2 care nu se vede.
+const TITLU_ASCUNS = {
+  'foto/descarcare/index.html': 'Fișierul de instalare', 'foto/ghiduri/index.html': 'Lista ghidurilor', 'mypc/descarcare/index.html': 'Fișierele de instalare',
+  'mypc/ghiduri/index.html': 'Lista ghidurilor', 'scandoc/descarcare/index.html': 'Fișierele de instalare', 'scandoc/ghiduri/index.html': 'Lista ghidurilor',
+  'scandoc/preturi/index.html': 'Variantele', 'transcriere/functii/index.html': 'Lista funcțiilor', 'transcriere/legal/index.html': 'Lista documentelor',
+};
+function titluAscuns(html, rel) {
+  const t = TITLU_ASCUNS[rel.replace(/\\/g, '/')];
+  if (!t || html.includes('<h2 data-ascuns')) return html;
+  return html.replace(/<section class="sec"[^>]*>\s*<div class="wrap">/, (m) => m + `<h2 data-ascuns style="position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap">${t}</h2>`);
+}
+
 for (const rel of pages) {
   const f = path.join(ROOT, rel);
   const before = fs.readFileSync(f, 'utf8');
@@ -163,6 +175,7 @@ for (const rel of pages) {
   if (rel === 'index.html') html = bakeGhiduri(html);
   html = applySeo(html, rel, DOMAIN, nume);
   html = puneRetea(html);
+  html = titluAscuns(html, rel);
   if (html !== before) { fs.writeFileSync(f, html); changed++; }
 }
 
