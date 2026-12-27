@@ -107,6 +107,7 @@ if (browser) {
     // fără internet în test: fonturile Google și API-ul de contoare sunt blocate (pagina trebuie să arate bine și așa)
     await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
     const page = await ctx.newPage();
+    page.setDefaultNavigationTimeout(180000); // calculator încărcat: prima pagină poate porni greu
     const consoleErr = [];
     page.on('pageerror', (e) => consoleErr.push(e.message));
     for (const rel of htmlPages) {
