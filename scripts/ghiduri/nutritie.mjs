@@ -187,6 +187,6 @@ ${tabel(['Ora', 'Ce am mâncat și am băut', 'Cât', 'Unde și cu cine', 'Obser
 <p><a href="../../index.html">BOBO Nutriție</a> ține în dosar alergiile, măsurătorile, analizele, ședințele și jurnalul alimentar. Are un chestionar propriu despre obiceiurile alimentare, fără punctaj. Dosarele stau criptate pe calculatorul tău. Clientul poate scrie jurnalul în fișierul primit pe telefon și ți-l trimite ca mesaj. Tu lipești mesajul în program și alegi alimentele și cantitățile, iar programul face media zilelor. Programul nu pune diagnostice și nu interpretează analize.</p>
 <p>Pasul următor: <a href="../calcul-necesar-caloric-formule/index.html">calculul necesarului caloric</a>.</p>`,
     surse: [['Regulamentul (UE) 2016/679 (GDPR), art. 9', 'https://eur-lex.europa.eu/legal-content/RO/TXT/?uri=CELEX:32016R0679']],
-    citit: 'Lista de întrebări și modelul de jurnal sunt propunerile noastre de lucru, nu un formular oficial. Referința la GDPR vine din notele noastre de documentare din 24 decembrie 2026, făcute din rezumate, nu din citirea textului oficial. ' + NOTA,
+    citit: 'Lista de întrebări și modelul de jurnal sunt propunerile noastre de lucru, nu un formular oficial. Articolul 9 din GDPR l-am citit la 27 decembrie 2026 în textul oficial, pe EUR-Lex. ' + NOTA,
   },
 ];
