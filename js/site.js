@@ -132,6 +132,11 @@
     if (ref !== refTinut && !refNu) refIntreaba();
     $$('[data-ref-code]').forEach(function (e) { e.textContent = ref; });
     $$('[data-ref-note]').forEach(function (e) { e.hidden = false; });
+    // linkurile de plată ale programelor (/api/licente/checkout/start?produs=…) primesc codul, ca să ajungă în sesiunea Stripe
+    $$('a[href]').forEach(function (a) {
+      if (a.origin !== location.origin || a.pathname.indexOf('/api/licente/checkout/start') !== 0 || /[?&]ref=/.test(a.search)) return;
+      a.search += (a.search ? '&' : '?') + 'ref=' + encodeURIComponent(ref);
+    });
   }
 
   // ---------- preț de lansare: după data din data-lansare-pana (ora României), oferta dispare singură ----------
