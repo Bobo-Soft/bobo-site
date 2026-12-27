@@ -136,7 +136,7 @@ La o reparație făcută la domiciliul clientului nu este nevoie de casă de mar
 
 Dacă firma este plătitoare de TVA, prețurile se scriu cu TVA. Când știi numai prețul fără TVA, apeși „preț fără TVA” lângă preț și programul îl socotește cu cota rândului.
 
-Programul nu este casă de marcat și nu face plata cu cardul. Dacă ai obligația de casă de marcat, bonul îl scoți de acolo. În numerar se pot primi cel mult 10.000 de lei pe zi de la o persoană fizică și 5.000 de la o firmă (Legea 70/2015).
+Programul nu este casă de marcat și nu face plata cu cardul. Dacă ai obligația de casă de marcat, bonul îl scoți de acolo. În numerar se pot primi cel mult 10.000 de lei pe zi de la o persoană fizică și 5.000 de la o firmă. O factură sau o lucrare mai mare nu se încasează în numerar pe bucăți, nici în zile diferite: restul se plătește cu cardul sau prin bancă. La persoane fizice, excepție este vânzarea cu contract de plată în rate (Legea 70/2015, art. 3 și 4).
 
 ## A7. Vinzi ceva la ghișeu
 
@@ -216,7 +216,7 @@ Contul de recepție primește, încasează și predă, dar nu vede „Casa zilei
 3. Ștergi datele fostului utilizator și bifezi că ai făcut-o.
 4. Pui prețul și apeși „Pune la vânzare”. Când are cumpărător, apeși „Vinde” și scrii acolo garanția. „Verificat în service” apare în textul anunțului numai la un aparat pus la vânzare, după ce bifezi că l-ai verificat.
 
-Unei persoane fizice îi dai garanție de 2 ani. Cu acordul ei poate fi mai scurtă, dar nu sub un an (OUG 140/2021, art. 9). „Registru pentru marjă” arată diferența dintre cumpărare și vânzare; contabilul hotărăște dacă ți se aplică regimul marjei.
+Unei persoane fizice îi dai garanție de 2 ani. Cu acordul ei poate fi mai scurtă, dar nu sub un an (OUG 140/2021, art. 9). „Registru pentru marjă” arată diferența dintre cumpărare și vânzare. Dacă ești plătitor de TVA, aparatul cumpărat de la o persoană fizică se vinde în regimul marjei: TVA numai din diferență, iar pe factură programul scrie „regimul marjei - bunuri second-hand”. Pentru regimul normal, bifezi la vânzare „TVA 21% din tot prețul” (Codul fiscal, art. 312).
 
 ## C3. Contracte de întreținere
 

@@ -40,6 +40,68 @@ const CORECTURI = [
   [/30 minutes of transcription per day/g, 'recordings of up to 5 minutes'],
   [/30 minutes per day/g, 'recordings of up to 5 minutes'],
 ];
+// Manualul adus la zi cu ecranele din Transcriere 1.0.2 (app/src/i18n/ro.ts, views/FirstRun, Library, Editor, Settings).
+// Text exact, găsit o singură dată. Dacă sursa se schimbă, generatorul se oprește cu o problemă și perechea se scoate de aici.
+const CORECTURI_MANUAL = [
+  ["„Folosește aplicația doar pentru conținut pe care ai dreptul să-l procesezi.” Acceptarea se salvează",
+    "„Folosesc aplicația doar pentru conținut pe care am dreptul să-l procesez.” Acceptarea se salvează"],
+  ["3. **Licența.** Alegi **Pornește încercarea gratuită** (are nevoie de internet o singură dată) sau **Am deja o cheie de licență**.",
+    "3. **Acordul pentru codurile calculatorului.** Aplicația te întreabă separat: „Ești de acord să citim codurile calculatorului?”. Codurile țin evidența probei de 30 de zile și a calculatoarelor pe care merge cheia. Pe server ajung numai amprentele lor. Alegi **Da, sunt de acord** sau **Nu sunt de acord**. Dacă refuzi, nu se citește și nu se trimite nimic, iar aplicația merge mai departe cu înregistrări de cel mult 5 minute (vezi [ce se întâmplă dacă refuzi](#acordul)).\n4. **Activarea.** Dacă ai fost de acord, perioada de probă de 30 de zile pornește singură. Are nevoie de internet o singură dată. Dacă nu pornește, apeși **Pornește perioada de probă**. Dacă ai cheie, apeși **Am deja o cheie de licență** sau o scrii mai târziu în **Setări → Licență**."],
+  ["4. **Verificarea calculatorului.** Aplicația detectează placa video și procesorul, alege accelerarea (CUDA, Vulkan sau procesor) și face un test de viteză de câteva secunde. Dacă varianta aleasă nu merge bine, trece automat pe alta.",
+    "5. **Verificarea calculatorului.** Aplicația detectează placa video și procesorul și îți arată accelerarea recomandată (CUDA, Vulkan sau procesor) și modelul potrivit."],
+  ["5. **Descărcarea modelului.** Se descarcă",
+    "6. **Descărcarea modelului.** Apeși **Descarcă tot**. Se descarcă"],
+  ["se reia de unde a rămas; la final, fișierul e verificat.",
+    "se reia de unde a rămas; la final, fișierul e verificat. Apoi aplicația face un test de viteză de câteva secunde. Dacă varianta aleasă nu merge bine, trece automat pe alta."],
+  ["6. **Turul aplicației.**",
+    "7. **Turul aplicației.**"],
+  ["## Cum funcționează licența {#licenta-pe-scurt}",
+    "## Dacă nu ești de acord cu citirea codurilor {#acordul}\n\nPoți folosi aplicația și fără acord:\n\n- merg biblioteca, editorul, exportul și transcrierile înregistrărilor de cel mult 5 minute;\n- proba de 30 de zile nu pornește, iar cheia de licență nu se poate activa;\n- te poți răzgândi oricând, din **Setări → Licență**. Tot acolo îți poți retrage acordul, cu **Retrag acordul**.\n\nAi deja o cheie activă și vrei să retragi acordul? Aplicația te întreabă întâi dacă eliberezi locul licenței. Alege **Eliberează locul și retrage** și notează cheia, altfel locul rămâne ocupat pe server.\n\n## Cum funcționează licența {#licenta-pe-scurt}"],
+  ["> Limita de 5 minute există **doar** fără licență, după încercare.",
+    "> Limita de 5 minute există **doar** fără licență: după încercare sau dacă nu ai dat acordul pentru codurile calculatorului."],
+  ["- Încercarea durează **30 de zile** de la activare",
+    "- Încercarea pornește după ce ești de acord cu citirea codurilor calculatorului. Durează **30 de zile** de la activare"],
+  ["- **Adaugă fișiere:** butonul deschide",
+    "- **Alege fișiere:** butonul deschide"],
+  ["- **Adaugă folder:** adaugă toate",
+    "- **Alege un folder întreg:** adaugă toate"],
+  ["Pentru fiecare fișier alegi **șablonul** (vezi mai jos), **limba** (română implicit, automată sau alta) și dacă vrei **vorbitori separați**. Apoi apeși **Transcrie** sau **Adaugă în coadă**.",
+    "Înainte să adaugi fișierele, la **Opțiuni pentru sarcinile noi**, alegi **șablonul** (vezi mai jos), **limba** (română implicit, automată sau alta) și dacă vrei **Separă vorbitorii**. Fișierele adăugate intră direct în **Coadă** și se transcriu pe rând."],
+  ["Poți modifica un șablon sau poți crea unul nou din **Setări → Șabloane → Șablon nou**, pornind de la unul existent.",
+    "Poți modifica un șablon sau poți crea unul nou: deschizi **Șabloane** din meniul aplicației și apeși **Șablon nou**. Cu **Duplică** pornești de la unul existent."],
+  ["Opțiunile sunt în **Setări → Curățare** și pot fi schimbate și pentru o singură transcriere:",
+    "Opțiunile sunt în **Setări → Curățare**:"],
+  ["**Textul brut se păstrează mereu.** Poți reaplica curățarea cu alte opțiuni sau o poți anula din editor (**Text → Arată textul brut**).",
+    "**Textul brut se păstrează mereu.** Butoanele sunt în editor, în panoul din dreapta. Dacă fereastra este îngustă, deschizi panoul cu **Unelte**.\n\n- **Arată textul brut** îți arată textul așa cum l-a dat motorul. Aici doar citești: nu se modifică și nu se salvează nimic. Revii cu **Înapoi la textul tău**.\n- **Refă curățarea din textul brut** face textul din nou, cu dicționarul și setările de acum. Corecturile făcute de mână se înlocuiesc, de aceea aplicația te întreabă întâi și păstrează o copie.\n- **Textul de dinainte** pune la loc copia aceea."],
+  ["Dicționarul (**Setări → Dicționar**) are două roluri:",
+    "Dicționarul (**Dicționar**, în meniul aplicației) are două roluri:"],
+  ["Din editor, selectezi un cuvânt și alegi **Adaugă în dicționar**.",
+    "Din editor, la **Caută și înlocuiește**, scrii cuvântul greșit și pe cel corect, apoi apeși **Adaugă în dicționar**."],
+  ["click pe numele vorbitorului → **Redenumește** („Pastor”",
+    "click pe numele vorbitorului, apoi scrii numele nou („Pastor”"],
+  ["click dreapta pe paragraf → **Schimbă vorbitorul**.",
+    "alegi vorbitorul din lista de lângă paragraf."],
+  ["- **reordonezi** prin tragere, schimbi **prioritatea**",
+    "- **reordonezi** cu săgețile **Mută mai sus** și **Mută mai jos**, schimbi **prioritatea**"],
+  ["titlu, sursă, durată, dată, șablon și stare. Poți **căuta în textul tuturor transcrierilor**, le poți redenumi, deschide în editor sau șterge (cu opțiunea de a păstra sau șterge și fișierul audio).",
+    "titlu, sursă, durată, dată și șablon. Poți **căuta în textul tuturor transcrierilor**, le poți redenumi, exporta, deschide în editor sau șterge.\n\n**Cum ștergi o transcriere:** apeși coșul din dreptul ei, apoi confirmi cu **Șterge**. Se șterg textul și copia de sunet păstrată de aplicație. La linkuri se șterge și fișierul descărcat. Înregistrarea ta originală rămâne unde este."],
+  ["Din editor sau din bibliotecă alegi **Export**:",
+    "Din editor sau din bibliotecă apeși **Exportă**:"],
+  ["selectezi mai multe transcrieri în bibliotecă → **Export** → alegi",
+    "selectezi mai multe transcrieri în bibliotecă → **Exportă selecția** → alegi"],
+  ["(**Setări → Licență → Cumpără**)",
+    "(**Setări → Licență → Cumpără licența pe viață**)"],
+  ["3. În aplicație: **Setări → Licență → Introdu cheia**, lipește cheia și apasă **Activează** (ai nevoie de internet).",
+    "3. În aplicație: **Setări → Licență → Introdu cheia**, lipește cheia și apasă **Activează** (ai nevoie de internet). Butonul merge numai după ce ești de acord cu citirea codurilor calculatorului; întrebarea este pe aceeași pagină."],
+  ["în același timp . Aplicația",
+    "în același timp. Aplicația"],
+  ["**Setări → Licență → Dezactivează pe acest calculator**",
+    "**Setări → Licență → Mută licența pe alt calculator**"],
+  ["- **Licență:** starea, zilele rămase, cheia, cumpărarea, dezactivarea pe acest calculator.",
+    "- **Licență:** starea, zilele rămase, cheia, cumpărarea, mutarea pe alt calculator și acordul pentru codurile calculatorului."],
+  ["- **Încercarea nu pornește.** Prima pornire are nevoie de internet.",
+    "- **Încercarea nu pornește.** Uită-te întâi în **Setări → Licență** dacă ai dat acordul pentru codurile calculatorului: fără el, proba nu pornește. Apoi, prima pornire are nevoie de internet."],
+];
 const INTERZIS = [/30 de minute (de transcriere )?pe zi/i, /30 minutes (of transcription )?(per|a) day/i, /0\.9\.6/, /\{\{[^}]*\}\}/];
 
 const LINKS = {
@@ -135,7 +197,12 @@ for (const d of DOCS) {
   if (!fs.existsSync(MANUAL)) problems.push(`lipsește ${MANUAL}`);
   else {
     const { meta, body: md0 } = frontMatter(fs.readFileSync(MANUAL, 'utf8').replace(/\r\n?/g, '\n'));
-    const md = resolveTemplates(corect(md0, 'manual.md'), out);
+    let md1 = corect(md0, 'manual.md');
+    for (const [din, inn] of CORECTURI_MANUAL) {
+      if (md1.split(din).length !== 2) problems.push(`manual.md: textul de corectat nu apare o singură dată: ${din.slice(0, 70)}`);
+      else md1 = md1.replace(din, () => inn);
+    }
+    const md = resolveTemplates(md1, out);
     const toc = [];
     const html = markdown(md, { toc });
     const tocHtml = `<nav class="toc" aria-label="Cuprins"><p>Cuprins</p><ol>${toc.map((t) => `<li><a href="#${t.id}">${t.text}</a></li>`).join('')}</ol></nav>`;

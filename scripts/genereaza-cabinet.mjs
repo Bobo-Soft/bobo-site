@@ -169,7 +169,8 @@ out('cabinet/ghid/index.html', {
 <section class="sec" id="pornire"><div class="wrap prose">
   <h2>2. Prima pornire</h2>
   <ol class="cab-pasi">
-    <li><b>Pornește proba.</b> Citești termenii, bifezi cele două acorduri și apeși „Pornește proba”. În timpul probei ai nevoie de internet doar acum. Cu licență, programul se conectează cel puțin o dată la 30 de zile. Nimic despre clienți nu se trimite.</li>
+    <li><b>Pornește proba.</b> Citești termenii și bifezi „Am citit și accept Termenii.” și „Sunt de acord cu citirea și trimiterea acestor coduri.” Codurile sunt ale calculatorului și țin evidența probei și a licenței. Apoi apeși „Pornește proba”. În timpul probei ai nevoie de internet doar acum. Cu licență, programul se conectează cel puțin o dată la 30 de zile. Nimic despre clienți nu se trimite.</li>
+    <li><b>Nu ești de acord cu citirea codurilor?</b> Apeși „Nu sunt de acord: mergi mai departe doar cu citire”. Atunci programul nu trimite nimic, dar proba nu pornește și nu poți face un cabinet nou. Poți deschide o copie de siguranță, o poți citi, tipări și exporta. Dacă pe calculator există deja date, butonul se numește „Nu sunt de acord: deschide dosarele doar pentru citire”. Te poți răzgândi oricând: apeși „Vezi termenii și dă acordul”.</li>
     <li><b>Creează cabinetul.</b> Scrii numele, alegi o parolă de cel puțin 10 caractere (o propoziție scurtă e foarte bună) și culorile.</li>
     <li><b>Tipărește codul de recuperare</b> și pune-l sub cheie, nu lângă calculator. Este singura cale de a intra dacă uiți parola.</li>
   </ol>
@@ -219,7 +220,7 @@ out('cabinet/ghid/index.html', {
   <ol class="cab-pasi">
     <li><b>Alege un loc în afara calculatorului.</b> Setări → Copii de siguranță → „Alege folderul”: un stick sau un disc extern. Un folder sincronizat online merge și el, dar citește întâi ce scrie acolo despre informarea clienților și contractul cu furnizorul. La fiecare închidere, programul pune acolo o copie completă și criptată.</li>
     <li><b>Ai șters ceva din greșeală?</b> Uită-te întâi în „Coș” și apasă „Refă”. Numai dacă nu este acolo: încui programul (Ctrl+L), apoi „Alte opțiuni” → „Revino la o stare anterioară” și alegi una dintre ultimele 30 de zile de lucru. Atenție: tot cabinetul revine la începutul acelei zile, iar ce ai scris după aceea nu mai apare. Starea de acum se păstrează în aceeași listă 30 de zile, ca să te poți întoarce.</li>
-    <li><b>Calculator nou.</b> Instalezi programul. Pe primul ecran apeși „Am deja o cheie”, bifezi cele două acorduri, scrii cheia și apeși „Activează”. Pe ecranul „Bine ai venit!” nu crea alt cabinet: apeși „Am deja o copie de siguranță”, alegi fișierul .bobocopie de pe stick și scrii parola din ziua copiei. La sfârșit compari ultimele numere de facturi și de registre cu hârtiile. Dacă nu ai cheia la îndemână, „Deschide o copie de siguranță (doar citire)” îți arată dosarele imediat.</li>
+    <li><b>Calculator nou.</b> Instalezi programul. Pe primul ecran apeși „Am deja o cheie”, bifezi cele două acorduri, scrii cheia și apeși „Activează”. Pe ecranul „Bine ai venit!” nu crea alt cabinet: apeși „Am deja o copie de siguranță”, apoi „Deschide o copie de siguranță (.bobocopie)”, alegi fișierul de pe stick, scrii parola din ziua copiei și apeși „Restaurează”. La sfârșit compari ultimele numere de facturi și de registre cu hârtiile. Dacă nu ai cheia la îndemână, apeși pe primul ecran „Nu sunt de acord: mergi mai departe doar cu citire”, apoi „Deschide o copie de siguranță (.bobocopie)”: vezi dosarele imediat, doar pentru citire.</li>
   </ol>
   <p class="notice"><b>O copie de pe același calculator nu te ajută dacă se strică discul sau se fură laptopul.</b> Pune una pe un stick chiar din prima zi.</p>
 </div></section>

@@ -211,7 +211,8 @@ out('haccp/ghid/index.html', {
 <section class="sec" id="pornire"><div class="wrap prose">
   <h2>2. Prima pornire</h2>
   <ol class="cab-pasi">
-    <li><b>Pornește proba.</b> Citești termenii, bifezi cele două acorduri și apeși „Pornește proba”. Proba are nevoie de internet la pornire. Nimic despre unitate sau angajați nu se trimite.</li>
+    <li><b>Pornește proba.</b> Citești termenii și bifezi „Am citit și accept Termenii.” și „Sunt de acord cu citirea și trimiterea acestor coduri.” Codurile sunt ale calculatorului și țin evidența probei și a licenței. Apoi apeși „Pornește proba”. Proba are nevoie de internet la pornire. Nimic despre unitate sau angajați nu se trimite.</li>
+    <li><b>Nu ești de acord cu citirea codurilor?</b> Apeși „Nu sunt de acord: mergi mai departe doar cu citire”. Atunci programul nu trimite nimic, dar proba nu pornește și nu poți adăuga nimic. Poți deschide o copie de siguranță, o poți citi, tipări și exporta. Dacă pe calculator există deja date, butonul se numește „Nu sunt de acord: deschide dosarele doar pentru citire”. Te poți răzgândi oricând: apeși „Vezi termenii și dă acordul”.</li>
     <li><b>Alege „O singură unitate” sau „Mai multe unități”.</b> A doua variantă este pentru consultanți și pentru firme cu mai multe puncte de lucru. O schimbi mai târziu din Setări, la „Câte unități ții”.</li>
     <li><b>Scrie numele, felul unității și parola.</b> Parola are cel puțin 10 caractere; o propoziție scurtă e foarte bună.</li>
     <li><b>Tipărește codul de recuperare</b> și pune-l sub cheie, nu lângă calculator. Este singura cale de a intra dacă uiți parola.</li>

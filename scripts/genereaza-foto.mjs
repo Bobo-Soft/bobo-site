@@ -287,7 +287,7 @@ ${GHIDURI.map(([slug, , titlu]) => `      <li><a href="ghiduri/${slug}/index.htm
         <thead><tr><th>Ce</th><th>Cum</th></tr></thead>
         <tbody>
           <tr><td>Prelucrarea pozelor</td><td class="yes">100% pe calculatorul tău. Toate modelele AI rulează local; nu există cloud.</td></tr>
-          <tr><td>Ce trimite aplicația pe internet</td><td>Doar la activare și la verificarea licenței: cheia și 3 coduri pseudonimizate ale calculatorului. Niciodată poze.</td></tr>
+          <tr><td>Ce trimite aplicația pe internet</td><td>Doar la activare și la verificarea licenței, după ce ești de acord: cheia, amprentele a 3 coduri ale calculatorului și versiunea programului. Niciodată poze.</td></tr>
           <tr><td>Certificarea</td><td>Opțională. Pe internet ajunge doar amprenta pozei (SHA-256), din care poza nu poate fi refăcută.</td></tr>
           <tr><td>Cont, reclame, abonament</td><td class="yes">Niciunul.</td></tr>
         </tbody>
@@ -454,7 +454,7 @@ function preturi() {
 function descarcare() {
   const rel = 'foto/descarcare/index.html';
   const R = '../../';
-  const body = cap('Descărcare', 'Descarcă BOBO Foto pentru Windows', 'Fișierul are 2,08 GB, pentru că are în el modelele AI care lucrează direct pe calculatorul tău. După instalare ai 30 de zile gratuit, cu toate funcțiile.') + `
+  const body = cap('Descărcare', 'Descarcă BOBO Foto pentru Windows', `Fișierul are ${fmtSize(cfg.descarcare.marime_octeti)}, pentru că are în el modelele AI care lucrează direct pe calculatorul tău. După instalare ai 30 de zile gratuit, cu toate funcțiile.`) + `
 <section class="sec" id="descarcare">
   <div class="wrap">
     ${descarcareHtml(R)}
@@ -479,7 +479,7 @@ function descarcare() {
         <ol class="vsteps">
           <li><div>Deschizi fișierul descărcat. Dacă apare <strong>„Windows a protejat computerul”</strong>, apeși „Mai multe informații”, apoi „Rulează oricum”.</div></li>
           <li><div>Alegi „Instalează doar pentru mine”, accepți licența și apeși Continuă până la Finalizează.</div></li>
-          <li><div>La prima pornire apeși „Pornește perioada de probă” sau lipești cheia.</div></li>
+          <li><div>La prima pornire apeși „Începe 30 de zile gratuit” sau „Am o cheie”. Aplicația te întreabă dacă ești de acord să citească codurile calculatorului, pentru probă și licență. Dacă alegi „Nu sunt de acord”, nu se trimite nimic, dar aplicația nu prelucrează poze.</div></li>
         </ol>
         <div class="cta" style="margin-top:18px"><a class="btn" href="../instalare/index.html">Tutorialul de instalare →</a><a class="btn ghost" href="../folosire/index.html">Cum se folosește →</a></div>
       </div>
@@ -494,7 +494,7 @@ function descarcare() {
     <p>Aplicația e doar pentru Windows. Pentru Mac, Android sau iPhone nu există o versiune.</p>
   </div>
 </section>`;
-  pagina(rel, 'Descarcă programul de reparat poze vechi | BOBO Foto', 'Descarcă BOBO Foto pentru Windows 10 și 11 (2,08 GB) și încearcă toate funcțiile 30 de zile, gratuit, fără card. Vezi cerințele și instalarea pe scurt.', body);
+  pagina(rel, 'Descarcă programul de reparat poze vechi | BOBO Foto', `Descarcă BOBO Foto pentru Windows 10 și 11 (${fmtSize(cfg.descarcare.marime_octeti)}) și încearcă toate funcțiile 30 de zile, gratuit, fără card. Vezi cerințele și instalarea pe scurt.`, body);
 }
 
 // ---------------------------------------------------------------- întrebări frecvente
@@ -509,7 +509,7 @@ function intrebari() {
 <section class="sec">
   <div class="wrap faq">
     <h2>Pozele și siguranța lor</h2>
-    ${q('pozele-pleaca', 'Pozele mele ajung pe internet?', '<p>Nu. Prelucrarea și toate modelele AI rulează pe calculatorul tău. Aplicația folosește internetul doar pentru licență (cheia și 3 coduri pseudonimizate ale calculatorului), niciodată pentru poze. La certificarea opțională pleacă doar amprenta pozei, din care poza nu poate fi refăcută.</p>')}
+    ${q('pozele-pleaca', 'Pozele mele ajung pe internet?', '<p>Nu. Prelucrarea și toate modelele AI rulează pe calculatorul tău. Aplicația folosește internetul doar pentru licență, după ce ești de acord (cheia, amprentele a 3 coduri ale calculatorului și versiunea programului), niciodată pentru poze. La certificarea opțională pleacă doar amprenta pozei, din care poza nu poate fi refăcută.</p>')}
     ${q('internet', 'Îmi trebuie internet ca să lucrez?', '<p>La pornirea probei sau la activare, apoi rar, pentru verificarea licenței: proba merge fără internet până la 7 zile, iar licența până la 12 luni de la ultima verificare. Pozele se lucrează oricum pe calculatorul tău. Există și activare complet fără internet, cu un cod de pe telefon.</p>')}
     ${q('blockchain', 'Pozele primesc semnătură în blockchain? Se vede pe poză?', '<p>Doar dacă vrei: după salvare apeși „Certifică lucrarea” și primești gratuit un certificat PDF și fișierul-dovadă .ots (OpenTimestamps, în Bitcoin). Certificatul îl vezi, îl tipărești și îl poți arăta oricui: <a href="../exemple/04-restaurata-color.jpg.certificat.pdf" target="_blank" rel="noopener">vezi un certificat real</a>.</p><p>Pe poză nu se pune niciun semn: orice semn i-ar schimba amprenta, iar dovada nu s-ar mai potrivi; în plus, un tablou nu trebuie să aibă semne pe el. Păstrează împreună poza, PDF-ul și fișierul .ots.</p>')}
     <h2>Poze vechi</h2>
@@ -703,10 +703,44 @@ ${continut[slug]}
 }
 
 // ---------------------------------------------------------------- tutoriale
+// Tutorialele din proiect (marketing/*.md) aduse la zi cu ecranele din 1.2.7 (bobo_foto/i18n/ro.json). Text exact, găsit o singură dată;
+// dacă sursa se schimbă, generatorul se oprește și perechea se scoate de aici. @GB@ = mărimea din config/foto.json.
+const CORECTURI_TUTORIALE = {
+  'tutorial-instalare.md': [
+    ["(installerul are 2,08 GB)",
+      "(installerul are @GB@)"],
+    ["`** (2,08 GB).",
+      "`** (@GB@)."],
+    ["  Ai nevoie de internet doar în acel moment.",
+      "  Ai nevoie de internet în acel moment."],
+    ["După ce pornești perioada de probă, aplicația îți confirmă:",
+      "**Acordul pentru codurile calculatorului.** Când apeși **Începe 30 de zile gratuit** sau activezi o cheie, aplicația te întreabă: „Ești de acord să citim codurile calculatorului?”. Codurile țin evidența probei și a calculatoarelor pe care merge cheia. Pe server ajung numai amprentele lor, versiunea programului și, dacă ai, cheia. Pozele nu se trimit.\n\n- **Da, sunt de acord:** proba pornește sau cheia se activează.\n- **Nu sunt de acord:** nu se citește și nu se trimite nimic. Aplicația se deschide, dar nu prelucrează poze.\n\nTe poți răzgândi oricând, din **Licență → Acordul pentru codurile calculatorului**.\n\nDupă ce pornești perioada de probă, aplicația îți confirmă:"],
+    ["aplicația se deschide, dar nu salvează poze până nu pornești",
+      "aplicația se deschide, dar nu prelucrează poze până nu pornești"],
+    ["„Perioada de probă a fost folosită pe acest calculator”",
+      "„Perioada de probă gratuită a fost deja folosită pe acest calculator”"],
+    ["| „Nu e destul spațiu pe disc” |",
+      "| Nu este destul loc pe disc |"],
+  ],
+  'tutorial-folosire.md': [
+    ["**Îmi scrie „Fișierul nu încape în Canva”.**",
+      "**Îmi scrie „Canva nu acceptă fișiere peste 50 MB”.**"],
+    ["**Îmi scrie „Nu am destulă memorie”.**",
+      "**Îmi scrie „Poza e prea mare pentru memoria calculatorului”.**"],
+    ["**Îmi scrie „Nu e destul spațiu pe disc”.**",
+      "**Îmi scrie „Nu e destul loc pe disc”.**"],
+    ["Eliberează spațiu sau salvează pe alt disc.",
+      "Eliberează spațiu, alege alt folder sau un tablou mai mic."],
+  ],
+};
 function tutorial(fisier, rel, video, title, descriere) {
   const R = '../../';
   if (!fs.existsSync(path.join(SRC, 'marketing', fisier))) return pastreaza(rel, title, descriere);
-  const md = fs.readFileSync(path.join(SRC, 'marketing', fisier), 'utf8');
+  let md = fs.readFileSync(path.join(SRC, 'marketing', fisier), 'utf8').replace(/\r\n?/g, '\n');
+  for (const [din, inn] of CORECTURI_TUTORIALE[fisier] || []) {
+    if (md.split(din).length !== 2) throw new Error(`${fisier}: textul de corectat nu apare o singură dată: ${din.slice(0, 70)}`);
+    md = md.replace(din, () => inn.replace('@GB@', fmtSize(cfg.descarcare.marime_octeti)));
+  }
   const { titlu, corp } = fara_titlu(md);
   let html = markdown(imagini(corp, R), { headingOffset: 0 });
   // descărcarea: link direct către fișierul de pe server

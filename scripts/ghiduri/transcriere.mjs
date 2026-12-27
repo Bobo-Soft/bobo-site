@@ -45,7 +45,7 @@ ${tabel(['Transcrierea', 'Procesul-verbal'], [
 <h2>Cum te ajută BOBO Transcriere</h2>
 <p><a href="../../index.html">BOBO Transcriere</a> face partea de ascultat și scris. Rezumatul și hotărârile le scrii tu.</p>
 <ol>
-<li>Tragi fișierul în program. Alegi șablonul <strong>General</strong> sau <strong>Conferință</strong> și pornești separarea vorbitorilor. Dacă știi câți au fost, scrii numărul.</li>
+<li>Alegi șablonul <strong>General</strong> sau <strong>Conferință</strong> și pornești separarea vorbitorilor. Dacă știi câți au fost, alegi numărul. Apoi tragi fișierul în program.</li>
 <li>În dicționarul personal treci numele participanților și prescurtările voastre.</li>
 <li>Redenumești „Vorbitor 1” în „Președinte” sau cu numele omului. Se schimbă în tot documentul.</li>
 <li>Cu Ctrl + F cauți cuvintele de mai sus. Dai clic pe un cuvânt și auzi exact acel moment.</li>
@@ -96,9 +96,9 @@ ${tabel(['', 'Dictare', 'Transcrierea unui fișier'], [
 <h2>Cum obții un document Word dintr-o înregistrare</h2>
 <p><a href="../../index.html">BOBO Transcriere</a> este un program pentru Windows care transcrie fișiere audio și video și linkuri. Pornește de la o înregistrare existentă, deci nu înlocuiește dictarea.</p>
 <ol>
-<li>Tragi fișierul în fereastră: MP3, WAV, M4A, MP4 și alte formate uzuale.</li>
 <li>Lași limba română, care este implicită, și alegi un șablon.</li>
-<li>Apeși <strong>Transcrie</strong>. Vezi cât a mai rămas.</li>
+<li>Tragi fișierul în fereastră: MP3, WAV, M4A, MP4 și alte formate uzuale.</li>
+<li>Transcrierea pornește singură. În <strong>Coadă</strong> vezi cât a mai rămas.</li>
 <li>Corectezi în editor: dai clic pe un cuvânt și îl auzi.</li>
 <li>Exporți în DOCX și deschizi documentul în Word, ca pe oricare altul.</li>
 </ol>
@@ -125,10 +125,10 @@ ${tabel(['', 'Dictare', 'Transcrierea unui fișier'], [
 <p>Folosește varianta cu vocile cele mai curate. Dacă ai montajul fără muzică, transcrie-l pe acela: muzica de sub voci scade precizia. La înregistrare, un microfon pentru fiecare om și mai puține vorbe suprapuse ajută mai mult decât orice corectură de după.</p>
 <h2>Transcrierea, pas cu pas</h2>
 <ol>
-<li>Tragi fișierul episodului în <a href="../../index.html">BOBO Transcriere</a>. Merg MP3, WAV, M4A, dar și fișierele video.</li>
+<li>În <a href="../../index.html">BOBO Transcriere</a> treci în dicționarul personal numele invitatului, al emisiunii și termenii din subiect.</li>
 <li>Alegi șablonul <strong>Podcast</strong>. Are vorbitorii separați și paragrafe scurte, pe replici.</li>
-<li>Scrii câți vorbitori sunt, dacă știi. Este mai precis decât numărarea automată.</li>
-<li>În dicționarul personal treci numele invitatului, al emisiunii și termenii din subiect.</li>
+<li>Alegi câți vorbitori sunt, dacă știi. Este mai precis decât numărarea automată.</li>
+<li>Tragi fișierul episodului în fereastră. Merg MP3, WAV, M4A, dar și fișierele video. Transcrierea pornește singură.</li>
 <li>După transcriere, schimbi „Vorbitor 1” și „Vorbitor 2” cu numele oamenilor. Se modifică peste tot.</li>
 <li>Asculți pasajele nesigure: dai clic pe un cuvânt și redarea pornește de acolo.</li>
 </ol>
