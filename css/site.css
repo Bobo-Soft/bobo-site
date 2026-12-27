@@ -10,7 +10,7 @@
 }
 :root[data-style="vintage"]{
   --bg:#efe4cb; --bg2:#e6d6b4; --surface:rgba(255,250,235,.55); --line:rgba(90,52,120,.28);
-  --fg:#2c1840; --muted:#5e4a6e; --gold:#9a6f22; --gold2:#7a5418; --ink:#f6eedb;
+  --fg:#2c1840; --muted:#5e4a6e; --gold:#7a5418; --gold2:#7a5418; --ink:#f6eedb;
   --accent-bg:linear-gradient(135deg,#4b2a70 0%,#2E1248 100%);
   --display:"Cormorant Garamond",Georgia,serif; --body:"EB Garamond",Georgia,serif; --label:"Cormorant Garamond",Georgia,serif;
   --radius:3px; --shadow:0 2px 0 rgba(60,30,80,.15),0 10px 30px rgba(60,30,80,.12);

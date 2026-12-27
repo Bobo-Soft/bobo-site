@@ -19,18 +19,18 @@
         if (!res.ok || !res.j.ok) { say((res.j && res.j.message) || 'Cererea nu a putut fi trimisă. Încearcă din nou sau scrie-ne pe email.', true); return; }
         var cand = new Date(res.j.primit_la).toLocaleString('ro-RO', { timeZone: 'Europe/Bucharest' });
         var text = [
-          'Confirmarea cererii de retragere - BAC Istorie cu BOBO',
-          'Numarul cererii: ' + res.j.numar,
-          'Primita la: ' + cand + ' (ora Romaniei)',
+          'Confirmarea cererii de retragere: BAC Istorie cu BOBO',
+          'Numărul cererii: ' + res.j.numar,
+          'Primită la: ' + cand + ' (ora României)',
           'Nume: ' + d.nume,
           'Email: ' + d.email,
           d.cheie ? 'Cheia: ' + d.cheie : '',
-          d.data_platii ? 'Data platii: ' + d.data_platii : '',
+          d.data_platii ? 'Data plății: ' + d.data_platii : '',
           d.mesaj ? 'Mesaj: ' + d.mesaj.replace(/\s+/g, ' ') : '',
           '',
-          'Ti-ai exercitat dreptul de retragere din contractul privind versiunea completa BAC Istorie cu BOBO.',
-          'Rambursam toti banii prin Stripe, pe aceeasi cale de plata, in cel mult 14 zile de la primirea cererii; cheia se dezactiveaza.',
-          'Furnizor: Denciut Grigore Bogdan I.I., CUI 42531849, Baia Mare; grigore.bobo.d@gmail.com.'
+          'Ți-ai exercitat dreptul de retragere din contractul privind versiunea completă BAC Istorie cu BOBO.',
+          'Rambursăm toți banii prin Stripe, pe aceeași cale de plată, în cel mult 14 zile de la primirea cererii; cheia se dezactivează.',
+          'Furnizor: Denciuț Grigore Bogdan I.I., CUI 42531849, Baia Mare; grigore.bobo.d@gmail.com.'
         ].filter(function (x, i) { return x !== '' || i === 8; }).join('\r\n');
         f.hidden = true; gata.hidden = false;
         while (gata.firstChild) gata.removeChild(gata.firstChild);
@@ -38,7 +38,7 @@
         var p1 = document.createElement('p'); p1.textContent = 'Numărul cererii: ' + res.j.numar + ' · primită la ' + cand + ' (ora României).'; gata.appendChild(p1);
         var p2 = document.createElement('p'); p2.textContent = 'Îți trimitem confirmarea și pe email, la ' + d.email + ', în cel mult 24 de ore. Rambursăm toți banii în cel mult 14 zile de la primirea cererii, iar cheia se dezactivează.'; gata.appendChild(p2);
         var a = document.createElement('a'); a.className = 'btn ghost'; a.textContent = 'Descarcă confirmarea (.txt)';
-        a.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(text); a.download = 'BAC-Istorie-retragere-' + res.j.numar + '.txt'; gata.appendChild(a);
+        a.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent('\ufeff' + text); a.download = 'BAC-Istorie-retragere-' + res.j.numar + '.txt'; gata.appendChild(a);
         gata.setAttribute('tabindex', '-1'); gata.focus();
       })
       .catch(function () { btn.disabled = false; say('Nu am putut trimite cererea (fără internet?). Încearcă din nou sau scrie-ne pe email.', true); });

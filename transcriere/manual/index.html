@@ -26,8 +26,8 @@ var n=0;function g(){return F(u,o).catch(function(e){if(n>=5||navigator.onLine==
 if('serviceWorker'in navigator&&location.protocol==='https:')W.addEventListener('load',function(){(function s(n){navigator.serviceWorker.register('/sw.js').catch(function(){if(n)setTimeout(function(){s(n-1)},900)})})(5)});
 })();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Manual: cum transcrii audio și video | BOBO Transcriere</title>
-<meta name="description" content="Manualul BOBO Transcriere: prima pornire, fișiere și linkuri, șabloane, curățarea textului, dicționar, vorbitori, coadă, editor, export și activarea licenței.">
+<title>Manual de utilizare — BOBO Transcriere</title>
+<meta name="description" content="Manualul BOBO Transcriere: prima pornire, cum funcționează licența, încercarea gratuită, versiunea de test, textul de pe ecran (OCR), șablonul BOBO, fișiere și linkuri (YouTube, Facebook, Instagram, TikTok), șabloane, curățarea textului, dicționar, vorbitori, coadă, editor, export, activarea licenței.">
 <link rel="canonical" href="https://bobobrowser.eu/transcriere/manual/">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="stylesheet" href="/fonts/fonturi.css">
@@ -36,10 +36,10 @@ if('serviceWorker'in navigator&&location.protocol==='https:')W.addEventListener(
 <meta property="og:locale" content="ro_RO">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BOBO Soft">
-<meta property="og:title" content="Manual: cum transcrii audio și video | BOBO Transcriere">
-<meta property="og:description" content="Manualul BOBO Transcriere: prima pornire, fișiere și linkuri, șabloane, curățarea textului, dicționar, vorbitori, coadă, editor, export și activarea licenței.">
+<meta property="og:title" content="Manual de utilizare — BOBO Transcriere">
+<meta property="og:description" content="Manualul BOBO Transcriere: prima pornire, cum funcționează licența, încercarea gratuită, versiunea de test, textul de pe ecran (OCR), șablonul BOBO, fișiere și linkuri (YouTube, Facebook, Instagram, TikTok), șabloane, curățarea textului, dicționar, vorbitori, coadă, editor, export, activarea licenței.">
 <meta property="og:image" content="https://bobobrowser.eu/img/og-bobo-soft-2026.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" data-seo="fir">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BOBO Soft","item":"https://bobobrowser.eu/"},{"@type":"ListItem","position":2,"name":"BOBO Transcriere","item":"https://bobobrowser.eu/transcriere/"},{"@type":"ListItem","position":3,"name":"Manual de utilizare","item":"https://bobobrowser.eu/transcriere/manual/"}]}</script>
 </head>
 <body data-root="../../">
@@ -97,6 +97,7 @@ if('serviceWorker'in navigator&&location.protocol==='https:')W.addEventListener(
     <a href="../../transcriere/ghiduri/index.html">Ghiduri</a>
     <a href="../../transcriere/intrebari-frecvente/index.html">Întrebări frecvente</a>
     <a href="../../transcriere/legal/index.html">Legal</a>
+    <a href="../../transcriere/retragere/index.html">Retrage-te din contract</a>
   </div>
 </nav>
 <!-- /subnav -->
@@ -108,7 +109,7 @@ if('serviceWorker'in navigator&&location.protocol==='https:')W.addEventListener(
 <blockquote><p>Sfat: dacă ai un laptop, conectează-l la priză la prima pornire. Testul de viteză e mai corect, iar transcrierile lungi merg mai repede.</p></blockquote>
 <h2 id="licenta-pe-scurt">Cum funcționează licența</h2>
 <p>Pe scurt:</p>
-<div class="table-wrap"><table><thead><tr><th>Când</th><th>Ce poți face</th></tr></thead><tbody><tr><td><strong>Primele 30 de zile</strong></td><td>Totul, gratuit: toate funcțiile, înregistrări de orice lungime. Fără card și fără email.</td></tr><tr><td><strong>Cu licența pe viață</strong> (<span data-pret>29,90 € / 149 lei</span>, o singură plată)</td><td>Totul, pentru totdeauna, <strong>fără nicio limită de durată</strong> (și înregistrări de 10 ore sau mai mult), pe cel mult 3 calculatoare.</td></tr><tr><td><strong>După 30 de zile, fără licență</strong></td><td>Aplicația <strong>nu se blochează</strong>. Transcrii în continuare, dar doar înregistrări de <strong>cel mult 5 minute</strong> fiecare (vezi <a href="#modul-limitat">modul limitat</a>).</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Când</th><th>Ce poți face</th></tr></thead><tbody><tr><td><strong>Primele 30 de zile</strong></td><td>Totul, gratuit: toate funcțiile, înregistrări de orice lungime. Fără card și fără email.</td></tr><tr><td><strong>Cu licența pe viață</strong> (49,45 €, o singură plată)</td><td>Totul, pentru totdeauna, <strong>fără nicio limită de durată</strong> (și înregistrări de 10 ore sau mai mult), pe cel mult 3 calculatoare.</td></tr><tr><td><strong>După 30 de zile, fără licență</strong></td><td>Aplicația <strong>nu se blochează</strong>. Transcrii în continuare, dar doar înregistrări de <strong>cel mult 5 minute</strong> fiecare (vezi <a href="#modul-limitat">modul limitat</a>).</td></tr></tbody></table></div>
 <p>Licența se poate cumpăra <strong>oricând</strong>: în cele 30 de zile sau după. Nu ești obligat să cumperi.</p>
 <h2 id="incercarea-gratuita">Încercarea gratuită</h2>
 <ul><li>Încercarea durează <strong>30 de zile</strong> de la activare și include <strong>toate funcțiile</strong>, fără limită de minute.</li><li>Nu îți cerem email, card sau cont. Calculatorul e recunoscut printr-o amprentă pseudonimizată (hash-uri, fără numele tău), ca încercarea să nu poată fi repornită. Detalii în <a href="../../transcriere/legal/confidentialitate/index.html">politica de confidențialitate</a>.</li><li>Zilele rămase apar în colțul ferestrei („Probă gratuită: X zile rămase · Cumpără”) și în <strong>Setări → Licență</strong>.</li><li>Data de expirare vine de la server, semnată digital. Schimbarea ceasului calculatorului nu prelungește încercarea; dacă ceasul e dat mult înapoi, aplicația cere o reverificare online.</li></ul>
@@ -176,8 +177,8 @@ if('serviceWorker'in navigator&&location.protocol==='https:')W.addEventListener(
 <p>Opțiuni: cu sau fără <strong>marcaje de timp</strong>, cu sau fără <strong>numele vorbitorilor</strong>, cu sau fără <strong>antet</strong>, <strong>text curățat</strong> sau <strong>brut</strong>.</p>
 <p><strong>Exportul în bloc:</strong> selectezi mai multe transcrieri în bibliotecă → <strong>Export</strong> → alegi formatele și destinația (un folder sau o arhivă ZIP). Folderul implicit se setează în <strong>Setări → Export</strong>.</p>
 <h2 id="activarea-licentei">Activarea licenței</h2>
-<ol><li>Cumpără licența de pe pagina de <a href="../../transcriere/preturi/index.html">prețuri</a> sau din aplicație (<strong>Setări → Licență → Cumpără</strong>).</li><li>După plată, cheia apare pe pagina de confirmare: copiaz-o și păstreaz-o (chitanța vine pe email de la Stripe). Dacă o pierzi, scrie-ne de pe adresa folosită la plată. Arată astfel: <code>BOBO-XXXX-XXXX-XXXX-XXXX</code>.</li><li>În aplicație: <strong>Setări → Licență → Introdu cheia</strong>, lipește cheia și apasă <strong>Activează</strong> (ai nevoie de internet o singură dată).</li></ol>
-<p>Licența pe viață funcționează pe <strong>cel mult 3 calculatoare</strong> în același timp și <strong>funcționează offline</strong> după activare. Când există internet, aplicația verifică rar și discret dacă licența e validă. Nu trebuie să reinstalezi nimic, iar transcrierile rămân.</p>
+<ol><li>Cumpără licența de pe pagina de <a href="../../transcriere/preturi/index.html">prețuri</a> sau din aplicație (<strong>Setări → Licență → Cumpără</strong>).</li><li>După plată, cheia apare pe pagina de confirmare: copiaz-o și păstreaz-o (chitanța vine pe email de la Stripe). Dacă o pierzi, scrie-ne de pe adresa folosită la plată. Arată astfel: <code>BOBO-XXXX-XXXX-XXXX-XXXX</code>.</li><li>În aplicație: <strong>Setări → Licență → Introdu cheia</strong>, lipește cheia și apasă <strong>Activează</strong> (ai nevoie de internet).</li></ol>
+<p>Licența pe viață funcționează pe <strong>cel mult 3 calculatoare</strong> în același timp . Aplicația verifică licența la pornire și cel puțin o dată pe zi, când există internet. Fără internet merge aproximativ 2 zile de la ultima verificare; apoi, până te reconectezi, trece în modul limitat (înregistrări de cel mult 5 minute). Nu trebuie să reinstalezi nimic, iar transcrierile rămân.</p>
 <p><strong>Schimbi calculatorul?</strong> Pe cel vechi: <strong>Setări → Licență → Dezactivează pe acest calculator</strong>. Locul se eliberează și poți activa cheia pe cel nou.</p>
 <h2 id="setari">Setări utile</h2>
 <ul><li><strong>Transcriere:</strong> model (large-v3-turbo sau small), accelerare (automat, CUDA, Vulkan, procesor) și reluarea testului de viteză, limba implicită, numărul de fire de procesare.</li><li><strong>Interfață:</strong> limba, tema (întunecată sau luminoasă).</li><li><strong>Actualizări:</strong> automate sau manuale.</li><li><strong>Export:</strong> folderul implicit și șablonul BOBO pe DOCX și PDF.</li><li><strong>Licență:</strong> starea, zilele rămase, cheia, cumpărarea, dezactivarea pe acest calculator.</li><li><strong>Despre:</strong> versiunile componentelor, licențele terțe și documentele legale.</li></ul>
@@ -254,6 +255,9 @@ if('serviceWorker'in navigator&&location.protocol==='https:')W.addEventListener(
           <li><a href="../../ssm/termeni/index.html">Termeni BOBO SSM</a></li>
           <li><a href="../../haccp/termeni/index.html">Termeni BOBO HACCP</a></li>
           <li><a href="../../service/termeni/index.html">Termeni BOBO Service</a></li>
+          <li><a href="../../transcriere/retragere/index.html">Retrage-te din contract aici (BOBO Transcriere)</a></li>
+          <li><a href="../../foto/legal/termeni/index.html">Termeni BOBO Foto</a></li>
+          <li><a href="../../foto/retragere/index.html">Retrage-te din contract aici (BOBO Foto)</a></li>
           <li><a href="../../cabinet/retragere/index.html">Retrage-te din contract aici (BOBO Cabinet)</a></li>
           <li><a href="../../kineto/retragere/index.html">Retrage-te din contract aici (BOBO Kineto)</a></li>
           <li><a href="../../traducator/retragere/index.html">Retrage-te din contract aici (BOBO Traducător)</a></li>

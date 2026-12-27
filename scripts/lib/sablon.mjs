@@ -138,6 +138,7 @@ export const SUBNAV = {
       ['transcriere/ghiduri/index.html', 'Ghiduri'],
       ['transcriere/intrebari-frecvente/index.html', 'Întrebări frecvente'],
       ['transcriere/legal/index.html', 'Legal'],
+      ['transcriere/retragere/index.html', 'Retrage-te din contract'],
     ],
   },
   browser: {
@@ -161,6 +162,7 @@ export const SUBNAV = {
       ['foto/folosire/index.html', 'Cum se folosește'],
       ['foto/intrebari-frecvente/index.html', 'Întrebări'],
       ['foto/legal/index.html', 'Legal'],
+      ['foto/retragere/index.html', 'Retrage-te din contract'],
     ],
   },
   mypc: {

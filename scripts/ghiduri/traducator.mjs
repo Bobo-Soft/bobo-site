@@ -104,7 +104,7 @@ ${tabel(['Regula', 'Calculul', 'Pagini'], [
     titlu: 'Tarif traducător autorizat la instanțe, parchete și poliție: cum se calculează', scurt: 'Tarif traducător autorizat pentru instanțe',
     desc: 'Plata traducătorului autorizat la instanțe: tarifele din Ordinul 2907/C/2340/2020, de ce trebuie confirmate înainte, majorări și exemple de calcul.',
     lead: 'Când te cheamă o instanță, un parchet sau poliția, nu se aplică tariful biroului tău. Se aplică un ordin comun al ministrului justiției și al ministrului finanțelor.',
-    corp: `<p class="notice"><b>Cifrele de mai jos sunt din 2020 și nu am putut confirma că mai sunt în vigoare.</b> Legea 178/1997 prevede indexare anuală. Ministerul Justiției a pus în dezbatere un proiect cu 32,88 lei pe oră și 47,68 lei pe pagină, de la 1 ianuarie 2022. Nu am găsit nici dovada că a fost adoptat, nici un ordin mai nou, iar pe Portalul Legislativ textul din 2020 apare cu aceleași cifre. Înainte să ceri plata, întreabă grefa sau autoritatea care te-a chemat ce tarif aplică.</p>
+    corp: `<p class="notice"><b>Cifrele de mai jos sunt din 2020 și nu am putut confirma că mai sunt în vigoare.</b> Legea 178/1997 prevede indexare anuală. Ministerul Justiției a pus în dezbatere un proiect cu 32,88 lei pe oră și 47,68 lei pe pagină, de la 1 ianuarie 2022. Nu am găsit nici dovada că a fost adoptat, niciun ordin mai nou, iar pe Portalul Legislativ textul din 2020 apare cu aceleași cifre. Înainte să ceri plata, întreabă grefa sau autoritatea care te-a chemat ce tarif aplică.</p>
 <h2>Pe scurt: tarifele din ordinul din 2020</h2>
 ${tabel(['Ce faci', 'Tariful din 2020, fără TVA', 'Cum se socotește'], [
       ['Interpretare', '30,91 lei pe oră', 'cel puțin o oră, apoi din jumătate în jumătate de oră'],

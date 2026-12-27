@@ -60,14 +60,15 @@ function bakeDownloads(html) {
 }
 
 // blocurile ofertei: <!-- lansare:TIP -->…<!-- /lansare:TIP -->, cu TIP = banda | linie | linie-en | scurt
-function lansareBlock(tip, R) {
+function lansareBlock(tip, R, eng) {
   if (!lansareActiva) return '';
   const pana = esc(L.pana_la);
   // fără preț tăiat / „în loc de”: regula Omnibus (prețul anterior = cel mai mic din ultimele 30 de zile)
   const ro = `Preț de lansare: <strong>${esc(L.pret_ron)} / ${esc(L.pret_eur)}</strong> ${esc(L.text_ro)}. De la 1 ianuarie: ${esc(L.pret_normal_ron)} / ${esc(L.pret_normal_eur)}.`;
-  const en = `Launch price: <strong>${esc(L.pret_eur)}</strong> ${esc(L.text_en)}. From 1 January: ${esc(L.pret_normal_eur)}.`;
+  const euro = (p) => '€' + esc(p).replace(/[^\d,]/g, '').replace(',', '.');
+  const en = `Launch price: <strong>${euro(L.pret_eur)}</strong> ${esc(L.text_en)}. From 1 January: ${euro(L.pret_normal_eur)}.`;
   if (tip === 'banda') {
-    return `<div class="launch-bar" data-lansare-pana="${pana}" role="note"><div class="wrap"><span>${ro}</span> <a href="${R}transcriere/preturi/index.html">Vezi prețurile →</a></div></div>`;
+    return `<div class="launch-bar" data-lansare-pana="${pana}" role="note"><div class="wrap"><span>${eng ? en : ro}</span> <a href="${R}transcriere/preturi/index.html"${eng ? ' hreflang="ro"' : ''}>${eng ? 'See prices (in Romanian) →' : 'Vezi prețurile →'}</a></div></div>`;
   }
   if (tip === 'linie') return `<p class="launch-line" data-lansare-pana="${pana}">${ro}</p>`;
   if (tip === 'scurt') return `<span class="launch-line" data-lansare-pana="${pana}" data-i18n-html="trLaunch">${ro}</span>`;
@@ -76,7 +77,7 @@ function lansareBlock(tip, R) {
 
 function bakeLaunch(html, rel) {
   const R = rootPrefix(rel);
-  return html.replace(/<!-- lansare:([\w-]+) -->[\s\S]*?<!-- \/lansare:\1 -->/g, (_, tip) => `<!-- lansare:${tip} -->${lansareBlock(tip, R)}<!-- /lansare:${tip} -->`);
+  return html.replace(/<!-- lansare:([\w-]+) -->[\s\S]*?<!-- \/lansare:\1 -->/g, (_, tip) => `<!-- lansare:${tip} -->${lansareBlock(tip, R, rel.startsWith('transcriere/en/'))}<!-- /lansare:${tip} -->`);
 }
 
 function bakeBuy(html) {

@@ -14,7 +14,7 @@ import { markdown } from './lib/md.mjs';
 const SRC = process.env.BOBO_FOTO_SRC || 'F:/BOBO-OS/Bobo-foto';
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'config/foto.json'), 'utf8'));
 const API = 'https://bobobrowser.eu/api/foto';
-const SLOGAN = 'Pozele tale nu pleacă niciodată din calculator. Fără cloud, fără abonament. Internet doar o dată, la activare.';
+const SLOGAN = 'Pozele tale nu pleacă niciodată din calculator. Fără cloud, fără abonament. Internet doar pentru licență.';
 
 function write(rel, html) {
   const f = path.join(ROOT, rel);
@@ -109,7 +109,7 @@ function precomanda() {
 function butonCumpara() {
   return cfg.plata_deschisa
     ? `<a class="btn gold" href="${API}/cumpara" rel="noopener">Cumpără licența pe viață — ${PRET}</a>
-       <p class="mic" style="margin-top:8px">Plată sigură prin Stripe. Prin cumpărare accepți <a href="/foto/legal/termeni/">Termenii</a> și <a href="/foto/legal/eula/">Contractul de licență</a>. Banii înapoi în 14 zile, fără întrebări.</p>`
+       <p class="mic" style="margin-top:8px">Plată sigură prin Stripe. Prin cumpărare accepți <a href="/foto/legal/termeni/">Termenii</a> și <a href="/foto/legal/eula/">Contractul de licență</a>. Banii înapoi în 14 zile, fără întrebări: <a href="/foto/retragere/">Retrage-te din contract aici</a>. Consumatorii au și garanția legală de conformitate pentru conținut digital (OUG 141/2021).</p>`
     : precomanda();
 }
 
@@ -183,7 +183,7 @@ function acasa() {
         <a class="btn ghost" href="preturi/index.html">Prețuri</a>
       </div>
       <p class="price-line">${LINIE_PRET}</p>
-      <p class="note">Fără cloud, fără abonament. Internet doar o dată, la activare. Fără card și fără email pentru încercare.</p>
+      <p class="note">Fără cloud, fără abonament. Internet doar pentru licență. Fără card și fără email pentru încercare.</p>
     </div>
     <div class="hero-shot">
       <img src="img/poza-veche-inainte-dupa.jpg" alt="Poză veche zgâriată și aceeași poză reparată și colorată de BOBO Foto">
@@ -287,7 +287,7 @@ ${GHIDURI.map(([slug, , titlu]) => `      <li><a href="ghiduri/${slug}/index.htm
         <thead><tr><th>Ce</th><th>Cum</th></tr></thead>
         <tbody>
           <tr><td>Prelucrarea pozelor</td><td class="yes">100% pe calculatorul tău. Toate modelele AI rulează local; nu există cloud.</td></tr>
-          <tr><td>Ce trimite aplicația pe internet</td><td>Doar la activare și la verificarea licenței: cheia și 3 semne anonime ale calculatorului. Niciodată poze.</td></tr>
+          <tr><td>Ce trimite aplicația pe internet</td><td>Doar la activare și la verificarea licenței: cheia și 3 coduri pseudonimizate ale calculatorului. Niciodată poze.</td></tr>
           <tr><td>Certificarea</td><td>Opțională. Pe internet ajunge doar amprenta pozei (SHA-256), din care poza nu poate fi refăcută.</td></tr>
           <tr><td>Cont, reclame, abonament</td><td class="yes">Niciunul.</td></tr>
         </tbody>
@@ -424,7 +424,7 @@ function preturi() {
         <h2>Cum se face plata?</h2>
         <p>Prin Stripe, pagina securizată de plată, care se ocupă și de TVA și de chitanță. Plătești ${PRET} o singură dată, cu TVA inclus.</p>
         <p>Cheia de licență apare pe pagina de confirmare, imediat după plată, cu buton de copiere. Noteaz-o. Dacă o pierzi, scrie-ne și o recuperăm din plată.</p>
-        <p><strong>Banii înapoi în 14 zile, fără întrebări:</strong> ne scrii cu emailul folosit la plată și îți returnăm toată suma. Detalii în <a href="../legal/termeni/">Termeni și condiții</a>.</p>
+        <p><strong>Banii înapoi în 14 zile, fără întrebări:</strong> apeși <a href="../retragere/">Retrage-te din contract aici</a> sau ne scrii cu emailul folosit la plată și îți returnăm toată suma. Detalii în <a href="../legal/termeni/">Termeni și condiții</a>.</p>
       </div>
     </div>
   </div>
@@ -454,7 +454,7 @@ function preturi() {
 function descarcare() {
   const rel = 'foto/descarcare/index.html';
   const R = '../../';
-  const body = cap('Descărcare', 'Descarcă BOBO Foto pentru Windows', 'Fișierul are 2,2 GB, pentru că are în el modelele AI care lucrează direct pe calculatorul tău. După instalare ai 30 de zile gratuit, cu toate funcțiile.') + `
+  const body = cap('Descărcare', 'Descarcă BOBO Foto pentru Windows', 'Fișierul are 2,08 GB, pentru că are în el modelele AI care lucrează direct pe calculatorul tău. După instalare ai 30 de zile gratuit, cu toate funcțiile.') + `
 <section class="sec" id="descarcare">
   <div class="wrap">
     ${descarcareHtml(R)}
@@ -494,7 +494,7 @@ function descarcare() {
     <p>Aplicația e doar pentru Windows. Pentru Mac, Android sau iPhone nu există o versiune.</p>
   </div>
 </section>`;
-  pagina(rel, 'Descarcă programul de reparat poze vechi | BOBO Foto', 'Descarcă BOBO Foto pentru Windows 10 și 11 (2,2 GB) și încearcă toate funcțiile 30 de zile, gratuit, fără card. Vezi cerințele și instalarea pe scurt.', body);
+  pagina(rel, 'Descarcă programul de reparat poze vechi | BOBO Foto', 'Descarcă BOBO Foto pentru Windows 10 și 11 (2,08 GB) și încearcă toate funcțiile 30 de zile, gratuit, fără card. Vezi cerințele și instalarea pe scurt.', body);
 }
 
 // ---------------------------------------------------------------- întrebări frecvente
@@ -509,11 +509,11 @@ function intrebari() {
 <section class="sec">
   <div class="wrap faq">
     <h2>Pozele și siguranța lor</h2>
-    ${q('pozele-pleaca', 'Pozele mele ajung pe internet?', '<p>Nu. Prelucrarea și toate modelele AI rulează pe calculatorul tău. Aplicația folosește internetul doar pentru licență (cheia și 3 semne anonime ale calculatorului), niciodată pentru poze. La certificarea opțională pleacă doar amprenta pozei, din care poza nu poate fi refăcută.</p>')}
-    ${q('internet', 'Îmi trebuie internet ca să lucrez?', '<p>O dată, la pornirea probei sau la activare. Apoi lucrezi fără internet. Licența se reverifică discret o dată la 7 zile, când există internet. Există și activare complet fără internet, cu un cod de pe telefon.</p>')}
+    ${q('pozele-pleaca', 'Pozele mele ajung pe internet?', '<p>Nu. Prelucrarea și toate modelele AI rulează pe calculatorul tău. Aplicația folosește internetul doar pentru licență (cheia și 3 coduri pseudonimizate ale calculatorului), niciodată pentru poze. La certificarea opțională pleacă doar amprenta pozei, din care poza nu poate fi refăcută.</p>')}
+    ${q('internet', 'Îmi trebuie internet ca să lucrez?', '<p>La pornirea probei sau la activare, apoi rar, pentru verificarea licenței: proba merge fără internet până la 7 zile, iar licența până la 12 luni de la ultima verificare. Pozele se lucrează oricum pe calculatorul tău. Există și activare complet fără internet, cu un cod de pe telefon.</p>')}
     ${q('blockchain', 'Pozele primesc semnătură în blockchain? Se vede pe poză?', '<p>Doar dacă vrei: după salvare apeși „Certifică lucrarea” și primești gratuit un certificat PDF și fișierul-dovadă .ots (OpenTimestamps, în Bitcoin). Certificatul îl vezi, îl tipărești și îl poți arăta oricui: <a href="../exemple/04-restaurata-color.jpg.certificat.pdf" target="_blank" rel="noopener">vezi un certificat real</a>.</p><p>Pe poză nu se pune niciun semn: orice semn i-ar schimba amprenta, iar dovada nu s-ar mai potrivi; în plus, un tablou nu trebuie să aibă semne pe el. Păstrează împreună poza, PDF-ul și fișierul .ots.</p>')}
     <h2>Poze vechi</h2>
-    ${q('rambursare', 'Pot cere banii înapoi?', '<p>Da. În 14 zile de la cumpărare îți returnăm toată suma, fără să ne spui motivul: ne scrii pe email sau pe WhatsApp, cu emailul folosit la plată. Cheia se oprește, iar pozele salvate rămân ale tale. Vezi <a href="../legal/termeni/">Termeni și condiții</a>.</p>')}
+    ${q('rambursare', 'Pot cere banii înapoi?', '<p>Da. În 14 zile de la cumpărare îți returnăm toată suma, fără să ne spui motivul: apeși <a href="../retragere/">Retrage-te din contract aici</a> sau ne scrii pe email ori pe WhatsApp, cu emailul folosit la plată. Cheia se oprește, iar pozele salvate rămân ale tale. Vezi <a href="../legal/termeni/">Termeni și condiții</a>.</p>')}
     ${q('zgarieturi', 'Repară singur zgârieturile?', '<p>Le găsește singur și le marchează cu roșu, iar tu verifici înainte să le șteargă: ce nu e zgârietură ștergi cu radiera, ce a scăpat pictezi cu o pensulă mică. Așa nu „repară” din greșeală un detaliu adevărat, cum ar fi marginea unui guler. Petele mari și colțurile rupte le pictezi tu cu pensula.</p>')}
     ${q('scanare', 'Cum scanez o poză veche?', '<p>La 300–600 dpi, color (chiar dacă poza e alb-negru), fără „îmbunătățiri” automate ale scannerului. Dacă nu ai scanner, o fotografiezi cu telefonul, drept, la lumină naturală, fără bliț. Mai multe poze pe o pagină de album? Aplicația le taie singură.</p>')}
     ${q('colorare', 'Culorile din colorare sunt cele reale?', '<p>Nu neapărat. Culorile sunt ghicite de AI după ce e în poză: cerul, pielea și iarba ies de obicei firesc, dar hainele pot ieși în altă culoare decât erau. Poți salva și varianta necolorată.</p>')}
@@ -749,7 +749,7 @@ tutorial('tutorial-folosire.md', 'foto/folosire/index.html', 'reel-2-folosire',
 const DOC_LEGALE = [
   ['TERMENI.md', 'termeni', 'Termeni și condiții', 'Cumpărarea licenței BOBO Foto: prețul, plata prin Stripe, banii înapoi în 14 zile, garanția.'],
   ['EULA_ro.md', 'eula', 'Contractul de licență (EULA)', 'Contractul de licență pentru utilizatorul final BOBO Foto.'],
-  ['POLITICA_CONFIDENTIALITATE.md', 'confidentialitate', 'Politica de confidențialitate', 'Ce date prelucrează BOBO Foto: pozele rămân pe calculatorul tău; serverul de licențe primește doar o amprentă anonimizată.'],
+  ['POLITICA_CONFIDENTIALITATE.md', 'confidentialitate', 'Politica de confidențialitate', 'Ce date prelucrează BOBO Foto: pozele rămân pe calculatorul tău; serverul de licențe primește doar o amprentă pseudonimizată a calculatorului.'],
   ['TERMS_en.md', 'terms-en', 'Terms and Conditions (English)', 'BOBO Foto terms and conditions.'],
   ['EULA_en.md', 'eula-en', 'End User Licence Agreement (English)', 'BOBO Foto end user licence agreement.'],
   ['PRIVACY_en.md', 'privacy-en', 'Privacy Policy (English)', 'BOBO Foto privacy policy.'],

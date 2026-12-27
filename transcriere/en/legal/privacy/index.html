@@ -30,7 +30,7 @@ if('serviceWorker'in navigator&&location.protocol==='https:')W.addEventListener(
 <meta name="description" content="Privacy Policy — BOBO Transcriere, Denciuț Grigore Bogdan I.I., Baia Mare, Romania.">
 <link rel="canonical" href="https://bobobrowser.eu/transcriere/en/legal/privacy/">
 <link rel="alternate" hreflang="ro" href="https://bobobrowser.eu/transcriere/legal/confidentialitate/">
-<link rel="alternate" hreflang="en" href="https://bobobrowser.eu/transcriere/en/legal/privacy/">
+<link rel="alternate" hreflang="en" href="https://bobobrowser.eu/transcriere/en/legal/privacy/">
 <link rel="icon" href="../../../../favicon.ico" sizes="any">
 <link rel="stylesheet" href="/fonts/fonturi.css">
 <link rel="stylesheet" href="../../../../css/site.css">
@@ -41,7 +41,7 @@ if('serviceWorker'in navigator&&location.protocol==='https:')W.addEventListener(
 <meta property="og:title" content="Privacy Policy — BOBO Transcriere">
 <meta property="og:description" content="Privacy Policy — BOBO Transcriere, Denciuț Grigore Bogdan I.I., Baia Mare, Romania.">
 <meta property="og:image" content="https://bobobrowser.eu/img/og-bobo-soft-2026.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" data-seo="fir">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BOBO Soft","item":"https://bobobrowser.eu/"},{"@type":"ListItem","position":2,"name":"BOBO Transcriere","item":"https://bobobrowser.eu/transcriere/"},{"@type":"ListItem","position":3,"name":"Privacy Policy — BOBO Transcriere","item":"https://bobobrowser.eu/transcriere/en/legal/privacy/"}]}</script>
 </head>
 <body data-root="../../../../">
@@ -86,7 +86,7 @@ if('serviceWorker'in navigator&&location.protocol==='https:')W.addEventListener(
 </header>
 <!-- /antet -->
 <!-- #subnav -->
-<!-- lansare:banda --><div class="launch-bar" data-lansare-pana="2027-01-01T00:00:00+02:00" role="note"><div class="wrap"><span>Preț de lansare: <strong>149 lei / 29,90 €</strong> până pe 31 decembrie. De la 1 ianuarie: 248 lei / 49,45 €.</span> <a href="../../../../transcriere/preturi/index.html">Vezi prețurile →</a></div></div><!-- /lansare:banda -->
+<!-- lansare:banda --><div class="launch-bar" data-lansare-pana="2027-01-01T00:00:00+02:00" role="note"><div class="wrap"><span>Launch price: <strong>€29.90</strong> until 31 December. From 1 January: €49.45.</span> <a href="../../../../transcriere/preturi/index.html" hreflang="ro">See prices (in Romanian) →</a></div></div><!-- /lansare:banda -->
 <nav class="subnav" aria-label="Pagini BOBO Transcriere">
   <div class="wrap">
     <b>BOBO Transcriere</b>
@@ -99,12 +99,13 @@ if('serviceWorker'in navigator&&location.protocol==='https:')W.addEventListener(
     <a href="../../../../transcriere/ghiduri/index.html">Ghiduri</a>
     <a href="../../../../transcriere/intrebari-frecvente/index.html">Întrebări frecvente</a>
     <a href="../../../../transcriere/legal/index.html">Legal</a>
+    <a href="../../../../transcriere/retragere/index.html">Retrage-te din contract</a>
   </div>
 </nav>
 <!-- /subnav -->
 <main id="continut">
 <section class="sec"><div class="wrap"><p class="crumbs"><a href="../../../../transcriere/legal/index.html">← BOBO Transcriere — legal documents (Romanian index)</a></p><article class="prose legal"><h1 id="privacy-policy-bobo-transcriere">Privacy Policy — BOBO Transcriere</h1>
-<p>Version 1.2 · effective 24 December 2026</p>
+<p>Version 1.3 · effective 27 December 2026</p>
 <p><em>This is a translation. In case of discrepancy, the Romanian version prevails.</em></p>
 <h2 id="1-in-short">1. In short</h2>
 <ul><li><strong>Your audio and video files, links and transcripts are not sent to us.</strong> Transcription is done locally, on your computer.</li><li>The app has no advertising, telemetry or usage analytics.</li><li>Our license server receives a <strong>pseudonymised device fingerprint</strong> (SHA-256 hashes), the license state and, when a key is activated, the key and the computer name. With a license, the Application confirms the license with the server at every start (when online) and at least once a day. The raw values from which the fingerprint is computed <strong>are not sent</strong>.</li><li>For the free trial <strong>we do not ask for an email, name or card</strong>.</li><li>If you buy the license, payment is processed by <strong>Stripe</strong>, as merchant of record; only Stripe sees your card details. From Stripe we receive your email address and the order identifiers, so that we can deliver and recover your key and process refunds.</li><li>The test version does not use the license server and does not compute a fingerprint.</li></ul>
@@ -124,9 +125,9 @@ if('serviceWorker'in navigator&&location.protocol==='https:')W.addEventListener(
 <p>On the server we keep, linked to the fingerprint: the product, the license type and state (trial, limited, lifetime, promoter, revoked), the start, expiry and last-check dates, the license key (if any), the activated devices and the Application version. Basis: performance of the contract.</p>
 <p><strong>Periodic license check.</strong> With a lifetime license, the Application connects to the license server at every start, when internet is available, and at least once a day, to confirm that the license is still valid (for example, that it has not been refunded or revoked). Each check sends only the fingerprint hashes, the license key and the Application version. The license works without internet for up to about 2 days from the last successful check; after that, until it reconnects, the Application works in limited mode. Basis: performance of the contract.</p>
 <h3 id="3-4-technical-connection-data">3.4 Technical connection data</h3>
-<p>Like any server, the license server receives the <strong>IP address</strong> of the connection. We use it only for security (rate limiting, attack prevention) and keep it in technical logs for no more than 30 days. Basis: legitimate interest (security of the service).</p>
+<p>Like any server, the license server receives the <strong>IP address</strong> of the connection. We use it only for security (rate limiting, attack prevention); our server holds it in memory only and does not save it. Cloudflare infrastructure may keep technical logs for a short time, under its own policy. Basis: legitimate interest (security of the service).</p>
 <h3 id="3-5-buying-the-license">3.5 Buying the license</h3>
-<p>Payment is made on the <strong>Stripe</strong> checkout page, via the Stripe Managed Payments service. Stripe (the Stripe entity shown on the checkout page and on the receipt) acts as <strong>merchant of record</strong>: it concludes the sale, collects the payment, issues the receipt or invoice and handles VAT and other taxes. The receipt is sent to you by email by Stripe (through Link, Stripe's payment service). Card details are processed exclusively by Stripe; <strong>we neither see nor store them</strong>. Stripe is an independent controller for payment data, under its own privacy policy.</p>
+<p>Payment is made on the <strong>Stripe</strong> checkout page, via the Stripe Managed Payments service. Stripe (the Stripe entity shown on the checkout page and on the receipt) acts as <strong>merchant of record</strong>: it collects the payment, issues the receipt or invoice and handles VAT and other taxes. The receipt is sent to you by email by Stripe (through Link, Stripe's payment service). Card details are processed exclusively by Stripe; <strong>we neither see nor store them</strong>. Stripe is an independent controller for payment data, under its own privacy policy.</p>
 <p>From Stripe we receive: <strong>email address</strong>, the order and payment identifiers, the amount and currency paid, the product and, if you came through a promoter's link, the <strong>referral code</strong>. On the license server we keep them linked to the license key, together with its state (including revocation, after a refund or a payment dispute). We use them to deliver your key, including by email, together with the order confirmation, and resend it if you lose it, to provide support, to process refunds and to record the sale against the promoter's code. Basis: performance of the contract and legal obligations (accounting and tax records).</p>
 <h3 id="3-6-referral-code-on-the-website">3.6 Referral code on the website</h3>
 <p>If you arrive on the website through a referral link (<code>?ref=CODE</code>), the code is kept <strong>only in your browser</strong> (localStorage), for up to 60 days, and is added to the checkout link. The website uses no tracking or advertising cookies.</p>
@@ -140,7 +141,7 @@ if('serviceWorker'in navigator&&location.protocol==='https:')W.addEventListener(
 <ul><li><strong>GitHub</strong> (github.com): Application updates, the yt-dlp component and the data for recognising on-screen text;</li><li><strong>Hugging Face</strong> (huggingface.co): downloading the recognition models. The test version also reads the "Date" header from huggingface.co or github.com to learn the real date.</li></ul>
 <p>These services receive your IP address, as with any download.</p>
 <h2 id="5-how-long-we-keep-data">5. How long we keep data</h2>
-<div class="table-wrap"><table><thead><tr><th>Data</th><th>Period</th></tr></thead><tbody><tr><td>Fingerprint and trial state</td><td>as long as necessary to prevent a repeated trial, but no more than 3 years from the last activity</td></tr><tr><td>Fingerprint, computer name and data of a lifetime license</td><td>for the duration of the license, then no more than 1 year</td></tr><tr><td>Email and order data</td><td>as required by accounting and tax obligations, no more than 10 years from the end of the year of the order</td></tr><tr><td>Technical logs with IP</td><td>no more than 30 days</td></tr><tr><td>Support emails and log archives received</td><td>no more than 1 year after the request is resolved</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Data</th><th>Period</th></tr></thead><tbody><tr><td>Fingerprint and trial state</td><td>as long as necessary to prevent a repeated trial, but no more than 3 years from the last activity</td></tr><tr><td>Fingerprint, computer name and data of a lifetime license</td><td>for the duration of the license, then no more than 1 year</td></tr><tr><td>Email and order data</td><td>as required by accounting and tax obligations, no more than 10 years from the end of the year of the order</td></tr><tr><td>IP address</td><td>in memory only, while requests are being rate-limited; not saved</td></tr><tr><td>Withdrawal request sent from the page "Withdraw from the contract here" (name, email and, if you enter them, the key, the payment date and the message)</td><td>3 years after it is resolved, as proof</td></tr><tr><td>Support emails and log archives received</td><td>no more than 1 year after the request is resolved</td></tr></tbody></table></div>
 <h2 id="6-who-we-share-data-with">6. Who we share data with</h2>
 <ul><li><strong>Cloudflare, Inc.</strong>, as a processor: the license server runs on Cloudflare Workers and its data is stored in the Cloudflare D1 database; connections to the bobobrowser.eu website also pass through the Cloudflare network (CDN).</li><li><strong>GitHub, Inc.</strong>, as a processor: website hosting (GitHub Pages).</li><li><strong>Resend</strong> (Plus Five Five, Inc.), as a processor: sending the email with the license key and the order confirmation to the address used for payment. Resend keeps the sent message for a limited period, under its own policy.</li><li><strong>Stripe</strong>, for payments, as merchant of record and independent controller, under its own privacy policy.</li><li>Authorities, only where the law requires it.</li></ul>
 <p>Some of these providers are in the USA. Transfers outside the European Economic Area rely on the mechanisms provided by the GDPR: the adequacy decision on the EU–US Data Privacy Framework, for certified providers, or standard contractual clauses.</p>
@@ -224,6 +225,9 @@ if('serviceWorker'in navigator&&location.protocol==='https:')W.addEventListener(
           <li><a href="../../../../ssm/termeni/index.html">Termeni BOBO SSM</a></li>
           <li><a href="../../../../haccp/termeni/index.html">Termeni BOBO HACCP</a></li>
           <li><a href="../../../../service/termeni/index.html">Termeni BOBO Service</a></li>
+          <li><a href="../../../../transcriere/retragere/index.html">Retrage-te din contract aici (BOBO Transcriere)</a></li>
+          <li><a href="../../../../foto/legal/termeni/index.html">Termeni BOBO Foto</a></li>
+          <li><a href="../../../../foto/retragere/index.html">Retrage-te din contract aici (BOBO Foto)</a></li>
           <li><a href="../../../../cabinet/retragere/index.html">Retrage-te din contract aici (BOBO Cabinet)</a></li>
           <li><a href="../../../../kineto/retragere/index.html">Retrage-te din contract aici (BOBO Kineto)</a></li>
           <li><a href="../../../../traducator/retragere/index.html">Retrage-te din contract aici (BOBO Traducător)</a></li>

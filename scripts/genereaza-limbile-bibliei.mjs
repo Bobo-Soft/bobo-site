@@ -99,7 +99,7 @@ out('limbile-bibliei/index.html', {
     <div class="plan featured"><h2>Cursul complet</h2><p class="price">${LEI} lei <span class="muted small">/ ${EUR} €</span></p><p class="per">o singură plată, pentru ambele limbi · accesul nu expiră</p>
       <ul><li>Toate cele 44 de lecții, cu teste</li><li>Toate cele ${cuvinte} de cuvinte, cu repetare la timp</li><li>Toate cele ${gr.lecturi.length + eb.lecturi.length} texte de citit</li><li>Exercițiile de analiză</li><li>În cel mult 3 browsere: telefon, laptop, tabletă</li></ul>
       <div class="actions"><a class="btn gold" href="${COS}" rel="nofollow">Cumpără: ${LEI} lei / ${EUR} €</a>
-      <p class="guarantee"><strong>Ai 14 zile în care primești toți banii înapoi, fără să spui motivul</strong> (<a href="termeni/index.html">termeni</a>, pct. 8). Plata se face prin Stripe, cu TVA inclus: ${LEI} lei din România, ${EUR} € din alte țări. Cheia apare imediat după plată și vine și pe email. <a href="retragere/index.html">Retrage-te din contract aici</a>.</p></div></div>
+      <p class="guarantee"><strong>Ai 14 zile în care primești toți banii înapoi, fără să spui motivul</strong> (<a href="termeni/index.html">termeni</a>, pct. 8). Plata se face prin Stripe, cu TVA inclus: ${LEI} lei din România, ${EUR} € din alte țări. Cheia apare imediat după plată și vine și pe email. <a href="retragere/index.html">Retrage-te din contract aici</a>. Consumatorii au și garanția legală de conformitate pentru conținut digital (OUG 141/2021).</p></div></div>
   </div>
 </div></section>
 
