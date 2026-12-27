@@ -402,7 +402,7 @@
       const c = coada[0], v = c.v;
       const fata = c.invers ? el('div', { cls: 'fata', id: 'emeFata' }, bogat(v.g)) : el('div', { cls: 'fata', id: 'emeFata' }, cuv(v.t, 'mare'), butonVoce(v.t));
       const spate = el('div', { cls: 'spate', hidden: true }, c.invers ? cuv(v.t, 'mare') : el('b', null, bogat(v.g)), el('i', { text: v.r }), v.f && el('small', null, bogat(v.f)), el('small', { cls: 'muted', text: `apare de aproximativ ${nr(v.n, 'dată', 'ori')} în ${L === 'gr' ? 'Noul Testament' : 'Biblia ebraică'}` }));
-      const raspuns = (n) => { coada.shift(); if (!c.reluat) noteaza(v.id, n); if (n === 0) coada.push({ v, invers: false, reluat: true }); else gata++; arata(); };
+      const raspuns = (n) => { coada.shift(); if (!c.reluat) noteaza(v.id, n); else if (n) { const q = prog(), k = q.carti[v.id]; if (k && k.z <= ziua()) { k.z = ziua() + 1; salveaza(q); } } /* știut la reluare: revine mâine, pe aceeași treaptă */ if (n === 0) coada.push({ v, invers: false, reluat: true }); else gata++; arata(); };
       const note = el('div', { cls: 'eme-rand', hidden: true }, btn('Nu l-am știut', () => raspuns(0), 'btn ghost'), btn('L-am știut', () => raspuns(1), 'btn gold'), !c.reluat && btn('Foarte ușor', () => raspuns(2), 'btn ghost'));
       const vezi = btn('Arată răspunsul', () => { spate.hidden = false; note.hidden = false; vezi.hidden = true; note.children[1].focus({ preventScroll: true }); }, 'btn gold', { 'aria-describedby': 'emeFata' });
       cutie.append(el('p', { cls: 'muted', text: `${gata} din ${total}` }), el('div', { cls: 'eme-carton', 'aria-live': 'polite' }, fata, spate), vezi, note);

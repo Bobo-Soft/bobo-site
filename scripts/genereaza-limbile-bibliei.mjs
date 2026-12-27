@@ -44,8 +44,8 @@ out('limbile-bibliei/index.html', {
   <p class="erand"><a class="btn gold" href="aplicatie/index.html">Începe gratuit</a> <a class="btn ghost" href="#pret">Cursul complet: ${LEI} lei, o singură dată</a></p>
   <p class="price-line">Fără cont · fără card pentru lecțiile gratuite · fără abonament</p>
   <div class="efata">
-    <div class="card"><p class="muted small">Ioan 1:1</p><p class="v gr" lang="el">Ἐν ἀρχῇ ἦν ὁ Λόγος</p><p><i>en arkhē ēn ho logos</i></p><p>La început era Cuvântul</p></div>
-    <div class="card"><p class="muted small">Geneza 1:1</p><p class="v eb" lang="he" dir="rtl">בְּרֵאשִׁית בָּרָא אֱלֹהִים</p><p><i>bereșit bara elohim</i></p><p>La început a creat Dumnezeu</p></div>
+    <div class="card"><p class="muted small">Ioan 1:1</p><p class="v gr" lang="el">Ἐν ἀρχῇ ἦν ὁ Λόγος</p><p><i>En archḗ ḗn ho Lógos</i></p><p>La început era Cuvântul</p></div>
+    <div class="card"><p class="muted small">Geneza 1:1</p><p class="v eb" lang="he" dir="rtl">בְּרֵאשִׁית בָּרָא אֱלֹהִים</p><p><i>bəreshit bara elohim</i></p><p>La început a creat Dumnezeu</p></div>
   </div>
 </div></div>
 
