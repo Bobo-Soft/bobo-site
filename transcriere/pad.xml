@@ -17,9 +17,9 @@
 	</Company_Info>
 	<Program_Info>
 		<Program_Name>BOBO Transcriere</Program_Name>
-		<Program_Version>1.0.1</Program_Version>
+		<Program_Version>1.0.2</Program_Version>
 		<Program_Release_Month>12</Program_Release_Month>
-		<Program_Release_Day>21</Program_Release_Day>
+		<Program_Release_Day>27</Program_Release_Day>
 		<Program_Release_Year>2026</Program_Release_Year>
 		<Program_Cost_Other_Code>EUR</Program_Cost_Other_Code>
 		<Program_Cost_Other>49.45</Program_Cost_Other>
@@ -29,9 +29,9 @@
 		<Program_OS_Support>Windows 10,Windows 11</Program_OS_Support>
 		<Program_Language>Romanian,English</Program_Language>
 		<File_Info>
-			<File_Size_Bytes>111238420</File_Size_Bytes>
-			<File_Size_K>108631</File_Size_K>
-			<File_Size_MB>106.09</File_Size_MB>
+			<File_Size_Bytes>111336639</File_Size_Bytes>
+			<File_Size_K>108727</File_Size_K>
+			<File_Size_MB>106.18</File_Size_MB>
 		</File_Info>
 		<Program_Category_Class>Audio &amp; Multimedia::Speech</Program_Category_Class>
 	</Program_Info>
@@ -58,7 +58,7 @@ Use it only for content you have the right to process.</Char_Desc_2000>
 			<Application_XML_File_URL>https://bobobrowser.eu/transcriere/pad.xml</Application_XML_File_URL>
 		</Application_URLs>
 		<Download_URLs>
-			<Primary_Download_URL>https://github.com/Bobo-Soft/bobo-transcriere-releases/releases/download/v1.0.1/BOBO.Transcriere_1.0.1_x64-setup.exe</Primary_Download_URL>
+			<Primary_Download_URL>https://github.com/Bobo-Soft/bobo-transcriere-releases/releases/download/v1.0.2/BOBO.Transcriere_1.0.2_x64-setup.exe</Primary_Download_URL>
 		</Download_URLs>
 	</Web_Info>
 	<Permissions>
