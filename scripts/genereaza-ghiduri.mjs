@@ -192,7 +192,7 @@ ${tabel(['Nr.', 'Coloana', 'Ce scrii'], [
     citit: 'Am citit modelele pe site-ul Colegiului la 22 decembrie 2026. Exemplele cu cifre sunt ilustrative, nu recomandări de tratament.',
   },
   {
-    sec: 'transcriere', id: 'mesaj-vocal-whatsapp-in-text', data: '2026-12-23', img: 'transcriere/img/editor.jpg',
+    sec: 'transcriere', id: 'mesaj-vocal-whatsapp-in-text', data: '2026-12-23', img: 'transcriere/img/editor-podcast.jpg',
     titlu: 'Cum transformi un mesaj vocal WhatsApp în text, în română', scurt: 'Mesaj vocal WhatsApp în text, în română: cum faci',
     desc: 'Salvezi mesajul vocal din WhatsApp pe calculator (fișier OPUS sau OGG) și îl transformi în text în română, cu diacritice, fără să îl trimiți pe un site.',
     lead: 'Ai primit un mesaj vocal de zece minute și îți trebuie doar adresa din el? Îl salvezi pe calculator și îl citești.',
@@ -216,7 +216,7 @@ ${tabel(['Nr.', 'Coloana', 'Ce scrii'], [
     surse: [], citit: '',
   },
   {
-    sec: 'transcriere', id: 'transcriere-interviuri-licenta-cercetare', data: '2026-12-23', img: 'transcriere/img/editor.jpg',
+    sec: 'transcriere', id: 'transcriere-interviuri-licenta-cercetare', data: '2026-12-23', img: 'transcriere/img/editor-podcast.jpg',
     titlu: 'Cum transcrii interviurile pentru licență, disertație sau cercetare', scurt: 'Transcriere interviuri pentru licență și cercetare',
     desc: 'Transcrierea interviurilor pentru lucrarea de licență, disertație sau doctorat: acordul participanților, vorbitori separați, anonimizare și export în Word.',
     lead: 'Transcrisul de mână al interviurilor poate mânca săptămâni din lucrare. Iată cum lași calculatorul să facă prima variantă, iar tu rămâi cu verificarea.',

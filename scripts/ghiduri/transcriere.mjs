@@ -3,7 +3,7 @@ const tabel = (cap, randuri) => `<div class="table-wrap"><table><thead><tr>${cap
 
 export default [
   {
-    id: 'proces-verbal-sedinta-din-inregistrare', data: '2026-12-25', img: 'transcriere/img/editor.jpg',
+    id: 'proces-verbal-sedinta-din-inregistrare', data: '2026-12-25', img: 'transcriere/img/editor-podcast.jpg',
     titlu: 'Cum faci procesul-verbal al unei ședințe din înregistrarea audio', scurt: 'Proces-verbal de ședință din înregistrare',
     desc: 'Cum ajungi de la înregistrarea unei ședințe la procesul-verbal: ce notezi din timp, ce iei din transcriere, ce lași pe dinafară și un model simplu de urmat.',
     lead: 'O transcriere arată tot ce s-a spus. Un proces-verbal arată ce s-a discutat și ce s-a hotărât. Iată cum treci de la una la alta fără să asculți ședința de trei ori.',

@@ -31,7 +31,7 @@ const o = {
   },
   Program_Descriptions: { English: { Keywords: 'transcription, speech to text, Romanian, audio to text, subtitles, SRT, Whisper, offline', Char_Desc_45: 'Local audio and video transcription', Char_Desc_80: scurt, Char_Desc_2000: lung } },
   Web_Info: {
-    Application_URLs: { Application_Info_URL: T, Application_Order_URL: T + 'preturi/', Application_Screenshot_URL: T + 'img/editor.jpg', Application_Icon_URL: S + '/icon-192.png', Application_XML_File_URL: T + 'pad.xml' },
+    Application_URLs: { Application_Info_URL: T, Application_Order_URL: T + 'preturi/', Application_Screenshot_URL: T + 'img/editor-podcast.jpg', Application_Icon_URL: S + '/icon-192.png', Application_XML_File_URL: T + 'pad.xml' },
     Download_URLs: { Primary_Download_URL: d.url },
   },
   Permissions: { Distribution_Permissions: 'Catalogues may list the program and link to the official download free of charge. Hosting, selling or repackaging the installer needs our written permission.', EULA: T + 'en/legal/eula/' },
