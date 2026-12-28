@@ -275,7 +275,7 @@ function functii() {
     <ul class="feat">
       <li>Criptare cap‑la‑cap: ECDH P‑256 pentru chei noi la fiecare conectare, ChaCha20 pentru conținut, HMAC‑SHA256 pentru verificare. Un mesaj repetat, stricat sau sărit închide legătura.</li>
       <li>Codul de împerechere (20 de caractere) nu trece prin rețea. După 5 coduri greșite, adresa e blocată 15 minute.</li>
-      <li>După prima conectare criptată, aplicația refuză varianta necriptată pentru acel calculator. Un „calculator” fals dintr-o rețea străină nu primește nimic.</li>
+      <li>Legăturile necriptate sunt refuzate de amândouă, și în rețeaua casei. Un „calculator” fals dintr-o rețea străină nu primește nimic.</li>
       <li>Fără cont, fără statistici. Programul de calculator are sub 200 KB și nu instalează nimic altceva.</li>
       <li>Fișierele publicate au amprentă SHA-256 și dovadă de dată OpenTimestamps (blockchain Bitcoin).</li>
     </ul>`, 'app-adauga', 'Ecranul de adăugare a unui calculator, cu cele două adrese') + `
@@ -330,7 +330,7 @@ function descarcare() {
           <li>Un calculator cu Windows 10 sau 11, pornit.</li>
           <li>Un telefon cu Android 7.0 sau mai nou. iPhone: în pregătire.</li>
           <li>La prima legare: telefonul lângă calculator, ca să scanezi codul QR de pe ecran.</li>
-          <li>Calculatorul pornit și conectat la internet, fără setări în router. Cât rulează, My PC Host nu îl lasă să intre singur în repaus.</li>
+          <li>Calculatorul pornit și conectat la internet, fără setări în router. Cât „Ține calculatorul treaz” este bifat în meniul iconiței mov, nu intră singur în repaus.</li>
           <li>Contul Windows pe care îl folosești zi de zi să fie de administrator. Dacă la instalare tastezi parola altui cont, programul se leagă de acel cont.</li>
         </ul>
         <p><a href="${R}mypc/ghid/My-PC-Ghid-de-la-zero.pdf">Ghidul complet (PDF)</a> · <a href="${R}mypc/ghid/My-PC-Tutorial-instalare.pdf">Instalarea (PDF)</a> · <a href="${R}mypc/ghid/My-PC-Tutorial-utilizare.pdf">Folosirea (PDF)</a></p>
@@ -451,7 +451,7 @@ ${GHIDURI.map(([slug, cine, titlu, rez]) => `  <div class="box"><div class="eyeb
       <h2>Din oraș</h2>
       <p>Merge și pe date mobile sau pe alt Wi‑Fi, criptat cap‑la‑cap, fără setări în router. <a href="${R3}mypc/instalare/index.html#partea-6">De oriunde</a>.</p>
       <h2>Ca să nu adoarmă calculatorul</h2>
-      <p>Cât rulează, My PC Host nu lasă calculatorul să intre singur în repaus. Un laptop poate adormi totuși când închizi capacul sau când merge pe baterie: ține-l la priză, cu capacul deschis. Monitorul poate fi stins.</p>`,
+      <p>Cât „Ține calculatorul treaz” este bifat în meniul iconiței mov, nu intră singur în repaus. Un laptop poate adormi totuși când închizi capacul sau când merge pe baterie: ține-l la priză, cu capacul deschis. Monitorul poate fi stins.</p>`,
     'siguranta-datelor': `
       <p>Cele mai multe programe de control de la distanță îți cer un cont și trec prin serverele firmei care le face. My PC nu are cont. Acasă, telefonul vorbește direct cu calculatorul. Plecat, cele două se leagă tot direct, prin internet, criptat. Ca să se găsească, își lasă adresa, criptată, în agenda publică a programelor BitTorrent (DHT); doar telefonul tău, care are codul, o poate citi. My PC nu descarcă și nu distribuie fișiere.</p>
       <figure class="figure"><img src="${R3}mypc/img/tut/schema-punct.jpg" alt="Acasă, telefonul vorbește direct cu calculatorul; plecat, tot direct, prin internet, criptat cap-la-cap" loading="lazy"></figure>
@@ -462,8 +462,8 @@ ${GHIDURI.map(([slug, cine, titlu, rez]) => `  <div class="box"><div class="eyeb
       <h2>Ce mai te apără</h2>
       <ul class="feat">
         <li>5 coduri greșite blochează adresa respectivă 15 minute.</li>
-        <li>Din afara casei se acceptă doar legături criptate, numai cu codul tău. Accesul de oriunde se oprește dintr-un clic pe calculator.</li>
-        <li>După prima conectare criptată, aplicația nu mai acceptă acel calculator necriptat: un „calculator” fals dintr-o rețea străină nu primește nimic.</li>
+        <li>Se acceptă doar legături criptate, de oriunde ar veni, numai cu codul tău. Accesul de oriunde se oprește dintr-un clic pe calculator.</li>
+        <li>Nici aplicația nu acceptă o legătură necriptată: un „calculator” fals dintr-o rețea străină nu primește nimic.</li>
         <li>Blocarea automată încuie calculatorul când pleci.</li>
         <li>Cod nou oricând: clic dreapta pe iconița de lângă ceas → „Cod nou de împerechere”. Telefoanele vechi nu mai pot intra.</li>
         <li>Fișierele publicate au amprentă SHA-256 și dovadă de dată în blockchain: știi sigur că ai exact ce am publicat noi.</li>
@@ -551,7 +551,7 @@ ${GHIDURI.map(([slug, cine, titlu, rez]) => `  <div class="box"><div class="eyeb
       <p><strong>Atenție:</strong> când pui un timp mai mare decât 0, Windows închide forțat programele deschise la final, fără să te întrebe. Salvează tot înainte. Pentru orice alt interval, înmulțești minutele cu 60: două ore înseamnă 7200.</p>
       <p class="small muted">Sursa comenzilor: <a href="https://github.com/MicrosoftDocs/windowsserverdocs/blob/main/WindowsServerDocs/administration/windows-commands/shutdown.md" rel="noopener">documentația Microsoft pentru shutdown</a>, versiunea din 1 mai 2025, citită la 25 decembrie 2026.</p>
       <h2>Îl poți și porni de pe telefon?</h2>
-      <p>Cu My PC, nu. După oprire, programul de pe calculator nu mai rulează și nu are cine să primească comanda. Nici din repaus nu răspunde. Dacă știi că mai ai nevoie de calculator în ziua aceea, lasă-l pornit și stinge doar monitorul. My PC Host nu îl lasă să intre singur în repaus.</p>
+      <p>Cu My PC, nu. După oprire, programul de pe calculator nu mai rulează și nu are cine să primească comanda. Nici din repaus nu răspunde. Dacă știi că mai ai nevoie de calculator în ziua aceea, lasă-l pornit și stinge doar monitorul. Cât „Ține calculatorul treaz” este bifat în meniul iconiței mov, nu intră singur în repaus.</p>
       <h2>Înainte să apeși „Oprește”</h2>
       <ul class="feat">
         <li>Mai folosește cineva calculatorul? Oprirea îl prinde în mijlocul lucrului.</li>
@@ -587,7 +587,7 @@ function intrebari() {
     ${q('sunet', 'Aud sunetul calculatorului pe telefon?', '<p>Nu. My PC trimite imaginea, nu sunetul. Sunetul rămâne la calculator.</p>')}
     <h2>Siguranța</h2>
     ${q('date', 'Unde ajung datele mele?', '<p>La noi, nicăieri. Nu există cont. Acasă, telefonul vorbește direct cu calculatorul; plecat, vorbește tot direct cu el, prin internet, criptat. <a href="../confidentialitate/index.html">Politica de confidențialitate</a>.</p>')}
-    ${q('criptare', 'Este criptată legătura?', '<p>Da, cap‑la‑cap: chei noi la fiecare conectare (ECDH P‑256), conținut criptat cu ChaCha20 și verificat cu HMAC‑SHA256. Codul de împerechere nu circulă niciodată prin rețea. În colțul ecranului, lacătul arată că legătura e criptată; „⚠ necriptat” înseamnă că programul de pe calculator e vechi și trebuie actualizat.</p>')}
+    ${q('criptare', 'Este criptată legătura?', '<p>Da, cap‑la‑cap: chei noi la fiecare conectare (ECDH P‑256), conținut criptat cu ChaCha20 și verificat cu HMAC‑SHA256. Codul de împerechere nu circulă niciodată prin rețea. O legătură necriptată este refuzată, și în rețeaua casei. Dacă aplicația de pe telefon este mai veche de 1.1.0, actualizeaz-o.</p>')}
     ${q('cod-dat', 'Am dat codul cuiva din greșeală. Ce fac?', '<p>Pe calculator: clic dreapta pe iconița My PC de lângă ceas → „Cod nou de împerechere”. Telefoanele care știau codul vechi nu mai pot intra.</p>')}
     ${q('vede-cineva', 'Vede cineva din cameră ce fac?', '<p>Da. Lucrezi pe ecranul real: cursorul și ferestrele se mișcă pe monitor. De aceea My PC e pentru calculatoarele tale, nu pentru ale altora fără acordul lor.</p>')}
     ${q('blockchain', 'Ce e dovada din blockchain de la descărcare?', '<p>Un fișier .ots (OpenTimestamps) care arată că exact acel fișier exista la data publicării, ancorat în blockchain-ul Bitcoin. Îl verifici gratuit pe opentimestamps.org. Pe internet a ajuns doar amprenta fișierului.</p>')}
@@ -595,8 +595,8 @@ function intrebari() {
     ${q('nu-raspunde', 'Scrie „Calculatorul nu răspunde”. Ce fac?', '<p>Verifică: calculatorul e pornit, nu doarme și are internet. Cineva trebuie să fie intrat în contul Windows, iar în meniul iconiței mov „Acces de oriunde” trebuie să fie bifat. Pentru legătura de oriunde, și telefonul, și calculatorul au nevoie de versiunea 1.3.0 sau mai nouă.</p>')}
     ${q('afara', 'Merge din afara casei?', '<p>Da, de oriunde: pe date mobile (orice cartelă, și eSIM) sau pe alt Wi‑Fi, fără setări în router. Legi telefonul o dată cu codul QR de pe calculator și gata. <a href="../instalare/index.html#partea-6">Cum merge</a>.</p>')}
     ${q('cgnat', 'Furnizorul meu folosește CGNAT. Merge din afară?', '<p>De obicei, da. Telefonul și calculatorul își trimit pachete unul altuia în același timp, iar routerele lasă legătura să treacă. Dacă ambele rețele sunt foarte închise, legătura directă poate să nu reușească; aplicația îți spune și încerci din altă rețea.</p>')}
-    ${q('monitor', 'Pot stinge monitorul?', '<p>Da. Calculatorul trebuie doar să rămână pornit. Cât rulează, My PC Host nu îl lasă să intre singur în repaus; un laptop cu capacul închis sau pe baterie poate intra totuși.</p>')}
-    ${q('treaz', 'De ce nu mai intră calculatorul în repaus?', '<p>My PC Host îl ține treaz cât timp rulează, altfel nu l-ai mai găsi de pe telefon. Consumă deci curent și când nu lucrezi la el. Dacă nu vrei asta, închide programul din iconița mov → „Ieșire”; pornește din nou la următoarea intrare în Windows.</p>')}
+    ${q('monitor', 'Pot stinge monitorul?', '<p>Da. Calculatorul trebuie doar să rămână pornit. Cât „Ține calculatorul treaz” este bifat în meniul iconiței mov, nu intră singur în repaus; un laptop cu capacul închis sau pe baterie poate intra totuși.</p>')}
+    ${q('treaz', 'De ce nu mai intră calculatorul în repaus?', '<p>My PC Host îl ține treaz, altfel nu l-ai mai găsi de pe telefon. Consumă deci curent și când nu lucrezi la el. Dacă nu vrei asta: clic dreapta pe iconița mov și debifezi „Ține calculatorul treaz”. Cât doarme, calculatorul nu răspunde. Dacă ai închis programul cu „Ieșire”, îl pornești la loc din meniul Start: „My PC Host”.</p>')}
     ${q('blocat', 'Calculatorul s-a blocat singur și nu-l mai văd. De ce?', '<p>Ai pornit blocarea automată: la deconectare, Windows trece la ecranul de blocare, iar ecranul de parolă nu se transmite. Cineva trebuie să-l deblocheze de la tastatură. Blocarea automată o oprești din „Modifică”.</p>')}
     ${q('parola', 'Calculatorul blocat îmi cere o parolă pe care n-o știu. Ce fac?', '<p>Repornește calculatorul: dacă Windows intră singur în cont la pornire, intră din nou fără parolă. Apoi instalează ultima versiune a programului de PC (1.1.1 sau mai nouă): pe un asemenea calculator nu mai blochează niciodată. Uneori parola contului e goală și ajunge să apeși Enter.</p>')}
     <h2>Instalarea</h2>
