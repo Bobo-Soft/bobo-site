@@ -142,7 +142,7 @@ out('kineto/index.html', {
 
 <section class="sec" id="ghiduri"><div class="wrap">
   <h2>Ghiduri utile pentru cabinet</h2>
-  <p><a href="ghiduri/registru-de-pacienti-fizioterapeut/index.html">Registrul de pacienți, coloană cu coloană</a> · <a href="ghiduri/fisa-de-evaluare-kinetoterapie/index.html">Fișa de evaluare în kinetoterapie</a> · <a href="ghiduri/acord-informat-kinetoterapie/index.html">Acordul informat</a> · <a href="ghiduri/plan-de-tratament-kinetoterapie/index.html">Planul de tratament</a> · <a href="ghiduri/goniometrie-durere-forta-cum-notezi/index.html">Goniometrie, durere și forță: cum le notezi</a></p>
+  <p><a href="ghiduri/registru-de-pacienti-fizioterapeut/index.html">Registrul de pacienți, coloană cu coloană</a> · <a href="ghiduri/fisa-de-evaluare-kinetoterapie/index.html">Fișa de evaluare în kinetoterapie</a> · <a href="ghiduri/acord-informat-kinetoterapie/index.html">Acordul informat</a> · <a href="ghiduri/plan-de-tratament-kinetoterapie/index.html">Planul de tratament</a> · <a href="ghiduri/goniometrie-durere-forta-cum-notezi/index.html">Goniometrie, durere și forță: cum le notezi</a> · <a href="ghiduri/program-exercitii-acasa-kinetoterapie/index.html">Foaia cu exerciții pentru acasă</a> · <a href="ghiduri/nota-de-sedinta-kinetoterapie/index.html">Nota de ședință</a> · <a href="ghiduri/pachet-sedinte-kinetoterapie/index.html">Pachetul de ședințe</a></p>
 </div></section>
 
 <section class="sec" id="descarca"><div class="wrap">

@@ -139,7 +139,7 @@ out('traducator/index.html', {
 
 <section class="sec" id="ghiduri"><div class="wrap">
   <h2>Ghiduri utile pentru traducători</h2>
-  <p><a href="ghiduri/formula-certificare-traducere/index.html">Formula de certificare a traducerii</a> · <a href="ghiduri/numarare-pagini-traducere/index.html">Cum se numără paginile unei traduceri</a> · <a href="ghiduri/tarif-traducator-autorizat-instante/index.html">Tariful pentru instanțe, parchete și poliție</a></p>
+  <p><a href="ghiduri/formula-certificare-traducere/index.html">Formula de certificare a traducerii</a> · <a href="ghiduri/numarare-pagini-traducere/index.html">Cum se numără paginile unei traduceri</a> · <a href="ghiduri/tarif-traducator-autorizat-instante/index.html">Tariful pentru instanțe, parchete și poliție</a> · <a href="ghiduri/traducere-autorizata-legalizata-apostila/index.html">Autorizată, legalizată sau cu apostilă</a> · <a href="ghiduri/registru-traducator-autorizat/index.html">Registrul traducătorului</a> · <a href="ghiduri/oferta-traducere-pret-termen/index.html">Oferta: preț și termen</a></p>
 </div></section>
 
 <section class="sec" id="descarca"><div class="wrap">

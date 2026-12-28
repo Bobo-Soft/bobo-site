@@ -155,6 +155,14 @@ const GHIDURI = [
     'Ordinea bună a pașilor, de la scanare la varianta color, și de ce culorile nu sunt neapărat cele adevărate.',
     'Cum colorezi o poză alb-negru veche',
     'Cum faci color o poză alb-negru: o scanezi corect, repari zgârieturile, refaci fața, apoi colorezi. Ce culori ghicește AI și ce trebuie să verifici tu.'],
+  ['scanare-poze-vechi-cu-telefonul', 'Poze vechi', 'Cum scanezi poze vechi cu telefonul, fără reflexii',
+    'Lumina, poziția telefonului, pozele din album și câți pixeli îți rămân pentru fiecare poză. Când ajunge telefonul și când merită scannerul.',
+    'Cum scanezi poze vechi cu telefonul',
+    'Cum fotografiezi pozele vechi de pe hârtie fără luciu și fără margini strâmbe, câți pixeli îți rămân pentru fiecare și când merită totuși un scanner.'],
+  ['poza-de-pe-whatsapp-pentru-tipar', 'Înainte de comandă', 'Poza primită pe WhatsApp e prea mică pentru tipar: ce faci',
+    'Cum ceri originalul, cât de mare poți tipări ce ai primit și când are rost să mărești poza.',
+    'Poză de pe WhatsApp, prea mică la tipar',
+    'Poza primită pe WhatsApp are pixeli puțini pentru un tablou? Cum ceri originalul, cât de mare o poți tipări așa cum e și când ajută mărirea cu un program.'],
 ];
 
 function cap(eyebrow, titlu, lead) {
@@ -537,7 +545,7 @@ function ghiduri() {
   const lista = GHIDURI.map(([slug, cine, titlu, rezumat]) => `
       <div class="box"><div class="eyebrow">${esc(cine)}</div><h3><a href="${slug}/index.html">${esc(titlu)}</a></h3><p>${esc(rezumat)}</p></div>`).join('');
   pagina('foto/ghiduri/index.html', 'Ghiduri: poze vechi, tablouri canvas, tipar | BOBO Foto', 'Ghiduri gratuite: cum repari și colorezi o poză veche, ce rezoluție trebuie pentru un tablou canvas, cum pregătești fișierul pentru tipografie sau Canva.',
-    cap('Ghiduri', 'Ghiduri BOBO Foto', 'Pentru fiecare fel de lucrare, pașii potriviți.') + `
+    cap('Ghiduri', 'Ghiduri BOBO Foto', 'Repari poze vechi, alegi mărimea unui tablou sau pregătești fișierul pentru tipografie. Pașii, cu numere și exemple.') + `
 <section class="sec"><div class="wrap"><div class="g3">${lista}
 </div></div></section>`);
 
@@ -547,15 +555,15 @@ function ghiduri() {
       <p>Ai o poză veche, din album sau dintr-o ramă: zgâriată, cu praf, poate îndoită sau îngălbenită. Iată cum o repari și o faci tablou, fără să plece de pe calculatorul tău.</p>
       ${demoPozaVeche(R3)}
       <h2>1. Scanează sau fotografiază poza</h2>
-      <p>Cel mai bine: scanner, 300–600 dpi, color (chiar dacă poza e alb-negru). Fără scanner: telefonul, drept deasupra pozei, la lumină naturală, fără bliț. Mai multe poze pe o pagină de album? Alege „✂️ Am scanat mai multe poze pe o pagină — taie-le”.</p>
+      <p>Cel mai bine: scanner, 300–600 dpi, color (chiar dacă poza e alb-negru). Fără scanner: telefonul, drept deasupra pozei, la lumină naturală, fără bliț (vezi <a href="../scanare-poze-vechi-cu-telefonul/index.html">cum scanezi poze vechi cu telefonul, fără reflexii</a>). Mai multe poze pe o pagină de album? Alege „✂️ Am scanat mai multe poze pe o pagină — taie-le”.</p>
       <h2>2. Zgârieturile și praful</h2>
       <p>Alege „Șterge ceva”, apoi <strong>🩹 Găsește zgârieturile și praful</strong>. Aplicația le marchează cu roșu. Verifică: ce nu e zgârietură ștergi cu Radiera, ce a scăpat sau e mai lat (un colț rupt, o pată) pictezi cu pensula. Apoi apasă „Șterge acum”.</p>
       <h2>3. Fețele</h2>
       <p>Alege „Refă fețele” și mută glisorul până arată firesc. Vezi înainte și după. Pozele foarte vechi arată bine cu o putere medie.</p>
       <h2>4. Culori (dacă vrei)</h2>
-      <p>Bifează „🎨 Colorează poza alb-negru”. Culorile sunt ghicite de AI: pielea și cerul ies de obicei firesc, hainele pot ieși în altă culoare decât erau. Poți salva ambele variante.</p>
+      <p>Bifează „🎨 Colorează poza alb-negru”. Culorile sunt ghicite de AI: pielea și cerul ies de obicei firesc, hainele pot ieși în altă culoare decât erau. Poți salva ambele variante. Detalii: <a href="../cum-colorezi-o-poza-alb-negru/index.html">cum colorezi o poză alb-negru</a>.</p>
       <h2>5. Tabloul</h2>
-      <p>„Fă un tablou”, alegi mărimea (verde = iese foarte bine), pânză sau hârtie, apoi Salvează: JPG pentru Canva sau TIFF pentru tipografie.</p>
+      <p>„Fă un tablou”, alegi mărimea (verde = iese foarte bine), pânză sau hârtie, apoi Salvează: JPG pentru Canva sau TIFF pentru tipografie. Câți pixeli îți trebuie pentru fiecare mărime vezi în <a href="../rezolutie-poza-tablou-canvas/index.html">tabelul cu rezoluții</a>.</p>
       <h2>6. Certificatul (opțional)</h2>
       <p>Pentru arhiva familiei: „🔏 Certifică lucrarea” îți dă un certificat PDF și o dovadă în blockchain că lucrarea exista la acea dată. Pe poză nu se pune nimic. Așa arată certificatul pentru poza de mai sus:</p>
       <figure class="figure"><a href="${R3}foto/exemple/04-restaurata-color.jpg.certificat.pdf" target="_blank" rel="noopener"><img src="${R3}foto/img/certificat-blockchain.jpg" alt="Certificatul PDF de anterioritate al pozei restaurate" loading="lazy"></a><figcaption>Certificatul real al pozei restaurate (OpenTimestamps, Bitcoin). <a href="${R3}foto/exemple/04-restaurata-color.jpg.certificat.pdf" target="_blank" rel="noopener">Deschide PDF-ul</a></figcaption></figure>`,
@@ -572,7 +580,18 @@ function ghiduri() {
       <h2>Fundal și curățenie</h2>
       <p>Un stâlp, un cablu, o persoană care a intrat în cadru: pictezi peste ele și dispar. Fundalul poate deveni estompat, ca la un portret.</p>
       <h2>Mai multe poze deodată</h2>
-      <p>Alegi toate pozele pentru album; se fac cu aceeași rețetă, una după alta, iar încadrarea rămâne separată pentru fiecare.</p>`,
+      <p>Alegi toate pozele pentru album; se fac cu aceeași rețetă, una după alta, iar încadrarea rămâne separată pentru fiecare.</p>
+      <h2>Exemplu: triptic de 150×100 cm</h2>
+      <p>Trei panouri egale înseamnă 50×100 cm fiecare. La 150 DPI, imaginea întreagă are nevoie de 8858×5906 pixeli, fără margini. O poză de 6000×4000 pixeli trebuie deci mărită de aproape 1,5 ori. Dacă din ea păstrezi doar jumătate din lățime, trebuie mărită de aproape 3 ori.</p>
+      <p>Spune-i clientului și cât loc ocupă pe perete. Cu 3 cm între panouri, tripticul are 156 cm lățime, nu 150.</p>
+      <h2>Ce verifici înainte să trimiți la tipar</h2>
+      <ul class="feat">
+        <li><strong>Tăietura dintre panouri</strong> să nu treacă printr-o față sau prin mâinile cu verighete.</li>
+        <li><strong>Capetele și buchetul</strong> să nu cadă pe banda care se îndoaie pe ramă. Dacă sunt aproape, alegi margine oglindită.</li>
+        <li><strong>Fețele refăcute</strong> să semene cu oamenii. Mirii observă imediat. Dacă o față s-a schimbat, lași o putere mai mică.</li>
+        <li><strong>Mărimea finală și materialul</strong> le confirmi în scris cu clientul, înainte de comandă.</li>
+      </ul>
+      <p>Mai departe: <a href="../rezolutie-poza-tablou-canvas/index.html">câți pixeli trebuie pentru fiecare mărime de tablou</a> și <a href="../tipografii-si-centre-foto/index.html">cum arată fișierul corect pentru tipar</a>.</p>`,
     'biserici-si-parohii': `
       <p>Portretul preotului de acum 80 de ani, poza de la sfințirea bisericii, ctitorii din tabloul votiv fotografiat: pentru sala parohială, pentru o expoziție la hram sau pentru monografia parohiei. BOBO Foto le repară și le mărește, fără ca fotografiile arhivei să plece din calculatorul parohiei.</p>
       <h2>Fotografii de arhivă</h2>
@@ -586,6 +605,17 @@ function ghiduri() {
       <p>Spuneți mărimea, de exemplu „tablou 60x90 pe pânză” sau „poster 70x100”, iar aplicația face fișierul pentru tipografie, cu DPI-ul potrivit.</p>
       <h2>Dovadă de dată pentru arhivă</h2>
       <p>„🔏 Certifică lucrarea” dă gratuit un certificat PDF și o dovadă OpenTimestamps (Bitcoin) că fișierul exista la acea dată. Pentru arhivă: păstrați împreună fotografia, PDF-ul și fișierul .ots.</p>
+      <h2>Ordinea bună pentru o expoziție sau o monografie</h2>
+      <ol class="vsteps">
+        <li><div><strong>Notați ce se știe despre fiecare fotografie</strong> înainte să o scanați: cine apare, unde, anul, cine a dat-o. Ce nu e sigur scrieți cu semnul întrebării.</div></li>
+        <li><div><strong>Scanați</strong> la 600 DPI, color, fără corecturi automate. Dacă fotografia are ceva scris pe spate, scanați și spatele.</div></li>
+        <li><div><strong>Dați fișierelor nume clare,</strong> de exemplu „1938-sfintire-biserica-01.tif”. Anul pus primul le ține în ordine.</div></li>
+        <li><div><strong>Lucrați pe o copie.</strong> Scanarea neatinsă rămâne în arhivă.</div></li>
+        <li><div><strong>Reparați, apoi arătați rezultatul</strong> cuiva care i-a cunoscut pe oameni. O față refăcută trebuie să semene, nu doar să fie clară.</div></li>
+        <li><div><strong>Scrieți sub imagine ce s-a schimbat:</strong> „restaurată digital” sau „colorată digital”.</div></li>
+      </ol>
+      <p>Înainte de tipărire întrebați cine a făcut fotografia și cine a dat-o, dacă se știe. Pentru portretele oamenilor în viață cereți-le acordul.</p>
+      <p>Vedeți și <a href="../scanare-poze-vechi-cu-telefonul/index.html">cum fotografiați pozele care nu pot fi scoase din album</a> și <a href="../cum-colorezi-o-poza-alb-negru/index.html">cât de adevărate sunt culorile adăugate</a>.</p>
       <p class="small muted">Pentru parohii: o licență (${PRET}, o singură dată) merge pe 2 calculatoare, de exemplu cel al parohiei și cel al celui care face monografia.</p>`,
     'tipografii-si-centre-foto': `
       <p>Clientul vine cu o poză de pe telefon și vrea tablou 100×70. Cu BOBO Foto vezi pe loc dacă poza ajunge și faci fișierul corect, fără să-l urci pe vreun server și fără să plătești pe fiecare poză.</p>
@@ -600,7 +630,19 @@ function ghiduri() {
         <li>„Arată-mi de aproape cum va arăta tipărit”: o bucată la mărimea reală, ca să-i arăți clientului.</li>
       </ul>
       <h2>Comenzi scurte</h2>
-      <p>„60x90 cu 4 cm pentru ramă, margine oglindită”, „200 dpi”, „tiff”: scrii, vezi planul, apeși „Fă asta”.</p>`,
+      <p>„60x90 cu 4 cm pentru ramă, margine oglindită”, „200 dpi”, „tiff”: scrii, vezi planul, apeși „Fă asta”.</p>
+      <h2>Exemplu: clientul vrea 100×70 dintr-o poză de telefon</h2>
+      <p>Poza are 4000×3000 pixeli. Tabloul de 100×70 cm e mai lat decât poza, deci se taie puțin sus și jos: rămân 4000×2800 pixeli. Pe 100 cm asta înseamnă 102 DPI reali. Ca să ajungi la 150 DPI, îți trebuie 5906×4134 pixeli, adică o mărire de aproape 1,5 ori. E o lucrare obișnuită, dacă poza e clară. Lăsată pe automat, aplicația alege 200 DPI la mărimea asta, adică 7874×5512 pixeli și o mărire de aproape 2 ori.</p>
+      <p>Aceeași poză primită la 1600×1200 pixeli are doar 41 DPI pe 100 cm și ar trebui mărită de 3,7 ori. Aici întrebi întâi de <a href="../poza-de-pe-whatsapp-pentru-tipar/index.html">fișierul original</a>.</p>
+      <h2>Cinci întrebări la preluarea comenzii</h2>
+      <ol class="vsteps">
+        <li><div>Este fișierul original, din telefon sau din aparat, ori o poză primită pe mesagerie?</div></li>
+        <li><div>Ce mărime are fața tabloului, fără marginea care se îndoaie?</div></li>
+        <li><div>Marginea se ia din poză sau se face oglindită?</div></li>
+        <li><div>Ce are voie să se taie, dacă proporțiile nu se potrivesc?</div></li>
+        <li><div>La mai multe panouri: câte sunt și cât spațiu rămâne între ele pe perete?</div></li>
+      </ol>
+      <p>Tabelul cu pixelii pentru fiecare mărime e în ghidul <a href="../rezolutie-poza-tablou-canvas/index.html">ce rezoluție trebuie să aibă poza pentru un tablou</a>. Îl poți trimite și clientului.</p>`,
     'poster-canva-din-poza-de-telefon': `
       <p>Ai o poză de pe telefon sau un story salvat și vrei un poster în Canva. Dacă o pui direct, la mărime mare se văd pixelii. BOBO Foto o mărește întâi și îți dă un fișier care încape în Canva.</p>
       <h2>Pașii</h2>
@@ -611,7 +653,26 @@ function ghiduri() {
         <li><div>În Canva, încarci fișierul și îl pui pe toată pagina posterului.</div></li>
       </ol>
       <h2>Texte și emoji de pe story</h2>
-      <p>Textele albe și etichetele le poate găsi singur: „Șterge ceva” → „🔎 Găsește automat texte și etichete”, verifici, apoi „Șterge acum”.</p>`,
+      <p>Textele albe și etichetele le poate găsi singur: „Șterge ceva” → „🔎 Găsește automat texte și etichete”, verifici, apoi „Șterge acum”.</p>
+      <h2>Câți pixeli are nevoie posterul</h2>
+      <div class="table-wrap"><table class="cmp">
+        <thead><tr><th>Posterul</th><th>150 DPI</th><th>300 DPI</th></tr></thead>
+        <tbody>
+          <tr><td>A4 (21×29,7 cm)</td><td>1240×1754</td><td>2480×3508</td></tr>
+          <tr><td>A3 (29,7×42 cm)</td><td>1754×2480</td><td>3508×4961</td></tr>
+          <tr><td>50×70 cm</td><td>2953×4134</td><td>5906×8268</td></tr>
+          <tr><td>70×100 cm</td><td>4134×5906</td><td>8268×11811</td></tr>
+        </tbody>
+      </table></div>
+      <p>Un exemplu: un story de 1080×1920 pixeli ajunge pentru un A4 la 130 DPI. Pentru 50×70 cm la 150 DPI trebuie mărit de aproape 3 ori. În plus, story-ul e mai înalt și mai îngust decât posterul, așa că o parte din sus sau din jos se taie. Alege tu ce rămâne.</p>
+      <h2>Greșeli care strică posterul</h2>
+      <ul class="feat">
+        <li><strong>Faci documentul Canva la altă mărime.</strong> Alege întâi mărimea reală a posterului, apoi încarcă poza.</li>
+        <li><strong>Mărești poza în Canva după ce ai încărcat-o.</strong> Dacă o tragi mult peste margini, rămân mai puțini pixeli pentru fiecare centimetru.</li>
+        <li><strong>Pui textul lipit de margine.</strong> La tăierea hârtiei se poate pierde o fâșie subțire. Lasă loc liber și întreabă tipografia cât îi trebuie.</li>
+        <li><strong>Folosești o captură de ecran.</strong> Caută poza originală în galerie sau cere-o de la cine a făcut-o.</li>
+      </ul>
+      <p>Poza ți-a fost trimisă prin mesagerie? Vezi <a href="../poza-de-pe-whatsapp-pentru-tipar/index.html">ce faci cu o poză de pe WhatsApp prea mică pentru tipar</a>. Pentru pânză, citește <a href="../rezolutie-poza-tablou-canvas/index.html">ce rezoluție trebuie la un tablou canvas</a>.</p>`,
     'rezolutie-poza-tablou-canvas': `
       <p>Răspunsul scurt: pentru un tablou de 60×90 cm la 150 DPI îți trebuie 3543×5315 pixeli, iar la 200 DPI, 4724×7087. Contează numărul de pixeli, nu câți MB are fișierul. Mai jos ai tabelul pe mărimi, formula și ce poți face când poza e prea mică.</p>
       <h2>Câți pixeli îți trebuie, pe mărimi</h2>
@@ -644,7 +705,7 @@ function ghiduri() {
       </ol>
       <h2>Poza e prea mică. Ce faci?</h2>
       <ul class="feat">
-        <li><strong>Caută originalul.</strong> Poza primită prin mesagerie sau salvată de pe o rețea socială poate fi mai mică decât cea făcută de telefon. Cere fișierul original de la cine a făcut-o.</li>
+        <li><strong>Caută originalul.</strong> Poza primită prin mesagerie sau salvată de pe o rețea socială poate fi mai mică decât cea făcută de telefon. Cere fișierul original de la cine a făcut-o. Pașii sunt în ghidul despre <a href="../poza-de-pe-whatsapp-pentru-tipar/index.html">poza de pe WhatsApp prea mică pentru tipar</a>.</li>
         <li><strong>Scanează din nou,</strong> dacă e pe hârtie. O poză de 9×13 cm dă 1063×1535 pixeli la 300 DPI și 2126×3071 la 600 DPI.</li>
         <li><strong>Alege un tablou mai mic</strong> sau tipărește cu DPI mai mic, dacă tipografia e de acord.</li>
         <li><strong>Mărește poza cu un program care adaugă pixeli noi.</strong> Nu schimba doar numărul DPI din fișier: numărul de pixeli rămâne același.</li>
@@ -659,7 +720,7 @@ function ghiduri() {
       <h2>1. Începe cu o copie bună</h2>
       <ul class="feat">
         <li>Scanează la 300–600 DPI, <strong>color</strong>, chiar dacă poza e alb-negru. Oprește „îmbunătățirile” automate ale scannerului.</li>
-        <li>Fără scanner, fotografiaz-o cu telefonul, drept de deasupra, la lumină naturală, fără bliț.</li>
+        <li>Fără scanner, fotografiaz-o cu telefonul, drept de deasupra, la lumină naturală, fără bliț. Vezi <a href="../scanare-poze-vechi-cu-telefonul/index.html">cum scapi de reflexii</a>.</li>
         <li>Păstrează fișierul scanat așa cum e. Lucrezi pe o copie, iar originalul rămâne în arhivă.</li>
       </ul>
       <h2>2. Repară înainte să colorezi</h2>
@@ -687,6 +748,95 @@ function ghiduri() {
       <h2>Unde ajunge poza ta</h2>
       <p>La un serviciu online, poza se trimite pe serverul lui, așa că citește întâi ce face cu fișierele. BOBO Foto colorează pe calculatorul tău, cu Windows 10 sau 11, iar poza nu pleacă nicăieri.</p>
       <p>Vrei să o pui pe perete? Vezi <a href="../rezolutie-poza-tablou-canvas/index.html">ce rezoluție îți trebuie pentru tablou</a> și <a href="../poze-vechi-de-familie/index.html">toți pașii pentru o poză veche de familie</a>.</p>`,
+    'scanare-poze-vechi-cu-telefonul': `
+      <p>Pune poza pe masă, lângă o fereastră fără soare direct, stinge becul din tavan și fotografiaz-o de deasupra, fără bliț. Așa scapi de cele mai multe reflexii. Restul ține de cât de aproape stai și de cât de drept ții telefonul.</p>
+      <h2>De ce apare luciul</h2>
+      <p>Hârtia foto lucioasă se poartă ca o oglindă. Dacă vezi în poză o pată albă, telefonul prinde imaginea unui bec, a ferestrei sau chiar a ecranului lui. Nu muta poza la întâmplare. Mută lumina: trebuie să vină din lateral, nu din spatele telefonului.</p>
+      <ul class="feat">
+        <li><strong>Fereastra</strong> să fie într-o parte, iar soarele să nu bată direct pe poză.</li>
+        <li><strong>Blițul și becul din tavan</strong> stau stinse.</li>
+        <li><strong>Un carton negru</strong> cu o gaură pentru cameră, ținut sub telefon, ascunde reflexia telefonului și a mâinilor.</li>
+        <li><strong>Poza din ramă</strong> are sticlă, deci reflexii în plus. Scoate-o din ramă doar dacă iese ușor. Dacă e lipită de sticlă, nu trage de ea.</li>
+      </ul>
+      <h2>Pașii</h2>
+      <ol class="vsteps">
+        <li><div>Șterge lentila telefonului. Praful de pe poză îl iei cu o pensulă moale și uscată. Nu folosi apă sau soluții.</div></li>
+        <li><div>Așază poza pe o suprafață simplă, de altă culoare decât marginea ei. Dacă e curbată, nu o forța.</div></li>
+        <li><div>Pornește grila camerei și ține telefonul paralel cu masa. Dacă marginile pozei ies în formă de trapez, telefonul e înclinat.</div></li>
+        <li><div>Umple cadrul cu poza, dar lasă puțin loc pe margini. Nu folosi zoomul digital. Dacă telefonul nu mai focalizează, ridică-l puțin.</div></li>
+        <li><div>Atinge ecranul pe o față, ca să focalizeze acolo. Declanșează cu temporizatorul, ca să nu miști telefonul.</div></li>
+        <li><div>Fă trei cadre, apoi mărește-le pe ecran și păstrează-l pe cel mai clar.</div></li>
+      </ol>
+      <h2>Câți pixeli îți rămân</h2>
+      <p>Să zicem că telefonul face poze de 4000×3000 pixeli. Dacă o poză de 10×15 cm ocupă 80% din lungimea cadrului, latura ei de 15 cm primește 3200 de pixeli. Asta înseamnă cam 540 DPI, aproape cât un scanner pus la 600.</p>
+      <p>Dacă fotografiezi patru poze de 10×15 deodată, aceeași latură primește doar 1600 de pixeli, adică în jur de 270 DPI. Ajunge pentru ecran și pentru o copie la aceeași mărime, dar nu pentru un tablou mare.</p>
+      <div class="table-wrap"><table class="cmp">
+        <thead><tr><th>Poza de pe hârtie</th><th>300 DPI</th><th>600 DPI</th></tr></thead>
+        <tbody>
+          <tr><td>6×9 cm</td><td>709×1063</td><td>1417×2126</td></tr>
+          <tr><td>9×13 cm</td><td>1063×1535</td><td>2126×3071</td></tr>
+          <tr><td>10×15 cm</td><td>1181×1772</td><td>2362×3543</td></tr>
+          <tr><td>13×18 cm</td><td>1535×2126</td><td>3071×4252</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small muted">Pixelii pe care îi are poza singură, după ce tai marginile. Calcul: centimetri ÷ 2,54 × DPI.</p>
+      <h2>Telefon sau scanner?</h2>
+      <ul class="feat">
+        <li><strong>Telefonul</strong> e bun pentru albume cu poze lipite, poze înrămate și când ești în vizită la rude, cu albumul în față.</li>
+        <li><strong>Scannerul</strong> e mai bun pentru pozele mici, pentru cele din care vrei un tablou și când ai multe de făcut. Lumina e aceeași la fiecare. Alege 600 DPI, color, chiar dacă poza e alb-negru.</li>
+      </ul>
+      <p>Dacă ai doar câteva poze importante, un centru foto ți le poate scana. Întreabă înainte la ce DPI le face.</p>
+      <h2>Nu pierde povestea</h2>
+      <p>Întoarce poza. Pe spate scrie uneori anul, locul sau numele. Fotografiază și spatele, imediat după față, apoi redenumește fișierele: „1962-nunta-bunici-fata” și „1962-nunta-bunici-spate”. Păstrează fișierul original neatins și o copie pe alt disc.</p>
+      <h2>Ce faci mai departe pe calculator</h2>
+      <p>Trimite fișierele prin cablu sau într-un fel care nu le micșorează. În BOBO Foto, pe Windows, tragi pozele în fereastră. Merg și cele HEIC, de pe iPhone; dacă nu se deschid, instalezi gratuit „HEIF Image Extensions” din Microsoft Store. Dacă ai prins mai multe poze într-un cadru, apeși „Am scanat mai multe poze pe o pagină” și fiecare ajunge în fișierul ei. Programul poate îndrepta pozele strâmbe și corecta lumina.</p>
+      <p>Luciul puternic nu se repară la fel de bine. Unde e pată albă, detaliul lipsește din fotografie. E mai simplu să refaci poza decât să inventezi ce era sub reflexie.</p>
+      <p>Urmează reparația: <a href="../poze-vechi-de-familie/index.html">cum scoți zgârieturile și refaci fețele</a>, apoi, dacă vrei, <a href="../cum-colorezi-o-poza-alb-negru/index.html">cum colorezi poza</a>.</p>`,
+    'poza-de-pe-whatsapp-pentru-tipar': `
+      <p>Cere întâi fișierul original. Aplicațiile de mesagerie micșorează de obicei pozele, ca să se trimită repede, iar detaliile pierdute nu se mai întorc. Abia dacă originalul nu mai există are rost să mărești poza primită.</p>
+      <h2>1. Vezi câți pixeli ai primit</h2>
+      <p>Salvează poza pe calculator. În Windows, clic dreapta pe fișier → Proprietăți → Detalii. Te interesează lățimea și înălțimea, nu câți MB are fișierul.</p>
+      <p>Nu lucra după o captură de ecran a conversației. Are doar pixelii ecranului și prinde și marginile aplicației.</p>
+      <h2>2. Cere originalul</h2>
+      <p>Omul care a făcut poza are probabil fișierul mare în galerie. Îi poți trimite mesajul acesta:</p>
+      <blockquote><p>Vreau să tipăresc poza asta mare. Mi-o poți trimite, te rog, ca document, nu ca poză? În WhatsApp apeși pe agrafă (pe iPhone, pe „+”), apoi „Document”, și alegi fișierul. Merge și pe email. Nu face captură de ecran.</p></blockquote>
+      <p>Denumirile din aplicație se pot schimba. De aceea, când primești fișierul, compară din nou numărul de pixeli. Dacă a crescut, ai primit o variantă mai bună. Dacă poza a trecut prin mai multe conversații, mergi înapoi până la cine a făcut-o.</p>
+      <h2>3. Cât de mare o poți tipări așa cum e</h2>
+      <p>Formula este: pixeli ÷ DPI × 2,54 = centimetri. Să luăm o poză de 1600×1200 pixeli:</p>
+      <ul class="feat">
+        <li>la 300 DPI, potrivit pentru o poză ținută în mână: aproximativ 13,5×10 cm;</li>
+        <li>la 150 DPI, folosit la tablouri privite de la distanță: aproximativ 27×20 cm.</li>
+      </ul>
+      <p>Pentru o poză de album ajunge și fără mărire. Pentru un tablou deasupra canapelei, nu.</p>
+      <h2>4. De câte ori ar trebui mărită</h2>
+      <div class="table-wrap"><table class="cmp">
+        <thead><tr><th>Tabloul</th><th>Pixeli la 150 DPI</th><th>Mărire de la 1600×1200</th></tr></thead>
+        <tbody>
+          <tr><td>40×30 cm</td><td>2362×1772</td><td>de 1,5 ori</td></tr>
+          <tr><td>60×45 cm</td><td>3543×2657</td><td>de 2,2 ori</td></tr>
+          <tr><td>80×60 cm</td><td>4724×3543</td><td>de 3 ori</td></tr>
+          <tr><td>100×75 cm</td><td>5906×4429</td><td>de 3,7 ori</td></tr>
+        </tbody>
+      </table></div>
+      <p>Cu cât mărești mai mult, cu atât programul inventează mai mult. Un peisaj suportă asta mai ușor decât un grup în care fiecare față are câțiva zeci de pixeli.</p>
+      <h2>5. Mică sau neclară? Nu e același lucru</h2>
+      <ul class="feat">
+        <li><strong>Mică, dar clară:</strong> la mărime normală arată bine. O poți mări.</li>
+        <li><strong>Cu pătrățele în jurul contururilor:</strong> a fost comprimată mult. Caută altă variantă înainte să o mărești.</li>
+        <li><strong>Mișcată sau focalizată greșit:</strong> mărirea nu o repară. Alege alt cadru din aceeași zi.</li>
+      </ul>
+      <h2>6. Cum o mărești în BOBO Foto</h2>
+      <ol class="vsteps">
+        <li><div>Tragi poza în fereastră. Sub ea vezi mărimea în pixeli, claritatea și câte fețe a găsit.</div></li>
+        <li><div>Alegi „Fă un tablou din poză” și mărimea. Verde înseamnă că iese foarte bine, galben că iese bine, roșu că poza e prea mică.</div></li>
+        <li><div>Compari înainte și după, apoi apeși „Arată-mi de aproape cum va arăta tipărit”. Te uiți la ochi, la păr și la text.</div></li>
+        <li><div>Dacă fețele sunt neclare, încerci „Refă fețele”, cu o putere la care oamenii seamănă cu ei.</div></li>
+      </ol>
+      <p>Vrei doar o poză mai mare, fără tablou? „Mărește poza” o face de 2, 4, 8 sau 16 ori. Totul se lucrează pe calculatorul tău, cu Windows 10 sau 11, fără să urci poza undeva.</p>
+      <figure class="figure"><img src="${R3}foto/img/inainte-dupa-comparatie.jpg" alt="Aceeași zonă dintr-o poză mică: mărită simplu și mărită cu BOBO Foto" loading="lazy"><figcaption>O poză de 450×300 pixeli, mărită simplu și mărită cu BOBO Foto la 1800×1200.</figcaption></figure>
+      <h2>7. Dacă tot iese prost</h2>
+      <p>Alege un tablou mai mic. Sau pune poza mică în mijlocul unui poster cu margine lată, albă: o imagine de 27×20 cm pe o foaie de 50×40 cm arată voit așa. Pentru un cadou, un colaj din mai multe poze mici e mai sigur decât una singură mărită mult.</p>
+      <p>Alte mărimi găsești în <a href="../rezolutie-poza-tablou-canvas/index.html">tabelul cu rezoluții pentru tablou canvas</a>. Pentru un afiș, vezi <a href="../poster-canva-din-poza-de-telefon/index.html">posterul în Canva dintr-o poză de telefon</a>.</p>`,
   };
   for (const [slug, cine, titlu, , scurt, descriere] of GHIDURI) {
     const rel = `foto/ghiduri/${slug}/index.html`;

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<script data-retea>/* Unele antivirusuri care verifică traficul taie câte o cerere din două. Ce a căzut (poze, stiluri, scripturi, fonturi, cereri fetch) se cere din nou, pe rând. */
+(function(){var N=10,q=[],lucru=0,acum=null,stop=null,W=window,D=document,K='__incercari';
+function dupa(n){return n<4?15:150*n}
+function rand(){if(lucru||!q.length)return;lucru=1;var e=q.shift(),gata=0,t=0,x=e;
+function liber(){if(gata)return;gata=1;clearTimeout(t);lucru=0;acum=null;rand()}
+setTimeout(function(){
+if(e.tagName==='LINK'||e.tagName==='SCRIPT'){x=D.createElement(e.tagName);for(var i=0;i<e.attributes.length;i++)x.setAttribute(e.attributes[i].name,e.attributes[i].value);x.async=false}
+x[K]=(e[K]||0)+1;acum=x;stop=liber;if(!e.isConnected){x.addEventListener('load',liber);x.addEventListener('error',liber)}t=setTimeout(liber,8000);
+if(x!==e){if(e.parentNode)e.parentNode.replaceChild(x,e);else D.head.appendChild(x)}
+else if(e.tagName==='VIDEO'){e.load();liber()}
+else{e.loading='eager';e.src=e.src}},dupa(e[K]||0))}
+function reia(e){if((e[K]||0)>=N||navigator.onLine===false)return false;if(q.indexOf(e)<0)q.push(e);setTimeout(rand,0);return true}
+function incheiat(e){if(e&&e===acum)setTimeout(stop,0)}
+D.addEventListener('load',function(v){incheiat(v.target)},true);
+W.boboReia=reia;
+W.addEventListener('error',function(v){var e=v.target;if(!e||!e.tagName)return;incheiat(e);if(e.tagName==='SOURCE')e=e.parentNode;
+if(!/^(IMG|LINK|SCRIPT|VIDEO)$/.test(e.tagName))return;var u=e.currentSrc||e.src||e.href||'';if(e.tagName!=='VIDEO'&&u.indexOf(location.origin+'/')!==0)return;
+if(reia(e)&&e.tagName==='IMG'){/* înlocuitorul „captură în curând” apare numai dacă nu merge deloc */v.stopPropagation()}},true);
+if(D.fonts&&D.fonts.addEventListener){var f=0;D.fonts.addEventListener('loadingerror',function(){if(f++<N)setTimeout(function(){var l=D.querySelector('link[href*="fonturi.css"]');if(l){l[K]=0;reia(l)}},300)})}
+if(W.fetch){var F=W.fetch.bind(W);W.fetch=function(u,o){var s=typeof u==='string'?new URL(u,D.baseURI).origin:'';if(s!==location.origin)return F(u,o);
+var n=0;function g(){return F(u,o).catch(function(e){if(n>=5||navigator.onLine===false||(e&&e.name==='AbortError'))throw e;return new Promise(function(k){setTimeout(k,dupa(n++))}).then(g)})}return g()}}
+if('serviceWorker'in navigator&&location.protocol==='https:')W.addEventListener('load',function(){(function s(n){navigator.serviceWorker.register('/sw.js').catch(function(){if(n)setTimeout(function(){s(n-1)},900)})})(5)});
+})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Echipament de protecție: listă și evidență | BOBO SSM</title>
+<meta name="description" content="Cum faci lista internă de echipament individual de protecție pe posturi, ce scrii în fișa de predare, când înlocuiești și ce faci dacă omul nu îl poartă.">
+<link rel="canonical" href="https://bobobrowser.eu/ssm/ghiduri/echipament-individual-de-protectie-lista-evidenta/">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="stylesheet" href="/fonts/fonturi.css">
+<link rel="stylesheet" href="../../../css/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Echipamentul individual de protecție: lista pe posturi și fișa de predare">
+<meta property="og:image" content="https://bobobrowser.eu/ssm/img/eip.jpg">
+<script type="application/ld+json" data-seo="pagina">{"@context":"https://schema.org","@type":"Article","headline":"Echipamentul individual de protecție: lista pe posturi și fișa de predare","description":"Cum faci lista internă de echipament individual de protecție pe posturi, ce scrii în fișa de predare, când înlocuiești și ce faci dacă omul nu îl poartă.","inLanguage":"ro","datePublished":"2026-12-28","dateModified":"2026-12-28","image":"https://bobobrowser.eu/ssm/img/eip.jpg","mainEntityOfPage":"https://bobobrowser.eu/ssm/ghiduri/echipament-individual-de-protectie-lista-evidenta/","author":{"@type":"Organization","name":"BOBO Soft","url":"https://bobobrowser.eu/","logo":{"@type":"ImageObject","url":"https://bobobrowser.eu/icon-512.png"}},"publisher":{"@type":"Organization","name":"BOBO Soft","url":"https://bobobrowser.eu/","logo":{"@type":"ImageObject","url":"https://bobobrowser.eu/icon-512.png"}}}</script>
+<meta property="og:url" content="https://bobobrowser.eu/ssm/ghiduri/echipament-individual-de-protectie-lista-evidenta/">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:site_name" content="BOBO Soft">
+<meta property="og:description" content="Cum faci lista internă de echipament individual de protecție pe posturi, ce scrii în fișa de predare, când înlocuiești și ce faci dacă omul nu îl poartă.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" data-seo="fir">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BOBO Soft","item":"https://bobobrowser.eu/"},{"@type":"ListItem","position":2,"name":"BOBO SSM","item":"https://bobobrowser.eu/ssm/"},{"@type":"ListItem","position":3,"name":"Ghiduri pentru securitatea și sănătatea în muncă","item":"https://bobobrowser.eu/ssm/ghiduri/"},{"@type":"ListItem","position":4,"name":"Echipamentul individual de protecție: lista pe posturi și fișa de predare","item":"https://bobobrowser.eu/ssm/ghiduri/echipament-individual-de-protectie-lista-evidenta/"}]}</script>
+</head>
+<body data-root="../../../">
+<!-- #antet -->
+<a class="skip" href="#continut">Sari la conținut</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../../../index.html" aria-label="BOBO Soft, prima pagină"><img src="../../../img/m/bobo-wordmark-212.webp" srcset="../../../img/m/bobo-wordmark-212.webp 2x, ../../../img/m/bobo-wordmark-320.webp 3x" alt="BOBO" width="106" height="30"><span data-i18n="brandSub">Soft</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="main" id="nav" aria-label="Meniu principal">
+      <a href="../../../index.html#produse" data-nav="produse" data-i18n="navProducts">Produse</a>
+      <a href="../../../index.html#aplicatii" data-nav="atlase" data-i18n="navAtlases">Atlase</a>
+      <a href="../../../transcriere/index.html" data-nav="transcriere">BOBO Transcriere</a>
+      <a href="../../../cabinet/index.html" data-nav="cabinet">BOBO Cabinet</a>
+      <a href="../../../kineto/index.html" data-nav="kineto">BOBO Kineto</a>
+      <a href="../../../traducator/index.html" data-nav="traducator">BOBO Traducător</a>
+      <a href="../../../nutritie/index.html" data-nav="nutritie">BOBO Nutriție</a>
+      <a href="../../../ssm/index.html" data-nav="ssm" aria-current="page">BOBO SSM</a>
+      <a href="../../../haccp/index.html" data-nav="haccp">BOBO HACCP</a>
+      <a href="../../../service/index.html" data-nav="service">BOBO Service</a>
+      <a href="../../../bac-istorie/index.html" data-nav="bac-istorie">BAC Istorie</a>
+      <a href="../../../limbile-bibliei/index.html" data-nav="limbile-bibliei">Limbile Bibliei</a>
+      <a href="../../../browser/index.html" data-nav="browser">BOBO Browser</a>
+      <a href="../../../foto/index.html" data-nav="foto">BOBO Foto</a>
+      <a href="../../../mypc/index.html" data-nav="mypc">My PC</a>
+      <a href="../../../scandoc/index.html" data-nav="scandoc">ScanDoc</a>
+      <a href="../../../index.html#noutati" data-nav="noutati" data-i18n="navNews">Noutăți</a>
+      <a href="../../../index.html#despre" data-nav="despre" data-i18n="navAbout">Despre noi</a>
+      <a href="../../../index.html#contact" data-nav="contact" data-i18n="navContact">Contact</a>
+    </nav>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Stil">
+        <button type="button" id="stVintage" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l2.2 9L12 21l-2.2-9z" fill="currentColor"/></svg><span data-i18n="vintage">Vintage</span></button>
+        <button type="button" id="stModern" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15l3-3 2 2 3-4"/></svg><span data-i18n="modern">Modern</span></button>
+      </div>
+      <div class="seg" role="group" aria-label="Limba / Language" id="langSeg" hidden>
+        <button type="button" id="lnRo" aria-pressed="true">RO</button>
+        <button type="button" id="lnEn" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- /antet -->
+<!-- #subnav -->
+<nav class="subnav" aria-label="Pagini BOBO SSM">
+  <div class="wrap">
+    <b>BOBO SSM</b>
+    <a href="../../../ssm/index.html">Prezentare</a>
+    <a href="../../../ssm/index.html#functii">Funcții</a>
+    <a href="../../../ssm/index.html#pret">Preț</a>
+    <a href="../../../ssm/ghid/index.html">Instalare și ghid</a>
+    <a href="../../../ssm/ghiduri/index.html" aria-current="page">Ghiduri</a>
+    <a href="../../../ssm/index.html#intrebari">Întrebări</a>
+    <a href="../../../ssm/termeni/index.html">Termeni și confidențialitate</a>
+    <a href="../../../ssm/retragere/index.html">Retrage-te din contract</a>
+  </div>
+</nav>
+<!-- /subnav -->
+<main id="continut">
+<div class="page-head"><div class="wrap"><p class="crumbs"><a href="../../index.html">BOBO SSM</a> › <a href="../index.html">Ghiduri</a></p><div class="eyebrow">Ghid</div><h1>Echipamentul individual de protecție: lista pe posturi și fișa de predare</h1><p class="lead">O cască dată fără listă și fără semnătură se uită repede. Ai nevoie de două foi: ce primește fiecare post și ce a primit fiecare om.</p></div></div>
+<section class="sec"><div class="wrap"><article class="prose">
+<h2>Pe scurt</h2>
+<ul>
+<li>Angajatorul asigură echipamentul individual de protecție (EIP) și dă obligatoriu altul nou când cel vechi s-a degradat sau nu mai protejează (Legea 319/2006, art. 13 lit. r și s).</li>
+<li>Costul nu se trece la lucrător. Măsurile de securitate nu se fac pe banii lui (art. 7).</li>
+<li>Normele cer să identifici ce EIP trebuie la fiecare post, să întocmești necesarul și să urmărești întreținerea și înlocuirea (art. 15 alin. 1 pct. 20 și 21).</li>
+<li>În articolele citite nu am găsit un model obligatoriu de fișă de predare. Cel de mai jos este al nostru.</li>
+</ul>
+<h2>EIP vine ultimul</h2>
+<p>Legea pune protecția colectivă înaintea celei individuale. O apărătoare la mașină îi apără pe toți, tot timpul. Ochelarii îl apără numai pe cel care îi poartă, dacă îi poartă. De aceea pornești de la <a href="../evaluarea-riscurilor-plan-de-prevenire/index.html">evaluarea riscurilor</a>, nu de la catalogul magazinului.</p>
+<h2>Ce este și ce nu este EIP</h2>
+<p>Legea îl definește prin scop: este purtat sau ținut de lucrător ca să îl apere de un risc. Un tricou cu sigla firmei arată bine, dar nu apără de nimic. O vestă reflectorizantă purtată printre stivuitoare are un risc în spate.</p>
+<h2>Foaia 1: lista pe posturi</h2>
+<p>Pentru fiecare post scrii riscul, partea corpului, echipamentul și caracteristica lui. Un exemplu inventat:</p>
+<div class="table-wrap"><table><thead><tr><th>Post</th><th>Riscul din evaluare</th><th>Echipamentul</th><th>Ce verifici când cumperi</th><th>Se schimbă</th></tr></thead><tbody><tr><td>Lucrător depozit</td><td>colete căzute pe picior</td><td>încălțăminte cu bombeu</td><td>mărimea fiecărui om, talpă potrivită podelei</td><td>la uzură; control la 6 luni</td></tr><tr><td>Lucrător depozit</td><td>lovire de stivuitor</td><td>vestă reflectorizantă</td><td>se vede și după spălări</td><td>când se decolorează</td></tr><tr><td>Lăcătuș</td><td>așchii la polizor</td><td>ochelari sau vizieră</td><td>potriviți pentru așchii, compatibili cu ochelarii de vedere</td><td>la zgâriere</td></tr><tr><td>Îngrijitor</td><td>contact cu detergenți concentrați</td><td>mănuși</td><td>materialul cerut în fișa cu date de securitate a produsului</td><td>la rupere sau întărire</td></tr></tbody></table></div>
+<p>Termenele din ultima coloană sunt alese de noi, ca exemplu. Le stabilești tu, după instrucțiunile producătorului și după cum se uzează la tine. „Mănuși” singur nu ajunge: cele pentru tăiere nu opresc substanțele, iar cele pentru substanțe nu opresc cuțitul.</p>
+<h2>Înainte să cumperi mult</h2>
+<ol>
+<li>Citești în instrucțiunile producătorului pentru ce risc este făcut echipamentul.</li>
+<li>Ceri instrucțiunile în română și le păstrezi.</li>
+<li>Îi lași pe doi sau trei oameni să îl poarte o zi de lucru.</li>
+<li>Verifici dacă merg împreună: casca, viziera și antifoanele se pot încurca una pe alta.</li>
+</ol>
+<h2>Foaia 2: fișa de predare</h2>
+<p>O fișă pentru fiecare lucrător, cu numele, postul și mărimile. Sub ele, câte un rând la fiecare predare:</p>
+<div class="table-wrap"><table><thead><tr><th>Data</th><th>Echipamentul</th><th>Buc.</th><th>Motivul</th><th>Verificare</th><th>Semnătura</th></tr></thead><tbody><tr><td>11.01.2027</td><td>bocanci cu bombeu, mărimea 43</td><td>1 pereche</td><td>angajare</td><td>11.07.2027</td><td>a primit</td></tr><tr><td>02.03.2027</td><td>mănuși contra tăierii, mărimea 9</td><td>1 pereche</td><td>înlocuire: tăiate în palmă</td><td>la uzură</td><td>a primit</td></tr></tbody></table></div>
+<p>Motivul este coloana utilă. Dacă mănușile se taie în fiecare lună, poate că nu sunt cele potrivite sau trebuie schimbat felul în care se lucrează.</p>
+<p>La <a href="../fisa-de-instruire-individuala-ssm/index.html">instruirea la locul de muncă</a> arăți cum se îmbracă, cum se verifică și unde se ține echipamentul. Semnătura arată că omul l-a primit, nu că știe să îl folosească.</p>
+<h2>Când îl înlocuiești mai devreme</h2>
+<ul>
+<li>este rupt, crăpat, deformat sau nu se mai închide bine;</li>
+<li>a trecut termenul dat de producător;</li>
+<li>a fost într-un accident sau a primit o lovitură puternică;</li>
+<li>omul și-a schimbat postul și are alte riscuri.</li>
+</ul>
+<p>Termenul din listă este cel mai târziu moment, nu o scuză. O cască lovită se schimbă azi, chiar dacă „mai are” patru luni.</p>
+<h2>Ce faci dacă omul nu îl poartă</h2>
+<p>Lucrătorul are obligația să folosească echipamentul corect și să îl pună la loc după folosire (legea, art. 23). Întâi întreabă de ce nu îl poartă. De multe ori este mic, se aburește sau îl încurcă. Schimbi ce se poate schimba și refaci instruirea. Dacă refuză în continuare, urmezi regulamentul intern. Șeful care intră fără cască anulează orice instruire.</p>
+<h2>Verificarea de luni dimineață</h2>
+<ol>
+<li>Fiecare post din firmă are rând în listă?</li>
+<li>Fiecare om are fișă semnată pentru ce scrie la postul lui?</li>
+<li>Alege trei oameni și uită-te la echipament, nu la hârtie.</li>
+<li>Ai rezerve pentru mărimile folosite?</li>
+</ol>
+<h2>Cum te ajută BOBO SSM</h2>
+<p>În <a href="../../index.html">BOBO SSM</a> scrii o dată ce primește fiecare post și la câte luni se schimbă. Programul îți arată cui îi lipsește ceva și ce trebuie înlocuit. „Predă ce lipsește” face predările pentru toți deodată, iar fișele se tipăresc pentru semnat. Alegerea echipamentului rămâne a ta.</p>
+<p>Vezi și <a href="../documente-ssm-firma-mica/index.html">ce documente SSM ține o firmă mică</a>.</p>
+<h2>Surse</h2><ul><li><a href="https://legislatie.just.ro/Public/DetaliiDocument/244539" rel="noopener">Legea securității și sănătății în muncă nr. 319/2006, cu modificările până la Legea nr. 208/2021, pe Portalul Legislativ</a></li><li><a href="https://legislatie.just.ro/Public/DetaliiDocumentAfis/252029" rel="noopener">Normele metodologice de aplicare a Legii nr. 319/2006, aprobate prin HG nr. 1425/2006, cu modificările până la HG nr. 259/2022, pe Portalul Legislativ</a></li><li><a href="https://legeaz.net/legea-319-2006/" rel="noopener">Legea nr. 319/2006, art. 5, 7, 12, 13 și 23, pe legeaz.net</a></li><li><a href="https://legeaz.net/hg-1425-2006/" rel="noopener">Normele, art. 15, pe legeaz.net (forma de până în 2010)</a></li><li><a href="https://legislatie.just.ro/Public/DetaliiDocumentAfis/253674" rel="noopener">HG nr. 1048/2006, republicată în 2022, cerințele minime pentru folosirea echipamentelor individuale de protecție, pe Portalul Legislativ (de citit în completare)</a></li></ul><p class="muted small">La 28 decembrie 2026 am citit pe legeaz.net articolele din lege și din norme numite aici; acolo textele nu sunt la zi. Portalul Legislativ nu s-a deschis în ziua aceea, așa că ghidul nu redă cerințele din HG nr. 1048/2006. Citește-o înainte să închei lista. Listele, termenele și fișa sunt exemple făcute de noi. Ghidul este informativ, nu consultanță juridică.</p><p class="muted small">BOBO SSM este un produs independent al Denciuț Grigore Bogdan I.I. Nu este realizat, aprobat sau recomandat de Inspecția Muncii, de Ministerul Muncii, de Inspectoratul General pentru Situații de Urgență sau de INCDPM.</p>
+<!-- citeste-si --><h2>Citește și</h2><ul class="feat"><li><a href="../cine-se-ocupa-de-ssm-in-firma/index.html">Cine se poate ocupa de SSM în firmă: angajatorul, un lucrător desemnat sau o firmă externă</a></li><li><a href="../accident-de-munca-ce-face-angajatorul/index.html">Accident de muncă: ce face angajatorul, pas cu pas, și în ce termene</a></li></ul><!-- /citeste-si -->
+</article></div></section>
+<section class="sec"><div class="wrap center"><div class="eyebrow">Program pentru specialiști în securitatea muncii, pe Windows</div><h2>Încearcă BOBO SSM 30 de zile, gratuit</h2><p class="lead">Evaluări de risc, planuri, instruiri, documente și termene, criptate pe calculatorul tău. Fără card, fără cont. Apoi 299 lei, o singură dată.</p><p><a class="btn gold" href="../../index.html">Vezi programul</a> <a class="btn ghost" href="../../ghid/index.html">Cum se instalează</a></p></div></section>
+</main>
+<!-- #subsol -->
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <img src="../../../img/m/bobo-wordmark-212.webp" srcset="../../../img/m/bobo-wordmark-212.webp 2x, ../../../img/m/bobo-wordmark-320.webp 3x" alt="BOBO" width="92" height="26" loading="lazy">
+        <p><strong>Denciuț Grigore Bogdan I.I.</strong></p>
+        <p>Baia Mare, România</p>
+        <p data-i18n="fNote">Software creat cu ajutorul AI, verificat de om.</p>
+      </div>
+      <div>
+        <h2 data-i18n="fProducts">Produse</h2>
+        <ul>
+          <li><a href="../../../transcriere/index.html">BOBO Transcriere</a></li>
+          <li><a href="../../../cabinet/index.html">BOBO Cabinet</a></li>
+          <li><a href="../../../kineto/index.html">BOBO Kineto</a></li>
+          <li><a href="../../../traducator/index.html">BOBO Traducător</a></li>
+          <li><a href="../../../nutritie/index.html">BOBO Nutriție</a></li>
+          <li><a href="../../../ssm/index.html">BOBO SSM</a></li>
+          <li><a href="../../../haccp/index.html">BOBO HACCP</a></li>
+          <li><a href="../../../service/index.html">BOBO Service</a></li>
+          <li><a href="../../../bac-istorie/index.html">BAC Istorie cu BOBO</a></li>
+          <li><a href="../../../limbile-bibliei/index.html">Limbile Bibliei cu BOBO</a></li>
+          <li><a href="../../../browser/index.html">BOBO Browser</a></li>
+          <li><a href="../../../foto/index.html">BOBO Foto</a></li>
+          <li><a href="../../../mypc/index.html">My PC</a></li>
+          <li><a href="../../../scandoc/index.html">ScanDoc</a></li>
+          <li><a href="https://atlasistoric.ro" rel="noopener">Atlas Istoric</a></li>
+          <li><a href="https://atlasbiblic.ro" rel="noopener">Atlas Biblic</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fContact">Contact</h2>
+        <ul>
+          <li><a href="mailto:grigore.bobo.d@gmail.com">grigore.bobo.d@gmail.com</a></li>
+          <li><a href="https://wa.me/40758078781" rel="noopener">WhatsApp +40 758 078 781</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61597302142231" rel="noopener">Facebook</a></li>
+          <li><a href="../../../index.html#contact" data-i18n="fWrite">Scrie-ne</a></li>
+          <li><a href="../../../transcriere/promotori/index.html" data-i18n="fPromo">Devino promotor BOBO Transcriere</a></li>
+          <li><a href="../../../transcriere/organizatii/index.html" data-i18n="fOrg">Licențe pentru organizații</a></li>
+        </ul>
+        <h2 data-i18n="fGuides" style="margin-top:22px">Ghiduri</h2>
+        <ul>
+          <li><a href="../../../transcriere/ghiduri/index.html">Transcriere audio în text</a></li>
+          <li><a href="../../../cabinet/ghiduri/index.html">Cabinet de psihologie</a></li>
+          <li><a href="../../../kineto/ghiduri/index.html">Kinetoterapie</a></li>
+          <li><a href="../../../traducator/ghiduri/index.html">Traduceri autorizate</a></li>
+          <li><a href="../../../nutritie/ghiduri/index.html">Nutriție și dietetică</a></li>
+          <li><a href="../../../ssm/ghiduri/index.html">Securitatea muncii</a></li>
+          <li><a href="../../../haccp/ghiduri/index.html">Siguranța alimentelor</a></li>
+          <li><a href="../../../service/ghiduri/index.html">Service de reparații</a></li>
+          <li><a href="../../../bac-istorie/teme/index.html">Fișe BAC istorie</a></li>
+          <li><a href="../../../limbile-bibliei/ghiduri/index.html">Greacă și ebraică biblică</a></li>
+          <li><a href="../../../foto/ghiduri/index.html">Poze vechi și tablouri</a></li>
+          <li><a href="../../../mypc/ghiduri/index.html">Calculatorul de pe telefon</a></li>
+          <li><a href="../../../scandoc/ghiduri/index.html">Scanare de documente</a></li>
+          <li><a href="../../../ghiduri/index.html" data-i18n="fGuidesAll">Toate ghidurile</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fLegal">Legal</h2>
+        <ul>
+          <li><a href="../../../transcriere/legal/index.html" data-i18n="fLegalTr">Documente BOBO Transcriere</a></li>
+          <li><a href="../../../bac-istorie/termeni/index.html">Termeni BAC Istorie</a></li>
+          <li><a href="../../../limbile-bibliei/termeni/index.html">Termeni Limbile Bibliei cu BOBO</a></li>
+          <li><a href="../../../bac-istorie/retragere/index.html">Retrage-te din contract aici (BAC Istorie)</a></li>
+          <li><a href="../../../limbile-bibliei/retragere/index.html">Retrage-te din contract aici (Limbile Bibliei cu BOBO)</a></li>
+          <li><a href="../../../cabinet/termeni/index.html">Termeni BOBO Cabinet</a></li>
+          <li><a href="../../../kineto/termeni/index.html">Termeni BOBO Kineto</a></li>
+          <li><a href="../../../traducator/termeni/index.html">Termeni BOBO Traducător</a></li>
+          <li><a href="../../../nutritie/termeni/index.html">Termeni BOBO Nutriție</a></li>
+          <li><a href="../../../ssm/termeni/index.html">Termeni BOBO SSM</a></li>
+          <li><a href="../../../haccp/termeni/index.html">Termeni BOBO HACCP</a></li>
+          <li><a href="../../../service/termeni/index.html">Termeni BOBO Service</a></li>
+          <li><a href="../../../transcriere/retragere/index.html">Retrage-te din contract aici (BOBO Transcriere)</a></li>
+          <li><a href="../../../foto/legal/termeni/index.html">Termeni BOBO Foto</a></li>
+          <li><a href="../../../foto/retragere/index.html">Retrage-te din contract aici (BOBO Foto)</a></li>
+          <li><a href="../../../cabinet/retragere/index.html">Retrage-te din contract aici (BOBO Cabinet)</a></li>
+          <li><a href="../../../kineto/retragere/index.html">Retrage-te din contract aici (BOBO Kineto)</a></li>
+          <li><a href="../../../traducator/retragere/index.html">Retrage-te din contract aici (BOBO Traducător)</a></li>
+          <li><a href="../../../nutritie/retragere/index.html">Retrage-te din contract aici (BOBO Nutriție)</a></li>
+          <li><a href="../../../ssm/retragere/index.html">Retrage-te din contract aici (BOBO SSM)</a></li>
+          <li><a href="../../../haccp/retragere/index.html">Retrage-te din contract aici (BOBO HACCP)</a></li>
+          <li><a href="../../../service/retragere/index.html">Retrage-te din contract aici (BOBO Service)</a></li>
+          <li><a href="../../../foto/index.html#confidentialitate">Confidențialitate BOBO Foto</a></li>
+          <li><a href="../../../browser/confidentialitate/index.html" data-i18n="fLegalBr">Confidențialitate BOBO Browser</a></li>
+          <li><a href="../../../mypc/confidentialitate/index.html">Confidențialitate My PC</a></li>
+          <li><a href="../../../scandoc/confidentialitate/index.html">Confidențialitate ScanDoc</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbottom">
+      <a class="anpc-sal" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener nofollow" aria-label="ANPC: Soluționarea alternativă a litigiilor (SAL)"><img src="https://www.anpc.ro/download/sal/SAL-PICTOGRAMA.png" alt="ANPC SAL: Soluționarea alternativă a litigiilor" width="250" height="50" loading="lazy" style="width:250px;height:50px;object-fit:contain;background:#fff;border-radius:4px"></a>
+      <span>© 2026 BOBO · Denciuț Grigore Bogdan I.I., Baia Mare · CUI 42531849</span>
+      <span class="coords">47°39′N · 23°34′E</span>
+    </div>
+  </div>
+</footer>
+<!-- /subsol -->
+<script src="../../../js/site.js"></script>
+</body>
+</html>

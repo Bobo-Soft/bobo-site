@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<script data-retea>/* Unele antivirusuri care verifică traficul taie câte o cerere din două. Ce a căzut (poze, stiluri, scripturi, fonturi, cereri fetch) se cere din nou, pe rând. */
+(function(){var N=10,q=[],lucru=0,acum=null,stop=null,W=window,D=document,K='__incercari';
+function dupa(n){return n<4?15:150*n}
+function rand(){if(lucru||!q.length)return;lucru=1;var e=q.shift(),gata=0,t=0,x=e;
+function liber(){if(gata)return;gata=1;clearTimeout(t);lucru=0;acum=null;rand()}
+setTimeout(function(){
+if(e.tagName==='LINK'||e.tagName==='SCRIPT'){x=D.createElement(e.tagName);for(var i=0;i<e.attributes.length;i++)x.setAttribute(e.attributes[i].name,e.attributes[i].value);x.async=false}
+x[K]=(e[K]||0)+1;acum=x;stop=liber;if(!e.isConnected){x.addEventListener('load',liber);x.addEventListener('error',liber)}t=setTimeout(liber,8000);
+if(x!==e){if(e.parentNode)e.parentNode.replaceChild(x,e);else D.head.appendChild(x)}
+else if(e.tagName==='VIDEO'){e.load();liber()}
+else{e.loading='eager';e.src=e.src}},dupa(e[K]||0))}
+function reia(e){if((e[K]||0)>=N||navigator.onLine===false)return false;if(q.indexOf(e)<0)q.push(e);setTimeout(rand,0);return true}
+function incheiat(e){if(e&&e===acum)setTimeout(stop,0)}
+D.addEventListener('load',function(v){incheiat(v.target)},true);
+W.boboReia=reia;
+W.addEventListener('error',function(v){var e=v.target;if(!e||!e.tagName)return;incheiat(e);if(e.tagName==='SOURCE')e=e.parentNode;
+if(!/^(IMG|LINK|SCRIPT|VIDEO)$/.test(e.tagName))return;var u=e.currentSrc||e.src||e.href||'';if(e.tagName!=='VIDEO'&&u.indexOf(location.origin+'/')!==0)return;
+if(reia(e)&&e.tagName==='IMG'){/* înlocuitorul „captură în curând” apare numai dacă nu merge deloc */v.stopPropagation()}},true);
+if(D.fonts&&D.fonts.addEventListener){var f=0;D.fonts.addEventListener('loadingerror',function(){if(f++<N)setTimeout(function(){var l=D.querySelector('link[href*="fonturi.css"]');if(l){l[K]=0;reia(l)}},300)})}
+if(W.fetch){var F=W.fetch.bind(W);W.fetch=function(u,o){var s=typeof u==='string'?new URL(u,D.baseURI).origin:'';if(s!==location.origin)return F(u,o);
+var n=0;function g(){return F(u,o).catch(function(e){if(n>=5||navigator.onLine===false||(e&&e.name==='AbortError'))throw e;return new Promise(function(k){setTimeout(k,dupa(n++))}).then(g)})}return g()}}
+if('serviceWorker'in navigator&&location.protocol==='https:')W.addEventListener('load',function(){(function s(n){navigator.serviceWorker.register('/sw.js').catch(function(){if(n)setTimeout(function(){s(n-1)},900)})})(5)});
+})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Toate ghidurile gratuite, pe domenii | BOBO Soft</title>
+<meta name="description" content="Lista ghidurilor BOBO Soft, pe domenii: psihologie, kinetoterapie, traduceri, nutriție, SSM, HACCP, service, transcriere, poze, scanare și BAC istorie.">
+<link rel="canonical" href="https://bobobrowser.eu/ghiduri/">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="stylesheet" href="/fonts/fonturi.css">
+<link rel="stylesheet" href="../css/site.css">
+<meta property="og:url" content="https://bobobrowser.eu/ghiduri/">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BOBO Soft">
+<meta property="og:title" content="Toate ghidurile gratuite, pe domenii | BOBO Soft">
+<meta property="og:description" content="Lista ghidurilor BOBO Soft, pe domenii: psihologie, kinetoterapie, traduceri, nutriție, SSM, HACCP, service, transcriere, poze, scanare și BAC istorie.">
+<meta property="og:image" content="https://bobobrowser.eu/img/og-bobo-soft-2026.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" data-seo="fir">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BOBO Soft","item":"https://bobobrowser.eu/"},{"@type":"ListItem","position":2,"name":"Toate ghidurile","item":"https://bobobrowser.eu/ghiduri/"}]}</script>
+</head>
+<body data-root="../">
+<!-- #antet -->
+<a class="skip" href="#continut">Sari la conținut</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html" aria-label="BOBO Soft, prima pagină"><img src="../img/m/bobo-wordmark-212.webp" srcset="../img/m/bobo-wordmark-212.webp 2x, ../img/m/bobo-wordmark-320.webp 3x" alt="BOBO" width="106" height="30"><span data-i18n="brandSub">Soft</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="main" id="nav" aria-label="Meniu principal">
+      <a href="../index.html#produse" data-nav="produse" data-i18n="navProducts">Produse</a>
+      <a href="../index.html#aplicatii" data-nav="atlase" data-i18n="navAtlases">Atlase</a>
+      <a href="../transcriere/index.html" data-nav="transcriere">BOBO Transcriere</a>
+      <a href="../cabinet/index.html" data-nav="cabinet">BOBO Cabinet</a>
+      <a href="../kineto/index.html" data-nav="kineto">BOBO Kineto</a>
+      <a href="../traducator/index.html" data-nav="traducator">BOBO Traducător</a>
+      <a href="../nutritie/index.html" data-nav="nutritie">BOBO Nutriție</a>
+      <a href="../ssm/index.html" data-nav="ssm">BOBO SSM</a>
+      <a href="../haccp/index.html" data-nav="haccp">BOBO HACCP</a>
+      <a href="../service/index.html" data-nav="service">BOBO Service</a>
+      <a href="../bac-istorie/index.html" data-nav="bac-istorie">BAC Istorie</a>
+      <a href="../limbile-bibliei/index.html" data-nav="limbile-bibliei">Limbile Bibliei</a>
+      <a href="../browser/index.html" data-nav="browser">BOBO Browser</a>
+      <a href="../foto/index.html" data-nav="foto">BOBO Foto</a>
+      <a href="../mypc/index.html" data-nav="mypc">My PC</a>
+      <a href="../scandoc/index.html" data-nav="scandoc">ScanDoc</a>
+      <a href="../index.html#noutati" data-nav="noutati" data-i18n="navNews">Noutăți</a>
+      <a href="../index.html#despre" data-nav="despre" data-i18n="navAbout">Despre noi</a>
+      <a href="../index.html#contact" data-nav="contact" data-i18n="navContact">Contact</a>
+    </nav>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Stil">
+        <button type="button" id="stVintage" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l2.2 9L12 21l-2.2-9z" fill="currentColor"/></svg><span data-i18n="vintage">Vintage</span></button>
+        <button type="button" id="stModern" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15l3-3 2 2 3-4"/></svg><span data-i18n="modern">Modern</span></button>
+      </div>
+      <div class="seg" role="group" aria-label="Limba / Language" id="langSeg" hidden>
+        <button type="button" id="lnRo" aria-pressed="true">RO</button>
+        <button type="button" id="lnEn" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- /antet -->
+<!-- #subnav -->
+
+<!-- /subnav -->
+<main id="continut">
+<div class="page-head"><div class="wrap"><p class="crumbs"><a href="../index.html">BOBO Soft</a> › Ghiduri</p><h1>Toate ghidurile</h1></div></div>
+<section class="sec"><div class="wrap" style="columns:2 420px;column-gap:18px">
+<div class="box" style="break-inside:avoid;margin-bottom:18px"><div class="eyebrow">Transcriere audio</div><h2 style="font-size:1.25rem"><a href="../transcriere/ghiduri/index.html">Ghiduri de transcriere</a></h2><ul><li><a href="../transcriere/ghiduri/transformare-audio-in-text/index.html">Cum transformi o înregistrare audio în text, în limba română</a></li><li><a href="../transcriere/ghiduri/text-din-video-youtube-facebook/index.html">Cum scoți textul dintr-un video de pe YouTube, Facebook, Instagram sau TikTok</a></li><li><a href="../transcriere/ghiduri/subtitrari-srt-automate/index.html">Cum faci subtitrări automate în română (SRT sau VTT) pentru un video</a></li><li><a href="../transcriere/ghiduri/transcriere-interviu-predica-curs/index.html">Transcrierea unui interviu, a unei predici sau a unui curs, cu vorbitori separați</a></li><li><a href="../transcriere/ghiduri/mesaj-vocal-whatsapp-in-text/index.html">Cum transformi un mesaj vocal WhatsApp în text, în română</a></li><li><a href="../transcriere/ghiduri/transcriere-interviuri-licenta-cercetare/index.html">Cum transcrii interviurile pentru licență, disertație sau cercetare</a></li><li><a href="../transcriere/ghiduri/proces-verbal-sedinta-din-inregistrare/index.html">Cum faci procesul-verbal al unei ședințe din înregistrarea audio</a></li><li><a href="../transcriere/ghiduri/dictare-word-sau-transcriere-fisier/index.html">Dictare în Word sau transcrierea unui fișier audio: ce alegi</a></li><li><a href="../transcriere/ghiduri/transcriere-podcast-in-text/index.html">Cum transcrii un podcast în text, în română, și ce faci cu textul</a></li><li><a href="../transcriere/ghiduri/inregistrare-telefon-reportofon-in-text/index.html">Cum scoți textul dintr-o înregistrare de pe telefon sau reportofon</a></li><li><a href="../transcriere/ghiduri/text-si-subtitrare-conferinta/index.html">Extragere text și subtitrare pentru o conferință înregistrată</a></li><li><a href="../transcriere/ghiduri/transcriere-inregistrare-zoom-teams-meet/index.html">Transcriere Zoom, Teams sau Google Meet: din înregistrare în text</a></li><li><a href="../transcriere/ghiduri/transcriere-interviu-pentru-presa/index.html">Cum transcrii un interviu pentru presă și alegi citatele</a></li><li><a href="../transcriere/ghiduri/nume-proprii-termeni-in-transcriere/index.html">Nume proprii scrise greșit în transcriere: cum le corectezi</a></li></ul></div>
+<div class="box" style="break-inside:avoid;margin-bottom:18px"><div class="eyebrow">Psihologi</div><h2 style="font-size:1.25rem"><a href="../cabinet/ghiduri/index.html">Ghiduri pentru cabinetul de psihologie</a></h2><ul><li><a href="../cabinet/ghiduri/registre-profesionale-psiholog/index.html">Registrele profesionale ale psihologului: care sunt și cum se completează</a></li><li><a href="../cabinet/ghiduri/pastrarea-dosarelor-psiholog/index.html">Cât timp păstrează psihologul dosarele clienților și cum le ține în siguranță</a></li><li><a href="../cabinet/ghiduri/consimtamant-informat-psiholog/index.html">Consimțământul informat la psiholog: ce conține și cine semnează pentru minor</a></li><li><a href="../cabinet/ghiduri/contract-prestari-servicii-psihologice/index.html">Contractul de prestări servicii psihologice: ce să cuprindă și unde îl înregistrezi</a></li><li><a href="../cabinet/ghiduri/timbru-profesional-psiholog/index.html">Timbrul profesional al psihologului: pe ce acte se pune și cum se înregistrează</a></li><li><a href="../cabinet/ghiduri/raport-evaluare-psihologica/index.html">Raportul de evaluare psihologică: structură, exemple de formulări și verificare</a></li><li><a href="../cabinet/ghiduri/programari-neprezentari-cabinet-psihologie/index.html">Programări și neprezentări la cabinetul de psihologie: o regulă de anulare care se poate aplica</a></li><li><a href="../cabinet/ghiduri/notite-de-sedinta-psiholog/index.html">Notițele de ședință ale psihologului: ce scrii, ce lași afară și un exemplu</a></li></ul></div>
+<div class="box" style="break-inside:avoid;margin-bottom:18px"><div class="eyebrow">Fizioterapeuți</div><h2 style="font-size:1.25rem"><a href="../kineto/ghiduri/index.html">Ghiduri pentru cabinetul de kinetoterapie</a></h2><ul><li><a href="../kineto/ghiduri/registru-de-pacienti-fizioterapeut/index.html">Registrul de pacienți al fizioterapeutului: coloanele din modelul Colegiului</a></li><li><a href="../kineto/ghiduri/fisa-de-evaluare-kinetoterapie/index.html">Fișa de evaluare în kinetoterapie: ce conține și cum o completezi</a></li><li><a href="../kineto/ghiduri/acord-informat-kinetoterapie/index.html">Acordul informat în kinetoterapie: cele două momente și ce îi explici pacientului</a></li><li><a href="../kineto/ghiduri/plan-de-tratament-kinetoterapie/index.html">Planul de tratament în kinetoterapie: ce scrii în el și cum formulezi obiectivele</a></li><li><a href="../kineto/ghiduri/goniometrie-durere-forta-cum-notezi/index.html">Goniometrie, scala durerii și forța musculară: cum le notezi ca să le poți compara</a></li><li><a href="../kineto/ghiduri/program-exercitii-acasa-kinetoterapie/index.html">Programul de exerciții pentru acasă: cum faci o foaie pe care pacientul chiar o folosește</a></li><li><a href="../kineto/ghiduri/nota-de-sedinta-kinetoterapie/index.html">Nota de ședință în kinetoterapie: modelul SOAP, cu un exemplu completat</a></li><li><a href="../kineto/ghiduri/pachet-sedinte-kinetoterapie/index.html">Pachetul de ședințe la kinetoterapie: ce reguli scrii și cât dai înapoi la renunțare</a></li></ul></div>
+<div class="box" style="break-inside:avoid;margin-bottom:18px"><div class="eyebrow">Traducători autorizați</div><h2 style="font-size:1.25rem"><a href="../traducator/ghiduri/index.html">Ghiduri pentru traducătorii autorizați</a></h2><ul><li><a href="../traducator/ghiduri/formula-certificare-traducere/index.html">Formula de certificare a traducerii: ce scrii și ce verifici înainte să semnezi</a></li><li><a href="../traducator/ghiduri/numarare-pagini-traducere/index.html">Cum se numără paginile unei traduceri: caractere, spații și rotunjire</a></li><li><a href="../traducator/ghiduri/tarif-traducator-autorizat-instante/index.html">Tarif traducător autorizat la instanțe, parchete și poliție: cum se calculează</a></li><li><a href="../traducator/ghiduri/traducere-autorizata-legalizata-apostila/index.html">Traducere autorizată, legalizată sau cu apostilă: care este diferența și cine o face</a></li><li><a href="../traducator/ghiduri/registru-traducator-autorizat/index.html">Registrul traducătorului autorizat: ce coloane pui și cum îl ții fără goluri</a></li><li><a href="../traducator/ghiduri/oferta-traducere-pret-termen/index.html">Oferta de traducere: cum calculezi prețul și termenul, cu model de text</a></li></ul></div>
+<div class="box" style="break-inside:avoid;margin-bottom:18px"><div class="eyebrow">Nutriționiști și dieteticieni</div><h2 style="font-size:1.25rem"><a href="../nutritie/ghiduri/index.html">Ghiduri pentru cabinetul de nutriție</a></h2><ul><li><a href="../nutritie/ghiduri/calcul-necesar-caloric-formule/index.html">Calculul necesarului caloric: formule, activitate și un exemplu pas cu pas</a></li><li><a href="../nutritie/ghiduri/ce-contine-un-plan-alimentar/index.html">Ce conține un plan alimentar: structura și verificările înainte să îl dai clientului</a></li><li><a href="../nutritie/ghiduri/anamneza-nutritionala-intrebari/index.html">Anamneza nutrițională: ce întrebi la prima consultație și cum notezi</a></li><li><a href="../nutritie/ghiduri/calcul-valori-nutritive-reteta/index.html">Cum calculezi caloriile și macronutrienții unei rețete: pe porție și la 100 g gătit</a></li><li><a href="../nutritie/ghiduri/jurnal-alimentar-media-zilelor/index.html">Jurnalul alimentar: ce îi ceri clientului și cum calculezi corect media zilelor</a></li></ul></div>
+<div class="box" style="break-inside:avoid;margin-bottom:18px"><div class="eyebrow">Securitatea muncii</div><h2 style="font-size:1.25rem"><a href="../ssm/ghiduri/index.html">Ghiduri pentru securitatea și sănătatea în muncă</a></h2><ul><li><a href="../ssm/ghiduri/fisa-de-instruire-individuala-ssm/index.html">Fișa de instruire individuală SSM: ce conține și la cât timp se face instruirea</a></li><li><a href="../ssm/ghiduri/evaluarea-riscurilor-plan-de-prevenire/index.html">Evaluarea riscurilor și planul de prevenire și protecție: cum le faci, pas cu pas</a></li><li><a href="../ssm/ghiduri/documente-ssm-firma-mica/index.html">Ce documente SSM trebuie să aibă o firmă mică: lista de verificat</a></li><li><a href="../ssm/ghiduri/cine-se-ocupa-de-ssm-in-firma/index.html">Cine se poate ocupa de SSM în firmă: angajatorul, un lucrător desemnat sau o firmă externă</a></li><li><a href="../ssm/ghiduri/accident-de-munca-ce-face-angajatorul/index.html">Accident de muncă: ce face angajatorul, pas cu pas, și în ce termene</a></li><li><a href="../ssm/ghiduri/echipament-individual-de-protectie-lista-evidenta/index.html">Echipamentul individual de protecție: lista pe posturi și fișa de predare</a></li></ul></div>
+<div class="box" style="break-inside:avoid;margin-bottom:18px"><div class="eyebrow">Firme alimentare</div><h2 style="font-size:1.25rem"><a href="../haccp/ghiduri/index.html">Ghiduri pentru siguranța alimentelor</a></h2><ul><li><a href="../haccp/ghiduri/plan-haccp-restaurant-mic/index.html">Planul HACCP pentru un restaurant mic, pas cu pas</a></li><li><a href="../haccp/ghiduri/grafic-temperatura-frigider/index.html">Graficul de temperatură la frigider: ce cere legea și cum îl completezi</a></li><li><a href="../haccp/ghiduri/lista-14-alergeni-meniu/index.html">Lista celor 14 alergeni și cum îi scrii în meniu</a></li><li><a href="../haccp/ghiduri/registre-haccp-unitate-mica/index.html">Registrele și fișele HACCP ale unei unități mici: ce îți trebuie cu adevărat</a></li><li><a href="../haccp/ghiduri/plan-de-curatenie-si-dezinfectie-bucatarie/index.html">Planul de curățenie și dezinfecție al unei bucătării: model și pași</a></li><li><a href="../haccp/ghiduri/trasabilitate-loturi-unitate-mica/index.html">Trasabilitatea într-o unitate mică: ce scrii despre loturi și cum retragi un produs</a></li><li><a href="../haccp/ghiduri/limite-critice-haccp-cum-le-alegi/index.html">Limitele critice HACCP: ce sunt, cum le alegi și ce faci când sunt depășite</a></li></ul></div>
+<div class="box" style="break-inside:avoid;margin-bottom:18px"><div class="eyebrow">Service-uri de reparații</div><h2 style="font-size:1.25rem"><a href="../service/ghiduri/index.html">Ghiduri pentru service-ul de reparații</a></h2><ul><li><a href="../service/ghiduri/fisa-de-service-model/index.html">Fișa de service: ce scrii la primirea aparatului, cu model de text</a></li><li><a href="../service/ghiduri/deviz-reparatie-acord-client/index.html">Devizul de reparație și acordul clientului: ce scrii și când ceri alt acord</a></li><li><a href="../service/ghiduri/garantie-reparatie-service/index.html">Garanția pentru reparații: ce spune legea și ce hotărăște service-ul</a></li><li><a href="../service/ghiduri/aparate-neridicate-service/index.html">Aparate neridicate din service: ce ai voie să faci și ce nu</a></li><li><a href="../service/ghiduri/cum-calculezi-pretul-unei-reparatii/index.html">Cum calculezi prețul unei reparații: ora de lucru, piesa și un exemplu</a></li><li><a href="../service/ghiduri/mesaje-pentru-clienti-service/index.html">Mesaje pentru clienții unui service: 8 modele gata de copiat</a></li><li><a href="../service/ghiduri/date-personale-telefon-dus-la-service/index.html">Duci telefonul la reparat: ce faci cu pozele, codul și conturile</a></li></ul></div>
+<div class="box" style="break-inside:avoid;margin-bottom:18px"><div class="eyebrow">Elevi · BAC istorie</div><h2 style="font-size:1.25rem"><a href="../bac-istorie/teme/index.html">Fișe BAC istorie pe cele 9 teme din programă</a></h2><ul><li><a href="../bac-istorie/teme/romanitatea/index.html">Romanitatea românilor în viziunea istoricilor</a></li><li><a href="../bac-istorie/teme/democratie-totalitarism/index.html">Secolul XX - între democrație și totalitarism. Ideologii și practici politice în România și în Europa</a></li><li><a href="../bac-istorie/teme/constitutii/index.html">Constituțiile din România</a></li><li><a href="../bac-istorie/teme/autonomii-institutii/index.html">Autonomii locale și instituții centrale în spațiul românesc (secolele IX-XVIII)</a></li><li><a href="../bac-istorie/teme/statul-modern/index.html">Statul român modern: de la proiect politic la realizarea României Mari (secolele XVIII-XX)</a></li><li><a href="../bac-istorie/teme/romania-postbelica/index.html">România postbelică. Stalinism, național-comunism și disidență anticomunistă. Construcția democrației postdecembriste</a></li><li><a href="../bac-istorie/teme/diplomatie-conflict/index.html">Spațiul românesc între diplomație și conflict în Evul Mediu și la începuturile modernității</a></li><li><a href="../bac-istorie/teme/concertul-european/index.html">România și concertul european: de la „criza orientală” la marile alianțe ale secolului XX</a></li><li><a href="../bac-istorie/teme/razboiul-rece/index.html">România în perioada „războiului rece”</a></li></ul></div>
+<div class="box" style="break-inside:avoid;margin-bottom:18px"><div class="eyebrow">Elevi · BAC istorie</div><h2 style="font-size:1.25rem"><a href="../bac-istorie/ghiduri/index.html">Ghiduri pentru BAC la istorie 2027</a></h2><ul><li><a href="../bac-istorie/ghiduri/structura-subiectului-punctaj/index.html">Structura subiectului la BAC istorie 2027 și punctajul</a></li><li><a href="../bac-istorie/ghiduri/cum-scrii-eseul/index.html">Cum scrii eseul la BAC istorie (Subiectul al III-lea), pe barem</a></li><li><a href="../bac-istorie/ghiduri/intrebari-pe-surse/index.html">BAC istorie: cum răspunzi la cerințele pe surse (Subiectele I și II)</a></li><li><a href="../bac-istorie/ghiduri/greseli-frecvente/index.html">Greșeli frecvente la BAC istorie: ce se încurcă și cum le eviți</a></li><li><a href="../bac-istorie/ghiduri/plan-recapitulare-12-8-4-saptamani/index.html">Plan de recapitulare la istorie pentru BAC: 12, 8 sau 4 săptămâni</a></li><li><a href="../bac-istorie/ghiduri/cronologie-pe-teme/index.html">Cronologie BAC istorie: anii esențiali, pe cele nouă teme</a></li><li><a href="../bac-istorie/ghiduri/cum-inveti-anii-personalitatile/index.html">Cum înveți anii și personalitățile pentru BAC la istorie</a></li><li><a href="../bac-istorie/ghiduri/relatia-cauza-efect/index.html">Relația cauză-efect la BAC istorie: cum o găsești și cum o scrii</a></li></ul></div>
+<div class="box" style="break-inside:avoid;margin-bottom:18px"><div class="eyebrow">Greacă și ebraică biblică</div><h2 style="font-size:1.25rem"><a href="../limbile-bibliei/ghiduri/index.html">Ghiduri de greacă și ebraică biblică</a></h2><ul><li><a href="../limbile-bibliei/ghiduri/alfabetul-grecesc-litere-pronuntie/index.html">Alfabetul grecesc: cele 24 de litere, cu nume, pronunție și exemple</a></li><li><a href="../limbile-bibliei/ghiduri/alfabetul-ebraic-litere-forme-finale/index.html">Alfabetul ebraic: cele 22 de litere, formele finale și vocalele</a></li><li><a href="../limbile-bibliei/ghiduri/cum-inveti-singur-greaca-biblica/index.html">Cum înveți singur greaca biblică: pași realiști pentru începători</a></li><li><a href="../limbile-bibliei/ghiduri/in-ce-limbi-a-fost-scrisa-biblia/index.html">În ce limbi a fost scrisă Biblia: ebraică, aramaică și greacă</a></li><li><a href="../limbile-bibliei/ghiduri/vocalele-ebraice-nikud/index.html">Vocalele ebraice (nikud): toate semnele, cu exemple din Biblie</a></li><li><a href="../limbile-bibliei/ghiduri/accentele-si-spiritele-in-greaca/index.html">Accentele și spiritele din greaca biblică: ce înseamnă fiecare semn</a></li><li><a href="../limbile-bibliei/ghiduri/numere-strong-analiza-cuvant-cu-cuvant/index.html">Numerele Strong: ce înseamnă și cum citești cu ele un verset</a></li></ul></div>
+<div class="box" style="break-inside:avoid;margin-bottom:18px"><div class="eyebrow">Poze și tablouri</div><h2 style="font-size:1.25rem"><a href="../foto/ghiduri/index.html">Ghiduri BOBO Foto</a></h2><ul><li><a href="../foto/ghiduri/poze-vechi-de-familie/index.html">Cum repari o poză veche, zgâriată, și o faci tablou</a></li><li><a href="../foto/ghiduri/fotografi-de-nunta/index.html">Tablouri mari și tripticuri din pozele de nuntă sau de botez</a></li><li><a href="../foto/ghiduri/biserici-si-parohii/index.html">Portrete vechi și fotografii de arhivă pentru biserică, expoziții și monografii</a></li><li><a href="../foto/ghiduri/tipografii-si-centre-foto/index.html">Fișierul corect pentru tipar: DPI, margine pentru ramă, TIFF</a></li><li><a href="../foto/ghiduri/poster-canva-din-poza-de-telefon/index.html">Poster pentru Canva dintr-o poză de pe telefon</a></li><li><a href="../foto/ghiduri/rezolutie-poza-tablou-canvas/index.html">Ce rezoluție trebuie să aibă poza pentru un tablou canvas</a></li><li><a href="../foto/ghiduri/cum-colorezi-o-poza-alb-negru/index.html">Cum colorezi o poză alb-negru veche</a></li><li><a href="../foto/ghiduri/scanare-poze-vechi-cu-telefonul/index.html">Cum scanezi poze vechi cu telefonul, fără reflexii</a></li><li><a href="../foto/ghiduri/poza-de-pe-whatsapp-pentru-tipar/index.html">Poza primită pe WhatsApp e prea mică pentru tipar: ce faci</a></li></ul></div>
+<div class="box" style="break-inside:avoid;margin-bottom:18px"><div class="eyebrow">Calculatorul de pe telefon</div><h2 style="font-size:1.25rem"><a href="../mypc/ghiduri/index.html">Ghiduri My PC</a></h2><ul><li><a href="../mypc/ghiduri/calculator-la-televizor/index.html">Calculatorul legat la televizor: filme și YouTube din canapea</a></li><li><a href="../mypc/ghiduri/prezentari-la-proiector/index.html">Prezentări la proiector: dai slide-urile de pe telefon</a></li><li><a href="../mypc/ghiduri/calculatorul-care-lucreaza-singur/index.html">Calculatorul care lucrează singur: verifici din altă cameră sau din oraș</a></li><li><a href="../mypc/ghiduri/siguranta-datelor/index.html">De ce nimeni nu-ți poate vedea ecranul: datele tale rămân la tine</a></li><li><a href="../mypc/ghiduri/telefonul-ca-mouse-si-tastatura/index.html">Cum folosești telefonul ca mouse și tastatură pentru calculator</a></li><li><a href="../mypc/ghiduri/cum-opresti-calculatorul-de-pe-telefon/index.html">Cum oprești sau repornești calculatorul de pe telefon</a></li></ul></div>
+<div class="box" style="break-inside:avoid;margin-bottom:18px"><div class="eyebrow">Documente pe telefon</div><h2 style="font-size:1.25rem"><a href="../scandoc/ghiduri/index.html">Ghiduri de scanare a actelor cu telefonul</a></h2><ul><li><a href="../scandoc/ghiduri/avocati/index.html">ScanDoc pentru avocați: dosarul clientului, pe telefon, fără să plece de pe telefon</a></li><li><a href="../scandoc/ghiduri/notari/index.html">ScanDoc pentru birourile notariale: copii curate, date protejate, fișiere verificabile</a></li><li><a href="../scandoc/ghiduri/executori-judecatoresti/index.html">ScanDoc pentru executori judecătorești: actele de pe teren, în dosar în câteva minute</a></li><li><a href="../scandoc/ghiduri/firme-prestari-servicii/index.html">ScanDoc pentru firmele de servicii: procesul-verbal semnat, trimis de la client</a></li><li><a href="../scandoc/ghiduri/brokeri-asigurari/index.html">ScanDoc pentru brokeri de asigurări: dosarul de daună și oferta, din telefon</a></li><li><a href="../scandoc/ghiduri/inmatriculari-auto-dealeri/index.html">ScanDoc pentru înmatriculări și dealeri auto: dosarul mașinii, complet și lizibil</a></li><li><a href="../scandoc/ghiduri/contabili/index.html">ScanDoc pentru contabili: facturile clienților, direct în Excel</a></li><li><a href="../scandoc/ghiduri/agenti-imobiliari/index.html">ScanDoc pentru agenți imobiliari: contractul semnat la vizionare</a></li><li><a href="../scandoc/ghiduri/resurse-umane/index.html">ScanDoc pentru HR: dosarul angajatului, fără drumuri la copiator</a></li><li><a href="../scandoc/ghiduri/medici-clinici/index.html">ScanDoc pentru cabinete și clinici: hârtiile administrative, în ordine</a></li><li><a href="../scandoc/ghiduri/scoli-secretariate/index.html">ScanDoc pentru școli și secretariate: dosare, adeverințe și situații, din telefon</a></li><li><a href="../scandoc/ghiduri/ong-uri/index.html">ScanDoc pentru ONG-uri: dosare de finanțare și deconturi, fără echipament de birou</a></li><li><a href="../scandoc/ghiduri/persoane-fizice/index.html">ScanDoc acasă: actele familiei, la un loc și în siguranță</a></li><li><a href="../scandoc/ghiduri/scanare-pdf-cautabil-telefon/index.html">Cum scanezi documente cu telefonul în PDF căutabil</a></li><li><a href="../scandoc/ghiduri/semnatura-electronica-pdf-telefon/index.html">Cum semnezi electronic un PDF de pe telefon</a></li><li><a href="../scandoc/ghiduri/mai-multe-pagini-un-singur-pdf/index.html">Cum scanezi mai multe pagini într-un singur PDF, cu telefonul</a></li><li><a href="../scandoc/ghiduri/copie-buletin-fata-verso-a4/index.html">Cum faci copia buletinului față-verso pe o pagină A4, cu telefonul</a></li></ul></div>
+</div></section>
+</main>
+<!-- #subsol -->
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <img src="../img/m/bobo-wordmark-212.webp" srcset="../img/m/bobo-wordmark-212.webp 2x, ../img/m/bobo-wordmark-320.webp 3x" alt="BOBO" width="92" height="26" loading="lazy">
+        <p><strong>Denciuț Grigore Bogdan I.I.</strong></p>
+        <p>Baia Mare, România</p>
+        <p data-i18n="fNote">Software creat cu ajutorul AI, verificat de om.</p>
+      </div>
+      <div>
+        <h2 data-i18n="fProducts">Produse</h2>
+        <ul>
+          <li><a href="../transcriere/index.html">BOBO Transcriere</a></li>
+          <li><a href="../cabinet/index.html">BOBO Cabinet</a></li>
+          <li><a href="../kineto/index.html">BOBO Kineto</a></li>
+          <li><a href="../traducator/index.html">BOBO Traducător</a></li>
+          <li><a href="../nutritie/index.html">BOBO Nutriție</a></li>
+          <li><a href="../ssm/index.html">BOBO SSM</a></li>
+          <li><a href="../haccp/index.html">BOBO HACCP</a></li>
+          <li><a href="../service/index.html">BOBO Service</a></li>
+          <li><a href="../bac-istorie/index.html">BAC Istorie cu BOBO</a></li>
+          <li><a href="../limbile-bibliei/index.html">Limbile Bibliei cu BOBO</a></li>
+          <li><a href="../browser/index.html">BOBO Browser</a></li>
+          <li><a href="../foto/index.html">BOBO Foto</a></li>
+          <li><a href="../mypc/index.html">My PC</a></li>
+          <li><a href="../scandoc/index.html">ScanDoc</a></li>
+          <li><a href="https://atlasistoric.ro" rel="noopener">Atlas Istoric</a></li>
+          <li><a href="https://atlasbiblic.ro" rel="noopener">Atlas Biblic</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fContact">Contact</h2>
+        <ul>
+          <li><a href="mailto:grigore.bobo.d@gmail.com">grigore.bobo.d@gmail.com</a></li>
+          <li><a href="https://wa.me/40758078781" rel="noopener">WhatsApp +40 758 078 781</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61597302142231" rel="noopener">Facebook</a></li>
+          <li><a href="../index.html#contact" data-i18n="fWrite">Scrie-ne</a></li>
+          <li><a href="../transcriere/promotori/index.html" data-i18n="fPromo">Devino promotor BOBO Transcriere</a></li>
+          <li><a href="../transcriere/organizatii/index.html" data-i18n="fOrg">Licențe pentru organizații</a></li>
+        </ul>
+        <h2 data-i18n="fGuides" style="margin-top:22px">Ghiduri</h2>
+        <ul>
+          <li><a href="../transcriere/ghiduri/index.html">Transcriere audio în text</a></li>
+          <li><a href="../cabinet/ghiduri/index.html">Cabinet de psihologie</a></li>
+          <li><a href="../kineto/ghiduri/index.html">Kinetoterapie</a></li>
+          <li><a href="../traducator/ghiduri/index.html">Traduceri autorizate</a></li>
+          <li><a href="../nutritie/ghiduri/index.html">Nutriție și dietetică</a></li>
+          <li><a href="../ssm/ghiduri/index.html">Securitatea muncii</a></li>
+          <li><a href="../haccp/ghiduri/index.html">Siguranța alimentelor</a></li>
+          <li><a href="../service/ghiduri/index.html">Service de reparații</a></li>
+          <li><a href="../bac-istorie/teme/index.html">Fișe BAC istorie</a></li>
+          <li><a href="../limbile-bibliei/ghiduri/index.html">Greacă și ebraică biblică</a></li>
+          <li><a href="../foto/ghiduri/index.html">Poze vechi și tablouri</a></li>
+          <li><a href="../mypc/ghiduri/index.html">Calculatorul de pe telefon</a></li>
+          <li><a href="../scandoc/ghiduri/index.html">Scanare de documente</a></li>
+          <li><a href="../ghiduri/index.html" data-i18n="fGuidesAll">Toate ghidurile</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fLegal">Legal</h2>
+        <ul>
+          <li><a href="../transcriere/legal/index.html" data-i18n="fLegalTr">Documente BOBO Transcriere</a></li>
+          <li><a href="../bac-istorie/termeni/index.html">Termeni BAC Istorie</a></li>
+          <li><a href="../limbile-bibliei/termeni/index.html">Termeni Limbile Bibliei cu BOBO</a></li>
+          <li><a href="../bac-istorie/retragere/index.html">Retrage-te din contract aici (BAC Istorie)</a></li>
+          <li><a href="../limbile-bibliei/retragere/index.html">Retrage-te din contract aici (Limbile Bibliei cu BOBO)</a></li>
+          <li><a href="../cabinet/termeni/index.html">Termeni BOBO Cabinet</a></li>
+          <li><a href="../kineto/termeni/index.html">Termeni BOBO Kineto</a></li>
+          <li><a href="../traducator/termeni/index.html">Termeni BOBO Traducător</a></li>
+          <li><a href="../nutritie/termeni/index.html">Termeni BOBO Nutriție</a></li>
+          <li><a href="../ssm/termeni/index.html">Termeni BOBO SSM</a></li>
+          <li><a href="../haccp/termeni/index.html">Termeni BOBO HACCP</a></li>
+          <li><a href="../service/termeni/index.html">Termeni BOBO Service</a></li>
+          <li><a href="../transcriere/retragere/index.html">Retrage-te din contract aici (BOBO Transcriere)</a></li>
+          <li><a href="../foto/legal/termeni/index.html">Termeni BOBO Foto</a></li>
+          <li><a href="../foto/retragere/index.html">Retrage-te din contract aici (BOBO Foto)</a></li>
+          <li><a href="../cabinet/retragere/index.html">Retrage-te din contract aici (BOBO Cabinet)</a></li>
+          <li><a href="../kineto/retragere/index.html">Retrage-te din contract aici (BOBO Kineto)</a></li>
+          <li><a href="../traducator/retragere/index.html">Retrage-te din contract aici (BOBO Traducător)</a></li>
+          <li><a href="../nutritie/retragere/index.html">Retrage-te din contract aici (BOBO Nutriție)</a></li>
+          <li><a href="../ssm/retragere/index.html">Retrage-te din contract aici (BOBO SSM)</a></li>
+          <li><a href="../haccp/retragere/index.html">Retrage-te din contract aici (BOBO HACCP)</a></li>
+          <li><a href="../service/retragere/index.html">Retrage-te din contract aici (BOBO Service)</a></li>
+          <li><a href="../foto/index.html#confidentialitate">Confidențialitate BOBO Foto</a></li>
+          <li><a href="../browser/confidentialitate/index.html" data-i18n="fLegalBr">Confidențialitate BOBO Browser</a></li>
+          <li><a href="../mypc/confidentialitate/index.html">Confidențialitate My PC</a></li>
+          <li><a href="../scandoc/confidentialitate/index.html">Confidențialitate ScanDoc</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbottom">
+      <a class="anpc-sal" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener nofollow" aria-label="ANPC: Soluționarea alternativă a litigiilor (SAL)"><img src="https://www.anpc.ro/download/sal/SAL-PICTOGRAMA.png" alt="ANPC SAL: Soluționarea alternativă a litigiilor" width="250" height="50" loading="lazy" style="width:250px;height:50px;object-fit:contain;background:#fff;border-radius:4px"></a>
+      <span>© 2026 BOBO · Denciuț Grigore Bogdan I.I., Baia Mare · CUI 42531849</span>
+      <span class="coords">47°39′N · 23°34′E</span>
+    </div>
+  </div>
+</footer>
+<!-- /subsol -->
+<script src="../js/site.js"></script>
+</body>
+</html>

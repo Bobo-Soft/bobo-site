@@ -189,4 +189,132 @@ ${tabel(['Ora', 'Ce am mâncat și am băut', 'Cât', 'Unde și cu cine', 'Obser
     surse: [['Regulamentul (UE) 2016/679 (GDPR), art. 9', 'https://eur-lex.europa.eu/legal-content/RO/TXT/?uri=CELEX:32016R0679']],
     citit: 'Lista de întrebări și modelul de jurnal sunt propunerile noastre de lucru, nu un formular oficial. Articolul 9 din GDPR l-am citit la 27 decembrie 2026 în textul oficial, pe EUR-Lex. ' + NOTA,
   },
+  {
+    id: 'calcul-valori-nutritive-reteta', data: '2026-12-28', img: 'nutritie/img/reteta.jpg',
+    titlu: 'Cum calculezi caloriile și macronutrienții unei rețete: pe porție și la 100 g gătit', scurt: 'Calculul caloriilor dintr-o rețetă',
+    desc: 'Calculul valorilor nutritive ale unei rețete, pas cu pas: ingredientele crude, greutatea după gătire, valorile pe porție și la 100 g, cu exemplu complet.',
+    lead: 'Aduni ingredientele, cântărești oala la sfârșit și împarți. Pare simplu, dar o singură greutate luată greșit schimbă tot rezultatul. Iată calculul, pe o supă cremă de linte.',
+    corp: `<h2>Pe scurt</h2>
+<ul>
+<li><strong>Totalul oalei</strong> = suma ingredientelor, cântărite în aceeași stare ca în tabel (de obicei crude).</li>
+<li><strong>Pe porție</strong> = totalul : numărul de porții egale.</li>
+<li><strong>La 100 g gătit</strong> = totalul : greutatea după gătire × 100.</li>
+<li>Apa care se evaporă schimbă greutatea, nu și energia oalei.</li>
+</ul>
+<h2>Pasul 1: ingredientele</h2>
+<p>Pentru fiecare: cantitatea în grame × valoarea la 100 g : 100. Exemplul este pentru toată oala, din care ies 4 porții.</p>
+${tabel(['Ingredient', 'Cantitate', 'kcal', 'Proteine', 'Grăsimi', 'Carbohidrați'], [
+      ['Linte, uscată', '250 g', '880', '61,6 g', '2,6 g', '131,6 g'],
+      ['Morcovi, cruzi', '200 g', '82', '1,9 g', '0,5 g', '13,6 g'],
+      ['Ceapă', '120 g', '48', '1,3 g', '0,1 g', '9,2 g'],
+      ['Ulei de măsline', '25 g', '221', '0 g', '25,0 g', '0 g'],
+      ['Apă', '1.200 g', '0', '0 g', '0 g', '0 g'],
+      ['Total', '1.795 g', '1.231', '64,8 g', '28,2 g', '154,4 g'],
+    ])}
+<p>Aici carbohidrații sunt fără fibre. Uită-te cum îi dă tabelul tău, altfel compari lucruri diferite.</p>
+<h2>Pasul 2: greutatea după gătire</h2>
+<p>Cântărește oala goală înainte să începi și oala plină la sfârșit. Diferența este greutatea preparatului. În exemplu: 1.400 g. Din cele 1.795 g s-au pierdut 395 g de apă.</p>
+<h2>Pasul 3: împărțirea</h2>
+${tabel(['', 'kcal', 'Proteine', 'Grăsimi', 'Carbohidrați'], [
+      ['O porție (totalul : 4), adică 350 g', '308', '16,2 g', '7,1 g', '38,6 g'],
+      ['100 g de supă gătită (totalul : 14)', '88', '4,6 g', '2,0 g', '11,0 g'],
+    ])}
+<p>Dacă ai împărți la greutatea crudă, ți-ar ieși 69 kcal la 100 g. Clientul care mănâncă 350 g ar nota 240 kcal în loc de 308.</p>
+<p>Valoarea la 100 g te ajută când porția nu este fixă. Un bol de 300 g are 1.231 × 300 : 1.400 = 264 kcal.</p>
+<h2>Crud sau gătit: greșeala cea mai scumpă</h2>
+<p>În tabel, linte uscată și linte fiartă sunt două rânduri diferite, fiindcă a doua conține și apa absorbită. Dacă pui 250 g de linte uscată în oală, dar alegi rândul pentru linte fiartă, scazi mult din rezultat fără să se vadă vreo eroare. Verifică la fiecare ingredient: uscat, crud, fiert, scurs din conservă.</p>
+<h2>Alte patru lucruri care strică socoteala</h2>
+<ol>
+<li><strong>Uleiul turnat „din ochi”.</strong> Dacă în oală ajung 50 g în loc de 25 g, sunt 221 kcal în plus, adică 55 la fiecare porție.</li>
+<li><strong>Partea care nu se mănâncă.</strong> Cântărește după curățare: fără coji, oase, sâmburi. Dacă rețeta dă greutatea cu os, scrie separat cât ai scos.</li>
+<li><strong>Ce nu ajunge în farfurie.</strong> Marinada, zeama aruncată, uleiul rămas în tigaie. Le poți doar estima. Notează cum ai făcut-o.</li>
+<li><strong>Porții inegale.</strong> „4 porții” este corect numai dacă se împarte în 4 părți egale. Dacă acasă nu se întâmplă așa, dă clientului valoarea la 100 g sau un polonic măsurat.</li>
+</ol>
+<h2>De ce nu iese la fix cu 4, 4 și 9</h2>
+<p>Dacă înmulțești gramele din total cu 4, 4 și 9, obții circa 1.131 kcal, nu 1.231. Nu este neapărat o greșeală. Fibrele sunt trecute separat (aici circa 34 g), iar unele tabele folosesc alți factori de energie pentru fiecare aliment. Folosește aceeași sursă în toată rețeta și scrie care este. O diferență mare, de exemplu dublu, arată însă o cantitate sau un rând greșit.</p>
+<h2>Ce scrii pe fișa rețetei</h2>
+<ul>
+<li>ingredientele, cu starea lor și cantitatea</li>
+<li>greutatea după gătire și data cântăririi</li>
+<li>numărul de porții și gramajul unei porții</li>
+<li>valorile pe porție și la 100 g</li>
+<li>alergenii, luați de pe etichete</li>
+<li>sursa valorilor</li>
+</ul>
+<p class="notice">Rezultatul este o estimare. Valorile din tabele sunt medii, iar legumele tale nu sunt cele din laborator. Calculul de aici nu arată nici pierderile de vitamine la gătit. Nu îl folosi ca etichetă pentru un produs pe care îl vinzi: acolo se aplică reguli proprii.</p>
+<h2>Cum te ajută BOBO Nutriție</h2>
+<p>În <a href="../../index.html">BOBO Nutriție</a> pui ingredientele pentru toată oala, numărul de porții și, dacă ai cântărit, greutatea după gătire. Programul calculează valorile pe porție și la 100 g, iar rețeta intră apoi în plan. Dacă un ingredient nu are o valoare în tabel, îți spune, nu pune zero.</p>
+<p>Vezi și <a href="../ce-contine-un-plan-alimentar/index.html">ce conține un plan alimentar</a>.</p>`,
+    citit: 'Cantitățile și valorile ingredientelor sunt din rețeta-exemplu din BOBO Nutriție, care folosește tabelul USDA SR28, prelucrat. Restul calculelor le-am făcut noi, la 28 decembrie 2026. Rezultatele sunt rotunjite. ' + NOTA,
+  },
+  {
+    id: 'jurnal-alimentar-media-zilelor', data: '2026-12-28', img: 'nutritie/img/jurnal.jpg',
+    titlu: 'Jurnalul alimentar: ce îi ceri clientului și cum calculezi corect media zilelor', scurt: 'Jurnal alimentar: model și calculul mediei',
+    desc: 'Jurnal alimentar pentru cabinetul de nutriție: instrucțiuni gata de trimis, cum treci porțiile în grame, media zilelor, weekendul și ce discuți cu clientul.',
+    lead: 'Un jurnal primit cu „pâine, ceva salată, un suc” nu se poate calcula. Unul bun începe cu instrucțiuni bune. Iată un text de trimis și felul în care lucrezi cu răspunsul.',
+    corp: `<h2>Pe scurt</h2>
+<ul>
+<li>Trimite instrucțiuni scurte, cu un exemplu completat.</li>
+<li>Întreabă despre ce lipsește înainte să calculezi, nu după.</li>
+<li>În medie intră numai <strong>zilele scrise complet</strong>.</li>
+<li>Zilele de lucru și weekendul se privesc și separat.</li>
+<li>Jurnalul arată câteva zile, nu „cum mănâncă omul”.</li>
+</ul>
+<h2>Instrucțiuni gata de trimis</h2>
+<blockquote>
+<p>Scrie timp de trei zile tot ce mănânci și bei: două zile de lucru și una de weekend. Mănâncă la fel ca de obicei. Nu este un test.</p>
+<p>Notează imediat după masă: ora, ce ai mâncat, cât, cum a fost gătit. Pentru cantitate folosește ce ai la îndemână: linguri, felii, căni, grame de pe ambalaj.</p>
+<p>Nu uita uleiul, sosurile, zahărul din cafea, sucurile, alcoolul și gustările din picioare.</p>
+<p>Exemplu: „13:30, piure, 4 linguri mari, cu unt; piept de pui la grătar, o bucată cât palma; salată de varză cu o lingură de ulei; apă”.</p>
+<p>Dacă ai uitat o masă, scrie „nu mai știu”. Este mai util decât o ghicire.</p>
+</blockquote>
+<p>Pentru coloanele foii, vezi modelul din <a href="../anamneza-nutritionala-intrebari/index.html">anamneza nutrițională</a>.</p>
+<h2>Întâi completezi golurile</h2>
+<p>Parcurge jurnalul împreună cu clientul, zece minute. Întrebările care aduc cele mai multe răspunsuri:</p>
+<ol>
+<li>Cu ce ai gătit și cam cât ai pus?</li>
+<li>Ai băut ceva pe lângă masă?</li>
+<li>Între prânz și cină nu apare nimic. A fost ceva?</li>
+<li>Ai mâncat tot din farfurie?</li>
+<li>A fost o zi obișnuită?</li>
+</ol>
+<p>Pune întrebările pe un ton neutru. Dacă omul se simte certat, data viitoare va scrie ce crede că vrei să citești.</p>
+<h2>Din „două felii” în grame</h2>
+<p>Aici apare cea mai mare nesiguranță. Un exemplu inventat: o pâine are 250 kcal la 100 g. O felie poate avea 30 g sau 50 g, adică 75 sau 125 kcal. La patru felii pe zi, diferența este de 200 kcal.</p>
+<p>Ce poți face:</p>
+<ul>
+<li>Roagă clientul să cântărească o singură dată felia, lingura și bolul lui. Folosești apoi aceleași greutăți.</li>
+<li>Cere o poză a farfuriei, cu o furculiță lângă ea, pentru mărime.</li>
+<li>Când nu știi, scrie greutatea presupusă și cuvântul „estimat”.</li>
+</ul>
+<h2>Media zilelor, cu exemplu</h2>
+<p>Un client a scris patru zile. Cifrele sunt inventate:</p>
+${tabel(['Ziua', 'Ce a scris', 'Energie'], [
+      ['Joi', 'complet', '1.850 kcal'],
+      ['Vineri', 'complet', '2.100 kcal'],
+      ['Sâmbătă', 'complet', '2.600 kcal'],
+      ['Duminică', 'doar micul dejun și prânzul', '900 kcal'],
+    ])}
+<ul>
+<li><strong>Greșit:</strong> toate cele patru zile. 7.450 : 4 = 1.863 kcal.</li>
+<li><strong>Corect:</strong> numai zilele complete. 6.550 : 3 = 2.183 kcal.</li>
+</ul>
+<p>Diferența este de 320 kcal pe zi și vine doar dintr-o zi neterminată.</p>
+<p>Mai este o capcană. În cele trei zile, weekendul are o treime din greutate, dar într-o săptămână are două zile din șapte. Poți calcula și o medie potrivită cu săptămâna:</p>
+<p>media zilelor de lucru = (1.850 + 2.100) : 2 = 1.975 kcal<br>media săptămânii = (5 × 1.975 + 2 × 2.600) : 7 = <strong>2.154 kcal</strong></p>
+<p>Am folosit sâmbăta pentru ambele zile de weekend, fiindcă duminica nu este completă. Este o aproximare.</p>
+<p>Aici cele două medii sunt apropiate. Dacă weekendul diferă mult, distanța crește. Scrie în dosar ce medie ai folosit, ca să compari la fel și data viitoare.</p>
+<h2>Ce nu poți afla dintr-un jurnal</h2>
+<ul>
+<li>Dacă clientul are o carență. Pentru asta există medicul și analizele.</li>
+<li>Cum mănâncă în concediu, la sărbători sau în ture, dacă zilele acelea nu sunt scrise.</li>
+<li>Cantitatea exactă. Oamenii uită, rotunjesc și mănâncă altfel când știu că scriu.</li>
+</ul>
+<p>Folosește jurnalul mai ales ca să vezi tipare: ore, mese sărite, cine gătește, ce se mănâncă pe fugă. Alege împreună cu clientul un singur lucru de schimbat și notează-l.</p>
+<p class="notice">Nu oricui îi face bine să își noteze mâncarea. Dacă jurnalul aduce neliniște sau rușine, oprește-l. Dacă te gândești la o tulburare de alimentație, îndrumă clientul către medic sau psiholog.</p>
+<h2>Cum te ajută BOBO Nutriție</h2>
+<p>În <a href="../../index.html">BOBO Nutriție</a> tipărești foaia de completat sau clientul scrie jurnalul în fișierul primit pe telefon și ți-l trimite ca mesaj. Tu alegi alimentele și cantitățile, iar programul face media zilelor scrise și o compară cu ținta din plan. Pe unele telefoane jurnalul din fișier nu merge. Atunci clientul folosește foaia sau un mesaj obișnuit. Media potrivită cu săptămâna o calculezi tu.</p>
+<p>Pentru mâncarea gătită acasă, vezi <a href="../calcul-valori-nutritive-reteta/index.html">cum calculezi valorile unei rețete</a>.</p>`,
+    citit: 'Instrucțiunile și metoda de lucru sunt propunerile noastre, nu un formular oficial. Exemplele cu cifre sunt inventate, iar calculele sunt făcute de noi. ' + NOTA,
+  },
 ];

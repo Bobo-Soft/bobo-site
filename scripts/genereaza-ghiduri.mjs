@@ -27,7 +27,7 @@ const GHIDURI = [
   {
     sec: 'cabinet', id: 'registre-profesionale-psiholog', data: '2026-12-23', img: 'cabinet/img/dosar.jpg',
     titlu: 'Registrele profesionale ale psihologului: care sunt și cum se completează', scurt: 'Registre profesionale psiholog: model și reguli',
-    desc: 'Cele trei registre ale cabinetului de psihologie după Hotărârea nr. 3/2013: coloanele din anexe, ce se ține pe hârtie, numerotarea, legarea în cărți și închiderea.',
+    desc: 'Cele trei registre ale cabinetului de psihologie după Hotărârea nr. 3/2013: coloanele din anexe, ce se ține pe hârtie, numerotarea și legarea în cărți.',
     lead: 'Hotărârea nr. 3/2013 a Colegiului Psihologilor cere trei registre. Iată ce coloane are fiecare și cum se țin, pe înțelesul tuturor.',
     corp: `<h2>Pe scurt</h2>
 <ul>
@@ -250,6 +250,17 @@ for (const sec of Object.keys(PRODUS)) {
   if (fs.existsSync(f)) GHIDURI.push(...(await import(pathToFileURL(f).href)).default.map((g) => ({ sec, surse: [], citit: '', ...g })));
 }
 
+// „Citește și”: până la 3 ghiduri din aceeași secțiune, cele care urmează în listă (după ultimul vine primul), fără cele cu link deja în text.
+// Așa, fiecare ghid primește legături de la vecinii lui, iar alegerea e aceeași la fiecare rulare.
+const CITESTE_MAX = 3;
+const citesteSi = (g) => {
+  const lista = GHIDURI.filter((x) => x.sec === g.sec), i = lista.indexOf(g);
+  const puse = new Set([...g.corp.matchAll(/href="\.\.\/([\w-]+)\/(?:index\.html)?(?:#[^"]*)?"/g)].map((m) => m[1]));
+  const alese = [...lista.slice(i + 1), ...lista.slice(0, i)].filter((x) => !puse.has(x.id)).slice(0, CITESTE_MAX);
+  // marcajele spun scriptului actualizeaza-pagini.mjs că blocul nu e conținut nou (nu schimbă data din sitemap)
+  return alese.length ? `\n<!-- citeste-si --><h2>Citește și</h2><ul class="feat">${alese.map((x) => `<li><a href="../${x.id}/index.html">${x.titlu}</a></li>`).join('')}</ul><!-- /citeste-si -->` : '';
+};
+
 const org = { '@type': 'Organization', name: 'BOBO Soft', url: DOMENIU + '/', logo: { '@type': 'ImageObject', url: DOMENIU + '/icon-512.png' } };
 for (const g of GHIDURI) {
   const P = PRODUS[g.sec], rel = `${g.sec}/ghiduri/${g.id}/index.html`, url = `${DOMENIU}/${g.sec}/ghiduri/${g.id}/`;
@@ -258,7 +269,7 @@ for (const g of GHIDURI) {
   const body = `<div class="page-head"><div class="wrap"><p class="crumbs"><a href="../../index.html">${P.nume}</a> › <a href="../index.html">Ghiduri</a></p><div class="eyebrow">Ghid</div><h1>${g.titlu}</h1><p class="lead">${g.lead}</p></div></div>
 <section class="sec"><div class="wrap"><article class="prose">
 ${g.corp}
-${surse}${note}
+${surse}${note}${citesteSi(g)}
 </article></div></section>
 ${P.cta}`;
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: g.titlu, description: g.desc, inLanguage: 'ro', datePublished: g.data, dateModified: g.modificat || g.data, image: `${DOMENIU}/${g.img}`, mainEntityOfPage: url, author: org, publisher: org }).replace(/</g, '\\u003c');

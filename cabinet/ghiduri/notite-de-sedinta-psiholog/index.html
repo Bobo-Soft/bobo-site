@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<script data-retea>/* Unele antivirusuri care verifică traficul taie câte o cerere din două. Ce a căzut (poze, stiluri, scripturi, fonturi, cereri fetch) se cere din nou, pe rând. */
+(function(){var N=10,q=[],lucru=0,acum=null,stop=null,W=window,D=document,K='__incercari';
+function dupa(n){return n<4?15:150*n}
+function rand(){if(lucru||!q.length)return;lucru=1;var e=q.shift(),gata=0,t=0,x=e;
+function liber(){if(gata)return;gata=1;clearTimeout(t);lucru=0;acum=null;rand()}
+setTimeout(function(){
+if(e.tagName==='LINK'||e.tagName==='SCRIPT'){x=D.createElement(e.tagName);for(var i=0;i<e.attributes.length;i++)x.setAttribute(e.attributes[i].name,e.attributes[i].value);x.async=false}
+x[K]=(e[K]||0)+1;acum=x;stop=liber;if(!e.isConnected){x.addEventListener('load',liber);x.addEventListener('error',liber)}t=setTimeout(liber,8000);
+if(x!==e){if(e.parentNode)e.parentNode.replaceChild(x,e);else D.head.appendChild(x)}
+else if(e.tagName==='VIDEO'){e.load();liber()}
+else{e.loading='eager';e.src=e.src}},dupa(e[K]||0))}
+function reia(e){if((e[K]||0)>=N||navigator.onLine===false)return false;if(q.indexOf(e)<0)q.push(e);setTimeout(rand,0);return true}
+function incheiat(e){if(e&&e===acum)setTimeout(stop,0)}
+D.addEventListener('load',function(v){incheiat(v.target)},true);
+W.boboReia=reia;
+W.addEventListener('error',function(v){var e=v.target;if(!e||!e.tagName)return;incheiat(e);if(e.tagName==='SOURCE')e=e.parentNode;
+if(!/^(IMG|LINK|SCRIPT|VIDEO)$/.test(e.tagName))return;var u=e.currentSrc||e.src||e.href||'';if(e.tagName!=='VIDEO'&&u.indexOf(location.origin+'/')!==0)return;
+if(reia(e)&&e.tagName==='IMG'){/* înlocuitorul „captură în curând” apare numai dacă nu merge deloc */v.stopPropagation()}},true);
+if(D.fonts&&D.fonts.addEventListener){var f=0;D.fonts.addEventListener('loadingerror',function(){if(f++<N)setTimeout(function(){var l=D.querySelector('link[href*="fonturi.css"]');if(l){l[K]=0;reia(l)}},300)})}
+if(W.fetch){var F=W.fetch.bind(W);W.fetch=function(u,o){var s=typeof u==='string'?new URL(u,D.baseURI).origin:'';if(s!==location.origin)return F(u,o);
+var n=0;function g(){return F(u,o).catch(function(e){if(n>=5||navigator.onLine===false||(e&&e.name==='AbortError'))throw e;return new Promise(function(k){setTimeout(k,dupa(n++))}).then(g)})}return g()}}
+if('serviceWorker'in navigator&&location.protocol==='https:')W.addEventListener('load',function(){(function s(n){navigator.serviceWorker.register('/sw.js').catch(function(){if(n)setTimeout(function(){s(n-1)},900)})})(5)});
+})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Notițe de ședință psiholog: ce scrii | BOBO Cabinet</title>
+<meta name="description" content="Cum scrii notițe de ședință utile la consiliere și psihoterapie: ce intră, ce lași afară, un exemplu scurt, corecturi cu dată și unde le ții.">
+<link rel="canonical" href="https://bobobrowser.eu/cabinet/ghiduri/notite-de-sedinta-psiholog/">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="stylesheet" href="/fonts/fonturi.css">
+<link rel="stylesheet" href="../../../css/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Notițele de ședință ale psihologului: ce scrii, ce lași afară și un exemplu">
+<meta property="og:image" content="https://bobobrowser.eu/cabinet/img/notite.jpg">
+<script type="application/ld+json" data-seo="pagina">{"@context":"https://schema.org","@type":"Article","headline":"Notițele de ședință ale psihologului: ce scrii, ce lași afară și un exemplu","description":"Cum scrii notițe de ședință utile la consiliere și psihoterapie: ce intră, ce lași afară, un exemplu scurt, corecturi cu dată și unde le ții.","inLanguage":"ro","datePublished":"2026-12-28","dateModified":"2026-12-28","image":"https://bobobrowser.eu/cabinet/img/notite.jpg","mainEntityOfPage":"https://bobobrowser.eu/cabinet/ghiduri/notite-de-sedinta-psiholog/","author":{"@type":"Organization","name":"BOBO Soft","url":"https://bobobrowser.eu/","logo":{"@type":"ImageObject","url":"https://bobobrowser.eu/icon-512.png"}},"publisher":{"@type":"Organization","name":"BOBO Soft","url":"https://bobobrowser.eu/","logo":{"@type":"ImageObject","url":"https://bobobrowser.eu/icon-512.png"}}}</script>
+<meta property="og:url" content="https://bobobrowser.eu/cabinet/ghiduri/notite-de-sedinta-psiholog/">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:site_name" content="BOBO Soft">
+<meta property="og:description" content="Cum scrii notițe de ședință utile la consiliere și psihoterapie: ce intră, ce lași afară, un exemplu scurt, corecturi cu dată și unde le ții.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" data-seo="fir">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BOBO Soft","item":"https://bobobrowser.eu/"},{"@type":"ListItem","position":2,"name":"BOBO Cabinet","item":"https://bobobrowser.eu/cabinet/"},{"@type":"ListItem","position":3,"name":"Ghiduri pentru cabinetul de psihologie","item":"https://bobobrowser.eu/cabinet/ghiduri/"},{"@type":"ListItem","position":4,"name":"Notițele de ședință ale psihologului: ce scrii, ce lași afară și un exemplu","item":"https://bobobrowser.eu/cabinet/ghiduri/notite-de-sedinta-psiholog/"}]}</script>
+</head>
+<body data-root="../../../">
+<!-- #antet -->
+<a class="skip" href="#continut">Sari la conținut</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../../../index.html" aria-label="BOBO Soft, prima pagină"><img src="../../../img/m/bobo-wordmark-212.webp" srcset="../../../img/m/bobo-wordmark-212.webp 2x, ../../../img/m/bobo-wordmark-320.webp 3x" alt="BOBO" width="106" height="30"><span data-i18n="brandSub">Soft</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="main" id="nav" aria-label="Meniu principal">
+      <a href="../../../index.html#produse" data-nav="produse" data-i18n="navProducts">Produse</a>
+      <a href="../../../index.html#aplicatii" data-nav="atlase" data-i18n="navAtlases">Atlase</a>
+      <a href="../../../transcriere/index.html" data-nav="transcriere">BOBO Transcriere</a>
+      <a href="../../../cabinet/index.html" data-nav="cabinet" aria-current="page">BOBO Cabinet</a>
+      <a href="../../../kineto/index.html" data-nav="kineto">BOBO Kineto</a>
+      <a href="../../../traducator/index.html" data-nav="traducator">BOBO Traducător</a>
+      <a href="../../../nutritie/index.html" data-nav="nutritie">BOBO Nutriție</a>
+      <a href="../../../ssm/index.html" data-nav="ssm">BOBO SSM</a>
+      <a href="../../../haccp/index.html" data-nav="haccp">BOBO HACCP</a>
+      <a href="../../../service/index.html" data-nav="service">BOBO Service</a>
+      <a href="../../../bac-istorie/index.html" data-nav="bac-istorie">BAC Istorie</a>
+      <a href="../../../limbile-bibliei/index.html" data-nav="limbile-bibliei">Limbile Bibliei</a>
+      <a href="../../../browser/index.html" data-nav="browser">BOBO Browser</a>
+      <a href="../../../foto/index.html" data-nav="foto">BOBO Foto</a>
+      <a href="../../../mypc/index.html" data-nav="mypc">My PC</a>
+      <a href="../../../scandoc/index.html" data-nav="scandoc">ScanDoc</a>
+      <a href="../../../index.html#noutati" data-nav="noutati" data-i18n="navNews">Noutăți</a>
+      <a href="../../../index.html#despre" data-nav="despre" data-i18n="navAbout">Despre noi</a>
+      <a href="../../../index.html#contact" data-nav="contact" data-i18n="navContact">Contact</a>
+    </nav>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Stil">
+        <button type="button" id="stVintage" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l2.2 9L12 21l-2.2-9z" fill="currentColor"/></svg><span data-i18n="vintage">Vintage</span></button>
+        <button type="button" id="stModern" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15l3-3 2 2 3-4"/></svg><span data-i18n="modern">Modern</span></button>
+      </div>
+      <div class="seg" role="group" aria-label="Limba / Language" id="langSeg" hidden>
+        <button type="button" id="lnRo" aria-pressed="true">RO</button>
+        <button type="button" id="lnEn" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- /antet -->
+<!-- #subnav -->
+<nav class="subnav" aria-label="Pagini BOBO Cabinet">
+  <div class="wrap">
+    <b>BOBO Cabinet</b>
+    <a href="../../../cabinet/index.html">Prezentare</a>
+    <a href="../../../cabinet/index.html#functii">Funcții</a>
+    <a href="../../../cabinet/index.html#pret">Preț</a>
+    <a href="../../../cabinet/ghid/index.html">Instalare și ghid</a>
+    <a href="../../../cabinet/ghiduri/index.html" aria-current="page">Ghiduri</a>
+    <a href="../../../cabinet/index.html#intrebari">Întrebări</a>
+    <a href="../../../cabinet/termeni/index.html">Termeni și confidențialitate</a>
+    <a href="../../../cabinet/retragere/index.html">Retrage-te din contract</a>
+  </div>
+</nav>
+<!-- /subnav -->
+<main id="continut">
+<div class="page-head"><div class="wrap"><p class="crumbs"><a href="../../index.html">BOBO Cabinet</a> › <a href="../index.html">Ghiduri</a></p><div class="eyebrow">Ghid</div><h1>Notițele de ședință ale psihologului: ce scrii, ce lași afară și un exemplu</h1><p class="lead">O notiță bună se citește în două minute înainte de ședința următoare și încă are sens peste cinci ani. Iată ce pui în ea și ce nu.</p></div></div>
+<section class="sec"><div class="wrap"><article class="prose">
+<h2>Pentru cine scrii</h2>
+<p>Întâi pentru tine, săptămâna viitoare. Apoi pentru colegul care ar putea prelua clientul, cu acordul acestuia (Codul deontologic, pct. 43). Însemnările se păstrează cel puțin 10 ani de la încheierea relației profesionale (pct. 42), deci scrie ca să le înțelegi și atunci.</p>
+<h2>Șase rânduri care ajung</h2>
+<ol>
+<li><strong>Datele ședinței:</strong> data, durata, a câta este, în cabinet sau online, cine a fost de față.</li>
+<li><strong>Starea de la început:</strong> ce spune clientul că s-a schimbat de data trecută.</li>
+<li><strong>Tema de casă:</strong> a făcut-o, în parte sau deloc, și ce a aflat din ea.</li>
+<li><strong>Ce ați lucrat:</strong> subiectul și metoda, în una sau două propoziții.</li>
+<li><strong>Cum a răspuns:</strong> ce ai observat, nu ce presupui.</li>
+<li><strong>Ce urmează:</strong> tema nouă, data următoare, ce vrei să ții minte.</li>
+</ol>
+<p>Poate cunoști și împărțirea în patru, numită SOAP: ce spune clientul, ce observi tu, cum înțelegi situația, planul. Este același conținut, altfel așezat. Alege o formă și păstreaz-o, ca să poți compara ședințele.</p>
+<h2>Exemplu</h2>
+<p class="notice">Ședința 5, 14 ianuarie, 50 de minute, în cabinet. Spune că a dormit mai bine, „patru nopți din șapte”. A ținut jurnalul de somn șase zile. Am discutat despre serile în care lucrează până târziu și am stabilit o oră de oprire. A găsit singură două seri în care îi este ușor. A vorbit mai repede când a venit vorba de șef; nu am insistat. Temă: jurnalul și ora de oprire, de două ori. Data viitoare: revin la discuția despre serviciu, dacă vrea.</p>
+<p>Clienta este inventată. Observă trei lucruri: cuvintele ei sunt între ghilimele, observația ta este separată, iar planul este concret.</p>
+<h2>Fapt, relatare, ipoteză</h2>
+<div class="table-wrap"><table><thead><tr><th>Ce este</th><th>Cum scrii</th></tr></thead><tbody>
+<tr><td>Observat de tine</td><td>A venit cu 15 minute întârziere. A plâns când a vorbit despre mutare.</td></tr>
+<tr><td>Spus de client</td><td>Relatează că soțul nu îi mai vorbește de o săptămână.</td></tr>
+<tr><td>Ipoteza ta</td><td>Ipoteză de verificat: evită subiectul ca să nu se certe.</td></tr>
+</tbody></table></div>
+<p>Dacă le amesteci, peste un an o ipoteză arată ca un fapt.</p>
+<h2>Ce lași afară</h2>
+<ul>
+<li>detalii care nu folosesc serviciului; Codul cere să aduni numai date relevante (pct. 40)</li>
+<li>numele complet al altor persoane, când ajunge „sora” sau „un coleg”</li>
+<li>etichete și ironii; întreabă-te cum ai citi rândul cu clientul lângă tine</li>
+<li>prescurtări pe care le știi doar tu</li>
+</ul>
+<h2>Ce scrii neapărat</h2>
+<ul>
+<li><strong>Acordul dat oral</strong>, când nu l-ai putut lua în scris (pct. 27).</li>
+<li><strong>O dezvăluire de informații confidențiale</strong>: situația și motivele (pct. 15). Adaugă data, cui ai spus și ce anume.</li>
+<li><strong>O discuție despre siguranță</strong>: ce ai întrebat, ce a răspuns, ce ați stabilit, pe cine ai anunțat.</li>
+<li><strong>O schimbare de plan</strong> și motivul ei.</li>
+</ul>
+<h2>Când scrii și cum corectezi</h2>
+<p>Scrie în aceeași zi, dacă poți chiar între ședințe: lasă zece minute libere în calendar. Dacă ai scris mai târziu, trece și data la care ai scris.</p>
+<p>O greșeală nu o ștergi fără urmă. Adaugi o completare cu dată: „15 ianuarie: ședința a durat 40 de minute, nu 50.” Așa rămâne limpede ce ai știut și când.</p>
+<h2>Cuplu, familie, grup</h2>
+<p>Hotărăște de la început cine este clientul: persoana, cuplul sau familia. Codul îți cere să o lămurești și cu ei (pct. 140). De asta depinde unde scrii. Ce ți-a spus un partener singur, într-o ședință individuală, notează separat, ca să nu ajungă la celălalt odată cu dosarul comun.</p>
+<h2>Unde le ții</h2>
+<p>Sub cheie sau criptat, nu în aplicația de notițe a telefonului și nici în conversații. Dacă notezi întâi pe foi volante, ele fac parte din însemnări: le pui în dosar, nu în coș. Vezi <a href="../pastrarea-dosarelor-psiholog/index.html">cât timp se păstrează dosarele</a>.</p>
+<h2>Cum te ajută BOBO Cabinet</h2>
+<p>În <a href="../../index.html">BOBO Cabinet</a> alegi pagină liberă sau notițe pe secțiuni, cu tema de casă și ce vrei să ții minte pentru data viitoare. După „Încheie notița”, textul nu se mai schimbă, doar se completează, cu dată. Ce ai început și nu ai terminat rămâne ca ciornă. Notițele stau criptate pe calculatorul tău.</p>
+<h2>Surse</h2><ul><li><a href="https://legislatie.just.ro/Public/DetaliiDocumentAfis/267043" rel="noopener">Codul deontologic al profesiei de psiholog cu drept de liberă practică, forma consolidată cu Hotărârea nr. 4/2023</a></li></ul><p class="muted small">Am citit punctele citate din Cod la 28 decembrie 2026, în copia formei consolidate descărcată la 22 decembrie 2026. Structura notiței și exemplele sunt propuneri de lucru, nu cerințe ale Colegiului. Textul este informativ și nu ține loc de consultanță juridică.</p><p class="muted small">BOBO Cabinet este un produs independent al Denciuț Grigore Bogdan I.I. Nu este realizat, aprobat sau recomandat de Colegiul Psihologilor din România.</p>
+<!-- citeste-si --><h2>Citește și</h2><ul class="feat"><li><a href="../registre-profesionale-psiholog/index.html">Registrele profesionale ale psihologului: care sunt și cum se completează</a></li><li><a href="../consimtamant-informat-psiholog/index.html">Consimțământul informat la psiholog: ce conține și cine semnează pentru minor</a></li><li><a href="../contract-prestari-servicii-psihologice/index.html">Contractul de prestări servicii psihologice: ce să cuprindă și unde îl înregistrezi</a></li></ul><!-- /citeste-si -->
+</article></div></section>
+<section class="sec"><div class="wrap center"><div class="eyebrow">Program pentru psihologi, pe Windows</div><h2>Încearcă BOBO Cabinet 30 de zile, gratuit</h2><p class="lead">Dosare, programări, documente, facturi și registre, criptate pe calculatorul tău. Fără card, fără cont. Apoi 299 lei, o singură dată.</p><p><a class="btn gold" href="../../index.html">Vezi programul</a> <a class="btn ghost" href="../../ghid/index.html">Cum se instalează</a></p></div></section>
+</main>
+<!-- #subsol -->
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <img src="../../../img/m/bobo-wordmark-212.webp" srcset="../../../img/m/bobo-wordmark-212.webp 2x, ../../../img/m/bobo-wordmark-320.webp 3x" alt="BOBO" width="92" height="26" loading="lazy">
+        <p><strong>Denciuț Grigore Bogdan I.I.</strong></p>
+        <p>Baia Mare, România</p>
+        <p data-i18n="fNote">Software creat cu ajutorul AI, verificat de om.</p>
+      </div>
+      <div>
+        <h2 data-i18n="fProducts">Produse</h2>
+        <ul>
+          <li><a href="../../../transcriere/index.html">BOBO Transcriere</a></li>
+          <li><a href="../../../cabinet/index.html">BOBO Cabinet</a></li>
+          <li><a href="../../../kineto/index.html">BOBO Kineto</a></li>
+          <li><a href="../../../traducator/index.html">BOBO Traducător</a></li>
+          <li><a href="../../../nutritie/index.html">BOBO Nutriție</a></li>
+          <li><a href="../../../ssm/index.html">BOBO SSM</a></li>
+          <li><a href="../../../haccp/index.html">BOBO HACCP</a></li>
+          <li><a href="../../../service/index.html">BOBO Service</a></li>
+          <li><a href="../../../bac-istorie/index.html">BAC Istorie cu BOBO</a></li>
+          <li><a href="../../../limbile-bibliei/index.html">Limbile Bibliei cu BOBO</a></li>
+          <li><a href="../../../browser/index.html">BOBO Browser</a></li>
+          <li><a href="../../../foto/index.html">BOBO Foto</a></li>
+          <li><a href="../../../mypc/index.html">My PC</a></li>
+          <li><a href="../../../scandoc/index.html">ScanDoc</a></li>
+          <li><a href="https://atlasistoric.ro" rel="noopener">Atlas Istoric</a></li>
+          <li><a href="https://atlasbiblic.ro" rel="noopener">Atlas Biblic</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fContact">Contact</h2>
+        <ul>
+          <li><a href="mailto:grigore.bobo.d@gmail.com">grigore.bobo.d@gmail.com</a></li>
+          <li><a href="https://wa.me/40758078781" rel="noopener">WhatsApp +40 758 078 781</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61597302142231" rel="noopener">Facebook</a></li>
+          <li><a href="../../../index.html#contact" data-i18n="fWrite">Scrie-ne</a></li>
+          <li><a href="../../../transcriere/promotori/index.html" data-i18n="fPromo">Devino promotor BOBO Transcriere</a></li>
+          <li><a href="../../../transcriere/organizatii/index.html" data-i18n="fOrg">Licențe pentru organizații</a></li>
+        </ul>
+        <h2 data-i18n="fGuides" style="margin-top:22px">Ghiduri</h2>
+        <ul>
+          <li><a href="../../../transcriere/ghiduri/index.html">Transcriere audio în text</a></li>
+          <li><a href="../../../cabinet/ghiduri/index.html">Cabinet de psihologie</a></li>
+          <li><a href="../../../kineto/ghiduri/index.html">Kinetoterapie</a></li>
+          <li><a href="../../../traducator/ghiduri/index.html">Traduceri autorizate</a></li>
+          <li><a href="../../../nutritie/ghiduri/index.html">Nutriție și dietetică</a></li>
+          <li><a href="../../../ssm/ghiduri/index.html">Securitatea muncii</a></li>
+          <li><a href="../../../haccp/ghiduri/index.html">Siguranța alimentelor</a></li>
+          <li><a href="../../../service/ghiduri/index.html">Service de reparații</a></li>
+          <li><a href="../../../bac-istorie/teme/index.html">Fișe BAC istorie</a></li>
+          <li><a href="../../../limbile-bibliei/ghiduri/index.html">Greacă și ebraică biblică</a></li>
+          <li><a href="../../../foto/ghiduri/index.html">Poze vechi și tablouri</a></li>
+          <li><a href="../../../mypc/ghiduri/index.html">Calculatorul de pe telefon</a></li>
+          <li><a href="../../../scandoc/ghiduri/index.html">Scanare de documente</a></li>
+          <li><a href="../../../ghiduri/index.html" data-i18n="fGuidesAll">Toate ghidurile</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fLegal">Legal</h2>
+        <ul>
+          <li><a href="../../../transcriere/legal/index.html" data-i18n="fLegalTr">Documente BOBO Transcriere</a></li>
+          <li><a href="../../../bac-istorie/termeni/index.html">Termeni BAC Istorie</a></li>
+          <li><a href="../../../limbile-bibliei/termeni/index.html">Termeni Limbile Bibliei cu BOBO</a></li>
+          <li><a href="../../../bac-istorie/retragere/index.html">Retrage-te din contract aici (BAC Istorie)</a></li>
+          <li><a href="../../../limbile-bibliei/retragere/index.html">Retrage-te din contract aici (Limbile Bibliei cu BOBO)</a></li>
+          <li><a href="../../../cabinet/termeni/index.html">Termeni BOBO Cabinet</a></li>
+          <li><a href="../../../kineto/termeni/index.html">Termeni BOBO Kineto</a></li>
+          <li><a href="../../../traducator/termeni/index.html">Termeni BOBO Traducător</a></li>
+          <li><a href="../../../nutritie/termeni/index.html">Termeni BOBO Nutriție</a></li>
+          <li><a href="../../../ssm/termeni/index.html">Termeni BOBO SSM</a></li>
+          <li><a href="../../../haccp/termeni/index.html">Termeni BOBO HACCP</a></li>
+          <li><a href="../../../service/termeni/index.html">Termeni BOBO Service</a></li>
+          <li><a href="../../../transcriere/retragere/index.html">Retrage-te din contract aici (BOBO Transcriere)</a></li>
+          <li><a href="../../../foto/legal/termeni/index.html">Termeni BOBO Foto</a></li>
+          <li><a href="../../../foto/retragere/index.html">Retrage-te din contract aici (BOBO Foto)</a></li>
+          <li><a href="../../../cabinet/retragere/index.html">Retrage-te din contract aici (BOBO Cabinet)</a></li>
+          <li><a href="../../../kineto/retragere/index.html">Retrage-te din contract aici (BOBO Kineto)</a></li>
+          <li><a href="../../../traducator/retragere/index.html">Retrage-te din contract aici (BOBO Traducător)</a></li>
+          <li><a href="../../../nutritie/retragere/index.html">Retrage-te din contract aici (BOBO Nutriție)</a></li>
+          <li><a href="../../../ssm/retragere/index.html">Retrage-te din contract aici (BOBO SSM)</a></li>
+          <li><a href="../../../haccp/retragere/index.html">Retrage-te din contract aici (BOBO HACCP)</a></li>
+          <li><a href="../../../service/retragere/index.html">Retrage-te din contract aici (BOBO Service)</a></li>
+          <li><a href="../../../foto/index.html#confidentialitate">Confidențialitate BOBO Foto</a></li>
+          <li><a href="../../../browser/confidentialitate/index.html" data-i18n="fLegalBr">Confidențialitate BOBO Browser</a></li>
+          <li><a href="../../../mypc/confidentialitate/index.html">Confidențialitate My PC</a></li>
+          <li><a href="../../../scandoc/confidentialitate/index.html">Confidențialitate ScanDoc</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbottom">
+      <a class="anpc-sal" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener nofollow" aria-label="ANPC: Soluționarea alternativă a litigiilor (SAL)"><img src="https://www.anpc.ro/download/sal/SAL-PICTOGRAMA.png" alt="ANPC SAL: Soluționarea alternativă a litigiilor" width="250" height="50" loading="lazy" style="width:250px;height:50px;object-fit:contain;background:#fff;border-radius:4px"></a>
+      <span>© 2026 BOBO · Denciuț Grigore Bogdan I.I., Baia Mare · CUI 42531849</span>
+      <span class="coords">47°39′N · 23°34′E</span>
+    </div>
+  </div>
+</footer>
+<!-- /subsol -->
+<script src="../../../js/site.js"></script>
+</body>
+</html>

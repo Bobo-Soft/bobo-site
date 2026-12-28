@@ -4,76 +4,92 @@
   "amprenta": "b6d976e8d3487c98"
  },
  "bac-istorie/ghid/index.html": {
-  "data": "2026-12-24",
-  "amprenta": "e5cdfddc976c4a0f"
+  "data": "2026-12-28",
+  "amprenta": "559c6e388bce1149"
+ },
+ "bac-istorie/ghiduri/cronologie-pe-teme/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "8eba6eb89834a5e8"
+ },
+ "bac-istorie/ghiduri/cum-inveti-anii-personalitatile/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "1a67b85c8bf591c5"
  },
  "bac-istorie/ghiduri/cum-scrii-eseul/index.html": {
-  "data": "2026-12-24",
-  "amprenta": "9bf38595ba8f3461"
+  "data": "2026-12-28",
+  "amprenta": "023f8a03ff1a6c23"
  },
  "bac-istorie/ghiduri/greseli-frecvente/index.html": {
-  "data": "2026-12-24",
-  "amprenta": "8e02a1abe31a90e5"
+  "data": "2026-12-28",
+  "amprenta": "721a29ce02b75fba"
  },
  "bac-istorie/ghiduri/index.html": {
-  "data": "2026-12-24",
-  "amprenta": "24fc751d189f637a"
+  "data": "2026-12-28",
+  "amprenta": "25b43996bde4fb1f"
  },
  "bac-istorie/ghiduri/intrebari-pe-surse/index.html": {
-  "data": "2026-12-27",
-  "amprenta": "cd602d39239e9e35"
+  "data": "2026-12-28",
+  "amprenta": "4391be8b46355394"
+ },
+ "bac-istorie/ghiduri/plan-recapitulare-12-8-4-saptamani/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "8776d286f4dae2a5"
+ },
+ "bac-istorie/ghiduri/relatia-cauza-efect/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "7930c575467735ef"
  },
  "bac-istorie/ghiduri/structura-subiectului-punctaj/index.html": {
-  "data": "2026-12-27",
-  "amprenta": "480bcf0dc9b9c47c"
+  "data": "2026-12-28",
+  "amprenta": "5648a01a4bc2e2e4"
  },
  "bac-istorie/index.html": {
-  "data": "2026-12-27",
-  "amprenta": "37f1bef1a3c5cc40"
+  "data": "2026-12-28",
+  "amprenta": "932d8c1ab022122a"
  },
  "bac-istorie/retragere/index.html": {
   "data": "2026-12-27",
   "amprenta": "64cb7c40e51de9d1"
  },
  "bac-istorie/teme/autonomii-institutii/index.html": {
-  "data": "2026-12-24",
-  "amprenta": "7d615334379bf605"
+  "data": "2026-12-28",
+  "amprenta": "50a2f2e511832e5d"
  },
  "bac-istorie/teme/concertul-european/index.html": {
-  "data": "2026-12-27",
-  "amprenta": "8e67e7791ec89c0d"
+  "data": "2026-12-28",
+  "amprenta": "994ac5dd61321b19"
  },
  "bac-istorie/teme/constitutii/index.html": {
-  "data": "2026-12-27",
-  "amprenta": "87444a50b13fb5b5"
+  "data": "2026-12-28",
+  "amprenta": "ebf565c0c80e8b3e"
  },
  "bac-istorie/teme/democratie-totalitarism/index.html": {
-  "data": "2026-12-24",
-  "amprenta": "f9825b607cee9522"
+  "data": "2026-12-28",
+  "amprenta": "1c264f41219aefe9"
  },
  "bac-istorie/teme/diplomatie-conflict/index.html": {
-  "data": "2026-12-24",
-  "amprenta": "1f9daf3c3acff9eb"
+  "data": "2026-12-28",
+  "amprenta": "033c6d0bda7d58cc"
  },
  "bac-istorie/teme/index.html": {
-  "data": "2026-12-24",
-  "amprenta": "f96f77aa26fa7251"
+  "data": "2026-12-28",
+  "amprenta": "5e29be028c2f78d1"
  },
  "bac-istorie/teme/razboiul-rece/index.html": {
-  "data": "2026-12-24",
-  "amprenta": "0be75c98522553f9"
+  "data": "2026-12-28",
+  "amprenta": "27dacea6f1167b23"
  },
  "bac-istorie/teme/romania-postbelica/index.html": {
-  "data": "2026-12-24",
-  "amprenta": "035ac6893ade3419"
+  "data": "2026-12-28",
+  "amprenta": "2e43b01bc72bd5ba"
  },
  "bac-istorie/teme/romanitatea/index.html": {
-  "data": "2026-12-24",
-  "amprenta": "671e2461a03c050a"
+  "data": "2026-12-28",
+  "amprenta": "ef8c6e32a4b7b5c5"
  },
  "bac-istorie/teme/statul-modern/index.html": {
-  "data": "2026-12-27",
-  "amprenta": "0139e4f2f4a23e7b"
+  "data": "2026-12-28",
+  "amprenta": "671570f9e1441350"
  },
  "bac-istorie/termeni/index.html": {
   "data": "2026-12-27",
@@ -89,7 +105,7 @@
  },
  "browser/index.html": {
   "data": "2026-12-27",
-  "amprenta": "ca8f5ebaf067e46d"
+  "amprenta": "03611df15b89843d"
  },
  "browser/privacy/index.html": {
   "data": "2026-12-27",
@@ -108,12 +124,24 @@
   "amprenta": "6da47cb18ec65c55"
  },
  "cabinet/ghiduri/index.html": {
-  "data": "2026-12-24",
-  "amprenta": "088fc0ff6278cd49"
+  "data": "2026-12-28",
+  "amprenta": "83b0d2b8d1507095"
+ },
+ "cabinet/ghiduri/notite-de-sedinta-psiholog/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "151430957225949f"
  },
  "cabinet/ghiduri/pastrarea-dosarelor-psiholog/index.html": {
   "data": "2026-12-23",
   "amprenta": "af96f9542f7bfc87"
+ },
+ "cabinet/ghiduri/programari-neprezentari-cabinet-psihologie/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "9195fa0cc69a09ff"
+ },
+ "cabinet/ghiduri/raport-evaluare-psihologica/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "6277d8e03231680a"
  },
  "cabinet/ghiduri/registre-profesionale-psiholog/index.html": {
   "data": "2026-12-23",
@@ -124,8 +152,8 @@
   "amprenta": "80f21637fbec489a"
  },
  "cabinet/index.html": {
-  "data": "2026-12-27",
-  "amprenta": "0f1cd158021a6b2f"
+  "data": "2026-12-28",
+  "amprenta": "a687ef4e20298ded"
  },
  "cabinet/retragere/index.html": {
   "data": "2026-12-22",
@@ -148,40 +176,48 @@
   "amprenta": "f3b8eb613085a3e0"
  },
  "foto/ghiduri/biserici-si-parohii/index.html": {
-  "data": "2026-12-11",
-  "amprenta": "cc8ee7e5491ccee3"
+  "data": "2026-12-28",
+  "amprenta": "a80b74397850909d"
  },
  "foto/ghiduri/cum-colorezi-o-poza-alb-negru/index.html": {
-  "data": "2026-12-24",
-  "amprenta": "cadea448f00d205a"
+  "data": "2026-12-28",
+  "amprenta": "24362f11c4eb3cac"
  },
  "foto/ghiduri/fotografi-de-nunta/index.html": {
-  "data": "2026-12-11",
-  "amprenta": "491094b43a8cb906"
+  "data": "2026-12-28",
+  "amprenta": "b25f269dfb3f05e3"
  },
  "foto/ghiduri/index.html": {
-  "data": "2026-12-27",
-  "amprenta": "772ac94700a2cb4c"
+  "data": "2026-12-28",
+  "amprenta": "44a32808669ca3e2"
  },
  "foto/ghiduri/poster-canva-din-poza-de-telefon/index.html": {
-  "data": "2026-12-11",
-  "amprenta": "a42a93911f59ebe8"
+  "data": "2026-12-28",
+  "amprenta": "55c66b6bc1f7ea7a"
+ },
+ "foto/ghiduri/poza-de-pe-whatsapp-pentru-tipar/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "128db6444a75ab5f"
  },
  "foto/ghiduri/poze-vechi-de-familie/index.html": {
-  "data": "2026-12-11",
-  "amprenta": "8b07052d72bce5f0"
+  "data": "2026-12-28",
+  "amprenta": "8e8c89759799ad89"
  },
  "foto/ghiduri/rezolutie-poza-tablou-canvas/index.html": {
-  "data": "2026-12-27",
-  "amprenta": "0ae2c243efcd1019"
+  "data": "2026-12-28",
+  "amprenta": "d3980bb9319c7e5d"
+ },
+ "foto/ghiduri/scanare-poze-vechi-cu-telefonul/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "a74bdea52e8caf49"
  },
  "foto/ghiduri/tipografii-si-centre-foto/index.html": {
-  "data": "2026-12-11",
-  "amprenta": "c880f8c7ccae39ba"
+  "data": "2026-12-28",
+  "amprenta": "e25ecc0f734bb9b7"
  },
  "foto/index.html": {
-  "data": "2026-12-27",
-  "amprenta": "2fc16f882dc5d5b9"
+  "data": "2026-12-28",
+  "amprenta": "8a19ad69d2b8f3d0"
  },
  "foto/instalare/index.html": {
   "data": "2026-12-27",
@@ -227,21 +263,33 @@
   "data": "2026-12-27",
   "amprenta": "d18a9ee3969b9a9f"
  },
+ "ghiduri/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "461fae21f4003f2f"
+ },
  "haccp/ghid/index.html": {
   "data": "2026-12-27",
-  "amprenta": "9e0edff6f314192d"
+  "amprenta": "e5c037ae1cc8f26d"
  },
  "haccp/ghiduri/grafic-temperatura-frigider/index.html": {
   "data": "2026-12-27",
   "amprenta": "8780bcbb112ddde3"
  },
  "haccp/ghiduri/index.html": {
-  "data": "2026-12-27",
-  "amprenta": "a8c0e337bb34da7f"
+  "data": "2026-12-28",
+  "amprenta": "925f7efa468dede4"
+ },
+ "haccp/ghiduri/limite-critice-haccp-cum-le-alegi/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "acd284db09a9b354"
  },
  "haccp/ghiduri/lista-14-alergeni-meniu/index.html": {
   "data": "2026-12-27",
   "amprenta": "bc68094805fd3599"
+ },
+ "haccp/ghiduri/plan-de-curatenie-si-dezinfectie-bucatarie/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "9d15db4773b36773"
  },
  "haccp/ghiduri/plan-haccp-restaurant-mic/index.html": {
   "data": "2026-12-27",
@@ -251,9 +299,13 @@
   "data": "2026-12-27",
   "amprenta": "003cd281773b2852"
  },
+ "haccp/ghiduri/trasabilitate-loturi-unitate-mica/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "8b1ae87307f27697"
+ },
  "haccp/index.html": {
   "data": "2026-12-27",
-  "amprenta": "fd3c5aef28a006bc"
+  "amprenta": "7a114c0e5a6c10db"
  },
  "haccp/retragere/index.html": {
   "data": "2026-12-25",
@@ -264,12 +316,12 @@
   "amprenta": "6095ae4a81d85323"
  },
  "index.html": {
-  "data": "2026-12-27",
-  "amprenta": "88124e6bbd5ae226"
+  "data": "2026-12-28",
+  "amprenta": "5c48430d3a8c4296"
  },
  "kineto/ghid/index.html": {
   "data": "2026-12-27",
-  "amprenta": "f6c552453bc35ad5"
+  "amprenta": "59c85c49b149afb0"
  },
  "kineto/ghiduri/acord-informat-kinetoterapie/index.html": {
   "data": "2026-12-24",
@@ -284,20 +336,32 @@
   "amprenta": "64437ecd26c62147"
  },
  "kineto/ghiduri/index.html": {
-  "data": "2026-12-27",
-  "amprenta": "ae855d39e3e4a2ef"
+  "data": "2026-12-28",
+  "amprenta": "bcb9522d258c8c8c"
+ },
+ "kineto/ghiduri/nota-de-sedinta-kinetoterapie/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "89008e37f4aa1275"
+ },
+ "kineto/ghiduri/pachet-sedinte-kinetoterapie/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "efe3ee6ac50d0ede"
  },
  "kineto/ghiduri/plan-de-tratament-kinetoterapie/index.html": {
   "data": "2026-12-24",
   "amprenta": "99b071ed07d036c7"
+ },
+ "kineto/ghiduri/program-exercitii-acasa-kinetoterapie/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "c33124a08dd47ee7"
  },
  "kineto/ghiduri/registru-de-pacienti-fizioterapeut/index.html": {
   "data": "2026-12-23",
   "amprenta": "4fe3802468c88ce4"
  },
  "kineto/index.html": {
-  "data": "2026-12-27",
-  "amprenta": "4238b078864a4da8"
+  "data": "2026-12-28",
+  "amprenta": "19461503920edb4f"
  },
  "kineto/retragere/index.html": {
   "data": "2026-12-25",
@@ -311,13 +375,17 @@
   "data": "2026-12-26",
   "amprenta": "2e4670df41083cbf"
  },
+ "limbile-bibliei/ghiduri/accentele-si-spiritele-in-greaca/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "c0968b6d1e831482"
+ },
  "limbile-bibliei/ghiduri/alfabetul-ebraic-litere-forme-finale/index.html": {
-  "data": "2026-12-27",
-  "amprenta": "ab5fd06979bc86be"
+  "data": "2026-12-28",
+  "amprenta": "fa2988bba9894176"
  },
  "limbile-bibliei/ghiduri/alfabetul-grecesc-litere-pronuntie/index.html": {
-  "data": "2026-12-27",
-  "amprenta": "b5b9a0fba547b9f4"
+  "data": "2026-12-28",
+  "amprenta": "a9ec4f7052c5e1f2"
  },
  "limbile-bibliei/ghiduri/cum-inveti-singur-greaca-biblica/index.html": {
   "data": "2026-12-27",
@@ -328,12 +396,20 @@
   "amprenta": "9f2364485e961739"
  },
  "limbile-bibliei/ghiduri/index.html": {
-  "data": "2026-12-27",
-  "amprenta": "5b31ccf65bb76327"
+  "data": "2026-12-28",
+  "amprenta": "df7a93fc289456ce"
+ },
+ "limbile-bibliei/ghiduri/numere-strong-analiza-cuvant-cu-cuvant/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "477493eb02644ae8"
+ },
+ "limbile-bibliei/ghiduri/vocalele-ebraice-nikud/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "a825b704f84adcc6"
  },
  "limbile-bibliei/index.html": {
   "data": "2026-12-27",
-  "amprenta": "8b3fc8a458210a50"
+  "amprenta": "f72c5552628387b2"
  },
  "limbile-bibliei/retragere/index.html": {
   "data": "2026-12-26",
@@ -401,7 +477,7 @@
  },
  "nutritie/ghid/index.html": {
   "data": "2026-12-27",
-  "amprenta": "155ffade0e238439"
+  "amprenta": "fb1593ad8f702cb2"
  },
  "nutritie/ghiduri/anamneza-nutritionala-intrebari/index.html": {
   "data": "2026-12-27",
@@ -411,17 +487,25 @@
   "data": "2026-12-25",
   "amprenta": "21a34f8290aca932"
  },
+ "nutritie/ghiduri/calcul-valori-nutritive-reteta/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "910379087f411a76"
+ },
  "nutritie/ghiduri/ce-contine-un-plan-alimentar/index.html": {
   "data": "2026-12-25",
   "amprenta": "ea1f19c0c5c87428"
  },
  "nutritie/ghiduri/index.html": {
-  "data": "2026-12-25",
-  "amprenta": "20bf0df9a8144b54"
+  "data": "2026-12-28",
+  "amprenta": "1891b85b55983455"
+ },
+ "nutritie/ghiduri/jurnal-alimentar-media-zilelor/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "7170fa7b046c365b"
  },
  "nutritie/index.html": {
-  "data": "2026-12-27",
-  "amprenta": "87d0d60073b18600"
+  "data": "2026-12-28",
+  "amprenta": "44a2df1c532b38be"
  },
  "nutritie/retragere/index.html": {
   "data": "2026-12-24",
@@ -448,72 +532,80 @@
   "amprenta": "5bda55c74ba32c87"
  },
  "scandoc/ghiduri/agenti-imobiliari/index.html": {
-  "data": "2026-12-12",
-  "amprenta": "4492860ca1d614c7"
+  "data": "2026-12-28",
+  "amprenta": "211bc9e9e24ab101"
  },
  "scandoc/ghiduri/avocati/index.html": {
-  "data": "2026-12-12",
-  "amprenta": "854ecc0be5e688b6"
+  "data": "2026-12-28",
+  "amprenta": "4c8a03676a1d5809"
  },
  "scandoc/ghiduri/brokeri-asigurari/index.html": {
-  "data": "2026-12-12",
-  "amprenta": "da662907bba8fe05"
+  "data": "2026-12-28",
+  "amprenta": "c0496d3ac984efef"
  },
  "scandoc/ghiduri/contabili/index.html": {
-  "data": "2026-12-12",
-  "amprenta": "2d401aa600141632"
+  "data": "2026-12-28",
+  "amprenta": "8d32ad6ec841f3e8"
+ },
+ "scandoc/ghiduri/copie-buletin-fata-verso-a4/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "201d7483a9348840"
  },
  "scandoc/ghiduri/executori-judecatoresti/index.html": {
-  "data": "2026-12-12",
-  "amprenta": "d590a1d33dbed708"
+  "data": "2026-12-28",
+  "amprenta": "c8803e20561487f5"
  },
  "scandoc/ghiduri/firme-prestari-servicii/index.html": {
-  "data": "2026-12-12",
-  "amprenta": "95c070a69d80bda4"
+  "data": "2026-12-28",
+  "amprenta": "a208ab0f910c68a0"
  },
  "scandoc/ghiduri/index.html": {
-  "data": "2026-12-27",
-  "amprenta": "3567602a45210903"
+  "data": "2026-12-28",
+  "amprenta": "dc1a192f0a8fefa2"
  },
  "scandoc/ghiduri/inmatriculari-auto-dealeri/index.html": {
-  "data": "2026-12-12",
-  "amprenta": "9a992ca96ea33afd"
+  "data": "2026-12-28",
+  "amprenta": "735d5ca803076a68"
+ },
+ "scandoc/ghiduri/mai-multe-pagini-un-singur-pdf/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "a5977ac98b1b7e38"
  },
  "scandoc/ghiduri/medici-clinici/index.html": {
-  "data": "2026-12-12",
-  "amprenta": "ca8b363d4a158c90"
+  "data": "2026-12-28",
+  "amprenta": "3d92549de45a4d8f"
  },
  "scandoc/ghiduri/notari/index.html": {
-  "data": "2026-12-27",
-  "amprenta": "85fbda4cb27c0cfa"
+  "data": "2026-12-28",
+  "amprenta": "2a4e397d3755fa92"
  },
  "scandoc/ghiduri/ong-uri/index.html": {
-  "data": "2026-12-12",
-  "amprenta": "01a47d4af7cb4b92"
+  "data": "2026-12-28",
+  "amprenta": "3a6b19fe31bc5d34"
  },
  "scandoc/ghiduri/persoane-fizice/index.html": {
-  "data": "2026-12-27",
-  "amprenta": "f112ef8ed9dbf80b"
+  "data": "2026-12-28",
+  "amprenta": "5776f39e976d4cbe"
  },
  "scandoc/ghiduri/resurse-umane/index.html": {
-  "data": "2026-12-12",
-  "amprenta": "10d1392a3f2712ca"
+  "data": "2026-12-28",
+  "amprenta": "fb3698287436931e"
  },
  "scandoc/ghiduri/scanare-pdf-cautabil-telefon/index.html": {
-  "data": "2026-12-24",
-  "amprenta": "6104eae229a771ec"
+  "data": "2026-12-28",
+  "amprenta": "952669abf3c5d2a9"
  },
  "scandoc/ghiduri/scoli-secretariate/index.html": {
-  "data": "2026-12-12",
-  "amprenta": "796d6b616ca8a7f8"
+  "data": "2026-12-28",
+  "amprenta": "374098fc7773d442"
  },
  "scandoc/ghiduri/semnatura-electronica-pdf-telefon/index.html": {
-  "data": "2026-12-24",
-  "amprenta": "bcfc0e25d9deb582"
+  "data": "2026-12-28",
+  "amprenta": "0f19476b92cacf76"
  },
  "scandoc/index.html": {
-  "data": "2026-12-27",
-  "amprenta": "69100bdbfb87ea0f"
+  "data": "2026-12-28",
+  "amprenta": "13a0db4aa541a5a0"
  },
  "scandoc/instalare/index.html": {
   "data": "2026-12-18",
@@ -533,31 +625,43 @@
  },
  "service/ghid/index.html": {
   "data": "2026-12-27",
-  "amprenta": "929f7e8594f50a5a"
+  "amprenta": "099d1b9182af5e7b"
  },
  "service/ghiduri/aparate-neridicate-service/index.html": {
-  "data": "2026-12-27",
-  "amprenta": "3659bfe67a2c5e5a"
+  "data": "2026-12-28",
+  "amprenta": "e4c45b3f823dd802"
+ },
+ "service/ghiduri/cum-calculezi-pretul-unei-reparatii/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "c2970b12d6d50d95"
+ },
+ "service/ghiduri/date-personale-telefon-dus-la-service/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "7dff12cff14db857"
  },
  "service/ghiduri/deviz-reparatie-acord-client/index.html": {
-  "data": "2026-12-27",
-  "amprenta": "6ded37ec6ef9bc2f"
+  "data": "2026-12-28",
+  "amprenta": "aae7ab7c5fb62550"
  },
  "service/ghiduri/fisa-de-service-model/index.html": {
-  "data": "2026-12-27",
-  "amprenta": "b85cb4babb16c239"
+  "data": "2026-12-28",
+  "amprenta": "bb344c605af60752"
  },
  "service/ghiduri/garantie-reparatie-service/index.html": {
   "data": "2026-12-27",
   "amprenta": "d5b4b8da912d4045"
  },
  "service/ghiduri/index.html": {
-  "data": "2026-12-27",
-  "amprenta": "2e940a1761ac97e7"
+  "data": "2026-12-28",
+  "amprenta": "b7f554660a08f709"
+ },
+ "service/ghiduri/mesaje-pentru-clienti-service/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "c254404bda636649"
  },
  "service/index.html": {
   "data": "2026-12-27",
-  "amprenta": "29b9cb3dadace595"
+  "amprenta": "380605deb39194d4"
  },
  "service/retragere/index.html": {
   "data": "2026-12-26",
@@ -569,11 +673,15 @@
  },
  "service/tutoriale/index.html": {
   "data": "2026-12-27",
-  "amprenta": "d70843fbd45ac905"
+  "amprenta": "64c0af7ee4bc65ee"
  },
  "ssm/ghid/index.html": {
   "data": "2026-12-27",
-  "amprenta": "4653dd668dc74a41"
+  "amprenta": "db9605ab273c82b9"
+ },
+ "ssm/ghiduri/accident-de-munca-ce-face-angajatorul/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "8dce7c8745df2587"
  },
  "ssm/ghiduri/cine-se-ocupa-de-ssm-in-firma/index.html": {
   "data": "2026-12-27",
@@ -582,6 +690,10 @@
  "ssm/ghiduri/documente-ssm-firma-mica/index.html": {
   "data": "2026-12-27",
   "amprenta": "cb3000a0e4604ef9"
+ },
+ "ssm/ghiduri/echipament-individual-de-protectie-lista-evidenta/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "66349ef462f0dc20"
  },
  "ssm/ghiduri/evaluarea-riscurilor-plan-de-prevenire/index.html": {
   "data": "2026-12-27",
@@ -592,12 +704,12 @@
   "amprenta": "9ae2307a7d6f6391"
  },
  "ssm/ghiduri/index.html": {
-  "data": "2026-12-27",
-  "amprenta": "abace706028e4923"
+  "data": "2026-12-28",
+  "amprenta": "db8fb01c6837c8f9"
  },
  "ssm/index.html": {
   "data": "2026-12-27",
-  "amprenta": "40dc28129a461b90"
+  "amprenta": "109fc5503c37aec0"
  },
  "ssm/retragere/index.html": {
   "data": "2026-12-25",
@@ -609,27 +721,39 @@
  },
  "traducator/ghid/index.html": {
   "data": "2026-12-27",
-  "amprenta": "aab73a2a87a0e133"
+  "amprenta": "82a95feb49e85512"
  },
  "traducator/ghiduri/formula-certificare-traducere/index.html": {
   "data": "2026-12-27",
   "amprenta": "9116364fd08c7af4"
  },
  "traducator/ghiduri/index.html": {
-  "data": "2026-12-24",
-  "amprenta": "e7e905876dc2708d"
+  "data": "2026-12-28",
+  "amprenta": "a6bfae4bd73ec6f0"
  },
  "traducator/ghiduri/numarare-pagini-traducere/index.html": {
   "data": "2026-12-24",
   "amprenta": "da1338330917a7da"
  },
+ "traducator/ghiduri/oferta-traducere-pret-termen/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "b733dbeb4c32a5c9"
+ },
+ "traducator/ghiduri/registru-traducator-autorizat/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "039ec4eafaa99d83"
+ },
  "traducator/ghiduri/tarif-traducator-autorizat-instante/index.html": {
   "data": "2026-12-27",
   "amprenta": "dd58d78746979907"
  },
+ "traducator/ghiduri/traducere-autorizata-legalizata-apostila/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "91b276803ae7ef93"
+ },
  "traducator/index.html": {
-  "data": "2026-12-27",
-  "amprenta": "7ca1480c7077817b"
+  "data": "2026-12-28",
+  "amprenta": "0a46744cdf6804ab"
  },
  "traducator/retragere/index.html": {
   "data": "2026-12-25",
@@ -668,12 +792,12 @@
   "amprenta": "df810346b21b32c4"
  },
  "transcriere/ghiduri/dictare-word-sau-transcriere-fisier/index.html": {
-  "data": "2026-12-27",
-  "amprenta": "781e806091d35120"
+  "data": "2026-12-28",
+  "amprenta": "455dfefa84fe4706"
  },
  "transcriere/ghiduri/index.html": {
-  "data": "2026-12-27",
-  "amprenta": "5f2843d8659dab79"
+  "data": "2026-12-28",
+  "amprenta": "634219d520041ee8"
  },
  "transcriere/ghiduri/inregistrare-telefon-reportofon-in-text/index.html": {
   "data": "2026-12-24",
@@ -683,17 +807,21 @@
   "data": "2026-12-23",
   "amprenta": "644863589365e366"
  },
+ "transcriere/ghiduri/nume-proprii-termeni-in-transcriere/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "4c25d05b69ea9fd4"
+ },
  "transcriere/ghiduri/proces-verbal-sedinta-din-inregistrare/index.html": {
-  "data": "2026-12-27",
-  "amprenta": "30f3501dd0e13802"
+  "data": "2026-12-28",
+  "amprenta": "b507b6c9b0691779"
  },
  "transcriere/ghiduri/subtitrari-srt-automate/index.html": {
-  "data": "2026-12-17",
-  "amprenta": "52022166a5defcb9"
+  "data": "2026-12-28",
+  "amprenta": "5b684dd8d5fd7d27"
  },
  "transcriere/ghiduri/text-din-video-youtube-facebook/index.html": {
-  "data": "2026-12-17",
-  "amprenta": "94c8faede36b407f"
+  "data": "2026-12-28",
+  "amprenta": "7467ec0a623fb2a1"
  },
  "transcriere/ghiduri/text-si-subtitrare-conferinta/index.html": {
   "data": "2026-12-27",
@@ -703,9 +831,13 @@
   "data": "2026-12-27",
   "amprenta": "d5983062fae10ce8"
  },
+ "transcriere/ghiduri/transcriere-interviu-pentru-presa/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "8a9f4506e7cbd5ae"
+ },
  "transcriere/ghiduri/transcriere-interviu-predica-curs/index.html": {
-  "data": "2026-12-17",
-  "amprenta": "0dfc447a1d0382cf"
+  "data": "2026-12-28",
+  "amprenta": "3044b90e75df105c"
  },
  "transcriere/ghiduri/transcriere-interviuri-licenta-cercetare/index.html": {
   "data": "2026-12-27",
@@ -716,12 +848,12 @@
   "amprenta": "19889c80003ed12a"
  },
  "transcriere/ghiduri/transformare-audio-in-text/index.html": {
-  "data": "2026-12-27",
-  "amprenta": "933c4c7952ca9f3b"
+  "data": "2026-12-28",
+  "amprenta": "995947ff66a4650b"
  },
  "transcriere/index.html": {
-  "data": "2026-12-26",
-  "amprenta": "8118f210e4bfa0c8"
+  "data": "2026-12-28",
+  "amprenta": "490f051dfe580fe6"
  },
  "transcriere/intrebari-frecvente/index.html": {
   "data": "2026-12-27",

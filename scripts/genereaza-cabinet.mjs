@@ -5,12 +5,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, pageShell } from './lib/sablon.mjs';
 import { markdown } from './lib/md.mjs';
+import { srcset } from './imagini-mici.mjs';
 
 const C = JSON.parse(fs.readFileSync(path.join(ROOT, 'config/cabinet.json'), 'utf8'));
 const MB = (C.marime_octeti / 1048576).toFixed(1).replace('.', ',') + ' MB';
 const COS = 'https://bobobrowser.eu/api/licente/checkout/start?produs=cabinet&amp;pachet=';
 const out = (rel, o) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, pageShell({ rel, ...o })); };
-const poza = (n, alt, R = '', eager = false) => `<a class="shot" href="${R}img/${n}.jpg"><img src="${R}img/${n}.jpg" width="1366" height="820" alt="${alt}"${eager ? '' : ' loading="lazy"'}></a>`;
+const poza = (n, alt, R = '', eager = false) => `<a class="shot" href="${R}img/${n}.jpg"><img src="${R}img/${n}.jpg"${srcset(`cabinet/img/${n}.jpg`, `${R}img/${n}.jpg`, 1366, eager ? 'mare' : R ? 'ghid' : 'jumatate')} width="1366" height="820" alt="${alt}"${eager ? '' : ' loading="lazy"'}></a>`;
 const STIL = `<style>
 .cab-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
 .cab-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:26px;align-items:center;margin-top:34px}
@@ -134,7 +135,7 @@ out('cabinet/index.html', {
 
 <section class="sec" id="ghiduri"><div class="wrap">
   <h2>Ghiduri utile pentru cabinet</h2>
-  <p><a href="ghiduri/registre-profesionale-psiholog/index.html">Registrele profesionale ale psihologului</a> · <a href="ghiduri/pastrarea-dosarelor-psiholog/index.html">Cât timp se păstrează dosarele</a> · <a href="ghiduri/consimtamant-informat-psiholog/index.html">Consimțământul informat, inclusiv la minori</a> · <a href="ghiduri/contract-prestari-servicii-psihologice/index.html">Contractul de prestări servicii psihologice</a> · <a href="ghiduri/timbru-profesional-psiholog/index.html">Timbrul profesional</a></p>
+  <p><a href="ghiduri/registre-profesionale-psiholog/index.html">Registrele profesionale ale psihologului</a> · <a href="ghiduri/pastrarea-dosarelor-psiholog/index.html">Cât timp se păstrează dosarele</a> · <a href="ghiduri/consimtamant-informat-psiholog/index.html">Consimțământul informat, inclusiv la minori</a> · <a href="ghiduri/contract-prestari-servicii-psihologice/index.html">Contractul de prestări servicii psihologice</a> · <a href="ghiduri/timbru-profesional-psiholog/index.html">Timbrul profesional</a> · <a href="ghiduri/raport-evaluare-psihologica/index.html">Raportul de evaluare psihologică</a> · <a href="ghiduri/programari-neprezentari-cabinet-psihologie/index.html">Programări și neprezentări</a> · <a href="ghiduri/notite-de-sedinta-psiholog/index.html">Notițele de ședință</a></p>
 </div></section>
 
 <section class="sec" id="descarca"><div class="wrap">

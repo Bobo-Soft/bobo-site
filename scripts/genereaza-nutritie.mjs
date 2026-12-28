@@ -162,7 +162,7 @@ ${v(`<section class="sec" id="pret"><div class="wrap">
 
 <section class="sec" id="ghiduri"><div class="wrap">
   <h2>Ghiduri utile pentru nutriționiști</h2>
-  <p><a href="ghiduri/anamneza-nutritionala-intrebari/index.html">Anamneza nutrițională: ce întrebi</a> · <a href="ghiduri/calcul-necesar-caloric-formule/index.html">Calculul necesarului caloric</a> · <a href="ghiduri/ce-contine-un-plan-alimentar/index.html">Ce conține un plan alimentar</a></p>
+  <p><a href="ghiduri/anamneza-nutritionala-intrebari/index.html">Anamneza nutrițională: ce întrebi</a> · <a href="ghiduri/calcul-necesar-caloric-formule/index.html">Calculul necesarului caloric</a> · <a href="ghiduri/ce-contine-un-plan-alimentar/index.html">Ce conține un plan alimentar</a> · <a href="ghiduri/calcul-valori-nutritive-reteta/index.html">Caloriile unei rețete</a> · <a href="ghiduri/jurnal-alimentar-media-zilelor/index.html">Jurnalul alimentar</a></p>
 </div></section>
 
 ${v(`<section class="sec" id="descarca"><div class="wrap">

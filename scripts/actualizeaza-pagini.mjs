@@ -3,12 +3,12 @@
 //  2) copiază static în HTML valorile din config/descarcari.json și config/plati.json
 //     (ca pagina să arate corect și fără JavaScript; cu JavaScript, site.js citește oricum JSON-ul la încărcare);
 //  3) pune canonical, Open Graph absolut și FAQPage (scripts/lib/seo.mjs);
-//  4) scrie pe prima pagină legăturile spre ghiduri (<!-- ghiduri:acasa -->), din listele …/ghiduri/index.html;
+//  4) scrie pe prima pagină legăturile spre ghiduri (<!-- ghiduri:acasa -->) și pagina ghiduri/index.html cu toate ghidurile, din listele …/ghiduri/index.html;
 //  5) reface sitemap.xml.
 // Rulare:  node scripts/actualizeaza-pagini.mjs   [--domeniu https://bobobrowser.eu]
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, SUBNAV, applyTemplate, allPages, esc, rootPrefix } from './lib/sablon.mjs';
+import { ROOT, SUBNAV, applyTemplate, allPages, esc, pageShell, rootPrefix } from './lib/sablon.mjs';
 import crypto from 'node:crypto';
 import { applySeo, eArhiva } from './lib/seo.mjs';
 
@@ -83,9 +83,10 @@ function bakeLaunch(html, rel) {
 function bakeBuy(html) {
   html = html.replace(/(<\w+[^>]*data-pret[^>]*>)[^<]*(<\/\w+>)/g, (_, a, b) => a + esc(pret) + b);
   html = html.replace(/<a ([^>]*?)data-buy[^>]*>([\s\S]*?)<\/a>/g, (all, _a, inner) => {
+    const stil = (all.match(/^<a [^>]*?( style="[^"]*")/) || [])[1] || ''; // aranjarea textului pe telefon rămâne
     inner = inner.replace(/(<span data-buy-label>)[^<]*(<\/span>)/, (_, a, b) => a + (checkout ? `Cumpără licența pe viață — ${esc(pret)}` : 'Disponibil în curând') + b);
     return checkout
-      ? `<a class="btn gold" data-buy href="${esc(checkout)}" rel="noopener">${inner}</a>`
+      ? `<a class="btn gold" data-buy href="${esc(checkout)}" rel="noopener"${stil}>${inner}</a>`
       : `<a class="btn gold disabled" data-buy aria-disabled="true">${inner}</a>`;
   });
   html = html.replace(/(<div[^>]*data-buy-soon)(\shidden)?/g, (_, open) => open + (checkout ? ' hidden' : ''));
@@ -122,25 +123,43 @@ const GHIDURI = [
   ['transcriere/ghiduri', 'Transcriere audio'], ['cabinet/ghiduri', 'Psihologi'], ['kineto/ghiduri', 'Fizioterapeuți'], ['traducator/ghiduri', 'Traducători autorizați'],
   ['nutritie/ghiduri', 'Nutriționiști și dieteticieni'], ['ssm/ghiduri', 'Securitatea muncii'], ['haccp/ghiduri', 'Firme alimentare'], ['service/ghiduri', 'Service-uri de reparații'], ['bac-istorie/teme', 'Elevi · BAC istorie', ['guiAllT', 'Toate fișele →']], ['limbile-bibliei/ghiduri', 'Greacă și ebraică biblică'], ['foto/ghiduri', 'Poze și tablouri'], ['mypc/ghiduri', 'Calculatorul de pe telefon'], ['scandoc/ghiduri', 'Documente pe telefon'],
 ];
+// paginile de ghid din lista unei secțiuni, în ordinea din listă
+function ghiduriDin(dir) {
+  const f = path.join(ROOT, dir, 'index.html');
+  if (!fs.existsSync(f)) return [];
+  const main = (fs.readFileSync(f, 'utf8').match(/<main[\s\S]*<\/main>/i) || [''])[0];
+  return [...new Set([...main.matchAll(/<a\b[^>]*\shref="([^"#?]+)"/g)].map((m) => path.posix.normalize(m[1].startsWith('/') ? m[1].slice(1) : `${dir}/${m[1]}`).replace(/\/$/, '/index.html')))]
+    .filter((r) => r.startsWith(dir + '/') && r !== `${dir}/index.html` && r.endsWith('/index.html') && fs.existsSync(path.join(ROOT, r)) && nume(r));
+}
+// ghiduri/index.html: toate ghidurile, pe secțiuni; titlul fiecărei secțiuni e h1-ul paginii ei de cuprins
+const CUPRINS = 'ghiduri/index.html';
+function paginaCuprins() {
+  const dirs = GHIDURI.flatMap(([dir, pentru]) => (dir === 'bac-istorie/teme' ? [[dir, pentru], ['bac-istorie/ghiduri', pentru]] : [[dir, pentru]]));
+  const sectiuni = dirs.map(([dir, pentru]) => [dir, pentru, ghiduriDin(dir)]).filter(([, , rele]) => rele.length);
+  return pageShell({
+    rel: CUPRINS, title: 'Toate ghidurile gratuite, pe domenii | BOBO Soft',
+    description: 'Lista ghidurilor BOBO Soft, pe domenii: psihologie, kinetoterapie, traduceri, nutriție, SSM, HACCP, service, transcriere, poze, scanare și BAC istorie.',
+    body: `<div class="page-head"><div class="wrap"><p class="crumbs"><a href="../index.html">BOBO Soft</a> › Ghiduri</p><h1>Toate ghidurile</h1></div></div>
+<section class="sec"><div class="wrap" style="columns:2 420px;column-gap:18px">
+${sectiuni.map(([dir, pentru, rele]) => `<div class="box" style="break-inside:avoid;margin-bottom:18px"><div class="eyebrow">${pentru}</div><h2 style="font-size:1.25rem"><a href="../${dir}/index.html">${esc(nume(`${dir}/index.html`))}</a></h2><ul>${rele.map((r) => `<li><a href="../${r}">${esc(nume(r))}</a></li>`).join('')}</ul></div>`).join('\n')}
+</div></section>` });
+}
 function bakeGhiduri(html) {
   return html.replace(/<!-- ghiduri:acasa -->[\s\S]*?<!-- \/ghiduri:acasa -->/, () => {
     const carduri = GHIDURI.map(([dir, pentru, toate = ['guiAll', 'Toate ghidurile →']]) => {
-      const f = path.join(ROOT, dir, 'index.html');
-      if (!fs.existsSync(f)) return '';
-      const main = (fs.readFileSync(f, 'utf8').match(/<main[\s\S]*<\/main>/i) || [''])[0];
-      const rele = [...new Set([...main.matchAll(/<a\b[^>]*\shref="([^"#?]+)"/g)].map((m) => path.posix.normalize(m[1].startsWith('/') ? m[1].slice(1) : `${dir}/${m[1]}`).replace(/\/$/, '/index.html')))]
-        .filter((r) => r.startsWith(dir + '/') && r !== `${dir}/index.html` && r.endsWith('/index.html') && fs.existsSync(path.join(ROOT, r)) && nume(r)).slice(0, GHIDURI_MAX);
+      const rele = ghiduriDin(dir).slice(0, GHIDURI_MAX);
       if (!rele.length) return '';
       return `      <div class="card"><div class="eyebrow">${pentru}</div><h3>${esc(SUBNAV[dir.split('/')[0]].titlu)}</h3><ul class="feat">${rele.map((r) => `<li><a href="${r}">${esc(nume(r))}</a></li>`).join('')}</ul><div class="foot"><a href="${dir}/index.html" data-i18n="${toate[0]}">${toate[1]}</a></div></div>`;
     }).filter(Boolean);
-    return `<!-- ghiduri:acasa -->\n    <div class="grid">\n${carduri.join('\n')}\n    </div>\n    <!-- /ghiduri:acasa -->`;
+    return `<!-- ghiduri:acasa -->\n    <div class="grid">\n${carduri.join('\n')}\n    </div>\n    <p class="center" style="margin:28px 0 0"><a class="btn ghost" href="${CUPRINS}" data-i18n="guiEvery">Toate ghidurile, pe domenii</a></p>\n    <!-- /ghiduri:acasa -->`;
   });
 }
 
-// amprenta conținutului din <main>. Mărimile imaginilor (puse de seo.mjs) nu sunt conținut: nu schimbă data din sitemap.
-const amprentaDin = (h, faraMarimi) => {
-  let main = (h.match(/<main[\s\S]*<\/main>/i) || [h])[0].replace(/\r\n/g, '\n');
-  if (faraMarimi) main = main.replace(/<img\b[^>]*>/gi, (t) => t.replace(/\s(?:width|height)="\d+"/gi, ''));
+// amprenta conținutului din <main>. Nu sunt conținut, deci nu schimbă data din sitemap: mărimile imaginilor (puse de seo.mjs),
+// variantele mici ale imaginilor (srcset, sizes) și blocul „Citește și”. fel: 0 = tot, 1 = fără mărimi (cum s-a calculat înainte), 2 = fără toate trei.
+const amprentaDin = (h, fel) => {
+  let main = (h.match(/<main[\s\S]*<\/main>/i) || [h])[0].replace(/\r\n/g, '\n').replace(/\n?<!-- citeste-si -->[\s\S]*?<!-- \/citeste-si -->/g, '');
+  if (fel) main = main.replace(/<img\b[^>]*>/gi, (t) => t.replace(fel === 2 ? /\s(?:width|height|srcset|sizes)="[^"]*"/gi : /\s(?:width|height)="\d+"/gi, ''));
   return crypto.createHash('sha256').update(main).digest('hex').slice(0, 16);
 };
 const inainte = new Map(); // amprentele paginii dinainte de rulare
@@ -148,6 +167,9 @@ const inainte = new Map(); // amprentele paginii dinainte de rulare
 // partials/retea.html, chiar după <meta charset>: ce cade pe drum (Bitdefender + HTTP/2) se cere din nou
 const RETEA = fs.readFileSync(path.join(ROOT, 'partials/retea.html'), 'utf8').replace(/\r\n/g, '\n').trim();
 const puneRetea = (html) => html.replace(/\r?\n?<script data-retea>[\s\S]*?<\/script>/g, '').replace(/<meta charset="utf-8"\s*\/?>/i, (m) => m + '\n' + RETEA);
+fs.mkdirSync(path.join(ROOT, 'ghiduri'), { recursive: true });
+const cuprinsVechi = fs.existsSync(path.join(ROOT, CUPRINS)) ? fs.readFileSync(path.join(ROOT, CUPRINS), 'utf8') : '';
+fs.writeFileSync(path.join(ROOT, CUPRINS), paginaCuprins());
 const pages = allPages();
 let changed = 0;
 // Cititoarele de ecran cer titlurile în ordine: între h1 și primul h3 al cardurilor stă un h2 care nu se vede.
@@ -166,7 +188,7 @@ for (const rel of pages) {
   const f = path.join(ROOT, rel);
   const before = fs.readFileSync(f, 'utf8');
   if (/http-equiv="refresh"/i.test(before)) continue; // paginile de redirecționare rămân minimale
-  inainte.set(rel, [amprentaDin(before), amprentaDin(before, true)]);
+  inainte.set(rel, [amprentaDin(before, 0), amprentaDin(before, 2)]);
   let html = applyTemplate(before, rel);
   html = bakeDownloads(html);
   html = bakeLaunch(html, rel);
@@ -176,7 +198,7 @@ for (const rel of pages) {
   html = applySeo(html, rel, DOMAIN, nume);
   html = puneRetea(html);
   html = titluAscuns(html, rel);
-  if (html !== before) { fs.writeFileSync(f, html); changed++; }
+  if (html !== before) { fs.writeFileSync(f, html); if (rel !== CUPRINS || html !== cuprinsVechi) changed++; }
 }
 
 // sitemap.xml: paginile reale (fără redirecționări, 404 și arhivele termenilor). lastmod = ziua în care s-a schimbat
@@ -187,12 +209,18 @@ const noi = {};
 const today = new Date().toISOString().slice(0, 10);
 const reale = pages.filter((rel) => rel !== '404.html' && !eArhiva(rel)).map((rel) => [rel, fs.readFileSync(path.join(ROOT, rel), 'utf8')]).filter(([, h]) => !/http-equiv="refresh"|name="robots" content="noindex/i.test(h));
 for (const [rel, h] of reale) {
-  const amprenta = amprentaDin(h, true);
+  const amprenta = amprentaDin(h, 2);
   const v = vechi[rel];
-  // și amprentele vechi (calculate cu tot cu mărimi) rămân valabile, dacă de atunci s-au schimbat doar mărimile
+  // și amprentele vechi (calculate cu tot cu mărimi sau cu srcset) rămân valabile, dacă de atunci s-au schimbat doar acestea
   const [bruta, curata] = inainte.get(rel) || [];
-  const laFel = v && (!v.amprenta || v.amprenta === amprenta || (v.amprenta === bruta && curata === amprenta));
+  const laFel = v && (!v.amprenta || v.amprenta === amprenta || v.amprenta === amprentaDin(h, 1) || (v.amprenta === bruta && curata === amprenta));
   noi[rel] = laFel ? { data: v.data, amprenta } : { data: today, amprenta };
+}
+// Articolele: dateModified = ziua în care s-a schimbat conținutul (aceeași cu cea din sitemap), dacă e după data scrisă în ghid.
+for (const [rel, h] of reale) {
+  const nou = h.replace(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g, (b) => (/"@type": ?"Article"/.test(b)
+    ? b.replace(/("dateModified": ?")(\d{4}-\d\d-\d\d)"/, (_, a, d) => `${a}${noi[rel].data > d ? noi[rel].data : d}"`) : b));
+  if (nou !== h) fs.writeFileSync(path.join(ROOT, rel), nou);
 }
 fs.writeFileSync(DATE_F, JSON.stringify(noi, null, 1) + '\n');
 const urls = reale.map(([rel]) => [DOMAIN + '/' + rel.replace(/(^|\/)index\.html$/, '$1'), noi[rel].data]).sort((a, b) => (a[0] < b[0] ? -1 : 1));

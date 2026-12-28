@@ -73,8 +73,8 @@ const SEO = {
     'Pentru secretariate: dosarul fiecărui elev într-un singur PDF, tabelele de pe hârtie în Excel, adeverințe semnate cu certificat și fișiere cu parolă.'],
   'scandoc/ghiduri/ong-uri/index.html': ['Dosare de finanțare și deconturi scanate | ScanDoc',
     'Pentru ONG-uri: unești și numerotezi actele dosarului de finanțare, treci sumele din facturi și bonuri în Excel și anonimizezi listele de beneficiari.'],
-  'scandoc/ghiduri/persoane-fizice/index.html': ['Cum scanezi buletinul și actele acasă | ScanDoc',
-    'Faci copia buletinului la mărimea reală, unești actele cerute de o instituție într-un PDF și găsești ușor facturile și garanțiile scanate cu telefonul.'],
+  'scandoc/ghiduri/persoane-fizice/index.html': ['Actele familiei scanate acasă, cu telefonul | ScanDoc',
+    'Dosarul pentru o instituție într-un singur PDF, facturi și garanții pe care le găsești după magazin sau produs, copii de acte cu filigran, fără cloud.'],
   // paginile copiate neschimbate de pregateste-scandoc.py: aici primesc doar titlu și descriere în <head>
   'scandoc/verificare.html': ['Verifică semnătura electronică dintr-un PDF | ScanDoc',
     'Vezi gratuit, în browser, cine a semnat un PDF și dacă a fost modificat după semnare. Fișierul nu pleacă de pe dispozitivul tău și nu îți trebuie cont.'],
@@ -508,7 +508,7 @@ function tutorial(items, rel, reel, pdf, alt) {
 // ---------------------------------------------------------------- ghiduri pe clienți (din promovare.py)
 function ghiduri() {
   pagina('scandoc/ghiduri/index.html',
-    cap('Cu dedicație', 'ScanDoc pentru meseria ta', 'Situații concrete pentru fiecare fel de birou. Toate se fac pe telefon, fără internet.') + `
+    cap('Ghiduri', 'Ghiduri de scanare a actelor cu telefonul', 'Pași pentru situațiile dese (acte cu multe pagini, buletin, semnătură) și idei pentru fiecare fel de birou. ScanDoc lucrează pe telefon, fără internet.') + `
 <section class="sec"><div class="wrap"><div class="g3">
 ${src.clienti.map(([slug, cine, titlu, rez]) => `  <div class="box"><div class="eyebrow">${esc(cine)}</div><h3><a href="${slug}/index.html">${esc(titlu.replace(/^[^:]+: /, ''))}</a></h3><p>${esc(rez)}</p></div>`).join('\n')}
 </div></div></section>
@@ -532,7 +532,11 @@ ${scen.map(([t, x]) => `    <div class="box"><h3>${esc(t)}</h3><p>${esc(x)}</p><
   </div>
   ${nota ? `<div class="notice" style="margin-top:22px"><p><strong>De știut:</strong> ${esc(nota)}</p></div>` : ''}
   <h2>De ce contează că totul rămâne pe telefon</h2>
-  <p>ScanDoc nu are permisiunea de internet: actele clienților nu ajung pe serverele nimănui, nici pe ale noastre. Pleacă de pe telefon doar când le trimiți tu. Documentele nu intră în backup-ul în cloud.</p>
+  <p>ScanDoc nu are permisiunea de internet: actele scanate nu ajung pe serverele nimănui, nici pe ale noastre. Pleacă de pe telefon doar când le trimiți tu. Documentele nu intră în backup-ul în cloud.</p>
+  <h2>Pas cu pas</h2>
+  <ul>
+${PRACTICE.map(g => `    <li><a href="../${g.id}/index.html">${esc(g.titlu)}</a></li>`).join('\n')}
+  </ul>
   <div class="cta" style="margin-top:28px"><a class="btn gold" href="../../descarcare/index.html">Descarcă: 30 de zile gratuit</a><a class="btn ghost" href="../../folosire/index.html">Cum se folosește</a><a class="btn ghost" href="../../preturi/index.html">Prețuri</a></div>
 </article></div></section>`);
   }

@@ -8,6 +8,7 @@ const EM = (s) => `<span class="eb mare" lang="he" dir="rtl">${s}</span>`;
 const FONT = '<link rel="stylesheet" href="../../limbile-bibliei.css">'; // fonturile pentru greacă și ebraică
 const NESTLE = ['Nestle 1904: textul grecesc al Noului Testament, cu analiza fiecărui cuvânt', 'https://github.com/biblicalhumanities/Nestle1904'];
 const OSHB = ['Open Scriptures Hebrew Bible: textul Codicelui din Leningrad, cu limba și analiza fiecărui cuvânt', 'https://github.com/openscriptures/morphhb'];
+const STRONG = ['Dicționarele Strong, grec și ebraic, în format deschis', 'https://github.com/openscriptures/strongs'];
 
 export default [
   {
@@ -70,6 +71,7 @@ ${tabel(['Diftong', 'Se citește', 'Exemplu'], [
 <li><strong>Accentele</strong> (${G('ά, ὰ, ᾶ')}) arată silaba pe care o apeși. În citirea de aici, toate trei sună la fel.</li>
 <li><strong>Iota subscris</strong>, un ${G('ι')} mic sub vocală (${G('ᾳ, ῃ, ῳ')}), nu se pronunță.</li>
 </ul>
+<p>Mai multe exemple și perechi care se confundă: <a href="../accentele-si-spiritele-in-greaca/index.html">accentele și spiritele</a>.</p>
 <p>Atenție și la punctuație: în greacă, semnul „;” este semnul întrebării.</p>
 <h2>Erasmiană sau modernă?</h2>
 <p>În pronunția erasmiană, aproape fiecare literă are sunetul ei, deci ții minte mai ușor cum se scrie un cuvânt. În greaca de azi, ${G('η, ι, υ, ει, οι')} se citesc toate „i”. Alege una și rămâi la ea cât înveți. Înțelesul textului nu se schimbă.</p>
@@ -154,7 +156,7 @@ ${tabel(['Semn', 'Nume', 'Se citește'], [
 </ol>
 <p>Rezultatul este „șalom”: pace, bunăstare.</p>
 <h2>Exersezi gratuit</h2>
-<p>Primele trei lecții de ebraică din <a href="../../index.html">Limbile Bibliei cu BOBO</a> sunt despre litere și vocale. Sunt gratuite, cu teste, fără cont. Vrei să compari? Vezi <a href="../alfabetul-grecesc-litere-pronuntie/index.html">alfabetul grecesc</a>. Iar ca să știi ce părți ale Bibliei sunt în ebraică, citește <a href="../in-ce-limbi-a-fost-scrisa-biblia/index.html">în ce limbi a fost scrisă Biblia</a>.</p>`,
+<p>Primele trei lecții de ebraică din <a href="../../index.html">Limbile Bibliei cu BOBO</a> sunt despre litere și vocale. Sunt gratuite, cu teste, fără cont. Pentru toate semnele de vocale, cu exemple, vezi <a href="../vocalele-ebraice-nikud/index.html">vocalele ebraice (nikud)</a>. Vrei să compari? Vezi <a href="../alfabetul-grecesc-litere-pronuntie/index.html">alfabetul grecesc</a>. Iar ca să știi ce părți ale Bibliei sunt în ebraică, citește <a href="../in-ce-limbi-a-fost-scrisa-biblia/index.html">în ce limbi a fost scrisă Biblia</a>.</p>`,
     surse: [OSHB],
     citit: 'Numele, citirea și transcrierea literelor sunt cele din lecțiile cursului. Alte manuale pot folosi altă transcriere. Cuvintele-exemplu sunt din lecțiile cursului și au fost căutate în textul Open Scriptures la 27 decembrie 2026.',
   },
@@ -267,5 +269,244 @@ ${tabel(['În română', 'Ebraică', 'Greacă'], [
 <p><a href="../../index.html">Limbile Bibliei cu BOBO</a> este un curs în română pentru greacă și ebraică. Primele trei lecții din fiecare limbă sunt gratuite, la fel și două lecturi cuvânt cu cuvânt: Ioan 3:16-17 și Numeri 6:24-26. Aramaica nu este predată în curs.</p>`,
     surse: [OSHB, NESTLE],
     citit: 'Pasajele aramaice și procentul lor au fost căutate de noi la 27 decembrie 2026, în fișierele Open Scriptures. Versetele sunt numerotate ca în Biblia ebraică. Ghidul este informativ și nu ține de o anumită confesiune.',
+  },
+  {
+    id: 'vocalele-ebraice-nikud', data: '2026-12-28', img: 'limbile-bibliei/img/citire.jpg',
+    titlu: 'Vocalele ebraice (nikud): toate semnele, cu exemple din Biblie', scurt: 'Vocalele ebraice (nikud), cu exemple',
+    desc: 'Nikud pe înțelesul începătorilor: punctele și liniile care arată vocalele ebraice, cum se citesc, excepțiile importante și Geneza 1:1 silabă cu silabă.',
+    lead: 'Știi literele, dar punctele de sub ele te încurcă? Sunt puține și le înveți repede. La final citești singur primele trei cuvinte ale Bibliei.',
+    corp: `${FONT}
+<h2>Pe scurt</h2>
+<ul>
+<li><strong>Nikud</strong> (sau niqqud) este numele semnelor puse pe lângă consoane ca să arate vocalele.</li>
+<li>Citești întâi <strong>consoana, apoi vocala</strong> de sub ea sau de deasupra ei.</li>
+<li>În pronunția de aici, apropiată de cea modernă, sunt numai cinci sunete: a, e, i, o, u.</li>
+<li>Semnele au fost adăugate între secolele VI și X de cărturarii numiți masoreți. Textul vechi avea doar consoane.</li>
+</ul>
+<h2>De ce contează</h2>
+<p>Aceleași consoane pot fi cuvinte diferite. Vocalele aleg:</p>
+<p>În transcriere, <i>sh</i> se citește ș, <i>ts</i> se citește ț, <i>kh</i> și <i>ḥ</i> sunt un h apăsat, <i>ʿ</i> nu se aude, iar <i>ə</i> este un e foarte scurt.</p>
+${tabel(['Consoanele', 'Cu vocale', 'Se transcrie', 'Înseamnă'], [
+      ['דבר', 'דָּבָר', 'davar', 'cuvânt, lucru'],
+      ['דבר', 'דִּבֶּר', 'dibber', 'a vorbit'],
+      ['דבר', 'דֶּבֶר', 'dever', 'ciumă, molimă'],
+      ['חדש', 'חָדָשׁ', 'ḥadash', 'nou'],
+      ['חדש', 'חֹדֶשׁ', 'ḥodesh', 'lună (din calendar), lună nouă'],
+    ].map(([c, w, tr, s]) => [E(c), E(w), `<i>${tr}</i>`, s]))}
+<h2>Semnele de bază</h2>
+<p>În prima coloană stau pe litera bet. Punctul din ${E('בּ')} este altceva: el schimbă litera din v în b.</p>
+${tabel(['Semn', 'Nume', 'Cum arată', 'Se citește', 'Exemplu'], [
+      ['בַ', 'patah', 'o linie', 'a', 'עַם', 'ʿam', 'popor'],
+      ['בָ', 'qameț', 'un T mic', 'a, uneori o', 'דָּבָר', 'davar', 'cuvânt'],
+      ['בֶ', 'segol', 'trei puncte', 'e', 'אֶרֶץ', 'erets', 'pământ'],
+      ['בֵ', 'țere', 'două puncte alăturate', 'e', 'שֵׁם', 'shem', 'nume'],
+      ['בִ', 'hireq', 'un punct dedesubt', 'i', 'אִם', 'im', 'dacă'],
+      ['בֹ', 'holem', 'un punct deasupra', 'o', 'לֹא', 'lo', 'nu'],
+      ['בֻ', 'qibbuț', 'trei puncte pieziș', 'u', 'שֻׁלְחָן', 'shulḥan', 'masă'],
+    ].map(([s, n, a, c, w, tr, m]) => [EM(s), `<strong>${n}</strong>`, a, c, `${E(w)}<br><i>${tr}</i>, „${m}”`]))}
+<h2>Pe care le vezi cel mai des</h2>
+<p>Am numărat semnele din toată cartea Geneza, în textul Codicelui din Leningrad: 50.824. Qameț are 19,6%, șva 17,1%, patah 16,7%, iar hireq 13,3%. Deci două din trei semne sunt unul dintre acestea patru. Învață-le întâi pe ele. Qibbuț este rar: 0,4%.</p>
+<h2>Vocale scrise cu ajutorul unei litere</h2>
+<p>Literele ${E('ה')}, ${E('ו')} și ${E('י')} însoțesc uneori o vocală. Atunci nu se mai citesc ca niște consoane:</p>
+${tabel(['Semn', 'Se citește', 'Exemplu'], [
+      ['בִי', 'i', 'כִּי', 'ki', 'că, fiindcă'],
+      ['בֵי', 'e', 'בֵּית', 'bet', 'casa (cuiva)'],
+      ['בוֹ', 'o', 'יוֹם', 'yom', 'zi'],
+      ['בוּ', 'u', 'הוּא', 'hu', 'el'],
+      ['בָה', 'a, la sfârșit', 'תּוֹרָה', 'tora', 'lege, învățătură'],
+    ].map(([s, c, w, tr, m]) => [EM(s), c, `${E(w)}<br><i>${tr}</i>, „${m}”`]))}
+<h2>Șva: două puncte unul sub altul</h2>
+<p>Semnul ${E('בְ')} are două vieți:</p>
+<ul>
+<li><strong>la începutul cuvântului</strong> este un e foarte scurt: ${E('בְּרִית')} (<i>bərit</i>), „legământ”;</li>
+<li><strong>la sfârșitul unei silabe</strong> nu se aude: ${E('מִדְבָּר')} (<i>midbar</i>), „pustiu”.</li>
+</ul>
+<p>Sub literele ${E('א')}, ${E('ה')}, ${E('ח')}, ${E('ע')} șva apare adesea împreună cu o vocală. Rezultatul este o vocală foarte scurtă, care se citește a, e sau o:</p>
+${tabel(['Semn', 'Se citește', 'Exemplu'], [
+      ['אֲ', 'a scurt', 'אֲשֶׁר', 'asher', 'care'],
+      ['אֱ', 'e scurt', 'אֱלֹהִים', 'elohim', 'Dumnezeu, dumnezei'],
+      ['חֳ', 'o scurt', 'חֳלִי', 'ḥoli', 'boală'],
+    ].map(([s, c, w, tr, m]) => [EM(s), c, `${E(w)}<br><i>${tr}</i>, „${m}”`]))}
+<h2>Două excepții pe care le întâlnești repede</h2>
+<p><strong>Qameț citit o.</strong> Într-o silabă închisă și neaccentuată, qameț se citește o. Cel mai des apare în ${E('כָּל־')} (<i>kol</i>, „tot, toate”) și în ${E('חָכְמָה')} (<i>ḥokhma</i>, „înțelepciune”).</p>
+<p><strong>Patah de la sfârșit.</strong> Când un cuvânt se termină în ${E('ח')}, ${E('ע')} sau ${E('הּ')} (he cu punct) și are înainte altă vocală decât a, patah se citește <em>înaintea</em> literei: ${E('רוּחַ')} este <i>ruaḥ</i> („duh, vânt”), iar ${E('נֹחַ')} este <i>noaḥ</i> („Noe”).</p>
+<h2>Citește Geneza 1:1, silabă cu silabă</h2>
+<p>${EM('בְּרֵאשִׁית בָּרָא אֱלֹהִים')}</p>
+${tabel(['Silaba', 'Ce vezi', 'Citești'], [
+      ['בְּ', 'bet cu punct, apoi șva la început de cuvânt', 'bə'],
+      ['רֵא', 'reș cu țere; alef nu se aude', 're'],
+      ['שִׁית', 'șin, hireq cu iod, apoi tav', 'șit'],
+      ['בָּ', 'bet cu punct și qameț', 'ba'],
+      ['רָא', 'reș cu qameț; alef nu se aude', 'ra'],
+      ['אֱ', 'alef mut, cu e foarte scurt', 'e'],
+      ['לֹ', 'lamed cu holem', 'lo'],
+      ['הִים', 'he, hireq cu iod, apoi mem final', 'him'],
+    ].map(([s, v, c]) => [EM(s), v, c]))}
+<p>Împreună: „bəreșit bara elohim”, adică „La început a creat Dumnezeu”.</p>
+<h2>Greșeli dese</h2>
+<ul>
+<li><strong>Citești vocala înaintea consoanei.</strong> Numai patahul de la sfârșit face asta.</li>
+<li><strong>Încurci punctele.</strong> Punctul din mijlocul literei se numește dagheș și nu este vocală. Excepția este vav: ${E('וּ')} se citește u.</li>
+<li><strong>Te sperie celelalte semne.</strong> O Biblie tipărită are și accente de cantilație, care arată melodia și împărțirea frazei. La început le poți sări.</li>
+</ul>
+<h2>Exersezi gratuit</h2>
+<p>A treia lecție de ebraică din <a href="../../index.html">Limbile Bibliei cu BOBO</a> este despre vocale și este gratuită, ca și lectura Numeri 6:24-26, cuvânt cu cuvânt. Nu ai nevoie de cont. Șva și dagheșul sunt în lecția a patra, din cursul complet.</p>
+<p>Dacă nu știi încă literele, începe cu <a href="../alfabetul-ebraic-litere-forme-finale/index.html">alfabetul ebraic</a>. Dacă le știi, vezi <a href="../numere-strong-analiza-cuvant-cu-cuvant/index.html">cum cauți un cuvânt după numărul lui Strong</a>.</p>`,
+    surse: [OSHB, STRONG],
+    citit: 'Numele semnelor, citirea și transcrierea sunt cele din lecțiile cursului; alte manuale pot scrie altfel. Procentele sunt calculate de noi la 28 decembrie 2026, din textul Open Scriptures al cărții Geneza, și sunt rotunjite. Vav cu punct citit „u” nu este în numărătoare, fiindcă punctul lui se scrie la fel ca dagheșul.',
+  },
+  {
+    id: 'accentele-si-spiritele-in-greaca', data: '2026-12-28', img: 'limbile-bibliei/img/lectie.jpg',
+    titlu: 'Accentele și spiritele din greaca biblică: ce înseamnă fiecare semn', scurt: 'Accente și spirite în greaca biblică',
+    desc: 'Spirit aspru și lin, acut, grav și circumflex: cum le recunoști, cum le citești, ce cuvinte deosebesc și cum arată toate în Ioan 1:1. Cu tabele și exemple.',
+    lead: 'Un text grecesc pare plin de virgule zburătoare. Sunt numai câteva semne, iar unele schimbă cuvântul. Iată-le, pe rând.',
+    corp: `${FONT}
+<h2>Pe scurt</h2>
+<ul>
+<li><strong>Spiritul</strong> stă pe vocala de la începutul cuvântului și spune dacă se aude un h.</li>
+<li><strong>Accentul</strong> arată silaba apăsată.</li>
+<li>Sunt două spirite și trei accente. De obicei, un cuvânt are cel mult un spirit și un accent.</li>
+<li>Acutul, gravul și circumflexul se citesc la fel în pronunția erasmiană de aici.</li>
+</ul>
+<h2>Spiritele: se aude h sau nu</h2>
+<p>În transcriere, <i>y</i> se citește ü, <i>ph</i> se citește f, <i>ch</i> este un h apăsat, iar <i>ē</i> și <i>ō</i> sunt e și o lungi.</p>
+${tabel(['Semn', 'Nume', 'Cum arată', 'Se citește', 'Exemplu'], [
+      ['ὁ', 'aspru', 'ca un c mic', 'h înaintea vocalei', 'ἕξ', 'héx', 'șase'],
+      ['ὀ', 'lin', 'ca un apostrof', 'nimic', 'ἐξ', 'ex', 'din'],
+    ].map(([s, n, a, c, w, tr, m]) => [GM(s), `<strong>${n}</strong>`, a, c, `${G(w)}<br><i>${tr}</i>, „${m}”`]))}
+<ul>
+<li>Orice cuvânt care începe cu o vocală are unul dintre ele.</li>
+<li>La diftongi, semnul stă pe a doua vocală: ${G('υἱός')} (<i>hyiós</i>, „fiu”).</li>
+<li>La o vocală mare care nu face parte dintr-un diftong, stă în stânga ei: ${G('Ἰησοῦς')} (<i>Iēsús</i>, „Isus, Iisus”).</li>
+<li>${G('ῥ')} de la începutul cuvântului are mereu spirit aspru, dar îl citim r: ${G('ῥῆμα')} (<i>rhḗma</i>, „cuvânt”).</li>
+</ul>
+<p>Spiritul lin este mai des. Am numărat cuvintele din Noul Testament, ediția Nestle 1904, care încep cu o vocală sau cu ${G('ρ')}: cam șapte din zece îl au pe cel lin.</p>
+<h2>Accentele: ce silabă apeși</h2>
+${tabel(['Semn', 'Nume', 'Unde poate sta', 'Exemplu'], [
+      ['ά', 'acut', 'pe una dintre ultimele trei silabe', 'ἄνθρωπος', 'ánthrōpos', 'om'],
+      ['ὰ', 'grav', 'numai pe ultima silabă', 'τὸν', 'tón', 'articolul, la acuzativ'],
+      ['ᾶ', 'circumflex', 'pe una dintre ultimele două silabe, numai pe vocale lungi și diftongi', 'δῶρον', 'dṓron', 'dar, cadou'],
+    ].map(([s, n, u, w, tr, m]) => [GM(s), `<strong>${n}</strong>`, u, `${G(w)}<br><i>${tr}</i>, „${m}”`]))}
+<p>În vechime, accentele arătau înălțimea tonului. Azi, la citire, apeși silaba și mergi mai departe.</p>
+<h2>De ce același cuvânt are când acut, când grav</h2>
+<p>Un acut de pe ultima silabă devine grav dacă urmează imediat alt cuvânt. Rămâne acut înaintea unui semn de punctuație și înaintea cuvintelor scurte care se sprijină pe cel dinainte, ca în ${G('ἐγώ εἰμι')} („eu sunt”, Ioan 6:48). În Ioan 1:1 le vezi pe amândouă la același cuvânt: ${G('πρὸς τὸν Θεόν, καὶ Θεὸς ἦν')}. Primul are virgulă după el, al doilea nu. Terminația diferă din alt motiv: arată cazul.</p>
+<p>De aceea în dicționar cauți ${G('καί')}, deși în text apare ${G('καὶ')}. O altă excepție este ${G('τίς')} („cine?”), care păstrează mereu acutul.</p>
+<h2>Cuvinte fără accent și cuvinte cu două</h2>
+<p>Din cele 137.779 de cuvinte ale ediției Nestle 1904, aproximativ 86% au un accent, 13% nu au niciunul, iar sub 1% au două.</p>
+<ul>
+<li><strong>Fără accent, legate de cuvântul următor:</strong> ${G('ὁ, ἡ, οἱ, αἱ, ἐν, εἰς, ἐκ, εἰ, ὡς, οὐ')}.</li>
+<li><strong>Fără accent, legate de cel dinainte:</strong> ${G('μου')} („meu”), ${G('σου')} („tău”), ${G('τις')} („cineva”) și cele mai multe forme de prezent ale verbului „a fi”.</li>
+<li><strong>Cu două accente:</strong> când un cuvânt ca ${G('σου')} se sprijină pe cel dinainte, acela poate primi încă un accent. În Matei 6:9 apare ${G('τὸ ὄνομά σου')}, „numele tău”.</li>
+</ul>
+<h2>Perechi care se deosebesc numai prin semne</h2>
+${tabel(['Un cuvânt', 'Alt cuvânt'], [
+      ['εἰς', 'eis', 'în, spre', 'εἷς', 'heís', 'unul'],
+      ['ἐν', 'en', 'în', 'ἕν', 'hén', 'unul (neutru)'],
+      ['ἐξ', 'ex', 'din', 'ἕξ', 'héx', 'șase'],
+      ['οὐ', 'u', 'nu', 'οὗ', 'hú', 'al cărui; unde'],
+      ['αὐτή', 'autḗ', 'ea', 'αὕτη', 'haútē', 'aceasta'],
+      ['εἰ', 'ei', 'dacă', 'εἶ', 'eí', 'ești'],
+      ['ἡ', 'hē', 'articolul feminin', 'ἤ', 'ḗ', 'sau'],
+      ['τις', 'tis', 'cineva', 'τίς', 'tís', 'cine?'],
+      ['ἀλλά', 'allá', 'ci, dar', 'ἄλλα', 'álla', 'altele'],
+    ].map(([a, at, am, b, bt, bm]) => [`${G(a)}<br><i>${at}</i>, „${am}”`, `${G(b)}<br><i>${bt}</i>, „${bm}”`]))}
+<p>Un exemplu este în Efeseni 4:5: ${G('εἷς Κύριος, μία πίστις, ἓν βάπτισμα')}, „un Domn, o credință, un botez”. Fără semnele lor, ${G('εἷς')} și ${G('ἓν')} s-ar confunda cu două prepoziții.</p>
+<h2>Citește Ioan 1:1 cu semnele la vedere</h2>
+${tabel(['Cuvântul', 'Ce vezi', 'Citești'], [
+      ['Ἐν', 'spirit lin, fără accent', 'en'],
+      ['ἀρχῇ', 'spirit lin; circumflex pe ultima; iota mic dedesubt, care nu se aude', 'arhé'],
+      ['ἦν', 'spirit lin și circumflex pe aceeași literă', 'én'],
+      ['ὁ', 'spirit aspru, fără accent', 'ho'],
+      ['Λόγος', 'acut pe prima silabă', 'lógos'],
+    ].map(([w, v, c]) => [GM(w), v, c]))}
+<p>„La început era Cuvântul.” Când două semne stau pe aceeași vocală, spiritul este la stânga acutului sau a gravului și sub circumflex.</p>
+<h2>Ce înveți întâi</h2>
+<ol>
+<li>Spiritele: schimbă citirea.</li>
+<li>Locul accentului: apeși silaba, indiferent de semn.</li>
+<li>Perechile din tabel, câte două pe zi.</li>
+<li>Regulile de așezare rămân la urmă. Ca să citești, nu trebuie să pui tu accentele.</li>
+</ol>
+<h2>Exersezi gratuit</h2>
+<p>Spiritele sunt în lecția a doua, iar accentele și punctuația în a treia, în <a href="../../index.html">Limbile Bibliei cu BOBO</a>. Amândouă sunt gratuite, cu test, fără cont. Pentru litere ai <a href="../alfabetul-grecesc-litere-pronuntie/index.html">tabelul alfabetului grecesc</a>, iar pentru pasul următor, <a href="../cum-inveti-singur-greaca-biblica/index.html">planul de învățat singur</a>.</p>`,
+    surse: [NESTLE],
+    citit: 'Regulile și citirea sunt cele din lecțiile cursului. Numărătorile, locul accentelor și exemplele au fost verificate de noi la 28 decembrie 2026, în toate cuvintele ediției Nestle 1904. Altă ediție poate da cifre puțin diferite.',
+  },
+  {
+    id: 'numere-strong-analiza-cuvant-cu-cuvant', data: '2026-12-28', img: 'limbile-bibliei/img/citire.jpg',
+    titlu: 'Numerele Strong: ce înseamnă și cum citești cu ele un verset', scurt: 'Numerele Strong: ce înseamnă',
+    desc: 'Ce înseamnă G3056 sau H7965, cum citești analiza cuvânt cu cuvânt a unui verset și ce nu îți spune un număr Strong. Exemplu pas cu pas pe Ioan 3:16.',
+    lead: 'Ai deschis o Biblie cu analiză și sub cuvinte scrie G25, V-AAI-3S? Primul cod îți spune ce cuvânt este. Al doilea, ce formă are.',
+    corp: `${FONT}
+<h2>Pe scurt</h2>
+<ul>
+<li>Un <strong>număr Strong</strong> este adresa unui cuvânt din dicționar. G înseamnă greacă, H înseamnă ebraică (și aramaică).</li>
+<li>Vine din concordanța lui James Strong, publicată în 1890 pentru o traducere engleză a Bibliei.</li>
+<li>Numerele merg până la G5624 și H8674.</li>
+<li>Numărul te duce la cuvânt. Nu îți spune ce înseamnă el <em>în versetul acela</em>.</li>
+</ul>
+<h2>La ce folosește</h2>
+<p>În text, cuvintele își schimbă forma. ${G('Θεὸς')}, ${G('Θεοῦ')} și ${G('Θεόν')} arată diferit, dar toate au numărul G2316. Dacă îl știi, găsești cuvântul în dicționar fără să știi gramatică și poți căuta toate versetele în care apare.</p>
+${tabel(['Număr', 'Cuvânt', 'Sens de bază'], [
+      ['G3056', G('λόγος') + ' <i>lógos</i>', 'cuvânt, vorbire, socoteală'],
+      ['G26', G('ἀγάπη') + ' <i>agápē</i>', 'dragoste'],
+      ['G4151', G('πνεῦμα') + ' <i>pneúma</i>', 'duh, vânt, suflare'],
+      ['H7965', E('שָׁלוֹם') + ' <i>shalom</i>', 'pace, bunăstare'],
+      ['H1697', E('דָּבָר') + ' <i>davar</i>', 'cuvânt, lucru'],
+      ['H7307', E('רוּחַ') + ' <i>ruaḥ</i>', 'duh, vânt, suflare'],
+    ])}
+<h2>Exemplu: începutul din Ioan 3:16</h2>
+<p>${G('Οὕτως γὰρ ἠγάπησεν ὁ Θεὸς τὸν κόσμον')}</p>
+${tabel(['Cuvânt', 'Strong', 'Cod', 'Ce înseamnă codul', 'Sens'], [
+      ['Οὕτως', 'G3779', 'ADV', 'adverb', 'astfel'],
+      ['γὰρ', 'G1063', 'CONJ', 'conjuncție', 'căci'],
+      ['ἠγάπησεν', 'G25', 'V-AAI-3S', 'verb, aorist, activ, indicativ, persoana a III-a singular', 'a iubit'],
+      ['ὁ', 'G3588', 'T-NSM', 'articol, nominativ, singular, masculin', '(articol)'],
+      ['Θεὸς', 'G2316', 'N-NSM', 'substantiv, nominativ, singular, masculin', 'Dumnezeu'],
+      ['τὸν', 'G3588', 'T-ASM', 'articol, acuzativ, singular, masculin', '(articol)'],
+      ['κόσμον', 'G2889', 'N-ASM', 'substantiv, acuzativ, singular, masculin', 'lumea'],
+    ].map(([w, n, c, x, s]) => [G(w), n, `<code>${c}</code>`, x, s]))}
+<h2>Cum citești tabelul</h2>
+<ol>
+<li><strong>Caută verbul.</strong> Codul lui începe cu V. Aici: ${G('ἠγάπησεν')}, „a iubit”.</li>
+<li><strong>Caută nominativul.</strong> El arată cine face acțiunea: ${G('ὁ Θεὸς')}, „Dumnezeu”.</li>
+<li><strong>Caută acuzativul.</strong> El arată asupra cui trece acțiunea: ${G('τὸν κόσμον')}, „lumea”.</li>
+<li><strong>Pune cuvintele de legătură.</strong> „Căci astfel a iubit Dumnezeu lumea”.</li>
+<li><strong>Compară cu traducerile tale.</strong> Unde diferă, uită-te la cuvântul de acolo și citește tot articolul din dicționar.</li>
+</ol>
+<p>Ordinea cuvintelor grecești nu îți spune cine este subiectul. În propoziția aceasta, verbul stă înaintea lui. Terminațiile fac diferența.</p>
+<h2>Codurile pe care le vezi des</h2>
+${tabel(['Loc', 'Litere'], [
+      ['Felul cuvântului', 'N substantiv, V verb, T articol, A adjectiv, P pronume personal'],
+      ['Cazul', 'N nominativ, G genitiv, D dativ, A acuzativ'],
+      ['Numărul și genul', 'S singular, P plural; M masculin, F feminin, N neutru'],
+      ['Verbul: timpul', 'P prezent, I imperfect, F viitor, A aorist, R perfect'],
+      ['Verbul: diateza', 'A activă, M medie, P pasivă'],
+      ['Verbul: modul', 'I indicativ, S conjunctiv, M imperativ, N infinitiv, P participiu'],
+    ])}
+<p>Aceeași literă are alt sens în alt loc. În <code>V-AAI-3S</code>, primul A este aoristul, al doilea este diateza activă. Codurile sunt cele din ediția Nestle 1904 pe care am folosit-o. Alte programe scriu altfel, deci caută legenda lor.</p>
+<h2>Un număr, mai multe sensuri</h2>
+<p>În Ioan 3:8, ${G('πνεῦμα')} (G4151) apare de două ori. La început este vorba de vântul care suflă, la sfârșit de Duh. Numărul este același. La fel, ${E('רוּחַ')} (H7307) este în Geneza 1:2 lângă „Dumnezeu”, iar în 1 Regi 19:11 (3 Regi în Bibliile ortodoxe) este un vânt puternic. Contextul alege sensul, nu numărul.</p>
+<h2>Ce nu face un număr Strong</h2>
+<ul>
+<li><strong>Nu adună toate sensurile într-un verset.</strong> Lista din dicționar arată ce <em>poate</em> însemna cuvântul, în locuri diferite.</li>
+<li><strong>Nu este un dicționar la zi.</strong> Explicațiile lui Strong sunt scurte și au peste un secol. Pentru un studiu serios, folosește un dicționar mai nou.</li>
+<li><strong>Nu arată forma.</strong> G25 nu spune dacă verbul este la trecut sau la viitor. Pentru asta este al doilea cod.</li>
+<li><strong>Nu arată prefixele ebraice.</strong> ${E('בְּרֵאשִׁית')}, primul cuvânt din Geneza, are H7225, numărul lui ${E('רֵאשִׁית')}, „început”. Prefixul ${E('בְּ')}, „în, la”, nu are număr.</li>
+<li><strong>Nu este mereu la fel.</strong> Strong are un număr separat pentru ${G('ἡμεῖς')}, „noi” (G2249). Analiza Nestle 1904 îl pune la ${G('ἐγώ')}, „eu” (G1473).</li>
+</ul>
+<h2>Un exercițiu de zece minute</h2>
+<ol>
+<li>Alege un verset scurt și un cuvânt din el care te interesează.</li>
+<li>Notează numărul Strong și cuvântul din dicționar.</li>
+<li>Găsește alte cinci versete cu același număr.</li>
+<li>Scrie cum este tradus în fiecare.</li>
+<li>Întoarce-te la primul verset: care sens se potrivește și de ce?</li>
+</ol>
+<h2>Cum te ajută cursul nostru</h2>
+<p>În textele din <a href="../../index.html">Limbile Bibliei cu BOBO</a> apeși pe un cuvânt și vezi, în română, cum se citește, ce înseamnă și ce formă are, fără coduri de descifrat. Aplicația nu afișează numere Strong. Ioan 3:16-17 și Numeri 6:24-26 sunt gratuite: alegi de acolo cuvântul și îi vezi forma din dicționar. Numărul și celelalte versete le cauți într-o Biblie cu numere Strong.</p>
+<p>Ca să poți citi și cuvântul, nu doar numărul, începe cu <a href="../alfabetul-grecesc-litere-pronuntie/index.html">alfabetul grecesc</a> sau cu <a href="../alfabetul-ebraic-litere-forme-finale/index.html">cel ebraic</a>.</p>`,
+    surse: [NESTLE, OSHB, STRONG],
+    citit: 'Numerele, codurile și versetele au fost căutate de noi la 28 decembrie 2026 în fișierele de mai sus. Sensurile în română sunt cele din curs. Ghidul este informativ și nu ține de o anumită confesiune.',
   },
 ];

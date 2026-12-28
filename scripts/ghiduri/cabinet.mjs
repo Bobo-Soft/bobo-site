@@ -2,6 +2,8 @@
 const COD = ['Codul deontologic al profesiei de psiholog cu drept de liberă practică, forma consolidată cu Hotărârea nr. 4/2023', 'https://legislatie.just.ro/Public/DetaliiDocumentAfis/267043'];
 const LEGE = ['Legea nr. 213/2004 privind exercitarea profesiei de psiholog cu drept de liberă practică', 'https://legislatie.just.ro/Public/DetaliiDocumentAfis/52375'];
 const H3 = ['Hotărârea nr. 3/2013 a Colegiului Psihologilor din România, cu modificările din Hotărârea nr. 11/2019', 'https://legislatie.just.ro/Public/DetaliiDocument/152041'];
+const EXP = ['Standardele pentru activitatea de expertiză psihologică din 1 august 2021, aprobate prin Hotărârea nr. 36/2021 (Monitorul Oficial nr. 838 din 2 septembrie 2021)', 'https://legislatie.just.ro/Public/DetaliiDocumentAfis/245964'];
+const NORME = ['Normele metodologice de aplicare a Legii nr. 213/2004, aprobate prin HG nr. 788/2005, art. 9', 'https://legislatie.just.ro/Public/DetaliiDocumentAfis/147885'];
 const INFO = 'Textul este informativ și nu ține loc de consultanță juridică.';
 
 export default [
@@ -167,5 +169,171 @@ export default [
 <p>Din lista de documente a programului <a href="../../index.html">BOBO Cabinet</a> treci un aviz sau un raport în registrul actelor cu „În registru”. Numerele se dau în ordine, iar o greșeală se îndreaptă cu motiv. Timbrul, matca și semnătura beneficiarului rămân pe hârtie, pe registrul tipărit. Programul nu comandă și nu vinde timbre. Vezi și <a href="../registre-profesionale-psiholog/index.html">coloanele registrelor profesionale</a>.</p>`,
     surse: [H3],
     citit: `Am citit forma consolidată a hotărârii la 22 decembrie 2026, într-o copie arhivată în octombrie 2025. Verifică pe legislatie.just.ro sau pe copsi.ro dacă s-a schimbat ceva. ${INFO}`,
+  },
+  {
+    id: 'raport-evaluare-psihologica', data: '2026-12-28', img: 'cabinet/img/dosar.jpg',
+    titlu: 'Raportul de evaluare psihologică: structură, exemple de formulări și verificare', scurt: 'Raport de evaluare psihologică: structură',
+    desc: 'Cum structurezi un raport de evaluare psihologică: părțile lui, formulări slabe și bune, limitele concluziilor, cui îl dai și ce verifici înainte să semnezi.',
+    lead: 'Raportul îl citesc oameni care nu au fost în cameră: un părinte, un medic, o comisie. Iată o structură de lucru și regulile din Codul deontologic care se văd direct în text.',
+    corp: `<h2>De unde vine structura</h2>
+<p>În actele citate mai jos nu am găsit un formular unic pentru orice raport de evaluare. Pentru <strong>raportul de expertiză</strong>, standardele Colegiului din 2021 recomandă trei părți: introducere, expunere și concluzii (art. 6). Expertiza este alt document, cu reguli mai stricte. Ordinea ei se poate folosi însă și la un raport obișnuit, iar tabelul de mai jos este propunerea noastră, pornită de acolo.</p>
+<p>Colegiul Psihologilor are pe <a href="https://www.copsi.ro/" rel="noopener">copsi.ro</a> și un ghid de bune practici despre raportul psihologic. Citește-l înainte să îți fixezi șablonul: noi nu l-am rezumat aici. Dacă instituția care cere raportul are formularul ei, îl folosești pe acela.</p>
+<h2>Părțile raportului</h2>
+<div class="table-wrap"><table><thead><tr><th>Partea</th><th>Ce scrii</th></tr></thead><tbody>
+<tr><td>Cine și când</td><td>datele tale profesionale, datele persoanei evaluate, zilele în care v-ați văzut</td></tr>
+<tr><td>Cererea</td><td>cine a cerut evaluarea, în ce scop și la ce întrebare răspunzi</td></tr>
+<tr><td>Sursele</td><td>interviu, observație, teste, documente văzute, discuții cu alte persoane</td></tr>
+<tr><td>Instrumentele</td><td>denumirea completă a fiecărei probe</td></tr>
+<tr><td>Rezultatele</td><td>ce a ieșit la fiecare probă și ce ai observat, legat de întrebare</td></tr>
+<tr><td>Concluziile</td><td>răspunsul la întrebare, cu argumente</td></tr>
+<tr><td>Limitele</td><td>ce nu ai putut verifica și cât de departe merge concluzia</td></tr>
+<tr><td>Recomandările</td><td>pași concreți, adresați cuiva anume</td></tr>
+</tbody></table></div>
+<h2>Întâi întrebarea, apoi testele</h2>
+<p>„Evaluare psihologică la cerere” nu este o întrebare. „Ce îl împiedică pe elev să termine lucrările la timp?” este. Când întrebarea e clară, știi ce probe alegi și ce lași afară. Codul cere să aduni doar date relevante pentru serviciul oferit (pct. 40).</p>
+<h2>Cum arată o formulare bună</h2>
+<div class="table-wrap"><table><thead><tr><th>Slab</th><th>Mai bun</th></tr></thead><tbody>
+<tr><td>Copilul este leneș.</td><td>În cele două ședințe a lucrat singur între 5 și 10 minute, apoi a cerut pauză.</td></tr>
+<tr><td>Tatăl este absent.</td><td>Mama relatează că tatăl îl vede de două ori pe lună. Nu am discutat cu tatăl.</td></tr>
+<tr><td>Rezultate în limite normale.</td><td>La proba X a obținut scorul Y. După normele din manual, este în zona medie pentru vârsta lui.</td></tr>
+<tr><td>Se recomandă sprijin.</td><td>Pentru diriginte: instrucțiuni scurte, date una câte una, timp de o lună, apoi o discuție cu părinții.</td></tr>
+</tbody></table></div>
+<p>Exemplele sunt inventate. Diferența este mereu aceeași: se vede cine a spus, ce ai măsurat și ce ai dedus tu.</p>
+<h2>Limitele se scriu, nu se subînțeleg</h2>
+<ul>
+<li>Codul cere să precizezi limitele afirmațiilor, concluziilor și recomandărilor (pct. 150).</li>
+<li>Dacă nu se cunosc validitatea și fidelitatea probei pentru populația din care face parte clientul, spui ce înseamnă asta pentru rezultat (pct. 152).</li>
+<li>Nu îți bazezi recomandările pe teste învechite sau pe date care nu mai folosesc scopului de azi (pct. 166).</li>
+<li>Dacă ai evaluat un minor numai în prezența unui părinte, menționezi că relația lui cu celălalt părinte nu a putut fi evaluată (pct. 159).</li>
+</ul>
+<h2>Cui îl dai</h2>
+<p>Persoana evaluată are dreptul la concluziile despre ea (pct. 35) și la explicațiile de care are nevoie ca să le înțeleagă (pct. 168). Codul prevede excepții, de exemplu la evaluările organizaționale. Atunci îi spui asta <strong>înainte</strong> să începi.</p>
+<p>Unei terțe persoane îi prezinți rezultatele numai cu acordul celui evaluat, iar documentul cuprinde doar ce este relevant pentru scop. Așa spun normele Legii nr. 213/2004 (art. 9 alin. 2). Același alineat spune că acolo concluziile nu se motivează. Legea poate prevedea și situații în care ești obligat să dezvălui (art. 9 alin. 3). În practică, școala nu are nevoie de același text ca părintele.</p>
+<p>De la comunicarea rezultatului, persoana evaluată poate cere în 30 de zile o a doua opinie, cu excepțiile din Cod (pct. 172). Spune-i acest lucru când îi dai raportul.</p>
+<h2>Verificarea dinainte de semnătură</h2>
+<ol>
+<li>Numele, data nașterii și datele ședințelor sunt corecte peste tot. La un raport pornit din altul vechi, caută numele clientului anterior.</li>
+<li>Fiecare concluzie are în spate un rezultat sau o observație din text.</li>
+<li>Întrebarea de la început a primit răspuns.</li>
+<li>Nu a rămas nimic care nu folosește scopului, mai ales despre alte persoane.</li>
+<li>Un nespecialist înțelege concluziile.</li>
+<li>Actul are timbru, ștampilă, parafă și semnătură și este trecut în registru. Vezi <a href="../timbru-profesional-psiholog/index.html">regulile timbrului profesional</a>.</li>
+</ol>
+<h2>Cum te ajută BOBO Cabinet</h2>
+<p><a href="../../index.html">BOBO Cabinet</a> are un șablon de raport pe care îl schimbi cum vrei. Numele și datele clientului se completează singure, documentul iese cu antetul tău, pe hârtie, în PDF sau în Word, iar cu „În registru” îl treci în registrul actelor. Conținutul îl scrii tu: programul nu interpretează teste și nu formulează concluzii.</p>`,
+    surse: [COD, EXP, NORME, H3],
+    citit: `Am citit articolele citate la 28 decembrie 2026, în copiile formelor consolidate descărcate la 22 decembrie 2026. Tabelul cu părțile raportului și exemplele sunt propuneri de lucru, nu un model oficial. ${INFO}`,
+  },
+  {
+    id: 'programari-neprezentari-cabinet-psihologie', data: '2026-12-28', img: 'cabinet/img/calendar.jpg',
+    titlu: 'Programări și neprezentări la cabinetul de psihologie: o regulă de anulare care se poate aplica', scurt: 'Neprezentări la psiholog: regula de anulare',
+    desc: 'Cum scrii regula de anulare la cabinetul de psihologie: termen, sumă, excepții, un model de text, mesaje de reamintire și ce faci când clientul nu vine.',
+    lead: 'O oră rămasă goală nu se mai poate vinde. O regulă scrisă din timp te scapă însă de discuția grea de după. Iată cum o formulezi și cum o aplici la fel pentru toți.',
+    corp: `<h2>Ce spune Codul deontologic</h2>
+<p>În Cod nu am găsit un articol despre neprezentări. Am găsit însă reguli despre bani, care se aplică și aici:</p>
+<ul>
+<li>clientul află <strong>în avans</strong> condițiile financiare (pct. 113)</li>
+<li>suma și felul în care se plătește se stabilesc de comun acord (pct. 112)</li>
+<li>onorariul nu este disproporționat față de valoarea serviciului (pct. 115)</li>
+<li>o schimbare de onorariu se anunță dinainte (pct. 114)</li>
+</ul>
+<p>Pe scurt: o regulă pe care clientul o află abia după ce a lipsit pornește greșit. Pune-o în <a href="../contract-prestari-servicii-psihologice/index.html">contract</a> și spune-o cu voce tare la prima întâlnire.</p>
+<h2>Cinci decizii de luat înainte să scrii regula</h2>
+<ol>
+<li><strong>Termenul.</strong> Cu câte ore înainte se anulează fără plată? Alege unul în care chiar mai poți da ora altcuiva.</li>
+<li><strong>Weekendul.</strong> La 24 de ore, ședința de luni la 9:00 se poate anula până duminică la 9:00. Dacă nu citești mesaje duminica, scrie „până vineri la ora 14:00”.</li>
+<li><strong>Suma.</strong> Toată ședința, o parte sau nimic la prima abatere.</li>
+<li><strong>Excepțiile.</strong> Boala, urgențele în familie, drumul blocat. Hotărăște dacă ceri o dovadă. Noi am evita: o adeverință medicală aduce în dosar date de care nu ai nevoie.</li>
+<li><strong>Întârzierea.</strong> Ședința se termină la ora stabilită sau se prelungește? După câte minute o socotești neprezentare?</li>
+</ol>
+<h2>Un model de text</h2>
+<p class="notice">„Dacă nu poți ajunge, te rog să mă anunți prin mesaj cu cel puțin 24 de ore înainte. Pentru ședințele de luni, până vineri la ora 14:00. Dacă anunți la timp, nu plătești nimic. Dacă anunți mai târziu sau nu vii, plătești [suma]. Prima dată nu se plătește. Nu se plătește nici în caz de boală sau de urgență. Dacă întârzii, ședința se încheie la ora stabilită. Dacă anulez eu, stabilim altă oră și nu plătești nimic în plus.”</p>
+<p>Ultima propoziție contează. O regulă care îl obligă doar pe client pare nedreaptă și se apără mai greu. Pentru textul final din contract, întreabă un avocat.</p>
+<h2>Reamintirea: scurtă și discretă</h2>
+<p>Unele absențe sunt simple uitări. Un mesaj cu o zi înainte ajută, dar telefonul poate fi citit și de altcineva. Compară:</p>
+<ul>
+<li><strong>Spune prea mult:</strong> „Vă reamintim ședința de psihoterapie de cuplu de mâine.”</li>
+<li><strong>Destul:</strong> „Bună ziua, ne vedem mâine, 14 ianuarie, la 16:00. Dacă nu puteți ajunge, vă rog să îmi scrieți. Ana Popescu”</li>
+</ul>
+<p>Întreabă clientul, la prima întâlnire, pe ce număr și pe ce cale vrea mesajul. Trimite-l înainte de termenul de anulare, nu după: altfel îi amintești de ședință când nu o mai poate muta gratuit.</p>
+<h2>Când clientul nu a venit</h2>
+<ol>
+<li>Aștepți timpul stabilit în regulă.</li>
+<li>Trimiți un mesaj neutru: „V-am așteptat astăzi la 16:00. Sper că sunteți bine. Îmi scrieți când puteți?”</li>
+<li>Notezi în dosar data, ora și ce ai trimis. Faptul, nu presupunerea.</li>
+<li>Despre bani vorbești separat, după ce ai aflat ce s-a întâmplat.</li>
+<li>Dacă ai motive să te temi pentru siguranța lui, regula de anulare nu mai contează. Urmezi ce ați stabilit pentru urgențe și ce prevede legea.</li>
+</ol>
+<h2>Socotește o dată pe lună</h2>
+<p>Fără cifre, pare că „lipsesc mereu”. Un exemplu inventat: 60 de programări într-o lună, 4 anulate la timp, 5 neprezentări.</p>
+<ul>
+<li>neprezentări: 5 din 60, adică 8,3%</li>
+<li>la 200 de lei ședința, 1.000 de lei neîncasați</li>
+<li>dacă trei dintre cele cinci sunt luni dimineața, problema poate fi ora, nu regula</li>
+</ul>
+<p>Ține și o listă scurtă cu cei care pot veni din scurt. O oră eliberată la timp se poate umple.</p>
+<h2>Greșeli care strică regula</h2>
+<ul>
+<li>o aplici unora și altora nu, fără motiv scris</li>
+<li>o schimbi fără să anunți</li>
+<li>o discuți pe fugă, la ușă, cu următorul client de față</li>
+</ul>
+<h2>Cum te ajută BOBO Cabinet</h2>
+<p><a href="../../index.html">BOBO Cabinet</a> are calendar cu ședințe care se repetă, listă de așteptare și avertisment când două programări se suprapun. Mesajul de reamintire este gata scris, iar tu îl trimiți cu un clic pe WhatsApp sau pe email. Programul nu trimite SMS-uri singur și nu are programări online făcute de client.</p>`,
+    surse: [COD],
+    citit: `Am citit punctele citate din Cod la 28 decembrie 2026, în copia formei consolidate descărcată la 22 decembrie 2026. Modelul de regulă și mesajele sunt propunerile noastre. ${INFO}`,
+  },
+  {
+    id: 'notite-de-sedinta-psiholog', data: '2026-12-28', img: 'cabinet/img/notite.jpg',
+    titlu: 'Notițele de ședință ale psihologului: ce scrii, ce lași afară și un exemplu', scurt: 'Notițe de ședință psiholog: ce scrii',
+    desc: 'Cum scrii notițe de ședință utile la consiliere și psihoterapie: ce intră, ce lași afară, un exemplu scurt, corecturi cu dată și unde le ții.',
+    lead: 'O notiță bună se citește în două minute înainte de ședința următoare și încă are sens peste cinci ani. Iată ce pui în ea și ce nu.',
+    corp: `<h2>Pentru cine scrii</h2>
+<p>Întâi pentru tine, săptămâna viitoare. Apoi pentru colegul care ar putea prelua clientul, cu acordul acestuia (Codul deontologic, pct. 43). Însemnările se păstrează cel puțin 10 ani de la încheierea relației profesionale (pct. 42), deci scrie ca să le înțelegi și atunci.</p>
+<h2>Șase rânduri care ajung</h2>
+<ol>
+<li><strong>Datele ședinței:</strong> data, durata, a câta este, în cabinet sau online, cine a fost de față.</li>
+<li><strong>Starea de la început:</strong> ce spune clientul că s-a schimbat de data trecută.</li>
+<li><strong>Tema de casă:</strong> a făcut-o, în parte sau deloc, și ce a aflat din ea.</li>
+<li><strong>Ce ați lucrat:</strong> subiectul și metoda, în una sau două propoziții.</li>
+<li><strong>Cum a răspuns:</strong> ce ai observat, nu ce presupui.</li>
+<li><strong>Ce urmează:</strong> tema nouă, data următoare, ce vrei să ții minte.</li>
+</ol>
+<p>Poate cunoști și împărțirea în patru, numită SOAP: ce spune clientul, ce observi tu, cum înțelegi situația, planul. Este același conținut, altfel așezat. Alege o formă și păstreaz-o, ca să poți compara ședințele.</p>
+<h2>Exemplu</h2>
+<p class="notice">Ședința 5, 14 ianuarie, 50 de minute, în cabinet. Spune că a dormit mai bine, „patru nopți din șapte”. A ținut jurnalul de somn șase zile. Am discutat despre serile în care lucrează până târziu și am stabilit o oră de oprire. A găsit singură două seri în care îi este ușor. A vorbit mai repede când a venit vorba de șef; nu am insistat. Temă: jurnalul și ora de oprire, de două ori. Data viitoare: revin la discuția despre serviciu, dacă vrea.</p>
+<p>Clienta este inventată. Observă trei lucruri: cuvintele ei sunt între ghilimele, observația ta este separată, iar planul este concret.</p>
+<h2>Fapt, relatare, ipoteză</h2>
+<div class="table-wrap"><table><thead><tr><th>Ce este</th><th>Cum scrii</th></tr></thead><tbody>
+<tr><td>Observat de tine</td><td>A venit cu 15 minute întârziere. A plâns când a vorbit despre mutare.</td></tr>
+<tr><td>Spus de client</td><td>Relatează că soțul nu îi mai vorbește de o săptămână.</td></tr>
+<tr><td>Ipoteza ta</td><td>Ipoteză de verificat: evită subiectul ca să nu se certe.</td></tr>
+</tbody></table></div>
+<p>Dacă le amesteci, peste un an o ipoteză arată ca un fapt.</p>
+<h2>Ce lași afară</h2>
+<ul>
+<li>detalii care nu folosesc serviciului; Codul cere să aduni numai date relevante (pct. 40)</li>
+<li>numele complet al altor persoane, când ajunge „sora” sau „un coleg”</li>
+<li>etichete și ironii; întreabă-te cum ai citi rândul cu clientul lângă tine</li>
+<li>prescurtări pe care le știi doar tu</li>
+</ul>
+<h2>Ce scrii neapărat</h2>
+<ul>
+<li><strong>Acordul dat oral</strong>, când nu l-ai putut lua în scris (pct. 27).</li>
+<li><strong>O dezvăluire de informații confidențiale</strong>: situația și motivele (pct. 15). Adaugă data, cui ai spus și ce anume.</li>
+<li><strong>O discuție despre siguranță</strong>: ce ai întrebat, ce a răspuns, ce ați stabilit, pe cine ai anunțat.</li>
+<li><strong>O schimbare de plan</strong> și motivul ei.</li>
+</ul>
+<h2>Când scrii și cum corectezi</h2>
+<p>Scrie în aceeași zi, dacă poți chiar între ședințe: lasă zece minute libere în calendar. Dacă ai scris mai târziu, trece și data la care ai scris.</p>
+<p>O greșeală nu o ștergi fără urmă. Adaugi o completare cu dată: „15 ianuarie: ședința a durat 40 de minute, nu 50.” Așa rămâne limpede ce ai știut și când.</p>
+<h2>Cuplu, familie, grup</h2>
+<p>Hotărăște de la început cine este clientul: persoana, cuplul sau familia. Codul îți cere să o lămurești și cu ei (pct. 140). De asta depinde unde scrii. Ce ți-a spus un partener singur, într-o ședință individuală, notează separat, ca să nu ajungă la celălalt odată cu dosarul comun.</p>
+<h2>Unde le ții</h2>
+<p>Sub cheie sau criptat, nu în aplicația de notițe a telefonului și nici în conversații. Dacă notezi întâi pe foi volante, ele fac parte din însemnări: le pui în dosar, nu în coș. Vezi <a href="../pastrarea-dosarelor-psiholog/index.html">cât timp se păstrează dosarele</a>.</p>
+<h2>Cum te ajută BOBO Cabinet</h2>
+<p>În <a href="../../index.html">BOBO Cabinet</a> alegi pagină liberă sau notițe pe secțiuni, cu tema de casă și ce vrei să ții minte pentru data viitoare. După „Încheie notița”, textul nu se mai schimbă, doar se completează, cu dată. Ce ai început și nu ai terminat rămâne ca ciornă. Notițele stau criptate pe calculatorul tău.</p>`,
+    surse: [COD],
+    citit: `Am citit punctele citate din Cod la 28 decembrie 2026, în copia formei consolidate descărcată la 22 decembrie 2026. Structura notiței și exemplele sunt propuneri de lucru, nu cerințe ale Colegiului. ${INFO}`,
   },
 ];

@@ -66,6 +66,24 @@ const ghiduriLinkuri = (R) => `<h2>Cum aduni punctele la examen</h2>
 ${GHIDURI.map((g) => `      <li><a href="${R}bac-istorie/ghiduri/${g.id}/index.html">${esc(g.card)}</a></li>`).join('\n')}
     </ul>`;
 
+// trimiterea din fiecare fișă (sub cronologie) la ghidul care ajută cel mai mult la tema ei: [ghid, înainte, textul legăturii, după]
+const GHID_TEMA = {
+  romanitatea: ['cum-inveti-anii-personalitatile', 'Încurci autorii și operele? Vezi ', 'cum înveți anii și personalitățile', '.'],
+  'democratie-totalitarism': ['intrebari-pe-surse', 'La o practică politică nu ajunge numele. Vezi ', 'cum o prezinți cu două informații', '.'],
+  constitutii: ['cronologie-pe-teme', 'Unii dintre acești ani apar și la alte teme. Îi găsești în ', 'cronologia pentru BAC, pe teme', '.'],
+  'autonomii-institutii': ['cronologie-pe-teme', 'Greșești la secole și jumătăți de secol? Vezi ', 'cum le traduci în ani', '.'],
+  'statul-modern': ['cum-scrii-eseul', 'Pe tema aceasta ai și un ', 'eseu model, comentat pe barem', '.'],
+  'romania-postbelica': ['cum-inveti-anii-personalitatile', 'Anii 1945-1948 se învață ușor împreună. Vezi ', 'cum legi anii în lanțuri', '.'],
+  'diplomatie-conflict': ['cum-inveti-anii-personalitatile', 'Prea multe tratate? Vezi ', 'cum ții minte anii doi câte doi', '.'],
+  'concertul-european': ['relatia-cauza-efect', 'Ai un exercițiu rezolvat despre vara anului 1940 în ghidul despre ', 'relația cauză-efect', '.'],
+  'razboiul-rece': ['relatia-cauza-efect', 'Leagă anii între ei, nu îi învăța separat: vezi ', 'cum formulezi relația cauză-efect', '.'],
+};
+function ghidTema(id, R) {
+  const [g, inainte, text, dupa] = GHID_TEMA[id];
+  if (!GHIDURI.some((x) => x.id === g)) throw new Error(`ghid inexistent pentru tema ${id}: ${g}`);
+  return `<p>${esc(inainte)}<a href="${R}bac-istorie/ghiduri/${g}/index.html">${esc(text)}</a>${esc(dupa)}</p>`;
+}
+
 function temaPage(t, i) {
   const R = '../../../';
   const prev = data.teme[i - 1], next = data.teme[i + 1];
@@ -88,6 +106,7 @@ ${s.puncte.map((p) => `      <li>${esc(p)}</li>`).join('\n')}
     <ul class="bac-time">
 ${t.cronologie.map((c) => `      <li><b>${esc(c.an)}</b> ${esc(c.ev)}</li>`).join('\n')}
     </ul>
+    ${ghidTema(t.id, R)}
     <h2>Termeni de știut</h2>
     <div class="bac-terms">
 ${t.termeni.map((x) => `      <div><b>${esc(x.t)}</b>: ${esc(x.d)}</div>`).join('\n')}
@@ -125,7 +144,7 @@ function indexPage() {
     <div class="bac-cards">
 ${data.teme.map((t) => `      <a class="bac-card" href="${R}bac-istorie/teme/${t.id}/index.html"><span>${t.nr}. ${esc(t.domeniu)}</span><b>${esc(t.titlu)}</b></a>`).join('\n')}
     </div>
-    <p style="margin-top:20px">Știi temele, dar nu și cum se dau punctele? Citește <a href="${R}bac-istorie/ghiduri/index.html">ghidurile de examen</a>: structura subiectului, eseul, cerințele pe surse și greșelile frecvente.</p>
+    <p style="margin-top:20px">Știi temele, dar nu și cum se dau punctele? Citește <a href="${R}bac-istorie/ghiduri/index.html">ghidurile de examen</a>: structura subiectului, eseul, cerințele pe surse și greșelile frecvente. Pentru organizare ai un <a href="${R}bac-istorie/ghiduri/plan-recapitulare-12-8-4-saptamani/index.html">plan de recapitulare pe săptămâni</a>.</p>
     ${cta(R)}
   </div>
 </section>`;
@@ -176,7 +195,7 @@ function ghiduriIndex() {
     <p class="crumbs"><a href="${R}bac-istorie/index.html">BAC Istorie</a> › Ghiduri de examen</p>
     <div class="eyebrow">Gratuit</div>
     <h1>Ghiduri pentru BAC la istorie 2027</h1>
-    <p class="lead">Cum arată subiectul, cum se dau punctele și ce să scrii ca să le iei. Pentru lecții, folosește <a href="${R}bac-istorie/teme/index.html">fișele pe cele 9 teme</a>.</p>
+    <p class="lead">Cum arată subiectul, cum se dau punctele și ce să scrii ca să le iei, plus un plan pe săptămâni și anii de reținut. Pentru lecții, folosește <a href="${R}bac-istorie/teme/index.html">fișele pe cele 9 teme</a>.</p>
   </div>
 </div>
 <section class="sec">

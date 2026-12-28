@@ -10,7 +10,7 @@
 }
 :root[data-style="vintage"]{
   --bg:#efe4cb; --bg2:#e6d6b4; --surface:rgba(255,250,235,.55); --line:rgba(90,52,120,.28);
-  --fg:#2c1840; --muted:#5e4a6e; --gold:#7a5418; --gold2:#7a5418; --ink:#f6eedb;
+  --fg:#2c1840; --muted:#5e4a6e; --gold:#745016; --gold2:#7a5418; --ink:#f6eedb;
   --accent-bg:linear-gradient(135deg,#4b2a70 0%,#2E1248 100%);
   --display:"Cormorant Garamond",Georgia,serif; --body:"EB Garamond",Georgia,serif; --label:"Cormorant Garamond",Georgia,serif;
   --radius:3px; --shadow:0 2px 0 rgba(60,30,80,.15),0 10px 30px rgba(60,30,80,.12);
@@ -179,7 +179,7 @@ section + section{border-top:1px solid var(--line)}
 .pill{font-family:var(--label);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
 .pill.free{background:rgba(120,200,140,.16);color:#8fd3a3}
 .pill.wip{background:rgba(224,181,90,.16);color:var(--gold)}
-.pill.sale{background:rgba(190,150,255,.16);color:#c9a9ff}
+.pill.sale{background:rgba(190,150,255,.16);color:#d6bdff}
 :root[data-style="vintage"] .pill{border-radius:0;font-size:.8rem}
 :root[data-style="vintage"] .pill.free{background:rgba(40,110,60,.12);color:#2d6a3d}
 :root[data-style="vintage"] .pill.sale{background:rgba(75,42,112,.12);color:#4b2a70}
@@ -300,6 +300,7 @@ nav.main a[aria-current="page"]{color:var(--gold);background:var(--surface)}
 .vsteps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .vsteps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(180deg,#ecc874,#c08f3c);color:#24103a;font-weight:700;font-family:var(--label);font-size:.9rem}
 .vsteps .path{display:block;margin-top:6px;padding:8px 12px;border-radius:8px;background:rgba(0,0,0,.18);font-size:.88rem;color:var(--muted);white-space:pre-line}
+:root[data-style="vintage"] .vsteps .path{background:rgba(0,0,0,.12)}
 
 /* Capturi */
 .hero-shot img,.shotgrid img,.figure img{border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow);width:100%;height:auto;background:#120820}
@@ -340,7 +341,7 @@ nav.main a[aria-current="page"]{color:var(--gold);background:var(--surface)}
 .dl .meta code{font-size:.8rem;word-break:break-all}
 .dl .actions{margin-top:auto;padding-top:6px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .btn.disabled,.btn[aria-disabled="true"]{opacity:.55;pointer-events:none;filter:grayscale(.4)}
-.btn.green{background:linear-gradient(180deg,#3fae6c,#2a7a4a);color:#fff}
+.btn.green{background:linear-gradient(180deg,#2d8551,#236a3f);color:#fff}
 .btn.block{justify-content:center}
 button.btn{border:0;cursor:pointer;font:inherit;font-family:var(--label);font-weight:600}
 
@@ -403,8 +404,8 @@ kbd{font-family:ui-monospace,Consolas,monospace;font-size:.82em;padding:1px 6px;
 table.cmp td.no{color:#e59a8a;font-weight:600;text-align:center}
 table.cmp td.yes{color:#8fd3a3;font-weight:600;text-align:center}
 table.cmp th:not(:first-child){text-align:center}
-:root[data-style="vintage"] table.cmp td.no{color:#9a3d2a}
-:root[data-style="vintage"] table.cmp td.yes{color:#2d6a3d}
+:root[data-style="vintage"] table.cmp td.no{color:#923825}
+:root[data-style="vintage"] table.cmp td.yes{color:#276036}
 .doc-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start}
 .toc{position:sticky;top:90px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:.9rem}
 .toc p{margin:0 0 8px;font-family:var(--label);font-weight:600;color:var(--gold)}

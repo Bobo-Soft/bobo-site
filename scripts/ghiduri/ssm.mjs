@@ -243,4 +243,133 @@ ${tabel(['Lucrători', 'Cine se poate ocupa', 'Normele'], [
     surse: [S.norme, S.lege, ['Normele, art. 14-23, 28-36, 49-51 și Anexa 5, pe legeaz.net', LZ], ['Legea nr. 319/2006, art. 6, 8 și 9, pe legeaz.net', LZL]],
     citit: citit(' Condițiile pentru serviciul extern, ca și art. 6 și 8 din lege, le-am citit întregi numai pe legeaz.net.'),
   },
+  {
+    id: 'accident-de-munca-ce-face-angajatorul', data: '2026-12-28', img: 'ssm/img/registre.jpg',
+    titlu: 'Accident de muncă: ce face angajatorul, pas cu pas, și în ce termene', scurt: 'Accident de muncă: pași și termene',
+    desc: 'Ce faci în prima oră după un accident de muncă, când anunți inspectoratul, cine cercetează, ce intră în dosar și cum numeri termenele, cu un exemplu pe zile.',
+    lead: 'Întâi omul, apoi hârtiile. Dar anunțul la inspectorat nu așteaptă concediul medical și nici până te lămurești cine a greșit.',
+    corp: `<h2>În prima oră</h2>
+<ol>
+<li><strong>Ajuți omul și suni la 112</strong> dacă este nevoie. Oprești ce mai poate răni pe cineva.</li>
+<li><strong>Lași locul așa cum este.</strong> Îl schimbi numai dacă altfel s-ar răni cineva sau s-ar agrava starea victimei. Atunci faci poze și schițe, păstrezi obiectele și scrii un proces-verbal cu ce ai mutat (normele, art. 111).</li>
+<li><strong>Anunți inspectoratul teritorial de muncă de îndată,</strong> nu mai târziu de 24 de ore de la producere.</li>
+<li><strong>Notezi martorii</strong> și ora exactă. Peste două zile fiecare își amintește altceva.</li>
+</ol>
+<p>Conducătorul locului de muncă, sau oricine știe de accident, îl anunță pe angajator de îndată (legea, art. 26). Spune-le oamenilor dinainte pe cine sună.</p>
+<h2>Trebuie anunțat și un accident mic?</h2>
+<p>Legea folosește trei cuvinte care se încurcă ușor:</p>
+${tabel(['Cuvântul', 'Ce înseamnă (legea, art. 5)'], [
+      ['Eveniment', 'cuvântul cel mai larg: accidentul cu vătămări sau deces produs la muncă, accidentul de traseu sau de circulație cu angajați, incidentul periculos, persoana dispărută, cazul în care se bănuiește o boală profesională'],
+      ['Accident de muncă', 'cel care duce la incapacitate de cel puțin 3 zile calendaristice, la invaliditate sau la deces'],
+      ['Accident ușor', 'răni superficiale, îngrijiri medicale de bază și incapacitate sub 3 zile'],
+    ])}
+<p>La inspectorat se anunță <strong>evenimentele</strong>, nu numai accidentele de muncă confirmate (art. 27). În ziua aceea nici nu știi câte zile de concediu vor fi. Dacă ai o îndoială, sună la inspectorat.</p>
+<p>Asigurătorul pentru accidente de muncă se anunță și el, când se confirmă incapacitatea, invaliditatea sau decesul. Organele de urmărire penală se anunță după caz.</p>
+<h2>Ce scrii în comunicare</h2>
+<p>Modelul este în Anexa 13 la norme. Pregătește: datele firmei și un telefon, locul, data și ora, datele victimei, ocupația și vechimea, ce s-a întâmplat, cauza presupusă, urmările, spitalul, cine face anunțul. Scrie numai ce știi. „Cauza se cercetează” este un răspuns mai bun decât o presupunere scrisă ca fapt.</p>
+<h2>Cine cercetează</h2>
+${tabel(['Urmarea', 'Cine cercetează'], [
+      ['Incapacitate temporară de muncă', 'angajatorul, printr-o comisie'],
+      ['Deces, invaliditate, accident colectiv (cel puțin 3 oameni deodată), incident periculos, persoană dispărută', 'inspectoratul teritorial de muncă'],
+      ['Incapacitate temporară, când angajatorul este persoană fizică', 'inspectoratul teritorial de muncă'],
+      ['Bănuială de boală profesională', 'autoritatea de sănătate publică'],
+    ])}
+<p>Dacă printre victime este un cetățean străin, cercetează inspectoratul teritorial de muncă, nu comisia ta (normele, art. 116 și 148).</p>
+<p>Comisia se numește de îndată, prin decizie scrisă, și are <strong>cel puțin 3 persoane</strong>. Una este din prevenire: lucrătorul desemnat, serviciul intern sau cel extern. Membrii au pregătire tehnică potrivită și nu pot fi cei care au organizat munca acolo sau care au vreo răspundere în accident. Angajatorul care ține singur SSM-ul firmei nu poate face parte din comisie. El cheamă un serviciu extern (art. 116).</p>
+<h2>Termenele, pe un exemplu</h2>
+<p>Termenele de mai jos privesc cercetarea făcută de comisia angajatorului. Exemplu inventat: un magazioner cade de pe scară luni, 11 ianuarie 2027, și primește concediu medical. Am numărat zilele lucrătoare începând cu ziua următoare, fără sărbători.</p>
+${tabel(['Ce faci', 'Termenul din norme', 'În exemplu'], [
+      ['Comunicarea la inspectorat', 'de îndată, cel mult 24 de ore', '11 ianuarie; cel târziu a doua zi, la ora accidentului'],
+      ['Închei cercetarea', 'cel mult 10 zile lucrătoare de la producere', '25 ianuarie'],
+      ['Trimiți dosarul la avizat', '5 zile lucrătoare de la încheierea cercetării', '1 februarie'],
+      ['Inspectoratul îl avizează și îl restituie', 'cel mult 7 zile lucrătoare', '10 februarie'],
+      ['Trimiți formularul de înregistrare (FIAM), în 4 exemplare', '3 zile lucrătoare de la primirea avizului', '15 februarie'],
+      ['Anunți sfârșitul concediului medical', '5 zile lucrătoare de la încheierea lui', 'după caz'],
+    ])}
+<p>Dacă ai nevoie de o expertiză, ceri inspectoratului prelungirea, în scris, cu motiv, înainte să treacă cele 10 zile.</p>
+<h2>Ce strângi pentru dosar</h2>
+<p>Lista întreagă este la art. 122 din norme. Începe cu acestea, fiindcă se găsesc cel mai greu mai târziu:</p>
+<ul>
+<li>nota de constatare la fața locului, făcută imediat, cu poze și schițe explicate;</li>
+<li>declarația accidentatului și declarațiile martorilor;</li>
+<li>copia <a href="../fisa-de-instruire-individuala-ssm/index.html">fișei de instruire</a>, a fișei de aptitudine și a contractului de muncă;</li>
+<li>certificatele de concediu medical și actele de la spital.</li>
+</ul>
+<p class="notice">Nu completa acum o instruire care lipsește din fișă. Nota de constatare cuprinde și închiderea fișei, prin barare și semnătură. O semnătură pusă după accident nu te apără, te încurcă.</p>
+<h2>După cercetare</h2>
+<ul>
+<li>Treci accidentul în registrele de evidență (normele, art. 141). Accidentele ușoare și incidentele periculoase au registrele lor.</li>
+<li>Refaci <a href="../evaluarea-riscurilor-plan-de-prevenire/index.html">evaluarea riscurilor și planul</a> pentru postul acela.</li>
+<li>Când omul se întoarce, îi faci instruirea suplimentară.</li>
+</ul>
+<h2>Accident pe drum sau un certificat primit târziu</h2>
+<p>Accidentul de traseu este accident de muncă dacă omul mergea pe traseul normal, în timpul normal, între casă și muncă. Dacă aduce un certificat medical cu cod de accident de muncă despre care nu știai, îi ceri o declarație scrisă: data, locul, împrejurările. După ea comunici și cercetezi sau, dacă nu are legătură cu munca, o arhivezi cu o copie a certificatului (art. 134).</p>
+<h2>Cum te ajută BOBO SSM</h2>
+<p>În <a href="../../index.html">BOBO SSM</a> treci felul evenimentului, iar programul îți arată pașii și termenele. Sare peste sâmbete și duminici, dar nu și peste sărbătorile legale. Datele trec din eveniment în registre, care se tipăresc. Programul nu trimite nimic: comunicarea la inspectorat o faci tu.</p>`,
+    surse: [S.norme, S.lege, ['Legea nr. 319/2006, art. 5, 13 și 26-32, pe legeaz.net', LZL], ['Normele, art. 108-141, pe legeaz.net (forma de până în 2010)', LZ]],
+    citit: 'La 28 decembrie 2026 am citit pe legeaz.net articolele din lege și din norme numite aici. Acolo normele sunt la zi numai până în 2010, iar Portalul Legislativ nu s-a deschis în ziua aceea. Termenul de 24 de ore vine din HG nr. 259/2022, comparată de noi cu Monitorul Oficial la 25 decembrie 2026. Întreabă inspectoratul teritorial de muncă dacă celelalte termene sunt neschimbate. Ghidul este informativ, nu consultanță juridică.',
+  },
+  {
+    id: 'echipament-individual-de-protectie-lista-evidenta', data: '2026-12-28', img: 'ssm/img/eip.jpg',
+    titlu: 'Echipamentul individual de protecție: lista pe posturi și fișa de predare', scurt: 'Echipament de protecție: listă și evidență',
+    desc: 'Cum faci lista internă de echipament individual de protecție pe posturi, ce scrii în fișa de predare, când înlocuiești și ce faci dacă omul nu îl poartă.',
+    lead: 'O cască dată fără listă și fără semnătură se uită repede. Ai nevoie de două foi: ce primește fiecare post și ce a primit fiecare om.',
+    corp: `<h2>Pe scurt</h2>
+<ul>
+<li>Angajatorul asigură echipamentul individual de protecție (EIP) și dă obligatoriu altul nou când cel vechi s-a degradat sau nu mai protejează (Legea 319/2006, art. 13 lit. r și s).</li>
+<li>Costul nu se trece la lucrător. Măsurile de securitate nu se fac pe banii lui (art. 7).</li>
+<li>Normele cer să identifici ce EIP trebuie la fiecare post, să întocmești necesarul și să urmărești întreținerea și înlocuirea (art. 15 alin. 1 pct. 20 și 21).</li>
+<li>În articolele citite nu am găsit un model obligatoriu de fișă de predare. Cel de mai jos este al nostru.</li>
+</ul>
+<h2>EIP vine ultimul</h2>
+<p>Legea pune protecția colectivă înaintea celei individuale. O apărătoare la mașină îi apără pe toți, tot timpul. Ochelarii îl apără numai pe cel care îi poartă, dacă îi poartă. De aceea pornești de la <a href="../evaluarea-riscurilor-plan-de-prevenire/index.html">evaluarea riscurilor</a>, nu de la catalogul magazinului.</p>
+<h2>Ce este și ce nu este EIP</h2>
+<p>Legea îl definește prin scop: este purtat sau ținut de lucrător ca să îl apere de un risc. Un tricou cu sigla firmei arată bine, dar nu apără de nimic. O vestă reflectorizantă purtată printre stivuitoare are un risc în spate.</p>
+<h2>Foaia 1: lista pe posturi</h2>
+<p>Pentru fiecare post scrii riscul, partea corpului, echipamentul și caracteristica lui. Un exemplu inventat:</p>
+${tabel(['Post', 'Riscul din evaluare', 'Echipamentul', 'Ce verifici când cumperi', 'Se schimbă'], [
+      ['Lucrător depozit', 'colete căzute pe picior', 'încălțăminte cu bombeu', 'mărimea fiecărui om, talpă potrivită podelei', 'la uzură; control la 6 luni'],
+      ['Lucrător depozit', 'lovire de stivuitor', 'vestă reflectorizantă', 'se vede și după spălări', 'când se decolorează'],
+      ['Lăcătuș', 'așchii la polizor', 'ochelari sau vizieră', 'potriviți pentru așchii, compatibili cu ochelarii de vedere', 'la zgâriere'],
+      ['Îngrijitor', 'contact cu detergenți concentrați', 'mănuși', 'materialul cerut în fișa cu date de securitate a produsului', 'la rupere sau întărire'],
+    ])}
+<p>Termenele din ultima coloană sunt alese de noi, ca exemplu. Le stabilești tu, după instrucțiunile producătorului și după cum se uzează la tine. „Mănuși” singur nu ajunge: cele pentru tăiere nu opresc substanțele, iar cele pentru substanțe nu opresc cuțitul.</p>
+<h2>Înainte să cumperi mult</h2>
+<ol>
+<li>Citești în instrucțiunile producătorului pentru ce risc este făcut echipamentul.</li>
+<li>Ceri instrucțiunile în română și le păstrezi.</li>
+<li>Îi lași pe doi sau trei oameni să îl poarte o zi de lucru.</li>
+<li>Verifici dacă merg împreună: casca, viziera și antifoanele se pot încurca una pe alta.</li>
+</ol>
+<h2>Foaia 2: fișa de predare</h2>
+<p>O fișă pentru fiecare lucrător, cu numele, postul și mărimile. Sub ele, câte un rând la fiecare predare:</p>
+${tabel(['Data', 'Echipamentul', 'Buc.', 'Motivul', 'Verificare', 'Semnătura'], [
+      ['11.01.2027', 'bocanci cu bombeu, mărimea 43', '1 pereche', 'angajare', '11.07.2027', 'a primit'],
+      ['02.03.2027', 'mănuși contra tăierii, mărimea 9', '1 pereche', 'înlocuire: tăiate în palmă', 'la uzură', 'a primit'],
+    ])}
+<p>Motivul este coloana utilă. Dacă mănușile se taie în fiecare lună, poate că nu sunt cele potrivite sau trebuie schimbat felul în care se lucrează.</p>
+<p>La <a href="../fisa-de-instruire-individuala-ssm/index.html">instruirea la locul de muncă</a> arăți cum se îmbracă, cum se verifică și unde se ține echipamentul. Semnătura arată că omul l-a primit, nu că știe să îl folosească.</p>
+<h2>Când îl înlocuiești mai devreme</h2>
+<ul>
+<li>este rupt, crăpat, deformat sau nu se mai închide bine;</li>
+<li>a trecut termenul dat de producător;</li>
+<li>a fost într-un accident sau a primit o lovitură puternică;</li>
+<li>omul și-a schimbat postul și are alte riscuri.</li>
+</ul>
+<p>Termenul din listă este cel mai târziu moment, nu o scuză. O cască lovită se schimbă azi, chiar dacă „mai are” patru luni.</p>
+<h2>Ce faci dacă omul nu îl poartă</h2>
+<p>Lucrătorul are obligația să folosească echipamentul corect și să îl pună la loc după folosire (legea, art. 23). Întâi întreabă de ce nu îl poartă. De multe ori este mic, se aburește sau îl încurcă. Schimbi ce se poate schimba și refaci instruirea. Dacă refuză în continuare, urmezi regulamentul intern. Șeful care intră fără cască anulează orice instruire.</p>
+<h2>Verificarea de luni dimineață</h2>
+<ol>
+<li>Fiecare post din firmă are rând în listă?</li>
+<li>Fiecare om are fișă semnată pentru ce scrie la postul lui?</li>
+<li>Alege trei oameni și uită-te la echipament, nu la hârtie.</li>
+<li>Ai rezerve pentru mărimile folosite?</li>
+</ol>
+<h2>Cum te ajută BOBO SSM</h2>
+<p>În <a href="../../index.html">BOBO SSM</a> scrii o dată ce primește fiecare post și la câte luni se schimbă. Programul îți arată cui îi lipsește ceva și ce trebuie înlocuit. „Predă ce lipsește” face predările pentru toți deodată, iar fișele se tipăresc pentru semnat. Alegerea echipamentului rămâne a ta.</p>
+<p>Vezi și <a href="../documente-ssm-firma-mica/index.html">ce documente SSM ține o firmă mică</a>.</p>`,
+    surse: [S.lege, S.norme, ['Legea nr. 319/2006, art. 5, 7, 12, 13 și 23, pe legeaz.net', LZL], ['Normele, art. 15, pe legeaz.net (forma de până în 2010)', LZ], ['HG nr. 1048/2006, republicată în 2022, cerințele minime pentru folosirea echipamentelor individuale de protecție, pe Portalul Legislativ (de citit în completare)', 'https://legislatie.just.ro/Public/DetaliiDocumentAfis/253674']],
+    citit: 'La 28 decembrie 2026 am citit pe legeaz.net articolele din lege și din norme numite aici; acolo textele nu sunt la zi. Portalul Legislativ nu s-a deschis în ziua aceea, așa că ghidul nu redă cerințele din HG nr. 1048/2006. Citește-o înainte să închei lista. Listele, termenele și fișa sunt exemple făcute de noi. Ghidul este informativ, nu consultanță juridică.',
+  },
 ];

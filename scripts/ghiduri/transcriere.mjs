@@ -46,7 +46,7 @@ ${tabel(['Transcrierea', 'Procesul-verbal'], [
 <p><a href="../../index.html">BOBO Transcriere</a> face partea de ascultat și scris. Rezumatul și hotărârile le scrii tu.</p>
 <ol>
 <li>Alegi șablonul <strong>General</strong> sau <strong>Conferință</strong> și pornești separarea vorbitorilor. Dacă știi câți au fost, alegi numărul. Apoi tragi fișierul în program.</li>
-<li>În dicționarul personal treci numele participanților și prescurtările voastre.</li>
+<li>În dicționarul personal treci numele participanților și prescurtările voastre. Vezi <a href="../nume-proprii-termeni-in-transcriere/index.html">cum corectezi numele scrise greșit</a>.</li>
 <li>Redenumești „Vorbitor 1” în „Președinte” sau cu numele omului. Se schimbă în tot documentul.</li>
 <li>Cu Ctrl + F cauți cuvintele de mai sus. Dai clic pe un cuvânt și auzi exact acel moment.</li>
 <li>Exporți în Word (DOCX), cu marcaje de timp dacă vrei să revii ușor la înregistrare.</li>
@@ -106,7 +106,7 @@ ${tabel(['', 'Dictare', 'Transcrierea unui fișier'], [
 <h2>Se pot combina?</h2>
 <p>Da, și de multe ori așa merge cel mai repede. Transcrii întâi interviul sau cursul, apoi deschizi documentul în Word și dictezi introducerea, concluziile și observațiile tale. Păstrează o copie a transcrierii neatinse, ca să poți verifica mai târziu ce s-a spus de fapt.</p>
 <h2>Oricare ai alege, recitește</h2>
-<p>Numele proprii, cifrele și termenii de specialitate sunt locurile unde greșesc cel mai des ambele metode. Verifică-le separat. La numere de telefon, sume și date, ascultă din nou înregistrarea.</p>
+<p>Numele proprii, cifrele și termenii de specialitate sunt locurile unde greșesc cel mai des ambele metode. Verifică-le separat. La numere de telefon, sume și date, ascultă din nou înregistrarea. Pentru nume ai un ghid separat: <a href="../nume-proprii-termeni-in-transcriere/index.html">nume proprii scrise greșit în transcriere</a>.</p>
 <p>Pașii în detaliu sunt în ghidul <a href="../transformare-audio-in-text/index.html">transformare audio în text</a>. Dacă înregistrarea este pe telefon, vezi <a href="../inregistrare-telefon-reportofon-in-text/index.html">cum o aduci pe calculator</a>.</p>`,
   },
   {
@@ -330,5 +330,129 @@ ${tabel(['Platforma', 'Unde o cauți'], [
       ['Google Meet: înregistrarea unei întâlniri', 'https://support.google.com/meet/answer/9308681?hl=en'],
     ],
     citit: 'Locul și formatul înregistrărilor sunt luate din fragmentele paginilor de ajutor afișate în rezultatele căutării, la 27 decembrie 2026. Platformele le pot schimba: deschide pagina de ajutor înainte să te bazezi pe ele.',
+  },
+  {
+    id: 'transcriere-interviu-pentru-presa', data: '2026-12-28', img: 'transcriere/exemple/exemplu-2-interviu-vorbitori-redenumiti.jpg',
+    titlu: 'Cum transcrii un interviu pentru presă și alegi citatele', scurt: 'Transcriere interviu pentru presă',
+    desc: 'De la înregistrare la articol: ce transcrii, cum alegi citatele, cum cureți o frază fără să-i schimbi sensul și ce verifici înainte de publicare.',
+    lead: 'Din 40 de minute de discuție publici poate zece fraze. Transcrierea te ajută să le găsești repede și să fii sigur că omul chiar așa a spus.',
+    corp: `<h2>Pe scurt</h2>
+<ol>
+<li>Notezi, în timpul interviului, minutul la care s-a spus ceva important.</li>
+<li>Transcrii înregistrarea întreagă, cu vorbitorii separați.</li>
+<li>Marchezi pasajele bune și le asculți din nou.</li>
+<li>Cureți citatul, fără să-i schimbi sensul.</li>
+<li>Verifici numele, cifrele și contextul, apoi scrii.</li>
+</ol>
+<h2>Înainte să pornești înregistrarea</h2>
+<ul>
+<li><strong>Spune că înregistrezi</strong> și unde va apărea textul. Pornește înregistrarea și cere-i omului să repete că este de acord.</li>
+<li><strong>Cere-i să-și spună numele și funcția,</strong> literă cu literă dacă e nevoie. Rămâne pe înregistrare, exact cum vrea să fie scris.</li>
+<li><strong>Stabilește ce nu se publică.</strong> Dacă ceva se spune „în afara înregistrării”, notează clar unde începe și unde se termină.</li>
+<li><strong>Lasă pauze.</strong> Nu vorbi peste răspuns, nici măcar cu „da, da”. Două voci suprapuse se transcriu cel mai prost.</li>
+</ul>
+<h2>Ce fel de transcriere îți trebuie</h2>
+${tabel(['Ce scrii', 'Ce transcriere folosești'], [
+      ['Interviu întrebare și răspuns', 'toată discuția, curățată de ezitări, apoi scurtată'],
+      ['Articol cu câteva citate', 'toată discuția ca sursă, dar corectezi numai pasajele pe care le folosești'],
+      ['Declarație disputată sau sensibilă', 'cuvânt cu cuvânt, cu ezitări și reveniri, verificată de două ori cu sunetul'],
+      ['Portret sau reportaj', 'pasajele în care omul povestește, plus notițele tale despre loc și gesturi'],
+    ])}
+<h2>Exemplu: aceeași frază, în trei variante</h2>
+<p>Fraza este inventată de noi, ca să se vadă diferența.</p>
+${tabel(['Varianta', 'Textul'], [
+      ['Cum s-a auzit', '„Păi, ăă, noi am, am cerut banii în martie, nu, în aprilie, și nici până azi, vă spun sincer, n-am primit un răspuns.”'],
+      ['Curățată corect', '„Noi am cerut banii în aprilie și nici până azi, vă spun sincer, n-am primit un răspuns.”'],
+      ['Greșit', '„Autoritățile refuză să ne dea banii ceruți în aprilie.”'],
+    ])}
+<p>În a doua variantă au dispărut bâlbele și luna spusă greșit, pe care omul a corectat-o singur. În a treia, „n-am primit un răspuns” a devenit „refuză”. Nu mai este un citat, ci interpretarea ta. O poți scrie, dacă o poți susține, dar fără ghilimele.</p>
+<h2>Reguli simple pentru citate</h2>
+<ul>
+<li>Scoate „ăă”, cuvintele repetate și începuturile de frază abandonate.</li>
+<li>Nu schimba cuvintele care arată cât de sigur e omul: „cred”, „poate”, „probabil”, „din câte știu”.</li>
+<li>Când tai din mijloc, pune […]. Dacă tăietura schimbă sensul, renunță la ea.</li>
+<li>Nu lipi două răspunsuri din momente diferite într-un singur citat.</li>
+<li>Când adaugi un cuvânt ca să se înțeleagă, pune-l între paranteze drepte: „A venit [primarul] și ne-a spus.”</li>
+<li>Uită-te și la întrebare. Un „da” nu înseamnă nimic fără ea.</li>
+</ul>
+<p>Redacția ta poate avea reguli mai stricte. Ele au întâietate.</p>
+<h2>Pașii în BOBO Transcriere</h2>
+<p><a href="../../index.html">BOBO Transcriere</a> este un program pentru Windows. Înregistrarea se transcrie pe calculatorul tău, nu pe un server, ceea ce contează când ai o sursă care nu vrea să fie cunoscută.</p>
+<ol>
+<li>Pui în dicționar numele omului, al instituției și al localităților. Vezi <a href="../nume-proprii-termeni-in-transcriere/index.html">cum corectezi numele scrise greșit</a>.</li>
+<li>Alegi șablonul <strong>Interviu</strong>, care are vorbitorii separați. Dacă ați fost doi, scrii doi.</li>
+<li>Tragi fișierul în fereastră. După transcriere, redenumești „Vorbitor 1” și „Vorbitor 2”.</li>
+<li>Cauți cu Ctrl + F cuvintele din notițele tale: o sumă, un nume, un loc.</li>
+<li>Dai clic pe primul cuvânt al citatului și asculți. Dacă se aude greu, pui viteza la 0,5×.</li>
+<li>Pentru pasajele sensibile apeși „Arată textul brut”, ca să vezi și ce a scos curățarea.</li>
+<li>Exporți în Word cu marcaje de timp. La orice întrebare a redactorului știi minutul.</li>
+</ol>
+<h2>Listă de verificare înainte de publicare</h2>
+<ul>
+<li>Fiecare citat a fost ascultat, nu doar citit în transcriere.</li>
+<li>Cifrele, datele și funcțiile sunt verificate și din altă sursă.</li>
+<li>Replica este pusă la omul potrivit.</li>
+<li>Cuvintele care schimbă sensul, mai ales „nu”, se aud clar în înregistrare.</li>
+<li>Ce ați stabilit că nu se publică nu apare în text.</li>
+<li>Înregistrarea și transcrierea neatinsă sunt păstrate, cât cere redacția.</li>
+</ul>
+<p>Un „nu” pierdut de transcriere poate întoarce o declarație pe dos. De aceea, niciun citat nu pleacă la publicare direct din textul automat.</p>
+<p>Lucrezi la o lucrare de facultate, nu la un articol? Vezi <a href="../transcriere-interviuri-licenta-cercetare/index.html">transcrierea interviurilor pentru licență</a>. Dacă înregistrarea e pe telefon, începe cu <a href="../inregistrare-telefon-reportofon-in-text/index.html">cum o aduci pe calculator</a>.</p>`,
+    citit: 'Ghid practic de lucru, nu consultanță juridică.',
+  },
+  {
+    id: 'nume-proprii-termeni-in-transcriere', data: '2026-12-28', img: 'transcriere/img/editor-podcast.jpg',
+    titlu: 'Nume proprii scrise greșit în transcriere: cum le corectezi', scurt: 'Nume scrise greșit în transcriere',
+    desc: 'De ce greșește transcrierea automată numele și termenii rari, cum faci o listă înainte, ce înlocuiri sunt sigure și cum verifici totul în câteva minute.',
+    lead: 'Un nume apare de treizeci de ori într-o înregistrare și e scris greșit în patru feluri. Îl repari o dată, nu de treizeci de ori.',
+    corp: `<h2>De ce apar greșelile</h2>
+<p>Programul scrie ce i se pare cel mai probabil. „Mihai” l-a întâlnit des, așa că îl scrie bine. Un nume de sat, un medicament sau o prescurtare din firma ta sună pentru el ca niște cuvinte obișnuite, iar el le scrie pe acelea.</p>
+<p>De aici vine și partea ascunsă: greșeala arată bine. Textul are sens gramatical, iar corectorul din Word nu subliniază nimic.</p>
+<h2>1. Fă lista înainte de transcriere</h2>
+<p>Îți ia câteva minute și scutește cea mai mare parte din corectură. Adună:</p>
+<ul>
+<li>numele celor care vorbesc și ale celor despre care se vorbește;</li>
+<li>localitățile, străzile, instituțiile și firmele;</li>
+<li>termenii de specialitate și prescurtările;</li>
+<li>titlurile de cărți, de proiecte sau de legi care vor fi pomenite.</li>
+</ul>
+<p>Le găsești în invitație, în programul evenimentului, în emailuri sau pe foaia de prezență. Copiază-le de acolo, nu le scrie din memorie.</p>
+<h2>2. Pune-le în dicționarul personal</h2>
+<p>În <a href="../../index.html">BOBO Transcriere</a>, <strong>Dicționar</strong> din meniu face două lucruri. Termenii din listă îi sunt dați motorului ca indiciu, deci apar corect mai des. Apoi, după transcriere, înlocuirile „greșit → corect” repară ce a scăpat.</p>
+<p>Un exemplu, pentru o ședință de consiliu local. Situația și numele persoanei sunt inventate:</p>
+${tabel(['Ce ai auzit în înregistrare', 'Ce poate apărea în text', 'Ce pui în dicționar'], [
+      ['Doamna Zsófia Bíró', 'doamna Jofia Biro', 'termenul „Zsófia Bíró” și înlocuirea „Jofia Biro” → „Zsófia Bíró”'],
+      ['satul Groșii Țibleșului', 'satul Groși Țibleșului', 'termenul „Groșii Țibleșului” și înlocuirea „Groși Țibleșului” → „Groșii Țibleșului”'],
+      ['PUZ-ul', 'puzul, pusul', 'înlocuirea „puzul” → „PUZ-ul”, dar nu și „pusul”'],
+    ])}
+<h2>3. Atenție la înlocuirile periculoase</h2>
+<p>O înlocuire se aplică peste tot. De aceea, „pusul” rămâne în afara dicționarului: poate fi și cuvântul obișnuit. Ține cont de trei reguli:</p>
+<ul>
+<li><strong>Forma greșită să nu fie un cuvânt real.</strong> „Baciu” poate fi un nume sau un cioban. Aici corectezi de mână.</li>
+<li><strong>Folosește expresia întreagă,</strong> nu doar un cuvânt scurt. „domnul baciu” → „domnul Baciu” e mai sigur decât „baciu” → „Baciu”.</li>
+<li><strong>Gândește-te la forme.</strong> „Popescu”, „lui Popescu” și „Popeștilor” sunt lucruri diferite. Adaugă numai formele pe care chiar le-ai văzut greșite.</li>
+</ul>
+<h2>4. Corectează după transcriere</h2>
+<ol>
+<li>Caută cu Ctrl + F o bucată sigură din nume, de exemplu „Țibleș”. Vezi toate variantele.</li>
+<li>Dă clic pe un loc îndoielnic și ascultă-l.</li>
+<li>Deschide „Caută și înlocuiește” cu Ctrl + H. Scrii forma greșită și pe cea corectă.</li>
+<li>Apasă „Adaugă în dicționar”, dacă numele va mai apărea și în alte înregistrări.</li>
+</ol>
+<p>Ai completat dicționarul abia după transcriere? „Refă curățarea din textul brut” face textul din nou, cu dicționarul de acum. Corecturile făcute de mână se înlocuiesc. Programul te întreabă întâi și păstrează o copie, dar e mai bine să folosești butonul înainte să te apuci de corectat.</p>
+<h2>5. Verifică numele separat</h2>
+<p>Nu încerca să prinzi numele în timp ce citești tot textul. Fă o trecere numai pentru ele:</p>
+<ul>
+<li>ia lista de la pasul 1 și caută fiecare nume; dacă unul lipsește cu totul, probabil e scris altfel;</li>
+<li>uită-te la cuvintele cu majusculă în mijlocul frazei;</li>
+<li>ascultă locurile marcate cu [neclar], dacă ai pornit marcarea;</li>
+<li>verifică cifrele, sumele și datele, care greșesc la fel de discret.</li>
+</ul>
+<p>Când nu ești sigur cum se scrie un nume, întreabă omul. O transcriere bună poate avea un semn de întrebare. Un nume ghicit, nu.</p>
+<h2>Același dicționar, pentru toți</h2>
+<p>Dicționarul se exportă și se importă ca fișier text. Dacă mai mulți colegi transcriu, folosiți aceeași listă și numele ies la fel în toate documentele. Pentru predici există deja o listă de termeni biblici, activă la șablonul Predică. O poți edita.</p>
+<h2>Fără dicționar, în Word</h2>
+<p>Ai primit textul gata făcut din altă parte? Înlocuiește cu Ctrl + H, bifează potrivirea literelor mari și mici și verifică fiecare înlocuire pe rând la cuvintele scurte. Merge, dar fără sunet alături nu poți afla ce s-a spus de fapt. Cere și înregistrarea.</p>
+<p>Exemple pe situații găsești la <a href="../transcriere-interviu-pentru-presa/index.html">interviul pentru presă</a>, <a href="../proces-verbal-sedinta-din-inregistrare/index.html">procesul-verbal de ședință</a> și <a href="../text-si-subtitrare-conferinta/index.html">conferința înregistrată</a>.</p>`,
   },
 ];

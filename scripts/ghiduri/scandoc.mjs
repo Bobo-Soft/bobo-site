@@ -25,7 +25,7 @@ export default [
 <ol>
 <li>Apeși „Scanează”. Alegi „Automat”, iar poza se face singură când foaia stă nemișcată, sau „Manual”.</li>
 <li>Foaia găsită sigur se îndreaptă singură. Dacă apare „Ajustează pagina”, tragi colțurile și apeși „Îndreaptă”.</li>
-<li>Fotografiezi și celelalte pagini, apoi apeși „Gata”.</li>
+<li>Fotografiezi și celelalte pagini, apoi apeși „Gata”. Pentru un contract lung, vezi <a href="../mai-multe-pagini-un-singur-pdf/index.html">cum scanezi mai multe pagini într-un singur PDF</a>.</li>
 <li>Pe ecranul „Pagini” schimbi ordinea, rotești, decupezi sau alegi filtrul: „Original”, „Document”, „Gri” ori „Alb-negru”.</li>
 <li>Apeși „Continuă” și alegi „PDF căutabil”. La „Limba documentului”, „Automat” merge aproape mereu.</li>
 <li>Apeși „Creează fișierul”, apoi îl salvezi pe telefon sau îl trimiți.</li>
@@ -116,7 +116,144 @@ ${poza('tel-verificare', 'Rezultatul verificării unui PDF cu două semnături �
 </ul>
 <h2>Ce rămâne gratuit</h2>
 <p>★ înseamnă funcție Pro. Semnarea cu certificat și „Completează și semnează” sunt deblocate în primele 30 de zile, apoi cer licența. „Semnează cu altă aplicație” și „Verifică semnăturile” rămân gratuite.</p>
-<p>Actul e încă pe hârtie? Începe cu <a href="../scanare-pdf-cautabil-telefon/index.html">scanarea în PDF căutabil</a>. Alte răspunsuri găsești la <a href="../../intrebari-frecvente/index.html">întrebări frecvente</a>.</p>`,
+<p>Actul e încă pe hârtie? Începe cu <a href="../scanare-pdf-cautabil-telefon/index.html">scanarea în PDF căutabil</a>. Dacă are multe foi, vezi <a href="../mai-multe-pagini-un-singur-pdf/index.html">cum le pui într-un singur PDF</a>. Alte răspunsuri găsești la <a href="../../intrebari-frecvente/index.html">întrebări frecvente</a>.</p>`,
     citit: 'Ghid informativ, nu consultanță juridică. Explică ce face aplicația, nu ce semnătură cere legea pentru actul tău.',
+  },
+  {
+    id: 'mai-multe-pagini-un-singur-pdf', data: '2026-12-28', img: 'scandoc/img/prezentare.jpg',
+    titlu: 'Cum scanezi mai multe pagini într-un singur PDF, cu telefonul',
+    scurt: 'Mai multe pagini într-un singur PDF, pe telefon',
+    desc: 'Cum scanezi cu telefonul un contract lung, față-verso, într-un singur PDF: ordinea foilor, numărătoarea paginilor, mărimea fișierului și verificarea.',
+    lead: 'Un contract de 14 pagini trimis ca 14 poze se încurcă sigur. Iată cum îl scanezi dintr-o dată și cum te asiguri că nu lipsește nicio pagină.',
+    corp: (poza) => `<h2>Pe scurt</h2>
+<ol>
+<li>Scoți capsele și pui foile în ordine, cu fața în sus.</li>
+<li>Numeri paginile scrise, nu foile.</li>
+<li>Le fotografiezi pe toate în aceeași scanare, fără să salvezi după fiecare.</li>
+<li>Compari numărul de pagini, verifici ordinea și faci un singur PDF.</li>
+</ol>
+<h2>Pregătește teancul</h2>
+<ul>
+<li><strong>Scoate capsele și agrafele,</strong> dacă ai voie. Un act cusut, sigilat sau legat de notar nu se desface. Pe acela îl scanezi deschis, pagină cu pagină.</li>
+<li><strong>Întoarce fiecare foaie.</strong> Pe verso poate fi o semnătură, o ștampilă sau ultimul paragraf.</li>
+<li><strong>Notează numărul de pagini scrise.</strong> De exemplu, 8 foi tipărite față-verso, ultima numai pe față, înseamnă 15 pagini.</li>
+<li><strong>Pune alături o foaie mai închisă la culoare,</strong> pe care așezi fiecare pagină. Marginile se văd mai bine.</li>
+</ul>
+<h2>Față-verso: ordinea care nu te încurcă</h2>
+<p>Cu telefonul, cel mai sigur e foaie cu foaie: fața, o întorci, versoul, apoi foaia următoare. Paginile ies direct în ordinea bună.</p>
+<p>Dacă fotografiezi întâi toate fețele și apoi toate spatele, trebuie să le amesteci la final. La 8 foi înseamnă șapte mutări și tot atâtea ocazii de greșeală.</p>
+<h2>Pașii în ScanDoc, pe Android</h2>
+<ol>
+<li>În <a href="../../index.html">ScanDoc</a> apeși „Scanează”. Pentru un teanc, modul „Automat” e comod: poza se face singură când foaia stă nemișcată.</li>
+<li>Schimbi foaia și continui. Toate intră în același document.</li>
+<li>Pe butonul „Gata” vezi câte pagini ai. Compari cu numărul notat la început.</li>
+<li>Pe ecranul „Pagini” verifici ordinea. Săgețile mută o pagină mai sus sau mai jos. O poți roti, decupa sau șterge.</li>
+<li>Lipsește una? „Cameră” sau „Galerie” o adaugă, apoi o muți la locul ei.</li>
+<li>Apeși „Continuă”, alegi „PDF căutabil”, scrii numele și apeși „Creează fișierul”.</li>
+</ol>
+${poza('tel-pagini', 'Ecranul Pagini din ScanDoc, unde schimbi ordinea paginilor scanate', 'Ordinea paginilor')}
+<p>Scanarea pe mai multe pagini și PDF-ul căutabil sunt gratuite și după primele 30 de zile.</p>
+<h2>Ai deja pozele sau mai multe PDF-uri?</h2>
+<ul>
+<li><strong>Poze în galerie:</strong> apeși „Importă”, le alegi pe toate deodată și ajung pe același ecran „Pagini”. Verifică ordinea.</li>
+<li><strong>PDF-uri separate:</strong> „Instrumente PDF”, apoi „Unește PDF-uri” ★. Alegi fișierele și le tragi în ordinea dorită.</li>
+<li><strong>Un PDF cu pagini puse greșit:</strong> „Organizează paginile” ★ le mută, le rotește sau le șterge.</li>
+</ul>
+<p>★ înseamnă funcție Pro, deblocată în primele 30 de zile. Fără ea, scanezi din nou actul întreg într-o singură sesiune.</p>
+<h2>Un PDF sau mai multe?</h2>
+<div class="table-wrap"><table><thead><tr><th>Ce ai</th><th>Cum le grupezi</th></tr></thead><tbody>
+<tr><td>Un contract cu anexe</td><td>un singur PDF, anexele la sfârșit, în ordinea din contract</td></tr>
+<tr><td>Un dosar cu acte diferite</td><td>cum scrie în cerere; dacă nu scrie, câte un PDF pentru fiecare act</td></tr>
+<tr><td>Facturile dintr-o lună</td><td>un PDF pe lună sau unul pe furnizor, dar mereu la fel</td></tr>
+<tr><td>Acte despre persoane diferite</td><td>separat, ca să nu trimiți datele unuia celuilalt</td></tr>
+</tbody></table></div>
+<h2>Fișierul iese prea mare</h2>
+<p>Citește întâi limita din formular sau din mesajul de eroare. Apoi:</p>
+<ul>
+<li>scoate paginile goale și cadrele duble;</li>
+<li>pentru text simplu, încearcă filtrul „Gri” sau „Alb-negru” și compară mărimea; păstrează culoarea unde contează ștampila;</li>
+<li>„Comprimă PDF” ★ micșorează fișierul sub o mărime aleasă de tine, de exemplu 2 MB;</li>
+<li>dacă portalul primește mai multe fișiere, împarte actul la un capitol, nu la mijlocul unei fraze.</li>
+</ul>
+<p>După comprimare, mărește pagina și citește cel mai mic text. Un fișier acceptat, dar ilizibil, nu te ajută.</p>
+<h2>Verificarea de un minut</h2>
+<ol>
+<li>Numărul de pagini din PDF e cel notat la început.</li>
+<li>Numerele tipărite pe pagini cresc fără salturi.</li>
+<li>Ultima pagină are semnăturile și ștampila întregi.</li>
+<li>Nicio pagină nu stă cu capul în jos și niciun rând nu e tăiat la margine.</li>
+<li>Numele fișierului spune ce e: „2026-12-28 contract inchiriere semnat”.</li>
+</ol>
+<p>Păstrează foile originale. Un PDF e o copie, iar unele instituții pot cere să vadă actul pe hârtie.</p>
+<p>Vrei să poți căuta în document? Citește <a href="../scanare-pdf-cautabil-telefon/index.html">cum obții un PDF căutabil</a>. Urmează semnarea? Vezi <a href="../semnatura-electronica-pdf-telefon/index.html">cum semnezi un PDF de pe telefon</a>. Pentru cartea de identitate ai <a href="../copie-buletin-fata-verso-a4/index.html">copia față-verso pe o pagină A4</a>.</p>`,
+  },
+  {
+    id: 'copie-buletin-fata-verso-a4', data: '2026-12-28', img: 'scandoc/img/prezentare.jpg',
+    titlu: 'Cum faci copia buletinului față-verso pe o pagină A4, cu telefonul',
+    scurt: 'Copie buletin față-verso pe A4, cu telefonul',
+    desc: 'Cum scanezi cu telefonul fața și versoul buletinului pe o singură pagină A4, fără luciu, și cum arăți pe copie cui i-ai dat-o.',
+    lead: 'Ți se cere „o copie după buletin” și nu ai copiator. Telefonul ajunge, dacă eviți luciul și nu trimiți poza la întâmplare.',
+    corp: (poza) => `<h2>Întreabă întâi ce îți trebuie</h2>
+<ul>
+<li>Vor o copie sau e de ajuns să le arăți actul?</li>
+<li>Vor numai fața sau și versoul?</li>
+<li>O vor tipărită sau ca PDF? Pe ce adresă ori portal?</li>
+<li>Ce date pot fi acoperite?</li>
+</ul>
+<p>Pare mult pentru o copie, dar aici sunt numele, CNP-ul, poza și seria actului. Trimite numai ce ți s-a cerut și numai cui trebuie.</p>
+<h2>O poză bună, fără luciu</h2>
+<ul>
+<li>Pune actul pe o suprafață închisă la culoare, mată. Marginile se văd clar.</li>
+<li>Stai lângă fereastră, cu lumina din lateral. Oprește blițul și becul de deasupra.</li>
+<li>Vezi o pată albă pe plastic? Mută actul sau întoarce-te cu el, până dispare de pe text și de pe fotografie.</li>
+<li>Ține telefonul drept, deasupra. Nu ține actul în mână: degetele acoperă colțurile.</li>
+<li>Scoate-l din husă. Plasticul husei adaugă luciu și zgârieturi.</li>
+</ul>
+<h2>Varianta 1: „Act de identitate” în ScanDoc ★</h2>
+<p><a href="../../index.html">ScanDoc</a>, pe Android, are o unealtă făcută pentru asta. Pune cele două fețe pe o pagină A4.</p>
+<ol>
+<li>Deschizi „Instrumente PDF” și alegi „Act de identitate”.</li>
+<li>Alegi „Card (buletin, permis, card bancar)”. Pentru pașaport există o opțiune separată.</li>
+<li>La „Față” apeși „Scanează” sau „Importă imagine”, dacă ai deja poza.</li>
+<li>Potrivești cele 4 colțuri pe marginile actului. Dacă stă culcat greșit, apeși „Rotește”.</li>
+<li>Faci la fel la „Verso”.</li>
+<li>Creezi PDF-ul și îl deschizi, ca să verifici că se citește fiecare rând.</li>
+</ol>
+${poza('tel-act', 'Unealta Act de identitate din ScanDoc, cu fața și versoul unui specimen', 'Specimen, nu un act real')}
+<p><strong>La tipărire, alege scara 100%.</strong> Dacă imprimanta are bifat „Potrivire la pagină”, copia iese mai mică sau mai mare decât actul.</p>
+<h2>Varianta 2: fără unealtă specială</h2>
+<p>★ înseamnă funcție Pro, deblocată în primele 30 de zile. Dacă nu o ai, merge și așa:</p>
+<ol>
+<li>Scanezi fața și versoul ca două pagini ale aceluiași document și faci un PDF. În ScanDoc, asta rămâne gratuit.</li>
+<li>Dacă primitorul acceptă un PDF cu două pagini, ai terminat.</li>
+<li>Dacă vrea o singură pagină, pui cele două imagini una sub alta într-un document A4, în Word sau în alt editor. Măsori actul cu rigla și scrii aceeași lățime la fiecare imagine.</li>
+<li>Salvezi documentul ca PDF. La tipărire alegi tot 100%.</li>
+</ol>
+<h2>Scrie pe copie pentru cine este</h2>
+<p>O copie curată poate fi folosită din nou de oricine o primește. Un text peste ea, de exemplu „Copie pentru închirierea apartamentului, 28.12.2026”, arată la ce a fost dată. Nu oprește pe cineva hotărât, dar face refolosirea mai grea și mai ușor de observat.</p>
+<ul>
+<li><strong>Pe PDF:</strong> în ScanDoc, „Filigran” ★ are „COPIE”, „Pentru dosarul …” sau textul tău.</li>
+<li><strong>Pe hârtie:</strong> scrii cu pixul peste copie, fără să acoperi datele cerute.</li>
+</ul>
+<p>Întreabă înainte dacă textul e acceptat. Unele instituții cer copia fără nimic peste ea.</p>
+<p>Dacă ți s-a spus că un număr poate lipsi, nu îl acoperi cu o formă neagră desenată peste PDF: textul poate rămâne dedesubt. „Anonimizează” ★ îl șterge din fișier.</p>
+<h2>Cum o trimiți</h2>
+<ul>
+<li>Verifică adresa de două ori. Un email greșit nu se mai întoarce.</li>
+<li>Folosește portalul instituției, dacă are unul.</li>
+<li>Pentru email, poți pune parolă pe PDF. În ScanDoc e „Protecție cu parolă” ★. Parola o spui la telefon, nu în același mesaj.</li>
+<li>Șterge poza din galerie și din conversație după ce nu mai ai nevoie de ea. Uită-te și în coșul galeriei și în copia din cloud.</li>
+</ul>
+<p>ScanDoc nu are permisiunea de internet, deci copia nu pleacă de pe telefon decât când o trimiți tu.</p>
+<h2>De ce e refuzată o copie</h2>
+<ul>
+<li>Luciul acoperă un cuvânt sau fața din fotografie.</li>
+<li>Un colț este tăiat.</li>
+<li>Lipsește versoul.</li>
+<li>Actul e expirat. Uită-te la dată înainte să scanezi.</li>
+<li>Se cerea o copie legalizată. Aceea nu se face cu telefonul.</li>
+</ul>
+<p>Mai ai și alte acte în dosar? Vezi <a href="../mai-multe-pagini-un-singur-pdf/index.html">cum le scanezi într-un singur PDF</a>. Dacă ți se cere și o semnătură, citește <a href="../semnatura-electronica-pdf-telefon/index.html">cum semnezi electronic de pe telefon</a>.</p>`,
+    citit: 'Ghid practic, nu consultanță juridică. Ce copie poate cere și păstra o instituție sau o firmă depinde de situație.',
   },
 ];

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<script data-retea>/* Unele antivirusuri care verifică traficul taie câte o cerere din două. Ce a căzut (poze, stiluri, scripturi, fonturi, cereri fetch) se cere din nou, pe rând. */
+(function(){var N=10,q=[],lucru=0,acum=null,stop=null,W=window,D=document,K='__incercari';
+function dupa(n){return n<4?15:150*n}
+function rand(){if(lucru||!q.length)return;lucru=1;var e=q.shift(),gata=0,t=0,x=e;
+function liber(){if(gata)return;gata=1;clearTimeout(t);lucru=0;acum=null;rand()}
+setTimeout(function(){
+if(e.tagName==='LINK'||e.tagName==='SCRIPT'){x=D.createElement(e.tagName);for(var i=0;i<e.attributes.length;i++)x.setAttribute(e.attributes[i].name,e.attributes[i].value);x.async=false}
+x[K]=(e[K]||0)+1;acum=x;stop=liber;if(!e.isConnected){x.addEventListener('load',liber);x.addEventListener('error',liber)}t=setTimeout(liber,8000);
+if(x!==e){if(e.parentNode)e.parentNode.replaceChild(x,e);else D.head.appendChild(x)}
+else if(e.tagName==='VIDEO'){e.load();liber()}
+else{e.loading='eager';e.src=e.src}},dupa(e[K]||0))}
+function reia(e){if((e[K]||0)>=N||navigator.onLine===false)return false;if(q.indexOf(e)<0)q.push(e);setTimeout(rand,0);return true}
+function incheiat(e){if(e&&e===acum)setTimeout(stop,0)}
+D.addEventListener('load',function(v){incheiat(v.target)},true);
+W.boboReia=reia;
+W.addEventListener('error',function(v){var e=v.target;if(!e||!e.tagName)return;incheiat(e);if(e.tagName==='SOURCE')e=e.parentNode;
+if(!/^(IMG|LINK|SCRIPT|VIDEO)$/.test(e.tagName))return;var u=e.currentSrc||e.src||e.href||'';if(e.tagName!=='VIDEO'&&u.indexOf(location.origin+'/')!==0)return;
+if(reia(e)&&e.tagName==='IMG'){/* înlocuitorul „captură în curând” apare numai dacă nu merge deloc */v.stopPropagation()}},true);
+if(D.fonts&&D.fonts.addEventListener){var f=0;D.fonts.addEventListener('loadingerror',function(){if(f++<N)setTimeout(function(){var l=D.querySelector('link[href*="fonturi.css"]');if(l){l[K]=0;reia(l)}},300)})}
+if(W.fetch){var F=W.fetch.bind(W);W.fetch=function(u,o){var s=typeof u==='string'?new URL(u,D.baseURI).origin:'';if(s!==location.origin)return F(u,o);
+var n=0;function g(){return F(u,o).catch(function(e){if(n>=5||navigator.onLine===false||(e&&e.name==='AbortError'))throw e;return new Promise(function(k){setTimeout(k,dupa(n++))}).then(g)})}return g()}}
+if('serviceWorker'in navigator&&location.protocol==='https:')W.addEventListener('load',function(){(function s(n){navigator.serviceWorker.register('/sw.js').catch(function(){if(n)setTimeout(function(){s(n-1)},900)})})(5)});
+})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Copie buletin față-verso pe A4, cu telefonul | ScanDoc</title>
+<meta name="description" content="Cum scanezi cu telefonul fața și versoul buletinului pe o singură pagină A4, fără luciu, și cum arăți pe copie cui i-ai dat-o.">
+<link rel="canonical" href="https://bobobrowser.eu/scandoc/ghiduri/copie-buletin-fata-verso-a4/">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="stylesheet" href="/fonts/fonturi.css">
+<link rel="stylesheet" href="../../../css/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cum faci copia buletinului față-verso pe o pagină A4, cu telefonul">
+<meta property="og:image" content="https://bobobrowser.eu/scandoc/img/prezentare.jpg">
+<script type="application/ld+json" data-seo="pagina">{"@context":"https://schema.org","@type":"Article","headline":"Cum faci copia buletinului față-verso pe o pagină A4, cu telefonul","description":"Cum scanezi cu telefonul fața și versoul buletinului pe o singură pagină A4, fără luciu, și cum arăți pe copie cui i-ai dat-o.","inLanguage":"ro","datePublished":"2026-12-28","dateModified":"2026-12-28","image":"https://bobobrowser.eu/scandoc/img/prezentare.jpg","mainEntityOfPage":"https://bobobrowser.eu/scandoc/ghiduri/copie-buletin-fata-verso-a4/","author":{"@type":"Organization","name":"BOBO Soft","url":"https://bobobrowser.eu/","logo":{"@type":"ImageObject","url":"https://bobobrowser.eu/icon-512.png"}},"publisher":{"@type":"Organization","name":"BOBO Soft","url":"https://bobobrowser.eu/","logo":{"@type":"ImageObject","url":"https://bobobrowser.eu/icon-512.png"}}}</script>
+<meta property="og:url" content="https://bobobrowser.eu/scandoc/ghiduri/copie-buletin-fata-verso-a4/">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:site_name" content="BOBO Soft">
+<meta property="og:description" content="Cum scanezi cu telefonul fața și versoul buletinului pe o singură pagină A4, fără luciu, și cum arăți pe copie cui i-ai dat-o.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" data-seo="fir">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BOBO Soft","item":"https://bobobrowser.eu/"},{"@type":"ListItem","position":2,"name":"ScanDoc","item":"https://bobobrowser.eu/scandoc/"},{"@type":"ListItem","position":3,"name":"Ghiduri de scanare a actelor cu telefonul","item":"https://bobobrowser.eu/scandoc/ghiduri/"},{"@type":"ListItem","position":4,"name":"Cum faci copia buletinului față-verso pe o pagină A4, cu telefonul","item":"https://bobobrowser.eu/scandoc/ghiduri/copie-buletin-fata-verso-a4/"}]}</script>
+</head>
+<body data-root="../../../">
+<!-- #antet -->
+<a class="skip" href="#continut">Sari la conținut</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../../../index.html" aria-label="BOBO Soft, prima pagină"><img src="../../../img/m/bobo-wordmark-212.webp" srcset="../../../img/m/bobo-wordmark-212.webp 2x, ../../../img/m/bobo-wordmark-320.webp 3x" alt="BOBO" width="106" height="30"><span data-i18n="brandSub">Soft</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="main" id="nav" aria-label="Meniu principal">
+      <a href="../../../index.html#produse" data-nav="produse" data-i18n="navProducts">Produse</a>
+      <a href="../../../index.html#aplicatii" data-nav="atlase" data-i18n="navAtlases">Atlase</a>
+      <a href="../../../transcriere/index.html" data-nav="transcriere">BOBO Transcriere</a>
+      <a href="../../../cabinet/index.html" data-nav="cabinet">BOBO Cabinet</a>
+      <a href="../../../kineto/index.html" data-nav="kineto">BOBO Kineto</a>
+      <a href="../../../traducator/index.html" data-nav="traducator">BOBO Traducător</a>
+      <a href="../../../nutritie/index.html" data-nav="nutritie">BOBO Nutriție</a>
+      <a href="../../../ssm/index.html" data-nav="ssm">BOBO SSM</a>
+      <a href="../../../haccp/index.html" data-nav="haccp">BOBO HACCP</a>
+      <a href="../../../service/index.html" data-nav="service">BOBO Service</a>
+      <a href="../../../bac-istorie/index.html" data-nav="bac-istorie">BAC Istorie</a>
+      <a href="../../../limbile-bibliei/index.html" data-nav="limbile-bibliei">Limbile Bibliei</a>
+      <a href="../../../browser/index.html" data-nav="browser">BOBO Browser</a>
+      <a href="../../../foto/index.html" data-nav="foto">BOBO Foto</a>
+      <a href="../../../mypc/index.html" data-nav="mypc">My PC</a>
+      <a href="../../../scandoc/index.html" data-nav="scandoc" aria-current="page">ScanDoc</a>
+      <a href="../../../index.html#noutati" data-nav="noutati" data-i18n="navNews">Noutăți</a>
+      <a href="../../../index.html#despre" data-nav="despre" data-i18n="navAbout">Despre noi</a>
+      <a href="../../../index.html#contact" data-nav="contact" data-i18n="navContact">Contact</a>
+    </nav>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Stil">
+        <button type="button" id="stVintage" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l2.2 9L12 21l-2.2-9z" fill="currentColor"/></svg><span data-i18n="vintage">Vintage</span></button>
+        <button type="button" id="stModern" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15l3-3 2 2 3-4"/></svg><span data-i18n="modern">Modern</span></button>
+      </div>
+      <div class="seg" role="group" aria-label="Limba / Language" id="langSeg" hidden>
+        <button type="button" id="lnRo" aria-pressed="true">RO</button>
+        <button type="button" id="lnEn" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- /antet -->
+<!-- #subnav -->
+<nav class="subnav" aria-label="Pagini ScanDoc">
+  <div class="wrap">
+    <b>ScanDoc</b>
+    <a href="../../../scandoc/index.html">Prezentare</a>
+    <a href="../../../scandoc/functii/index.html">Funcții</a>
+    <a href="../../../scandoc/preturi/index.html">Prețuri</a>
+    <a href="../../../scandoc/descarcare/index.html">Descărcare</a>
+    <a href="../../../scandoc/instalare/index.html">Instalare</a>
+    <a href="../../../scandoc/folosire/index.html">Cum se folosește</a>
+    <a href="../../../scandoc/ghiduri/index.html" aria-current="page">Ghiduri</a>
+    <a href="../../../scandoc/intrebari-frecvente/index.html">Întrebări</a>
+    <a href="../../../scandoc/confidentialitate/index.html">Confidențialitate</a>
+  </div>
+</nav>
+<!-- /subnav -->
+<main id="continut">
+<div class="page-head"><div class="wrap">
+  <div class="eyebrow"><a href="../../index.html">ScanDoc</a> › <a href="../index.html">Ghiduri</a></div>
+  <h1>Cum faci copia buletinului față-verso pe o pagină A4, cu telefonul</h1>
+  <p class="lead">Ți se cere „o copie după buletin” și nu ai copiator. Telefonul ajunge, dacă eviți luciul și nu trimiți poza la întâmplare.</p>
+</div></div>
+<section class="sec"><div class="wrap"><article class="prose">
+<h2>Întreabă întâi ce îți trebuie</h2>
+<ul>
+<li>Vor o copie sau e de ajuns să le arăți actul?</li>
+<li>Vor numai fața sau și versoul?</li>
+<li>O vor tipărită sau ca PDF? Pe ce adresă ori portal?</li>
+<li>Ce date pot fi acoperite?</li>
+</ul>
+<p>Pare mult pentru o copie, dar aici sunt numele, CNP-ul, poza și seria actului. Trimite numai ce ți s-a cerut și numai cui trebuie.</p>
+<h2>O poză bună, fără luciu</h2>
+<ul>
+<li>Pune actul pe o suprafață închisă la culoare, mată. Marginile se văd clar.</li>
+<li>Stai lângă fereastră, cu lumina din lateral. Oprește blițul și becul de deasupra.</li>
+<li>Vezi o pată albă pe plastic? Mută actul sau întoarce-te cu el, până dispare de pe text și de pe fotografie.</li>
+<li>Ține telefonul drept, deasupra. Nu ține actul în mână: degetele acoperă colțurile.</li>
+<li>Scoate-l din husă. Plasticul husei adaugă luciu și zgârieturi.</li>
+</ul>
+<h2>Varianta 1: „Act de identitate” în ScanDoc ★</h2>
+<p><a href="../../index.html">ScanDoc</a>, pe Android, are o unealtă făcută pentru asta. Pune cele două fețe pe o pagină A4.</p>
+<ol>
+<li>Deschizi „Instrumente PDF” și alegi „Act de identitate”.</li>
+<li>Alegi „Card (buletin, permis, card bancar)”. Pentru pașaport există o opțiune separată.</li>
+<li>La „Față” apeși „Scanează” sau „Importă imagine”, dacă ai deja poza.</li>
+<li>Potrivești cele 4 colțuri pe marginile actului. Dacă stă culcat greșit, apeși „Rotește”.</li>
+<li>Faci la fel la „Verso”.</li>
+<li>Creezi PDF-ul și îl deschizi, ca să verifici că se citește fiecare rând.</li>
+</ol>
+<div class="phones" style="margin:18px 0"><figure><img src="../../../scandoc/img/tut/tel-act.jpg" width="270" height="540" loading="lazy" alt="Unealta Act de identitate din ScanDoc, cu fața și versoul unui specimen"><figcaption>Specimen, nu un act real</figcaption></figure></div>
+<p><strong>La tipărire, alege scara 100%.</strong> Dacă imprimanta are bifat „Potrivire la pagină”, copia iese mai mică sau mai mare decât actul.</p>
+<h2>Varianta 2: fără unealtă specială</h2>
+<p>★ înseamnă funcție Pro, deblocată în primele 30 de zile. Dacă nu o ai, merge și așa:</p>
+<ol>
+<li>Scanezi fața și versoul ca două pagini ale aceluiași document și faci un PDF. În ScanDoc, asta rămâne gratuit.</li>
+<li>Dacă primitorul acceptă un PDF cu două pagini, ai terminat.</li>
+<li>Dacă vrea o singură pagină, pui cele două imagini una sub alta într-un document A4, în Word sau în alt editor. Măsori actul cu rigla și scrii aceeași lățime la fiecare imagine.</li>
+<li>Salvezi documentul ca PDF. La tipărire alegi tot 100%.</li>
+</ol>
+<h2>Scrie pe copie pentru cine este</h2>
+<p>O copie curată poate fi folosită din nou de oricine o primește. Un text peste ea, de exemplu „Copie pentru închirierea apartamentului, 28.12.2026”, arată la ce a fost dată. Nu oprește pe cineva hotărât, dar face refolosirea mai grea și mai ușor de observat.</p>
+<ul>
+<li><strong>Pe PDF:</strong> în ScanDoc, „Filigran” ★ are „COPIE”, „Pentru dosarul …” sau textul tău.</li>
+<li><strong>Pe hârtie:</strong> scrii cu pixul peste copie, fără să acoperi datele cerute.</li>
+</ul>
+<p>Întreabă înainte dacă textul e acceptat. Unele instituții cer copia fără nimic peste ea.</p>
+<p>Dacă ți s-a spus că un număr poate lipsi, nu îl acoperi cu o formă neagră desenată peste PDF: textul poate rămâne dedesubt. „Anonimizează” ★ îl șterge din fișier.</p>
+<h2>Cum o trimiți</h2>
+<ul>
+<li>Verifică adresa de două ori. Un email greșit nu se mai întoarce.</li>
+<li>Folosește portalul instituției, dacă are unul.</li>
+<li>Pentru email, poți pune parolă pe PDF. În ScanDoc e „Protecție cu parolă” ★. Parola o spui la telefon, nu în același mesaj.</li>
+<li>Șterge poza din galerie și din conversație după ce nu mai ai nevoie de ea. Uită-te și în coșul galeriei și în copia din cloud.</li>
+</ul>
+<p>ScanDoc nu are permisiunea de internet, deci copia nu pleacă de pe telefon decât când o trimiți tu.</p>
+<h2>De ce e refuzată o copie</h2>
+<ul>
+<li>Luciul acoperă un cuvânt sau fața din fotografie.</li>
+<li>Un colț este tăiat.</li>
+<li>Lipsește versoul.</li>
+<li>Actul e expirat. Uită-te la dată înainte să scanezi.</li>
+<li>Se cerea o copie legalizată. Aceea nu se face cu telefonul.</li>
+</ul>
+<p>Mai ai și alte acte în dosar? Vezi <a href="../mai-multe-pagini-un-singur-pdf/index.html">cum le scanezi într-un singur PDF</a>. Dacă ți se cere și o semnătură, citește <a href="../semnatura-electronica-pdf-telefon/index.html">cum semnezi electronic de pe telefon</a>.</p>
+<p class="muted small">Ghid practic, nu consultanță juridică. Ce copie poate cere și păstra o instituție sau o firmă depinde de situație.</p>
+</article></div></section>
+<section class="sec alt"><div class="wrap center"><h2>Încearcă ScanDoc 30 de zile, gratuit</h2><p class="lead">Pe Android 9 sau mai nou, fără cont și fără card.</p><div class="cta" style="justify-content:center;margin-top:18px"><a class="btn green" href="../../../scandoc/descarcare/index.html">Descarcă pentru Android</a><a class="btn ghost" href="../../functii/index.html">Toate funcțiile</a></div></div></section>
+</main>
+<!-- #subsol -->
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <img src="../../../img/m/bobo-wordmark-212.webp" srcset="../../../img/m/bobo-wordmark-212.webp 2x, ../../../img/m/bobo-wordmark-320.webp 3x" alt="BOBO" width="92" height="26" loading="lazy">
+        <p><strong>Denciuț Grigore Bogdan I.I.</strong></p>
+        <p>Baia Mare, România</p>
+        <p data-i18n="fNote">Software creat cu ajutorul AI, verificat de om.</p>
+      </div>
+      <div>
+        <h2 data-i18n="fProducts">Produse</h2>
+        <ul>
+          <li><a href="../../../transcriere/index.html">BOBO Transcriere</a></li>
+          <li><a href="../../../cabinet/index.html">BOBO Cabinet</a></li>
+          <li><a href="../../../kineto/index.html">BOBO Kineto</a></li>
+          <li><a href="../../../traducator/index.html">BOBO Traducător</a></li>
+          <li><a href="../../../nutritie/index.html">BOBO Nutriție</a></li>
+          <li><a href="../../../ssm/index.html">BOBO SSM</a></li>
+          <li><a href="../../../haccp/index.html">BOBO HACCP</a></li>
+          <li><a href="../../../service/index.html">BOBO Service</a></li>
+          <li><a href="../../../bac-istorie/index.html">BAC Istorie cu BOBO</a></li>
+          <li><a href="../../../limbile-bibliei/index.html">Limbile Bibliei cu BOBO</a></li>
+          <li><a href="../../../browser/index.html">BOBO Browser</a></li>
+          <li><a href="../../../foto/index.html">BOBO Foto</a></li>
+          <li><a href="../../../mypc/index.html">My PC</a></li>
+          <li><a href="../../../scandoc/index.html">ScanDoc</a></li>
+          <li><a href="https://atlasistoric.ro" rel="noopener">Atlas Istoric</a></li>
+          <li><a href="https://atlasbiblic.ro" rel="noopener">Atlas Biblic</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fContact">Contact</h2>
+        <ul>
+          <li><a href="mailto:grigore.bobo.d@gmail.com">grigore.bobo.d@gmail.com</a></li>
+          <li><a href="https://wa.me/40758078781" rel="noopener">WhatsApp +40 758 078 781</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61597302142231" rel="noopener">Facebook</a></li>
+          <li><a href="../../../index.html#contact" data-i18n="fWrite">Scrie-ne</a></li>
+          <li><a href="../../../transcriere/promotori/index.html" data-i18n="fPromo">Devino promotor BOBO Transcriere</a></li>
+          <li><a href="../../../transcriere/organizatii/index.html" data-i18n="fOrg">Licențe pentru organizații</a></li>
+        </ul>
+        <h2 data-i18n="fGuides" style="margin-top:22px">Ghiduri</h2>
+        <ul>
+          <li><a href="../../../transcriere/ghiduri/index.html">Transcriere audio în text</a></li>
+          <li><a href="../../../cabinet/ghiduri/index.html">Cabinet de psihologie</a></li>
+          <li><a href="../../../kineto/ghiduri/index.html">Kinetoterapie</a></li>
+          <li><a href="../../../traducator/ghiduri/index.html">Traduceri autorizate</a></li>
+          <li><a href="../../../nutritie/ghiduri/index.html">Nutriție și dietetică</a></li>
+          <li><a href="../../../ssm/ghiduri/index.html">Securitatea muncii</a></li>
+          <li><a href="../../../haccp/ghiduri/index.html">Siguranța alimentelor</a></li>
+          <li><a href="../../../service/ghiduri/index.html">Service de reparații</a></li>
+          <li><a href="../../../bac-istorie/teme/index.html">Fișe BAC istorie</a></li>
+          <li><a href="../../../limbile-bibliei/ghiduri/index.html">Greacă și ebraică biblică</a></li>
+          <li><a href="../../../foto/ghiduri/index.html">Poze vechi și tablouri</a></li>
+          <li><a href="../../../mypc/ghiduri/index.html">Calculatorul de pe telefon</a></li>
+          <li><a href="../../../scandoc/ghiduri/index.html">Scanare de documente</a></li>
+          <li><a href="../../../ghiduri/index.html" data-i18n="fGuidesAll">Toate ghidurile</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fLegal">Legal</h2>
+        <ul>
+          <li><a href="../../../transcriere/legal/index.html" data-i18n="fLegalTr">Documente BOBO Transcriere</a></li>
+          <li><a href="../../../bac-istorie/termeni/index.html">Termeni BAC Istorie</a></li>
+          <li><a href="../../../limbile-bibliei/termeni/index.html">Termeni Limbile Bibliei cu BOBO</a></li>
+          <li><a href="../../../bac-istorie/retragere/index.html">Retrage-te din contract aici (BAC Istorie)</a></li>
+          <li><a href="../../../limbile-bibliei/retragere/index.html">Retrage-te din contract aici (Limbile Bibliei cu BOBO)</a></li>
+          <li><a href="../../../cabinet/termeni/index.html">Termeni BOBO Cabinet</a></li>
+          <li><a href="../../../kineto/termeni/index.html">Termeni BOBO Kineto</a></li>
+          <li><a href="../../../traducator/termeni/index.html">Termeni BOBO Traducător</a></li>
+          <li><a href="../../../nutritie/termeni/index.html">Termeni BOBO Nutriție</a></li>
+          <li><a href="../../../ssm/termeni/index.html">Termeni BOBO SSM</a></li>
+          <li><a href="../../../haccp/termeni/index.html">Termeni BOBO HACCP</a></li>
+          <li><a href="../../../service/termeni/index.html">Termeni BOBO Service</a></li>
+          <li><a href="../../../transcriere/retragere/index.html">Retrage-te din contract aici (BOBO Transcriere)</a></li>
+          <li><a href="../../../foto/legal/termeni/index.html">Termeni BOBO Foto</a></li>
+          <li><a href="../../../foto/retragere/index.html">Retrage-te din contract aici (BOBO Foto)</a></li>
+          <li><a href="../../../cabinet/retragere/index.html">Retrage-te din contract aici (BOBO Cabinet)</a></li>
+          <li><a href="../../../kineto/retragere/index.html">Retrage-te din contract aici (BOBO Kineto)</a></li>
+          <li><a href="../../../traducator/retragere/index.html">Retrage-te din contract aici (BOBO Traducător)</a></li>
+          <li><a href="../../../nutritie/retragere/index.html">Retrage-te din contract aici (BOBO Nutriție)</a></li>
+          <li><a href="../../../ssm/retragere/index.html">Retrage-te din contract aici (BOBO SSM)</a></li>
+          <li><a href="../../../haccp/retragere/index.html">Retrage-te din contract aici (BOBO HACCP)</a></li>
+          <li><a href="../../../service/retragere/index.html">Retrage-te din contract aici (BOBO Service)</a></li>
+          <li><a href="../../../foto/index.html#confidentialitate">Confidențialitate BOBO Foto</a></li>
+          <li><a href="../../../browser/confidentialitate/index.html" data-i18n="fLegalBr">Confidențialitate BOBO Browser</a></li>
+          <li><a href="../../../mypc/confidentialitate/index.html">Confidențialitate My PC</a></li>
+          <li><a href="../../../scandoc/confidentialitate/index.html">Confidențialitate ScanDoc</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbottom">
+      <a class="anpc-sal" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener nofollow" aria-label="ANPC: Soluționarea alternativă a litigiilor (SAL)"><img src="https://www.anpc.ro/download/sal/SAL-PICTOGRAMA.png" alt="ANPC SAL: Soluționarea alternativă a litigiilor" width="250" height="50" loading="lazy" style="width:250px;height:50px;object-fit:contain;background:#fff;border-radius:4px"></a>
+      <span>© 2026 BOBO · Denciuț Grigore Bogdan I.I., Baia Mare · CUI 42531849</span>
+      <span class="coords">47°39′N · 23°34′E</span>
+    </div>
+  </div>
+</footer>
+<!-- /subsol -->
+<script src="../../../js/site.js"></script>
+</body>
+</html>

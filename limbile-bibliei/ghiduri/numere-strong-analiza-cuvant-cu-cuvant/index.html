@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<script data-retea>/* Unele antivirusuri care verifică traficul taie câte o cerere din două. Ce a căzut (poze, stiluri, scripturi, fonturi, cereri fetch) se cere din nou, pe rând. */
+(function(){var N=10,q=[],lucru=0,acum=null,stop=null,W=window,D=document,K='__incercari';
+function dupa(n){return n<4?15:150*n}
+function rand(){if(lucru||!q.length)return;lucru=1;var e=q.shift(),gata=0,t=0,x=e;
+function liber(){if(gata)return;gata=1;clearTimeout(t);lucru=0;acum=null;rand()}
+setTimeout(function(){
+if(e.tagName==='LINK'||e.tagName==='SCRIPT'){x=D.createElement(e.tagName);for(var i=0;i<e.attributes.length;i++)x.setAttribute(e.attributes[i].name,e.attributes[i].value);x.async=false}
+x[K]=(e[K]||0)+1;acum=x;stop=liber;if(!e.isConnected){x.addEventListener('load',liber);x.addEventListener('error',liber)}t=setTimeout(liber,8000);
+if(x!==e){if(e.parentNode)e.parentNode.replaceChild(x,e);else D.head.appendChild(x)}
+else if(e.tagName==='VIDEO'){e.load();liber()}
+else{e.loading='eager';e.src=e.src}},dupa(e[K]||0))}
+function reia(e){if((e[K]||0)>=N||navigator.onLine===false)return false;if(q.indexOf(e)<0)q.push(e);setTimeout(rand,0);return true}
+function incheiat(e){if(e&&e===acum)setTimeout(stop,0)}
+D.addEventListener('load',function(v){incheiat(v.target)},true);
+W.boboReia=reia;
+W.addEventListener('error',function(v){var e=v.target;if(!e||!e.tagName)return;incheiat(e);if(e.tagName==='SOURCE')e=e.parentNode;
+if(!/^(IMG|LINK|SCRIPT|VIDEO)$/.test(e.tagName))return;var u=e.currentSrc||e.src||e.href||'';if(e.tagName!=='VIDEO'&&u.indexOf(location.origin+'/')!==0)return;
+if(reia(e)&&e.tagName==='IMG'){/* înlocuitorul „captură în curând” apare numai dacă nu merge deloc */v.stopPropagation()}},true);
+if(D.fonts&&D.fonts.addEventListener){var f=0;D.fonts.addEventListener('loadingerror',function(){if(f++<N)setTimeout(function(){var l=D.querySelector('link[href*="fonturi.css"]');if(l){l[K]=0;reia(l)}},300)})}
+if(W.fetch){var F=W.fetch.bind(W);W.fetch=function(u,o){var s=typeof u==='string'?new URL(u,D.baseURI).origin:'';if(s!==location.origin)return F(u,o);
+var n=0;function g(){return F(u,o).catch(function(e){if(n>=5||navigator.onLine===false||(e&&e.name==='AbortError'))throw e;return new Promise(function(k){setTimeout(k,dupa(n++))}).then(g)})}return g()}}
+if('serviceWorker'in navigator&&location.protocol==='https:')W.addEventListener('load',function(){(function s(n){navigator.serviceWorker.register('/sw.js').catch(function(){if(n)setTimeout(function(){s(n-1)},900)})})(5)});
+})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Numerele Strong: ce înseamnă | Limbile Bibliei cu BOBO</title>
+<meta name="description" content="Ce înseamnă G3056 sau H7965, cum citești analiza cuvânt cu cuvânt a unui verset și ce nu îți spune un număr Strong. Exemplu pas cu pas pe Ioan 3:16.">
+<link rel="canonical" href="https://bobobrowser.eu/limbile-bibliei/ghiduri/numere-strong-analiza-cuvant-cu-cuvant/">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="stylesheet" href="/fonts/fonturi.css">
+<link rel="stylesheet" href="../../../css/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Numerele Strong: ce înseamnă și cum citești cu ele un verset">
+<meta property="og:image" content="https://bobobrowser.eu/limbile-bibliei/img/citire.jpg">
+<script type="application/ld+json" data-seo="pagina">{"@context":"https://schema.org","@type":"Article","headline":"Numerele Strong: ce înseamnă și cum citești cu ele un verset","description":"Ce înseamnă G3056 sau H7965, cum citești analiza cuvânt cu cuvânt a unui verset și ce nu îți spune un număr Strong. Exemplu pas cu pas pe Ioan 3:16.","inLanguage":"ro","datePublished":"2026-12-28","dateModified":"2026-12-28","image":"https://bobobrowser.eu/limbile-bibliei/img/citire.jpg","mainEntityOfPage":"https://bobobrowser.eu/limbile-bibliei/ghiduri/numere-strong-analiza-cuvant-cu-cuvant/","author":{"@type":"Organization","name":"BOBO Soft","url":"https://bobobrowser.eu/","logo":{"@type":"ImageObject","url":"https://bobobrowser.eu/icon-512.png"}},"publisher":{"@type":"Organization","name":"BOBO Soft","url":"https://bobobrowser.eu/","logo":{"@type":"ImageObject","url":"https://bobobrowser.eu/icon-512.png"}}}</script>
+<meta property="og:url" content="https://bobobrowser.eu/limbile-bibliei/ghiduri/numere-strong-analiza-cuvant-cu-cuvant/">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:site_name" content="BOBO Soft">
+<meta property="og:description" content="Ce înseamnă G3056 sau H7965, cum citești analiza cuvânt cu cuvânt a unui verset și ce nu îți spune un număr Strong. Exemplu pas cu pas pe Ioan 3:16.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" data-seo="fir">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BOBO Soft","item":"https://bobobrowser.eu/"},{"@type":"ListItem","position":2,"name":"Limbile Bibliei cu BOBO","item":"https://bobobrowser.eu/limbile-bibliei/"},{"@type":"ListItem","position":3,"name":"Ghiduri de greacă și ebraică biblică","item":"https://bobobrowser.eu/limbile-bibliei/ghiduri/"},{"@type":"ListItem","position":4,"name":"Numerele Strong: ce înseamnă și cum citești cu ele un verset","item":"https://bobobrowser.eu/limbile-bibliei/ghiduri/numere-strong-analiza-cuvant-cu-cuvant/"}]}</script>
+</head>
+<body data-root="../../../">
+<!-- #antet -->
+<a class="skip" href="#continut">Sari la conținut</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../../../index.html" aria-label="BOBO Soft, prima pagină"><img src="../../../img/m/bobo-wordmark-212.webp" srcset="../../../img/m/bobo-wordmark-212.webp 2x, ../../../img/m/bobo-wordmark-320.webp 3x" alt="BOBO" width="106" height="30"><span data-i18n="brandSub">Soft</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="main" id="nav" aria-label="Meniu principal">
+      <a href="../../../index.html#produse" data-nav="produse" data-i18n="navProducts">Produse</a>
+      <a href="../../../index.html#aplicatii" data-nav="atlase" data-i18n="navAtlases">Atlase</a>
+      <a href="../../../transcriere/index.html" data-nav="transcriere">BOBO Transcriere</a>
+      <a href="../../../cabinet/index.html" data-nav="cabinet">BOBO Cabinet</a>
+      <a href="../../../kineto/index.html" data-nav="kineto">BOBO Kineto</a>
+      <a href="../../../traducator/index.html" data-nav="traducator">BOBO Traducător</a>
+      <a href="../../../nutritie/index.html" data-nav="nutritie">BOBO Nutriție</a>
+      <a href="../../../ssm/index.html" data-nav="ssm">BOBO SSM</a>
+      <a href="../../../haccp/index.html" data-nav="haccp">BOBO HACCP</a>
+      <a href="../../../service/index.html" data-nav="service">BOBO Service</a>
+      <a href="../../../bac-istorie/index.html" data-nav="bac-istorie">BAC Istorie</a>
+      <a href="../../../limbile-bibliei/index.html" data-nav="limbile-bibliei" aria-current="page">Limbile Bibliei</a>
+      <a href="../../../browser/index.html" data-nav="browser">BOBO Browser</a>
+      <a href="../../../foto/index.html" data-nav="foto">BOBO Foto</a>
+      <a href="../../../mypc/index.html" data-nav="mypc">My PC</a>
+      <a href="../../../scandoc/index.html" data-nav="scandoc">ScanDoc</a>
+      <a href="../../../index.html#noutati" data-nav="noutati" data-i18n="navNews">Noutăți</a>
+      <a href="../../../index.html#despre" data-nav="despre" data-i18n="navAbout">Despre noi</a>
+      <a href="../../../index.html#contact" data-nav="contact" data-i18n="navContact">Contact</a>
+    </nav>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Stil">
+        <button type="button" id="stVintage" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l2.2 9L12 21l-2.2-9z" fill="currentColor"/></svg><span data-i18n="vintage">Vintage</span></button>
+        <button type="button" id="stModern" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15l3-3 2 2 3-4"/></svg><span data-i18n="modern">Modern</span></button>
+      </div>
+      <div class="seg" role="group" aria-label="Limba / Language" id="langSeg" hidden>
+        <button type="button" id="lnRo" aria-pressed="true">RO</button>
+        <button type="button" id="lnEn" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- /antet -->
+<!-- #subnav -->
+<nav class="subnav" aria-label="Pagini Limbile Bibliei cu BOBO">
+  <div class="wrap">
+    <b>Limbile Bibliei cu BOBO</b>
+    <a href="../../../limbile-bibliei/index.html">Prezentare</a>
+    <a href="../../../limbile-bibliei/aplicatie/index.html">Aplicația</a>
+    <a href="../../../limbile-bibliei/index.html#cuprins">Cuprins</a>
+    <a href="../../../limbile-bibliei/index.html#pret">Preț</a>
+    <a href="../../../limbile-bibliei/ghiduri/index.html" aria-current="page">Ghiduri</a>
+    <a href="../../../limbile-bibliei/index.html#intrebari">Întrebări</a>
+    <a href="../../../limbile-bibliei/termeni/index.html">Termeni și confidențialitate</a>
+    <a href="../../../limbile-bibliei/retragere/index.html">Retrage-te din contract</a>
+  </div>
+</nav>
+<!-- /subnav -->
+<main id="continut">
+<div class="page-head"><div class="wrap"><p class="crumbs"><a href="../../index.html">Limbile Bibliei cu BOBO</a> › <a href="../index.html">Ghiduri</a></p><div class="eyebrow">Ghid</div><h1>Numerele Strong: ce înseamnă și cum citești cu ele un verset</h1><p class="lead">Ai deschis o Biblie cu analiză și sub cuvinte scrie G25, V-AAI-3S? Primul cod îți spune ce cuvânt este. Al doilea, ce formă are.</p></div></div>
+<section class="sec"><div class="wrap"><article class="prose">
+<link rel="stylesheet" href="../../limbile-bibliei.css">
+<h2>Pe scurt</h2>
+<ul>
+<li>Un <strong>număr Strong</strong> este adresa unui cuvânt din dicționar. G înseamnă greacă, H înseamnă ebraică (și aramaică).</li>
+<li>Vine din concordanța lui James Strong, publicată în 1890 pentru o traducere engleză a Bibliei.</li>
+<li>Numerele merg până la G5624 și H8674.</li>
+<li>Numărul te duce la cuvânt. Nu îți spune ce înseamnă el <em>în versetul acela</em>.</li>
+</ul>
+<h2>La ce folosește</h2>
+<p>În text, cuvintele își schimbă forma. <span class="gr" lang="el">Θεὸς</span>, <span class="gr" lang="el">Θεοῦ</span> și <span class="gr" lang="el">Θεόν</span> arată diferit, dar toate au numărul G2316. Dacă îl știi, găsești cuvântul în dicționar fără să știi gramatică și poți căuta toate versetele în care apare.</p>
+<div class="table-wrap"><table><thead><tr><th>Număr</th><th>Cuvânt</th><th>Sens de bază</th></tr></thead><tbody><tr><td>G3056</td><td><span class="gr" lang="el">λόγος</span> <i>lógos</i></td><td>cuvânt, vorbire, socoteală</td></tr><tr><td>G26</td><td><span class="gr" lang="el">ἀγάπη</span> <i>agápē</i></td><td>dragoste</td></tr><tr><td>G4151</td><td><span class="gr" lang="el">πνεῦμα</span> <i>pneúma</i></td><td>duh, vânt, suflare</td></tr><tr><td>H7965</td><td><span class="eb" lang="he" dir="rtl">שָׁלוֹם</span> <i>shalom</i></td><td>pace, bunăstare</td></tr><tr><td>H1697</td><td><span class="eb" lang="he" dir="rtl">דָּבָר</span> <i>davar</i></td><td>cuvânt, lucru</td></tr><tr><td>H7307</td><td><span class="eb" lang="he" dir="rtl">רוּחַ</span> <i>ruaḥ</i></td><td>duh, vânt, suflare</td></tr></tbody></table></div>
+<h2>Exemplu: începutul din Ioan 3:16</h2>
+<p><span class="gr" lang="el">Οὕτως γὰρ ἠγάπησεν ὁ Θεὸς τὸν κόσμον</span></p>
+<div class="table-wrap"><table><thead><tr><th>Cuvânt</th><th>Strong</th><th>Cod</th><th>Ce înseamnă codul</th><th>Sens</th></tr></thead><tbody><tr><td><span class="gr" lang="el">Οὕτως</span></td><td>G3779</td><td><code>ADV</code></td><td>adverb</td><td>astfel</td></tr><tr><td><span class="gr" lang="el">γὰρ</span></td><td>G1063</td><td><code>CONJ</code></td><td>conjuncție</td><td>căci</td></tr><tr><td><span class="gr" lang="el">ἠγάπησεν</span></td><td>G25</td><td><code>V-AAI-3S</code></td><td>verb, aorist, activ, indicativ, persoana a III-a singular</td><td>a iubit</td></tr><tr><td><span class="gr" lang="el">ὁ</span></td><td>G3588</td><td><code>T-NSM</code></td><td>articol, nominativ, singular, masculin</td><td>(articol)</td></tr><tr><td><span class="gr" lang="el">Θεὸς</span></td><td>G2316</td><td><code>N-NSM</code></td><td>substantiv, nominativ, singular, masculin</td><td>Dumnezeu</td></tr><tr><td><span class="gr" lang="el">τὸν</span></td><td>G3588</td><td><code>T-ASM</code></td><td>articol, acuzativ, singular, masculin</td><td>(articol)</td></tr><tr><td><span class="gr" lang="el">κόσμον</span></td><td>G2889</td><td><code>N-ASM</code></td><td>substantiv, acuzativ, singular, masculin</td><td>lumea</td></tr></tbody></table></div>
+<h2>Cum citești tabelul</h2>
+<ol>
+<li><strong>Caută verbul.</strong> Codul lui începe cu V. Aici: <span class="gr" lang="el">ἠγάπησεν</span>, „a iubit”.</li>
+<li><strong>Caută nominativul.</strong> El arată cine face acțiunea: <span class="gr" lang="el">ὁ Θεὸς</span>, „Dumnezeu”.</li>
+<li><strong>Caută acuzativul.</strong> El arată asupra cui trece acțiunea: <span class="gr" lang="el">τὸν κόσμον</span>, „lumea”.</li>
+<li><strong>Pune cuvintele de legătură.</strong> „Căci astfel a iubit Dumnezeu lumea”.</li>
+<li><strong>Compară cu traducerile tale.</strong> Unde diferă, uită-te la cuvântul de acolo și citește tot articolul din dicționar.</li>
+</ol>
+<p>Ordinea cuvintelor grecești nu îți spune cine este subiectul. În propoziția aceasta, verbul stă înaintea lui. Terminațiile fac diferența.</p>
+<h2>Codurile pe care le vezi des</h2>
+<div class="table-wrap"><table><thead><tr><th>Loc</th><th>Litere</th></tr></thead><tbody><tr><td>Felul cuvântului</td><td>N substantiv, V verb, T articol, A adjectiv, P pronume personal</td></tr><tr><td>Cazul</td><td>N nominativ, G genitiv, D dativ, A acuzativ</td></tr><tr><td>Numărul și genul</td><td>S singular, P plural; M masculin, F feminin, N neutru</td></tr><tr><td>Verbul: timpul</td><td>P prezent, I imperfect, F viitor, A aorist, R perfect</td></tr><tr><td>Verbul: diateza</td><td>A activă, M medie, P pasivă</td></tr><tr><td>Verbul: modul</td><td>I indicativ, S conjunctiv, M imperativ, N infinitiv, P participiu</td></tr></tbody></table></div>
+<p>Aceeași literă are alt sens în alt loc. În <code>V-AAI-3S</code>, primul A este aoristul, al doilea este diateza activă. Codurile sunt cele din ediția Nestle 1904 pe care am folosit-o. Alte programe scriu altfel, deci caută legenda lor.</p>
+<h2>Un număr, mai multe sensuri</h2>
+<p>În Ioan 3:8, <span class="gr" lang="el">πνεῦμα</span> (G4151) apare de două ori. La început este vorba de vântul care suflă, la sfârșit de Duh. Numărul este același. La fel, <span class="eb" lang="he" dir="rtl">רוּחַ</span> (H7307) este în Geneza 1:2 lângă „Dumnezeu”, iar în 1 Regi 19:11 (3 Regi în Bibliile ortodoxe) este un vânt puternic. Contextul alege sensul, nu numărul.</p>
+<h2>Ce nu face un număr Strong</h2>
+<ul>
+<li><strong>Nu adună toate sensurile într-un verset.</strong> Lista din dicționar arată ce <em>poate</em> însemna cuvântul, în locuri diferite.</li>
+<li><strong>Nu este un dicționar la zi.</strong> Explicațiile lui Strong sunt scurte și au peste un secol. Pentru un studiu serios, folosește un dicționar mai nou.</li>
+<li><strong>Nu arată forma.</strong> G25 nu spune dacă verbul este la trecut sau la viitor. Pentru asta este al doilea cod.</li>
+<li><strong>Nu arată prefixele ebraice.</strong> <span class="eb" lang="he" dir="rtl">בְּרֵאשִׁית</span>, primul cuvânt din Geneza, are H7225, numărul lui <span class="eb" lang="he" dir="rtl">רֵאשִׁית</span>, „început”. Prefixul <span class="eb" lang="he" dir="rtl">בְּ</span>, „în, la”, nu are număr.</li>
+<li><strong>Nu este mereu la fel.</strong> Strong are un număr separat pentru <span class="gr" lang="el">ἡμεῖς</span>, „noi” (G2249). Analiza Nestle 1904 îl pune la <span class="gr" lang="el">ἐγώ</span>, „eu” (G1473).</li>
+</ul>
+<h2>Un exercițiu de zece minute</h2>
+<ol>
+<li>Alege un verset scurt și un cuvânt din el care te interesează.</li>
+<li>Notează numărul Strong și cuvântul din dicționar.</li>
+<li>Găsește alte cinci versete cu același număr.</li>
+<li>Scrie cum este tradus în fiecare.</li>
+<li>Întoarce-te la primul verset: care sens se potrivește și de ce?</li>
+</ol>
+<h2>Cum te ajută cursul nostru</h2>
+<p>În textele din <a href="../../index.html">Limbile Bibliei cu BOBO</a> apeși pe un cuvânt și vezi, în română, cum se citește, ce înseamnă și ce formă are, fără coduri de descifrat. Aplicația nu afișează numere Strong. Ioan 3:16-17 și Numeri 6:24-26 sunt gratuite: alegi de acolo cuvântul și îi vezi forma din dicționar. Numărul și celelalte versete le cauți într-o Biblie cu numere Strong.</p>
+<p>Ca să poți citi și cuvântul, nu doar numărul, începe cu <a href="../alfabetul-grecesc-litere-pronuntie/index.html">alfabetul grecesc</a> sau cu <a href="../alfabetul-ebraic-litere-forme-finale/index.html">cel ebraic</a>.</p>
+<h2>Surse</h2><ul><li><a href="https://github.com/biblicalhumanities/Nestle1904" rel="noopener">Nestle 1904: textul grecesc al Noului Testament, cu analiza fiecărui cuvânt</a></li><li><a href="https://github.com/openscriptures/morphhb" rel="noopener">Open Scriptures Hebrew Bible: textul Codicelui din Leningrad, cu limba și analiza fiecărui cuvânt</a></li><li><a href="https://github.com/openscriptures/strongs" rel="noopener">Dicționarele Strong, grec și ebraic, în format deschis</a></li></ul><p class="muted small">Numerele, codurile și versetele au fost căutate de noi la 28 decembrie 2026 în fișierele de mai sus. Sensurile în română sunt cele din curs. Ghidul este informativ și nu ține de o anumită confesiune.</p>
+<!-- citeste-si --><h2>Citește și</h2><ul class="feat"><li><a href="../cum-inveti-singur-greaca-biblica/index.html">Cum înveți singur greaca biblică: pași realiști pentru începători</a></li><li><a href="../in-ce-limbi-a-fost-scrisa-biblia/index.html">În ce limbi a fost scrisă Biblia: ebraică, aramaică și greacă</a></li><li><a href="../vocalele-ebraice-nikud/index.html">Vocalele ebraice (nikud): toate semnele, cu exemple din Biblie</a></li></ul><!-- /citeste-si -->
+</article></div></section>
+<section class="sec"><div class="wrap center"><div class="eyebrow">Curs în română, direct în browser</div><h2>Începe cu lecțiile gratuite</h2><p class="lead">Primele trei lecții de greacă, primele trei de ebraică și două lecturi sunt gratuite. Cursul întreg costă 149 lei, o singură dată.</p><p><a class="btn gold" href="../../aplicatie/index.html">Deschide lecțiile</a> <a class="btn ghost" href="../../index.html">Vezi cursul</a></p></div></section>
+</main>
+<!-- #subsol -->
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <img src="../../../img/m/bobo-wordmark-212.webp" srcset="../../../img/m/bobo-wordmark-212.webp 2x, ../../../img/m/bobo-wordmark-320.webp 3x" alt="BOBO" width="92" height="26" loading="lazy">
+        <p><strong>Denciuț Grigore Bogdan I.I.</strong></p>
+        <p>Baia Mare, România</p>
+        <p data-i18n="fNote">Software creat cu ajutorul AI, verificat de om.</p>
+      </div>
+      <div>
+        <h2 data-i18n="fProducts">Produse</h2>
+        <ul>
+          <li><a href="../../../transcriere/index.html">BOBO Transcriere</a></li>
+          <li><a href="../../../cabinet/index.html">BOBO Cabinet</a></li>
+          <li><a href="../../../kineto/index.html">BOBO Kineto</a></li>
+          <li><a href="../../../traducator/index.html">BOBO Traducător</a></li>
+          <li><a href="../../../nutritie/index.html">BOBO Nutriție</a></li>
+          <li><a href="../../../ssm/index.html">BOBO SSM</a></li>
+          <li><a href="../../../haccp/index.html">BOBO HACCP</a></li>
+          <li><a href="../../../service/index.html">BOBO Service</a></li>
+          <li><a href="../../../bac-istorie/index.html">BAC Istorie cu BOBO</a></li>
+          <li><a href="../../../limbile-bibliei/index.html">Limbile Bibliei cu BOBO</a></li>
+          <li><a href="../../../browser/index.html">BOBO Browser</a></li>
+          <li><a href="../../../foto/index.html">BOBO Foto</a></li>
+          <li><a href="../../../mypc/index.html">My PC</a></li>
+          <li><a href="../../../scandoc/index.html">ScanDoc</a></li>
+          <li><a href="https://atlasistoric.ro" rel="noopener">Atlas Istoric</a></li>
+          <li><a href="https://atlasbiblic.ro" rel="noopener">Atlas Biblic</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fContact">Contact</h2>
+        <ul>
+          <li><a href="mailto:grigore.bobo.d@gmail.com">grigore.bobo.d@gmail.com</a></li>
+          <li><a href="https://wa.me/40758078781" rel="noopener">WhatsApp +40 758 078 781</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61597302142231" rel="noopener">Facebook</a></li>
+          <li><a href="../../../index.html#contact" data-i18n="fWrite">Scrie-ne</a></li>
+          <li><a href="../../../transcriere/promotori/index.html" data-i18n="fPromo">Devino promotor BOBO Transcriere</a></li>
+          <li><a href="../../../transcriere/organizatii/index.html" data-i18n="fOrg">Licențe pentru organizații</a></li>
+        </ul>
+        <h2 data-i18n="fGuides" style="margin-top:22px">Ghiduri</h2>
+        <ul>
+          <li><a href="../../../transcriere/ghiduri/index.html">Transcriere audio în text</a></li>
+          <li><a href="../../../cabinet/ghiduri/index.html">Cabinet de psihologie</a></li>
+          <li><a href="../../../kineto/ghiduri/index.html">Kinetoterapie</a></li>
+          <li><a href="../../../traducator/ghiduri/index.html">Traduceri autorizate</a></li>
+          <li><a href="../../../nutritie/ghiduri/index.html">Nutriție și dietetică</a></li>
+          <li><a href="../../../ssm/ghiduri/index.html">Securitatea muncii</a></li>
+          <li><a href="../../../haccp/ghiduri/index.html">Siguranța alimentelor</a></li>
+          <li><a href="../../../service/ghiduri/index.html">Service de reparații</a></li>
+          <li><a href="../../../bac-istorie/teme/index.html">Fișe BAC istorie</a></li>
+          <li><a href="../../../limbile-bibliei/ghiduri/index.html">Greacă și ebraică biblică</a></li>
+          <li><a href="../../../foto/ghiduri/index.html">Poze vechi și tablouri</a></li>
+          <li><a href="../../../mypc/ghiduri/index.html">Calculatorul de pe telefon</a></li>
+          <li><a href="../../../scandoc/ghiduri/index.html">Scanare de documente</a></li>
+          <li><a href="../../../ghiduri/index.html" data-i18n="fGuidesAll">Toate ghidurile</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="fLegal">Legal</h2>
+        <ul>
+          <li><a href="../../../transcriere/legal/index.html" data-i18n="fLegalTr">Documente BOBO Transcriere</a></li>
+          <li><a href="../../../bac-istorie/termeni/index.html">Termeni BAC Istorie</a></li>
+          <li><a href="../../../limbile-bibliei/termeni/index.html">Termeni Limbile Bibliei cu BOBO</a></li>
+          <li><a href="../../../bac-istorie/retragere/index.html">Retrage-te din contract aici (BAC Istorie)</a></li>
+          <li><a href="../../../limbile-bibliei/retragere/index.html">Retrage-te din contract aici (Limbile Bibliei cu BOBO)</a></li>
+          <li><a href="../../../cabinet/termeni/index.html">Termeni BOBO Cabinet</a></li>
+          <li><a href="../../../kineto/termeni/index.html">Termeni BOBO Kineto</a></li>
+          <li><a href="../../../traducator/termeni/index.html">Termeni BOBO Traducător</a></li>
+          <li><a href="../../../nutritie/termeni/index.html">Termeni BOBO Nutriție</a></li>
+          <li><a href="../../../ssm/termeni/index.html">Termeni BOBO SSM</a></li>
+          <li><a href="../../../haccp/termeni/index.html">Termeni BOBO HACCP</a></li>
+          <li><a href="../../../service/termeni/index.html">Termeni BOBO Service</a></li>
+          <li><a href="../../../transcriere/retragere/index.html">Retrage-te din contract aici (BOBO Transcriere)</a></li>
+          <li><a href="../../../foto/legal/termeni/index.html">Termeni BOBO Foto</a></li>
+          <li><a href="../../../foto/retragere/index.html">Retrage-te din contract aici (BOBO Foto)</a></li>
+          <li><a href="../../../cabinet/retragere/index.html">Retrage-te din contract aici (BOBO Cabinet)</a></li>
+          <li><a href="../../../kineto/retragere/index.html">Retrage-te din contract aici (BOBO Kineto)</a></li>
+          <li><a href="../../../traducator/retragere/index.html">Retrage-te din contract aici (BOBO Traducător)</a></li>
+          <li><a href="../../../nutritie/retragere/index.html">Retrage-te din contract aici (BOBO Nutriție)</a></li>
+          <li><a href="../../../ssm/retragere/index.html">Retrage-te din contract aici (BOBO SSM)</a></li>
+          <li><a href="../../../haccp/retragere/index.html">Retrage-te din contract aici (BOBO HACCP)</a></li>
+          <li><a href="../../../service/retragere/index.html">Retrage-te din contract aici (BOBO Service)</a></li>
+          <li><a href="../../../foto/index.html#confidentialitate">Confidențialitate BOBO Foto</a></li>
+          <li><a href="../../../browser/confidentialitate/index.html" data-i18n="fLegalBr">Confidențialitate BOBO Browser</a></li>
+          <li><a href="../../../mypc/confidentialitate/index.html">Confidențialitate My PC</a></li>
+          <li><a href="../../../scandoc/confidentialitate/index.html">Confidențialitate ScanDoc</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbottom">
+      <a class="anpc-sal" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener nofollow" aria-label="ANPC: Soluționarea alternativă a litigiilor (SAL)"><img src="https://www.anpc.ro/download/sal/SAL-PICTOGRAMA.png" alt="ANPC SAL: Soluționarea alternativă a litigiilor" width="250" height="50" loading="lazy" style="width:250px;height:50px;object-fit:contain;background:#fff;border-radius:4px"></a>
+      <span>© 2026 BOBO · Denciuț Grigore Bogdan I.I., Baia Mare · CUI 42531849</span>
+      <span class="coords">47°39′N · 23°34′E</span>
+    </div>
+  </div>
+</footer>
+<!-- /subsol -->
+<script src="../../../js/site.js"></script>
+</body>
+</html>
