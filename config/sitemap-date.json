@@ -317,7 +317,7 @@
  },
  "index.html": {
   "data": "2026-12-28",
-  "amprenta": "5c48430d3a8c4296"
+  "amprenta": "3ed60d8447ce2bd6"
  },
  "kineto/ghid/index.html": {
   "data": "2026-12-27",
@@ -514,6 +514,26 @@
  "nutritie/termeni/index.html": {
   "data": "2026-12-24",
   "amprenta": "d6dd72e489d5de54"
+ },
+ "rsvti/ghid/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "f4ae955bc5efce5f"
+ },
+ "rsvti/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "e97644461c79390e"
+ },
+ "rsvti/retragere/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "8d279c3cf154f9e6"
+ },
+ "rsvti/termeni/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "3ba83456b381ae06"
+ },
+ "rsvti/tutoriale/index.html": {
+  "data": "2026-12-28",
+  "amprenta": "8a605e1783da64d4"
  },
  "scandoc/confidentialitate/index.html": {
   "data": "2026-12-12",

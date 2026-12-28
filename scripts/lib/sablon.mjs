@@ -103,6 +103,19 @@ export const SUBNAV = {
       ['service/retragere/index.html', 'Retrage-te din contract'],
     ],
   },
+  rsvti: {
+    titlu: 'BOBO RSVTI',
+    linkuri: [
+      ['rsvti/index.html', 'Prezentare'],
+      ['rsvti/index.html#functii', 'Funcții'],
+      ['rsvti/index.html#pret', 'Preț'],
+      ['rsvti/ghid/index.html', 'Instalare și ghid'],
+      ['rsvti/tutoriale/index.html', 'Tutoriale'],
+      ['rsvti/index.html#intrebari', 'Întrebări'],
+      ['rsvti/termeni/index.html', 'Termeni și confidențialitate'],
+      ['rsvti/retragere/index.html', 'Retrage-te din contract'],
+    ],
+  },
   'bac-istorie': {
     titlu: 'BAC Istorie',
     linkuri: [
