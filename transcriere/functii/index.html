@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol==='https:')W.addEventListener(
 <meta property="og:title" content="Funcții: audio în text, vorbitori, SRT | BOBO Transcriere">
 <meta property="og:description" content="Ce face BOBO Transcriere: fișiere și linkuri, vorbitori separați, curățarea textului în română, editor cu sunet sincronizat, export Word, PDF, TXT și SRT.">
 <meta property="og:image" content="https://bobobrowser.eu/img/og-bobo-soft-2026.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" data-seo="fir">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BOBO Soft","item":"https://bobobrowser.eu/"},{"@type":"ListItem","position":2,"name":"BOBO Transcriere","item":"https://bobobrowser.eu/transcriere/"},{"@type":"ListItem","position":3,"name":"De la ore de vorbire la text curat","item":"https://bobobrowser.eu/transcriere/functii/"}]}</script>
 </head>
 <body data-root="../../">
@@ -85,7 +85,7 @@ if('serviceWorker'in navigator&&location.protocol==='https:')W.addEventListener(
 </header>
 <!-- /antet -->
 <!-- #subnav -->
-<!-- lansare:banda --><div class="launch-bar" data-lansare-pana="2027-01-01T00:00:00+02:00" role="note"><div class="wrap"><span>Preț de lansare: <strong>149 lei / 29,90 €</strong> până pe 31 decembrie. De la 1 ianuarie: 248 lei / 49,45 €.</span> <a href="../../transcriere/preturi/index.html">Vezi prețurile →</a></div></div><!-- /lansare:banda -->
+<!-- lansare:banda --><!-- /lansare:banda -->
 <nav class="subnav" aria-label="Pagini BOBO Transcriere">
   <div class="wrap">
     <b>BOBO Transcriere</b>
@@ -115,11 +115,48 @@ if('serviceWorker'in navigator&&location.protocol==='https:')W.addEventListener(
 <section class="sec">
   <div class="wrap"><h2 data-ascuns style="position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Lista funcțiilor</h2>
     <div class="g2">
+      <div class="box" id="ai">
+        <h3>Partea de AI pentru română</h3>
+        <ul>
+          <li>Inclusă în instalator. Lucrează pe calculatorul tău, fără internet.</li>
+          <li>Model de vorbire antrenat pe română, care lasă mai puține locuri de verificat.</li>
+          <li>La cuvintele nesigure propune cuvinte potrivite în frază. Un clic și cuvântul intră în text.</li>
+          <li>Doar propune: textul îl schimbi numai tu.</li>
+        </ul>
+      </div>
+      <div class="box" id="de-verificat">
+        <h3>Spune sincer ce nu a înțeles</h3>
+        <ul>
+          <li>Scrie <code>[NEINTELIGIBIL]</code> unde nu a înțeles și subliniază cuvintele de care nu e sigur.</li>
+          <li>Butonul „De verificat” te duce din loc în loc și redă fiecare cuvânt.</li>
+          <li>Clic dreapta pe orice cuvânt: corectezi, adaugi sau ștergi.</li>
+          <li>Trimiteri la DOOM și dexonline, pentru cuvântul ales.</li>
+          <li>PDF-ul are la sfârșit un raport de calitate; îl poți scoate.</li>
+        </ul>
+      </div>
+      <div class="box" id="antet">
+        <h3>Documente cu antetul tău</h3>
+        <ul>
+          <li>Logo, nume, adresă și culoare pe fiecare pagină din Word și PDF.</li>
+          <li>Filigran cu logo-ul tău, cât de estompat vrei.</li>
+          <li>Site-ul și emailul din antet devin linkuri.</li>
+          <li>Fără antet propriu, documentele au sigla BOBO sus, jos și ca filigran.</li>
+        </ul>
+      </div>
+      <div class="box" id="canal">
+        <h3>Un canal YouTube întreg</h3>
+        <ul>
+          <li>Pui linkul canalului, alegi următoarele 10 clipuri sau toate, iar programul lucrează singur, zile la rând.</li>
+          <li>Salvează singur PDF și Word în folderul ales de tine.</li>
+          <li>Sare peste ce e făcut și continuă după o oprire sau o cădere de internet.</li>
+          <li>O înregistrare urgentă trece în față.</li>
+        </ul>
+      </div>
       <div class="box" id="surse">
         <h3>Surse de intrare</h3>
         <ul>
           <li>Fișiere audio și video în orice format uzual (MP3, WAV, M4A, MP4, MKV, MOV și multe altele), prin drag &amp; drop, selecție de fișiere sau folder întreg.</li>
-          <li>Linkuri YouTube: un videoclip sau un playlist întreg (fiecare element devine o sarcină în coadă).</li>
+          <li>Linkuri YouTube: un videoclip, un playlist sau un canal întreg (fiecare element devine o sarcină în coadă).</li>
           <li>Linkuri Facebook (reel și video), Instagram (reel și postare video), TikTok, Vimeo și alte site-uri: primești textul, nu doar un fișier.</li>
           <li>Detectează discret un link copiat în clipboard (YouTube, Facebook, Instagram, TikTok) și îți propune să-l transcrii.</li>
           <li>Dacă autorul a încărcat subtitrări, alegi: „Folosește subtitrările autorului (câteva secunde)” sau „Transcrie audio (mai precis pentru română)”.</li>
@@ -128,7 +165,7 @@ if('serviceWorker'in navigator&&location.protocol==='https:')W.addEventListener(
       <div class="box" id="motor">
         <h3>Motor de transcriere local</h3>
         <ul>
-          <li>Bazat pe Whisper (whisper.cpp), cu modelele <strong>large-v3-turbo</strong> (implicit, cel mai precis) și <strong>small</strong> (pentru calculatoare slabe).</li>
+          <li>Bazat pe Whisper (whisper.cpp), cu modelele <strong>large-v3-turbo</strong> (implicit), modelul antrenat pe română și <strong>small</strong> (pentru calculatoare slabe).</li>
           <li>Accelerare aleasă automat: NVIDIA (CUDA), AMD/Intel moderne (Vulkan) sau procesor (AVX2). Un test scurt de viteză alege varianta cea mai rapidă.</li>
           <li>Fișiere de 10 ore sau mai mult (cu licența sau în cele 30 de zile de încercare): bucăți tăiate în pauze, salvate pe rând. După o oprire sau o cădere de curent, continuă de unde a rămas.</li>
           <li>Română implicit; detectare automată sau orice altă limbă suportată de Whisper.</li>
@@ -151,7 +188,7 @@ if('serviceWorker'in navigator&&location.protocol==='https:')W.addEventListener(
           <li>Punctuație, majuscule și paragrafe construite din pauzele de vorbire.</li>
           <li>Elimină ezitările („ăă”, „îî”, „mmm”) și repetițiile accidentale („și și”).</li>
           <li>Filtru pentru frazele „inventate” de Whisper pe muzică sau liniște („Mulțumim pentru vizionare”, „Abonați-vă”).</li>
-          <li>Pasajele neclare pot fi marcate cu <code>[neclar]</code>. Textul brut se păstrează mereu: îl vezi în editor cu „Arată textul brut”.</li>
+          <li>Cântecele devin <code>[CÂNTEC]</code>, fără versuri. Textul brut se păstrează mereu: îl vezi în editor cu „Arată textul brut”.</li>
         </ul>
       </div>
       <div class="box" id="dictionar">
@@ -218,8 +255,8 @@ if('serviceWorker'in navigator&&location.protocol==='https:')W.addEventListener(
         <div class="eyebrow">Interfață</div>
         <h2>Română și engleză, temă întunecată sau luminoasă</h2>
         <p class="lead">Aplicația pornește în limba sistemului și se poate schimba oricând din setări. Actualizările vin automat și sunt semnate digital, iar componenta care preia linkurile se actualizează separat, ca să rămână compatibilă.</p>
-        <p class="price-line">30 de zile complet gratuit · apoi licență pe viață <span data-pret>29,90 € / 149 lei</span> (o singură plată, fără abonament)</p>
-    <!-- lansare:linie --><p class="launch-line" data-lansare-pana="2027-01-01T00:00:00+02:00">Preț de lansare: <strong>149 lei / 29,90 €</strong> până pe 31 decembrie. De la 1 ianuarie: 248 lei / 49,45 €.</p><!-- /lansare:linie -->
+        <p class="price-line">30 de zile complet gratuit · apoi licență pe viață <span data-pret>49,45 € / 248 lei</span> (o singură plată, fără abonament)</p>
+    <!-- lansare:linie --><!-- /lansare:linie -->
         <div class="cta" style="margin-top:20px">
           <a class="btn gold" href="../descarcare/index.html">Descarcă</a>
           <a class="btn ghost" href="../manual/index.html">Citește manualul</a>
