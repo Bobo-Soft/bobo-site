@@ -1,6 +1,6 @@
 # Termeni și confidențialitate: BOBO Nutriție
 
-Versiunea 1.0, în vigoare din 24 decembrie 2026
+Versiunea 1.1, în vigoare din 2 ianuarie 2027
 
 # Partea I. Contractul de licență și termenii de vânzare
 
@@ -53,7 +53,7 @@ Componentele open-source au licențele lor, din fișierul THIRD_PARTY_NOTICES.md
 
 Vânzătorul și furnizorul Programului suntem noi, cu datele de la pct. 1. Plata se face prin Stripe Managed Payments; entitatea Stripe numită pe pagina de plată (de obicei Sold through Link, LLC) acționează ca „merchant of record”: încasează plata, calculează și plătește TVA, emite documentul de plată și tratează disputele. Stripe poate aproba o rambursare și potrivit propriilor reguli; ele nu îți reduc drepturile de la pct. 8. Pe scurt: contractul de licență îl ai cu noi, iar pe extrasul de cont și pe chitanță apare Stripe sau Link. Datele cardului sunt prelucrate doar de Stripe; noi nu le vedem.
 
-Contractul se încheie în limba română, când apeși butonul de plată și plata este acceptată. Până atunci poți corecta datele sau poți închide pagina. Versiunea acestor termeni rămâne publicată la bobobrowser.eu/nutritie/termeni/v1-0/. Confirmarea comenzii, cu datele ei, acești termeni în întregime și modelul de retragere, este într-un fișier pe care îl descarci de pe pagina de confirmare și pe care îl trimitem, când adresa folosită la plată îl poate primi, și pe email; îl poți păstra și tipări. Dacă îl pierzi, ne scrii și ți-l trimitem pe email. Chitanța plății o primești de la Stripe.
+Contractul se încheie în limba română, când apeși butonul de plată și plata este acceptată. Până atunci poți corecta datele sau poți închide pagina. Versiunea acestor termeni rămâne publicată la bobobrowser.eu/nutritie/termeni/v1-1/. Confirmarea comenzii, cu datele ei, acești termeni în întregime și modelul de retragere, este într-un fișier pe care îl descarci de pe pagina de confirmare și pe care îl trimitem, când adresa folosită la plată îl poate primi, și pe email; îl poți păstra și tipări. Dacă îl pierzi, ne scrii și ți-l trimitem pe email. Chitanța plății o primești de la Stripe.
 
 ## 7. Livrarea
 
@@ -80,7 +80,7 @@ Model de formular de retragere, facultativ:
 
 ## 9. Garanția legală
 
-Consumatorii au garanția legală de conformitate pentru conținut digital (OUG nr. 141/2021). Dacă Programul nu funcționează cum am descris, îl reparăm gratuit, într-un termen rezonabil. Dacă nu reușim sau refuzăm, poți cere reducerea prețului ori încetarea contractului și banii înapoi, în condițiile legii. Oferim gratuit actualizări, inclusiv de securitate, cel puțin până la 31 decembrie 2029 și, oricum, cât cere legea. Te anunțăm în Program când apar. Garanția este separată de retragerea în 14 zile.
+Consumatorii au garanția legală de conformitate pentru conținut digital (OUG nr. 141/2021). Dacă Programul nu funcționează cum am descris, îl reparăm gratuit, într-un termen rezonabil, cel mult 15 zile calendaristice de când ne anunți. Dacă nu reușim sau refuzăm, poți cere reducerea prețului ori încetarea contractului și banii înapoi, în condițiile legii. Oferim gratuit actualizări, inclusiv de securitate, cel puțin până la 31 decembrie 2029 și, oricum, cât cere legea. Te anunțăm în Program când apar. Garanția este separată de retragerea în 14 zile.
 
 ## 10. Copiile de siguranță și parola
 
@@ -108,13 +108,13 @@ Pentru o cumpărare deja făcută se aplică versiunea acceptată la cumpărare.
 
 ## 14. Datele clienților tăi
 
-Tot ce scrii în Program se păstrează criptat pe calculatorul tău. Necriptate rămân numele dat cabinetului pe ecranul de intrare, culorile alese și datele tehnice ale Programului (cheia de licență, data acordului, locul și data ultimei copii, un jurnal de erori cu ora, comanda și felul erorii). Programul nu scrie acolo nimic despre clienți. O excepție, care nu ține de noi: dacă motorul de afișare Microsoft Edge WebView2 se blochează, raportul lui de eroare rămâne necriptat pe calculator până la următoarea pornire a Programului, când îl ștergem, și ar putea cuprinde o parte din ce era pe ecran. Dacă faci conturi pentru colegi, numele și rolurile conturilor sunt și ele necriptate, iar numele se văd pe ecranul de intrare. Ies de pe calculator numai ce tipărești, exporți sau trimiți tu și copiile de siguranță, criptate, dacă alegi un folder sincronizat pe internet. Exporturile (ZIP, Word, Excel, PDF) nu sunt criptate. Nu avem acces la aceste date, nu le primim și nu le putem citi. Tu ești operatorul lor în sensul GDPR; noi nu suntem persoană împuternicită, pentru că nu prelucrăm nimic în numele tău. Dacă ne ceri ajutor, nu ne trimite date despre clienți, copii de siguranță sau capturi în care se văd nume.
+Tot ce scrii în Program se păstrează criptat pe calculatorul tău. Necriptate rămân numele dat cabinetului pe ecranul de intrare, culorile alese și datele tehnice ale Programului (cheia de licență, când ai dat și când ai retras acordul și versiunea textului acceptat, locul și data ultimei copii, un jurnal de erori cu ora, comanda și felul erorii). Programul nu scrie acolo nimic despre clienți. O excepție, care nu ține de noi: dacă motorul de afișare Microsoft Edge WebView2 se blochează, raportul lui de eroare rămâne necriptat pe calculator până la următoarea pornire a Programului, când îl ștergem, și ar putea cuprinde o parte din ce era pe ecran. Dacă faci conturi pentru colegi, numele și rolurile conturilor sunt și ele necriptate, iar numele se văd pe ecranul de intrare. Ies de pe calculator numai ce tipărești, exporți sau trimiți tu și copiile de siguranță, criptate, dacă alegi un folder sincronizat pe internet. Exporturile (ZIP, Word, Excel, PDF) nu sunt criptate. Nu avem acces la aceste date, nu le primim și nu le putem citi. Tu ești operatorul lor în sensul GDPR; noi nu suntem persoană împuternicită, pentru că nu prelucrăm nimic în numele tău. Dacă ne ceri ajutor, nu ne trimite date despre clienți, copii de siguranță sau capturi în care se văd nume.
 
 Când folosești butonul WhatsApp sau Email, Programul deschide aplicația respectivă cu mesajul pregătit; ce trimiți de acolo se supune regulilor acelei aplicații.
 
 ## 15. Ce pleacă de pe calculator
 
-- Amprenta calculatorului: hash-uri SHA-256 calculate din identificatorul instalării Windows, seria discului de sistem și tipul procesorului. Valorile inițiale nu se trimit. Cu ea acordăm o singură probă pe calculator și numărăm calculatoarele unei licențe. Se trimit și cheia de licență, dacă există, și versiunea Programului. Nimic nu pleacă înainte de acordul tău de la prima pornire. Același calculator are aceeași amprentă în toate programele BOBO.
+- Amprenta calculatorului: hash-uri SHA-256 calculate din identificatorul instalării Windows, seria discului de sistem și tipul procesorului. Valorile inițiale nu se trimit. Cu ea acordăm o singură probă pe calculator și numărăm calculatoarele unei licențe. Se trimit și cheia de licență, dacă există, versiunea Programului, data și ora acordului tău și versiunea textului acceptat. Nimic nu pleacă înainte de acordul tău de la prima pornire. Când îți retragi acordul, Programul trimite o singură dată amprenta și ora retragerii; dacă atunci nu ajunge la server, nu mai încearcă. Același calculator are aceeași amprentă în toate programele BOBO.
 - Verificarea actualizărilor: Programul întreabă GitHub dacă există o versiune nouă, iar GitHub vede adresa IP, ca la orice descărcare.
 - La instalare, dacă Windows nu are componenta WebView2, programul de instalare o descarcă de la Microsoft.
 
@@ -122,7 +122,8 @@ Programul nu are publicitate, statistici de utilizare sau urmărire.
 
 ## 16. De ce, pe ce temei și cât timp
 
-- Amprenta: accesul la identificatorii calculatorului se face cu acordul tău, cerut la prima pornire (art. 4 alin. (5) din Legea nr. 506/2004). Prelucrarea ulterioară: executarea contractului și interesul legitim de a acorda o singură probă (art. 6 alin. (1) lit. b) și f) GDPR). Îți poți retrage acordul oricând din Setări → Licență → „Retrag acordul” sau scriindu-ne. De atunci Programul nu mai citește și nu mai trimite amprenta și trece pe „doar citire”; dosarele rămân accesibile. Amprenta trimisă deja o păstrăm până la termenele de mai jos; dacă ne scrii, o ștergem mai devreme când nu mai este necesară pentru licență. Probele se șterg după 3 ani de la ultima folosire.
+- Amprenta: accesul la identificatorii calculatorului se face cu acordul tău, cerut la prima pornire (art. 4 alin. (5) din Legea nr. 506/2004). Prelucrarea ulterioară: executarea contractului și interesul legitim de a acorda o singură probă (art. 6 alin. (1) lit. b) și f) GDPR). Îți poți retrage acordul oricând din Setări → Licență → „Retrag acordul” sau scriindu-ne. Programul ne anunță o singură dată despre retragere, cum scrie la pct. 15. De atunci nu mai citește și nu mai trimite amprenta și trece pe „doar citire”; dosarele rămân accesibile. Amprenta trimisă deja o păstrăm până la termenele de mai jos; dacă ne scrii, o ștergem mai devreme când nu mai este necesară pentru licență. Probele se șterg după 3 ani de la ultima folosire.
+- Data și ora acordului și ale retragerii lui, cu versiunea textului: obligație legală, ca să putem dovedi acordul (art. 4 alin. (5^6) din Legea nr. 506/2004). Le păstrăm pe serverul nostru, împreună cu amprenta și cu legătura la probă și la licență, 3 ani de la ultima folosire a probei sau a licenței ori de la anularea licenței, cu cel mult o săptămână în plus.
 - Cheia, calculatoarele activate și datele comenzii primite de la Stripe (email, identificatori, sumă, monedă, dată, pachet): executarea contractului și obligații legale (lit. b) și c)). Cheia, emailul și calculatoarele activate le păstrăm cât licența este activă, ca să ți-o putem retrimite. Dacă licența este anulată prin rambursare, ștergem activările în 30 de zile și emailul după 3 ani. Datele contabile: cât cere legea.
 - Jurnalul tehnic al serverului poate conține primele 12 caractere ale amprentei; îl păstrăm cel mult 7 zile. Temei: interes legitim, găsirea defecțiunilor.
 - Adresa IP: folosită doar în memorie, pentru limitarea numărului de cereri; nu o salvăm. Temei: interes legitim, securitatea serviciului.
